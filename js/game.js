@@ -1639,7 +1639,7 @@ const UI = {
         ${meter('fans', 'Taraftar', p.rel.fans, 'c-rel')}
         <div class="pc-contract">${Icon('contract')}<span>${Game.isYouth()
           ? `Altyapı oyuncusu · Harçlık <b>${U.money(Game.weeklyIncome())}</b>/hafta`
-          : `<b>${U.money(s.contract.wage)}</b>/hafta · ${s.contract.years} yıl kaldı${typeof PayRise !== 'undefined' && !Game.inStreet() ? ' <button class="linkbtn" data-payrise>Maaş artışı iste</button>' : ''}`}</span></div>
+          : `<b>${U.money(s.contract.wage)}</b>/hafta · ${s.contract.years} yıl kaldı${typeof PayRise !== 'undefined' && !Game.inStreet() ? ' <button class="linkbtn" data-payrise>Maaş artışı iste</button>' : ''}${typeof Contract !== 'undefined' && !Game.inStreet() ? ' <button class="linkbtn" data-contract>Sözleşmeyi gör</button>' : ''}`}</span></div>
       </div>`;
   },
 
@@ -2507,6 +2507,14 @@ const SeasonEnd = {
     if (se.forceRetire) {
       return Game.modal(`<h2>👋 Veda Zamanı</h2><p>${p.age} yaşındasın ve vücudun artık üst düzey futbolu kaldıramıyor. Kariyerini noktalama vakti geldi.</p>`, [{ t: 'Kariyer Özeti', fn: () => Game.retire() }]);
     }
+    // kurtarma: zorunlu sezon sonunda teklif kalmadıysa (ör. tüm görüşmeler bozulduysa) yeni teklifler gelir
+    if (se.mandatory && !(se.offers && se.offers.length)) {
+      try {
+        se.offers = Game.makeOffers(3, true).map((o) => Object.assign(o, { pro: true, neg: 'no' }));
+        se.msg = (se.msg || []).concat('Yeni kulüpler seninle ilgileniyor. Birini seçerek kariyerine devam et.');
+        Game.save();
+      } catch (e) { if (typeof ScreenGuard !== 'undefined' && ScreenGuard.report) ScreenGuard.report(e.message, 'seasonEnd', 0, e); }
+    }
     const ch = Object.entries(se.changes).filter(([, v]) => Math.abs(v) >= 0.5)
       .map(([k, v]) => `<span class="chg ${v > 0 ? 'up' : 'down'}">${STATS.find((x) => x.k === k).l} ${v > 0 ? '+' : ''}${v.toFixed(1)}</span>`).join('');
     const ss = se.stats;
@@ -2540,8 +2548,13 @@ const SeasonEnd = {
     U.$$('[data-share="season"]', m).forEach((b) => (b.onclick = () => ShareCard.preview(ShareCard.season(), ShareCard.text())));
     U.$$('[data-offer]', m).forEach((b) => (b.onclick = () => {
       const o = se.offers[+b.dataset.offer];
+      if (!o) return;
       m.classList.add('hidden'); m.innerHTML = '';
-      Game.startNewSeason(o);
+      try { Game.startNewSeason(o); } catch (e) {
+        if (typeof ScreenGuard !== 'undefined' && ScreenGuard.report) ScreenGuard.report(e.message, 'seasonOffer', 0, e);
+        // yarım kalan geçişte ekran boş kalmasın: sezon sonu durduysa ekranı yeniden göster
+        if (Game.state && Game.state.seasonEnd) SeasonEnd.show(); else Game.render();
+      }
     }));
   },
 };

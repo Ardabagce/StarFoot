@@ -1,0 +1,77 @@
+10654|Novos clubes estão interessados em você. Escolha um para continuar sua carreira.
+10655|Novos clubes estão interessados em você.
+10656|Escolha um para continuar sua carreira.
+10657|Ver contrato
+10658|Tempo restante
+10659|Assinado em
+10660|Sua camisa
+10661|Válido nesta temporada
+10662|Clube de origem
+10663|Opção de compra
+10664|Contrato de empréstimo
+10665|Contrato profissional
+10666|Você pode falar com seu empresário sobre um aumento e avaliar novas propostas quando seu contrato terminar.
+10667|O que você come antes de um jogo? Macarrão ou arroz?
+10668|O que você come antes de um jogo?
+10669|Macarrão ou arroz?
+10670|Macarrão, mãe, dá energia
+10671|Tá bom, quando vier eu faço bastante.
+10672|Algo leve, pro estômago ficar tranquilo
+10673|Esse é o meu menino esperto.
+10674|Quando eu te ligo? Que horário é melhor pra você?
+10675|À noite, mãe, depois do treino
+10676|Tá bom, ligo à noite.
+10677|Não liga antes do jogo, estou me concentrando
+10678|Tudo bem, ligo depois do jogo.
+10679|Quem é o melhor jogador do seu time? Tirando você!
+10680|Quem é o melhor jogador do seu time?
+10681|Tirando você!
+10682|Nosso capitão, ele fala muito em campo
+10683|Liderança importa, aprenda com ele.
+10684|Acho que somos todos um time, pai
+10685|Boa resposta, um dia você vai ser técnico.
+10686|Em que canto você bate o pênalti?
+10687|Olho para o goleiro e decido no último momento
+10688|Isso é frieza, muito bem.
+10689|Sempre no canto direito embaixo, é o meu segredo
+10690|Não conta pra ninguém!
+10691|Como você decide para que lado pular no pênalti?
+10692|Leio o olhar do atacante
+10693|O olho no olho é tudo.
+10694|Instinto, pai, não dá tempo de pensar
+10695|Seu instinto é ótimo.
+10696|No que você mais quer trabalhar no treino?
+10697|Na minha força física, professor
+10698|O condicionamento é a base de tudo.
+10699|Na minha técnica, professor
+10700|Repetir, repetir, repetir. É aí que está o sucesso.
+10701|Repetir, repetir, repetir.
+10702|É aí que está o sucesso.
+10703|Que função você quer no próximo jogo?
+10704|A que o senhor me der, professor
+10705|É assim que fala um jogador de equipe.
+10706|Eu queria uma função mais ofensiva
+10707|Mostre no treino e eu penso no assunto.
+10708|Mano, que música toca no vestiário depois do jogo?
+10709|Algo animado, clima de festa!
+10710|Fechado, eu monto a playlist!
+10711|Você escolhe, eu danço
+10712|Combinado, já vou preparar a câmera!
+10713|Vamos dividir o quarto no hotel nos jogos fora?
+10714|Claro, você não ronca, né?
+10715|Não prometo, mas vou tentar!
+10716|Prefiro ficar sozinho no quarto, mano
+10717|Entendi, você precisa do seu silêncio.
+10718|Qual é sua meta para a próxima temporada? Vamos planejar em cima disso.
+10719|Qual é sua meta para a próxima temporada?
+10720|Vamos planejar em cima disso.
+10721|Ir para um clube maior
+10722|Vou ficar de olho.
+10723|Ficar aqui e provar meu valor
+10724|Decisão certa, estabilidade vale muito.
+10725|Vamos ser mais ativos nas redes sociais ou ficar quietos?
+10726|Vamos ser ativos, a ligação com a torcida importa
+10727|Vou preparar um plano de postagens para a próxima semana.
+10728|Vamos ficar quietos e falar dentro de campo
+10729|Falar dentro de campo é o melhor.
+10730|Meu contrato

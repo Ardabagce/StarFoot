@@ -86,6 +86,8 @@ const PayRise = {
 // ---------- Transfer ve sözleşme tekliflerinde maaş pazarlığı (teklif başına bir kez) ----------
 const Nego = {
   list(ctx) { const s = Game.state; return ctx === 'end' ? (s.seasonEnd && s.seasonEnd.offers) || [] : s.offers || []; },
+  // Zorunlu sezon sonunda (altyapı bitti / sözleşme bitti) son teklif masadan kalkamaz; yoksa oyuncu kulüpsüz takılır
+  canDrop(ctx) { const s = Game.state, se = s && s.seasonEnd; return !(ctx === 'end' && se && se.mandatory && Nego.list(ctx).filter((x) => !x.own).length <= 1 && !Nego.list(ctx).some((x) => x.own)); },
   btn(o, i, ctx) {
     if (o.neg === 'ok') return '<small class="nego-done good">Pazarlık kabul edildi</small>';
     if (o.neg === 'no') return '<small class="nego-done">Kulüp son teklifinde ısrarcı</small>';
@@ -105,7 +107,7 @@ const Nego = {
         const add = r100(o.wage * pct / 100);
         o.wage += add; o.neg = 'ok';
         Game.toast(`${c.name} kabul etti: haftalık +${U.money(add)}`, 'good');
-      } else if (pct === 20 && U.chance(0.25) && !o.own) {
+      } else if (pct === 20 && U.chance(0.25) && !o.own && Nego.canDrop(ctx)) {
         const L = Nego.list(ctx), k = L.indexOf(o);
         if (k >= 0) L.splice(k, 1);
         Game.toast(`${c.name} masadan kalktı, teklifini geri çekti.`, 'bad');

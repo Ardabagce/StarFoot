@@ -482,6 +482,7 @@
 ],
 "Tamam": [
 "captain.js",
+"career2.js",
 "coach3.js",
 "coach4.js",
 "coach5.js",
@@ -1089,6 +1090,130 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js"
+],
+"Haftalık maaş": [
+"career2.js",
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"nego2.js",
+"phone.js"
+],
+"Kalan süre": [
+"career2.js"
+],
+"{} yıl": [
+"career2.js",
+"coachui.js",
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İmza yılı": [
+"career2.js"
+],
+"Forma numaran": [
+"career2.js"
+],
+"İlk 11 sözü": [
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"nego2.js"
+],
+"Bu sezon geçerli": [
+"career2.js"
+],
+"Yok": [
+"career2.js",
+"coach3.js",
+"coachx.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"lifex.js",
+"nego2.js",
+"profedit.js",
+"star.js",
+"value.js",
+"valueapp.js"
+],
+"Serbest kalma maddesi": [
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"nego2.js"
+],
+"Var": [
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"lifex.js",
+"phone.js",
+"profedit.js",
+"star.js"
+],
+"Asıl kulübün": [
+"career2.js"
+],
+"Satın alma opsiyonu": [
+"career2.js"
+],
+"Kiralık sözleşme": [
+"career2.js"
+],
+"Profesyonel sözleşme": [
+"career2.js"
+],
+"Maaş artışı için menajerinle konuşabilir, sözleşmen bitince yeni teklifleri değerlendirebilirsin.": [
+"career2.js"
 ],
 "Agresif": [
 "career2.js",
@@ -5280,26 +5405,6 @@
 "lang-zh.js",
 "star.js"
 ],
-"Yok": [
-"coach3.js",
-"coachx.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"lifex.js",
-"nego2.js",
-"profedit.js",
-"star.js",
-"value.js",
-"valueapp.js"
-],
 "Kirli sakal": [
 "coach3.js",
 "coachx.js",
@@ -7001,7 +7106,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"plusx.js"
 ],
 "Milli ara: {}. hafta": [
 "coach4.js",
@@ -11594,20 +11700,6 @@
 ],
 "{}/hf": [
 "coachui.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"{} yıl": [
-"coachui.js",
-"game.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -49069,7 +49161,10 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"/hafta · {} yıl kaldı{}": [
+"Sözleşmeyi gör": [
+"game.js"
+],
+"/hafta · {} yıl kaldı{}{}": [
 "game.js"
 ],
 "{} YAŞ · {} · {}": [
@@ -49918,21 +50013,6 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js"
-],
-"Haftalık maaş": [
-"game.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"nego2.js",
-"phone.js"
 ],
 "Süre": [
 "game.js",
@@ -52452,6 +52532,12 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Yeni kulüpler seninle ilgileniyor. Birini seçerek kariyerine devam et.": [
+"game.js"
+],
+"seasonEnd": [
+"game.js"
+],
 "Kupalarını kaldırdın! Premium ile bu anlar kariyer belgeseline ve Starpedia sayfana işlenir, profilinde altın onay rozeti parlar.": [
 "game.js",
 "lang-ar.js",
@@ -52646,6 +52732,9 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js"
+],
+"seasonOffer": [
+"game.js"
 ],
 "Takım arkadaşın {} bu akşam doğum günü partisi veriyor. Sen de davetlisin.": [
 "game.js",
@@ -75506,7 +75595,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"match.js"
+"match.js",
+"shootout.js"
 ],
 "Şut Geliyor!": [
 "lang-ar.js",
@@ -75656,7 +75746,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"match.js"
+"match.js",
+"shootout.js"
 ],
 "Forvet şut çekiyor!": [
 "lang-ar.js",
@@ -87171,22 +87262,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "lifex.js"
-],
-"Var": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"lifex.js",
-"phone.js",
-"profedit.js",
-"star.js"
 ],
 "Mezun": [
 "lang-ar.js",
@@ -119731,32 +119806,6 @@
 "lang-zh.js",
 "nego2.js"
 ],
-"İlk 11 sözü": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"nego2.js"
-],
-"Serbest kalma maddesi": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"nego2.js"
-],
 "Büyük kulüp gelirse ayrılmak kolaylaşır": [
 "lang-ar.js",
 "lang-de.js",
@@ -122646,6 +122695,209 @@
 "lang-pt.js",
 "lang-zh.js",
 "sfa.js"
+],
+"Yeni animasyonlar ve efektler": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Menülerde akıcı geçişler, maç kartında geri sayım; şutta top izi, golde flaş ve konfeti. Ayarlar’dan kapatabilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Menülerde akıcı geçişler, maç kartında geri sayım; şutta top izi, golde flaş ve konfeti.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ayarlar’dan kapatabilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Eski ana ekranı mı seviyorsun? Ayarlar > Genel > Klasik ana ekran.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Eski ana ekranı mı seviyorsun?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ayarlar > Genel > Klasik ana ekran.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Milli takım play-off’u": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Milli takımın turnuvaya giremezse son bileti play-off maçında sen kazanırsın.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Transfer talebi iptali": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Bekleyen talebini geri çek; dönemde seninle ilgilenen kulüpleri gör ve tek dokunuşla talep gönder.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Lig adlarını değiştir": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Editör’de kulüp ve oyuncuların yanında artık lig adları da değişiyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Daha dengeli gelişim": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Oyuncun geliştikçe antrenman artışları eskisi kadar sert düşmüyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"İlk maçın": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -132147,18 +132399,6 @@
 "lang-zh.js"
 ],
 "Futbolcuların bahis oynaması yasak; Federasyon takibe alabilir ve uzun süreli ceza verebilir.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"İlk maçın": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -197482,6 +197722,114 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"YENİ ANİMASYONLAR VE EFEKTLER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AYARLAR’DAN KAPATABİLİRSİN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ESKİ ANA EKRANI MI SEVİYORSUN?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AYARLAR > GENEL > KLASİK ANA EKRAN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MİLLİ TAKIM PLAY-OFF’U": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TRANSFER TALEBİ İPTALİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"LİG ADLARINI DEĞİŞTİR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DAHA DENGELİ GELİŞİM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İLK MAÇIN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -212303,18 +212651,6 @@
 "lang-zh.js"
 ],
 "HAKEM: \\\"BEN BİLE İKNA OLDUM.\\\"": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"İLK MAÇIN": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -228875,6 +229211,18 @@
 "lang-zh.js",
 "phone.js"
 ],
+"{} yılındayız. {} yaşındasın ve henüz bir kulübün yok. İlk maçın": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "{} A takımıyla ilk profesyonel sözleşmeni imzaladın! Haftalık {}": [
 "lang-ar.js",
 "lang-de.js",
@@ -230573,6 +230921,18 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js"
+],
+"{} yılındayız. {} yaşındasın ve henüz bir kulübün yok.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "({} puan kaldı · {} yaşındaki bir çocuğun ortalaması {})": [
 "lang-ar.js",
@@ -243813,6 +244173,18 @@
 "lang-zh.js",
 "starlife.js"
 ],
+"{} yılındayız.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Battın ({}). -{}": [
 "lang-ar.js",
 "lang-de.js",
@@ -243936,18 +244308,6 @@
 "lang-zh.js"
 ],
 "Efsane {} ile.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"{} yılındayız.": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -260300,6 +260660,54 @@
 "Tab-Wechsel, Karten-Einblendungen, Button-Effekte.": [
 "lang-de.js"
 ],
+"Neue Animationen und Effekte": [
+"lang-de.js"
+],
+"Flüssige Menüübergänge und ein Countdown auf der Spielkarte; Ballspur beim Schuss, Blitz und Konfetti beim Tor. In den Einstellungen abschaltbar.": [
+"lang-de.js"
+],
+"Flüssige Menüübergänge und ein Countdown auf der Spielkarte; Ballspur beim Schuss, Blitz und Konfetti beim Tor.": [
+"lang-de.js"
+],
+"In den Einstellungen abschaltbar.": [
+"lang-de.js"
+],
+"Lieber der alte Startbildschirm? Einstellungen > Allgemein > Klassischer Startbildschirm.": [
+"lang-de.js"
+],
+"Lieber der alte Startbildschirm?": [
+"lang-de.js"
+],
+"Einstellungen > Allgemein > Klassischer Startbildschirm.": [
+"lang-de.js"
+],
+"Nationalteam-Play-off": [
+"lang-de.js"
+],
+"Verpasst dein Nationalteam das Turnier, kämpfst du im Play-off um das letzte Ticket.": [
+"lang-de.js"
+],
+"Transferanfragen zurückziehen": [
+"lang-de.js"
+],
+"Ziehe eine offene Anfrage zurück, sieh im Transferfenster interessierte Vereine und sende eine Anfrage mit einem Tipp.": [
+"lang-de.js"
+],
+"Ligen umbenennen": [
+"lang-de.js"
+],
+"Der Editor benennt jetzt neben Vereinen und Spielern auch Ligen um.": [
+"lang-de.js"
+],
+"Ausgewogenere Entwicklung": [
+"lang-de.js"
+],
+"Trainingsgewinne sinken nicht mehr so stark, wenn dein Spieler besser wird.": [
+"lang-de.js"
+],
+"Dein erstes Spiel ist ein": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -265172,9 +265580,6 @@
 "lang-de.js"
 ],
 "Fußballer dürfen nicht wetten; der Verband kann ermitteln und eine lange Sperre verhängen.": [
-"lang-de.js"
-],
-"Dein erstes Spiel": [
 "lang-de.js"
 ],
 "Es ist Zeit, deine Karriere zu beenden.": [
@@ -275374,6 +275779,33 @@
 "MENÜ-ANIMATIONEN": [
 "lang-de.js"
 ],
+"NEUE ANIMATIONEN UND EFFEKTE": [
+"lang-de.js"
+],
+"IN DEN EINSTELLUNGEN ABSCHALTBAR.": [
+"lang-de.js"
+],
+"LIEBER DER ALTE STARTBILDSCHIRM?": [
+"lang-de.js"
+],
+"EINSTELLUNGEN > ALLGEMEIN > KLASSISCHER STARTBILDSCHIRM.": [
+"lang-de.js"
+],
+"NATIONALTEAM-PLAY-OFF": [
+"lang-de.js"
+],
+"TRANSFERANFRAGEN ZURÜCKZIEHEN": [
+"lang-de.js"
+],
+"LIGEN UMBENENNEN": [
+"lang-de.js"
+],
+"AUSGEWOGENERE ENTWICKLUNG": [
+"lang-de.js"
+],
+"DEIN ERSTES SPIEL IST EIN": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -278993,9 +279425,6 @@
 "SCHIEDSRICHTER: „SOGAR ICH WAR ÜBERZEUGT.“": [
 "lang-de.js"
 ],
-"DEIN ERSTES SPIEL": [
-"lang-de.js"
-],
 "ES IST ZEIT, DEINE KARRIERE ZU BEENDEN.": [
 "lang-de.js"
 ],
@@ -279741,6 +280170,9 @@
 "Premium, Premium+, Trainer und alle Modi mit einem Kauf{}": [
 "lang-de.js"
 ],
+"Wir haben {}. Du bist {} und hast noch keinen Verein. Dein erstes Spiel ist ein": [
+"lang-de.js"
+],
 "{} ist geöffnet. Noch keine Angebote; spiel gut, dann klopft vielleicht jemand an.": [
 "lang-de.js"
 ],
@@ -280084,6 +280516,9 @@
 "lang-de.js"
 ],
 "Die Akademie von {0} erwartet dich. Wähle das Angebot, um zu wechseln.": [
+"lang-de.js"
+],
+"Wir haben {}. Du bist {} und hast noch keinen Verein.": [
 "lang-de.js"
 ],
 "({} Punkte übrig · ein {}-Jähriger hat im Schnitt {})": [
@@ -280815,6 +281250,9 @@
 "{} köpft, {} verhindert das Tor.": [
 "lang-de.js"
 ],
+"Du bist {} und hast noch keinen Verein.": [
+"lang-de.js"
+],
 "Der Tag deines Lebens! Technik +{}, Dribbling +{}": [
 "lang-de.js"
 ],
@@ -280825,9 +281263,6 @@
 "lang-de.js"
 ],
 "{} eroberte den Ball mit einem perfekten Tackling!": [
-"lang-de.js"
-],
-"Du bist {} und hast noch keinen Verein.": [
 "lang-de.js"
 ],
 "{} MEISTER! Dieser Pokal gehört dem ganzen Land.": [
@@ -282982,6 +283417,9 @@
 "{} Pkt. hinter dem Spitzenreiter": [
 "lang-de.js"
 ],
+"Wir schreiben {}.": [
+"lang-de.js"
+],
 "Überkauft ({}). -{}": [
 "lang-de.js"
 ],
@@ -283028,9 +283466,6 @@
 "lang-de.js"
 ],
 "Mit Legende {}.": [
-"lang-de.js"
-],
-"Wir schreiben {}.": [
 "lang-de.js"
 ],
 "{} Szenario: {}.": [
@@ -297090,6 +297525,54 @@
 "Tab transitions, card entrances, button effects.": [
 "lang-en.js"
 ],
+"New animations and effects": [
+"lang-en.js"
+],
+"Smooth menu transitions and a countdown on the match card; a ball trail on shots, a flash and confetti on goals. You can turn them off in Settings.": [
+"lang-en.js"
+],
+"Smooth menu transitions and a countdown on the match card; a ball trail on shots, a flash and confetti on goals.": [
+"lang-en.js"
+],
+"You can turn them off in Settings.": [
+"lang-en.js"
+],
+"Prefer the old home screen? Settings > General > Classic home screen.": [
+"lang-en.js"
+],
+"Prefer the old home screen?": [
+"lang-en.js"
+],
+"Settings > General > Classic home screen.": [
+"lang-en.js"
+],
+"National team play-off": [
+"lang-en.js"
+],
+"If your national team misses the tournament, you fight for the last ticket in a play-off match.": [
+"lang-en.js"
+],
+"Cancel transfer requests": [
+"lang-en.js"
+],
+"Withdraw a pending request, see the clubs interested in you during the window and send a request with one tap.": [
+"lang-en.js"
+],
+"Rename leagues": [
+"lang-en.js"
+],
+"The Editor now renames leagues too, along with clubs and players.": [
+"lang-en.js"
+],
+"Smoother progression": [
+"lang-en.js"
+],
+"Training gains no longer drop as sharply as your player improves.": [
+"lang-en.js"
+],
+"Your first match is a": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -301743,9 +302226,6 @@
 "lang-en.js"
 ],
 "Footballers aren't allowed to bet; the federation may investigate and hand out a long ban.": [
-"lang-en.js"
-],
-"Your first match": [
 "lang-en.js"
 ],
 "It's time to end your career.": [
@@ -311378,6 +311858,33 @@
 "MENU ANIMATIONS": [
 "lang-en.js"
 ],
+"NEW ANIMATIONS AND EFFECTS": [
+"lang-en.js"
+],
+"YOU CAN TURN THEM OFF IN SETTINGS.": [
+"lang-en.js"
+],
+"PREFER THE OLD HOME SCREEN?": [
+"lang-en.js"
+],
+"SETTINGS > GENERAL > CLASSIC HOME SCREEN.": [
+"lang-en.js"
+],
+"NATIONAL TEAM PLAY-OFF": [
+"lang-en.js"
+],
+"CANCEL TRANSFER REQUESTS": [
+"lang-en.js"
+],
+"RENAME LEAGUES": [
+"lang-en.js"
+],
+"SMOOTHER PROGRESSION": [
+"lang-en.js"
+],
+"YOUR FIRST MATCH IS A": [
+"lang-en.js"
+],
 "— WE QUALIFIED!": [
 "lang-en.js"
 ],
@@ -314956,9 +315463,6 @@
 "REFEREE: \\\"EVEN I WAS CONVINCED.\\\"": [
 "lang-en.js"
 ],
-"YOUR FIRST MATCH": [
-"lang-en.js"
-],
 "IT'S TIME TO END YOUR CAREER.": [
 "lang-en.js"
 ],
@@ -315700,6 +316204,9 @@
 "Premium, Premium+, Manager and every mode in one purchase{}": [
 "lang-en.js"
 ],
+"It's {}. You're {} and don't have a club yet. Your first match is a": [
+"lang-en.js"
+],
 "{} is open. No offers yet; play well and someone may knock.": [
 "lang-en.js"
 ],
@@ -316043,6 +316550,9 @@
 "lang-en.js"
 ],
 "{0}'s academy is expecting you. Choose the offer to move.": [
+"lang-en.js"
+],
+"It's {}. You're {} and don't have a club yet.": [
 "lang-en.js"
 ],
 "({} points left · a {}-year-old averages {})": [
@@ -316774,6 +317284,9 @@
 "{} met it with a header, {} denied the goal.": [
 "lang-en.js"
 ],
+"You're {} and don't have a club yet.": [
+"lang-en.js"
+],
 "Day of your life! Technique +{}, Dribbling +{}": [
 "lang-en.js"
 ],
@@ -316784,9 +317297,6 @@
 "lang-en.js"
 ],
 "{} won the ball with a perfect tackle!": [
-"lang-en.js"
-],
-"You're {} and don't have a club yet.": [
 "lang-en.js"
 ],
 "{} CHAMPIONS! This trophy belongs to the whole country.": [
@@ -318962,6 +319472,9 @@
 "{} pts behind the leader": [
 "lang-en.js"
 ],
+"It's {}.": [
+"lang-en.js"
+],
 "Bust ({}). -{}": [
 "lang-en.js"
 ],
@@ -319009,9 +319522,6 @@
 "lang-en.js"
 ],
 "With legend {}.": [
-"lang-en.js"
-],
-"It's {}.": [
 "lang-en.js"
 ],
 "{} Scenario: {}.": [
@@ -333235,6 +333745,54 @@
 "Transiciones de pestañas, entrada de tarjetas, efectos de botones.": [
 "lang-es.js"
 ],
+"Nuevas animaciones y efectos": [
+"lang-es.js"
+],
+"Transiciones fluidas en los menús y cuenta atrás en la tarjeta del partido; estela del balón en los tiros, destello y confeti en los goles. Puedes desactivarlos en Ajustes.": [
+"lang-es.js"
+],
+"Transiciones fluidas en los menús y cuenta atrás en la tarjeta del partido; estela del balón en los tiros, destello y confeti en los goles.": [
+"lang-es.js"
+],
+"Puedes desactivarlos en Ajustes.": [
+"lang-es.js"
+],
+"¿Prefieres la pantalla de inicio antigua? Ajustes > General > Pantalla de inicio clásica.": [
+"lang-es.js"
+],
+"¿Prefieres la pantalla de inicio antigua?": [
+"lang-es.js"
+],
+"Ajustes > General > Pantalla de inicio clásica.": [
+"lang-es.js"
+],
+"Repesca de la selección": [
+"lang-es.js"
+],
+"Si tu selección no entra al torneo, luchas por el último billete en una repesca.": [
+"lang-es.js"
+],
+"Cancelar solicitudes de traspaso": [
+"lang-es.js"
+],
+"Retira una solicitud pendiente, mira los clubes interesados en ti durante el mercado y envía una solicitud con un toque.": [
+"lang-es.js"
+],
+"Renombrar ligas": [
+"lang-es.js"
+],
+"El Editor ahora también renombra ligas, además de clubes y jugadores.": [
+"lang-es.js"
+],
+"Progresión más equilibrada": [
+"lang-es.js"
+],
+"Las mejoras del entrenamiento ya no caen tanto a medida que tu jugador mejora.": [
+"lang-es.js"
+],
+"Tu primer partido es un": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -337819,9 +338377,6 @@
 "lang-es.js"
 ],
 "Los futbolistas no pueden apostar; la federación puede investigar e imponer una larga sanción.": [
-"lang-es.js"
-],
-"Tu primer partido": [
 "lang-es.js"
 ],
 "Ha llegado la hora de terminar tu carrera.": [
@@ -347643,6 +348198,33 @@
 "ANIMACIONES DEL MENÚ": [
 "lang-es.js"
 ],
+"NUEVAS ANIMACIONES Y EFECTOS": [
+"lang-es.js"
+],
+"PUEDES DESACTIVARLOS EN AJUSTES.": [
+"lang-es.js"
+],
+"¿PREFIERES LA PANTALLA DE INICIO ANTIGUA?": [
+"lang-es.js"
+],
+"AJUSTES > GENERAL > PANTALLA DE INICIO CLÁSICA.": [
+"lang-es.js"
+],
+"REPESCA DE LA SELECCIÓN": [
+"lang-es.js"
+],
+"CANCELAR SOLICITUDES DE TRASPASO": [
+"lang-es.js"
+],
+"RENOMBRAR LIGAS": [
+"lang-es.js"
+],
+"PROGRESIÓN MÁS EQUILIBRADA": [
+"lang-es.js"
+],
+"TU PRIMER PARTIDO ES UN": [
+"lang-es.js"
+],
 "— ¡NOS HEMOS CLASIFICADO!": [
 "lang-es.js"
 ],
@@ -351223,9 +351805,6 @@
 "EL ÁRBITRO: \\\"HASTA YO ME LO CREÍ\\\".": [
 "lang-es.js"
 ],
-"TU PRIMER PARTIDO": [
-"lang-es.js"
-],
 "HA LLEGADO LA HORA DE TERMINAR TU CARRERA.": [
 "lang-es.js"
 ],
@@ -351970,6 +352549,9 @@
 "Premium, Premium+, Entrenador y todos los modos en una sola compra{}": [
 "lang-es.js"
 ],
+"Estamos en {}. Tienes {} años y aún no tienes club. Tu primer partido es un": [
+"lang-es.js"
+],
 "{} está abierto. Aún no hay ofertas; juega bien y alguien llamará a tu puerta.": [
 "lang-es.js"
 ],
@@ -352313,6 +352895,9 @@
 "lang-es.js"
 ],
 "La cantera de {0} te espera. Elige la oferta para cambiarte.": [
+"lang-es.js"
+],
+"Estamos en {}. Tienes {} años y aún no tienes club.": [
 "lang-es.js"
 ],
 "(quedan {} puntos · un jugador de {} años tiene de media {})": [
@@ -353044,6 +353629,9 @@
 "{} conectó de cabeza, {} evitó el gol.": [
 "lang-es.js"
 ],
+"Tienes {} años y aún no tienes club.": [
+"lang-es.js"
+],
 "¡El día de tu vida! Técnica +{}, Regate +{}": [
 "lang-es.js"
 ],
@@ -353054,9 +353642,6 @@
 "lang-es.js"
 ],
 "¡{} recuperó el balón con una entrada perfecta!": [
-"lang-es.js"
-],
-"Tienes {} años y aún no tienes club.": [
 "lang-es.js"
 ],
 "¡{} CAMPEONES! Este trofeo es de todo el país.": [
@@ -355251,6 +355836,9 @@
 "A {} pts del líder": [
 "lang-es.js"
 ],
+"Estamos en {}.": [
+"lang-es.js"
+],
 "Te pasaste ({}). -{}": [
 "lang-es.js"
 ],
@@ -355299,9 +355887,6 @@
 "lang-pt.js"
 ],
 "Con la leyenda {}.": [
-"lang-es.js"
-],
-"Estamos en {}.": [
 "lang-es.js"
 ],
 "{} Escenario: {}.": [
@@ -369120,6 +369705,54 @@
 "Transitions d’onglets, apparition des cartes, effets des boutons.": [
 "lang-fr.js"
 ],
+"Nouvelles animations et effets": [
+"lang-fr.js"
+],
+"Transitions fluides dans les menus et compte à rebours sur la carte du match ; traînée du ballon sur les tirs, flash et confettis sur les buts. Désactivables dans Réglages.": [
+"lang-fr.js"
+],
+"Transitions fluides dans les menus et compte à rebours sur la carte du match ; traînée du ballon sur les tirs, flash et confettis sur les buts.": [
+"lang-fr.js"
+],
+"Désactivables dans Réglages.": [
+"lang-fr.js"
+],
+"Tu préfères l’ancien écran d’accueil ? Réglages > Général > Écran d’accueil classique.": [
+"lang-fr.js"
+],
+"Tu préfères l’ancien écran d’accueil ?": [
+"lang-fr.js"
+],
+"Réglages > Général > Écran d’accueil classique.": [
+"lang-fr.js"
+],
+"Barrage de la sélection": [
+"lang-fr.js"
+],
+"Si ta sélection rate le tournoi, tu joues le dernier billet en barrage.": [
+"lang-fr.js"
+],
+"Annuler les demandes de transfert": [
+"lang-fr.js"
+],
+"Retire une demande en attente, vois les clubs intéressés pendant le mercato et envoie une demande d’un geste.": [
+"lang-fr.js"
+],
+"Renommer les ligues": [
+"lang-fr.js"
+],
+"L’Éditeur renomme maintenant aussi les ligues, en plus des clubs et des joueurs.": [
+"lang-fr.js"
+],
+"Progression plus équilibrée": [
+"lang-fr.js"
+],
+"Les gains d’entraînement baissent moins fort à mesure que ton joueur progresse.": [
+"lang-fr.js"
+],
+"Ton premier match est un": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -373560,9 +374193,6 @@
 "lang-fr.js"
 ],
 "Les footballeurs n'ont pas le droit de parier ; la fédération peut enquêter et infliger une longue suspension.": [
-"lang-fr.js"
-],
-"Ton premier match": [
 "lang-fr.js"
 ],
 "Il est temps de mettre fin à ta carrière.": [
@@ -383031,6 +383661,33 @@
 "ANIMATIONS DU MENU": [
 "lang-fr.js"
 ],
+"NOUVELLES ANIMATIONS ET EFFETS": [
+"lang-fr.js"
+],
+"DÉSACTIVABLES DANS RÉGLAGES.": [
+"lang-fr.js"
+],
+"TU PRÉFÈRES L’ANCIEN ÉCRAN D’ACCUEIL ?": [
+"lang-fr.js"
+],
+"RÉGLAGES > GÉNÉRAL > ÉCRAN D’ACCUEIL CLASSIQUE.": [
+"lang-fr.js"
+],
+"BARRAGE DE LA SÉLECTION": [
+"lang-fr.js"
+],
+"ANNULER LES DEMANDES DE TRANSFERT": [
+"lang-fr.js"
+],
+"RENOMMER LES LIGUES": [
+"lang-fr.js"
+],
+"PROGRESSION PLUS ÉQUILIBRÉE": [
+"lang-fr.js"
+],
+"TON PREMIER MATCH EST UN": [
+"lang-fr.js"
+],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
 ],
@@ -386477,9 +387134,6 @@
 "ARBITRE : « MÊME MOI J'Y AI CRU. »": [
 "lang-fr.js"
 ],
-"TON PREMIER MATCH": [
-"lang-fr.js"
-],
 "IL EST TEMPS DE METTRE FIN À TA CARRIÈRE.": [
 "lang-fr.js"
 ],
@@ -387224,6 +387878,9 @@
 "Premium, Premium+, Entraîneur et tous les modes en un seul achat{}": [
 "lang-fr.js"
 ],
+"Nous sommes en {}. Tu as {} ans et pas encore de club. Ton premier match est un": [
+"lang-fr.js"
+],
 "{} est ouvert. Pas encore d'offres ; joue bien et quelqu'un frappera peut-être à la porte.": [
 "lang-fr.js"
 ],
@@ -387567,6 +388224,9 @@
 "lang-fr.js"
 ],
 "Le centre de formation de {0} t'attend. Choisis l'offre pour rejoindre le club.": [
+"lang-fr.js"
+],
+"Nous sommes en {}. Tu as {} ans et pas encore de club.": [
 "lang-fr.js"
 ],
 "({} points restants · un joueur de {} ans a en moyenne {})": [
@@ -388298,6 +388958,9 @@
 "{} reprend de la tête, {} empêche le but.": [
 "lang-fr.js"
 ],
+"Tu as {} et pas encore de club.": [
+"lang-fr.js"
+],
 "Le jour de ta vie ! Technique +{}, Dribble +{}": [
 "lang-fr.js"
 ],
@@ -388308,9 +388971,6 @@
 "lang-fr.js"
 ],
 "{} a récupéré le ballon avec un tacle parfait !": [
-"lang-fr.js"
-],
-"Tu as {} et pas encore de club.": [
 "lang-fr.js"
 ],
 "{} CHAMPIONS ! Ce trophée appartient à tout le pays.": [
@@ -390453,6 +391113,9 @@
 "À {} pts du leader": [
 "lang-fr.js"
 ],
+"Nous sommes en {}.": [
+"lang-fr.js"
+],
 "Dépassé ({}). -{}": [
 "lang-fr.js"
 ],
@@ -390496,9 +391159,6 @@
 "lang-fr.js"
 ],
 "Avec la légende {}.": [
-"lang-fr.js"
-],
-"Nous sommes en {}.": [
 "lang-fr.js"
 ],
 "{} Scénario : {}.": [
@@ -404028,6 +404688,54 @@
 "Transisi tab, kartu masuk, efek tombol.": [
 "lang-id.js"
 ],
+"Animasi dan efek baru": [
+"lang-id.js"
+],
+"Transisi menu yang mulus dan hitung mundur di kartu laga; jejak bola saat menembak, kilatan dan konfeti saat gol. Bisa dimatikan di Pengaturan.": [
+"lang-id.js"
+],
+"Transisi menu yang mulus dan hitung mundur di kartu laga; jejak bola saat menembak, kilatan dan konfeti saat gol.": [
+"lang-id.js"
+],
+"Bisa dimatikan di Pengaturan.": [
+"lang-id.js"
+],
+"Lebih suka layar utama lama? Pengaturan > Umum > Layar utama klasik.": [
+"lang-id.js"
+],
+"Lebih suka layar utama lama?": [
+"lang-id.js"
+],
+"Pengaturan > Umum > Layar utama klasik.": [
+"lang-id.js"
+],
+"Play-off timnas": [
+"lang-id.js"
+],
+"Jika timnasmu gagal ke turnamen, kamu memperebutkan tiket terakhir di laga play-off.": [
+"lang-id.js"
+],
+"Batalkan permintaan transfer": [
+"lang-id.js"
+],
+"Tarik permintaan yang tertunda, lihat klub yang tertarik padamu di bursa transfer, dan kirim permintaan dengan sekali ketuk.": [
+"lang-id.js"
+],
+"Ganti nama liga": [
+"lang-id.js"
+],
+"Editor kini juga mengganti nama liga, selain klub dan pemain.": [
+"lang-id.js"
+],
+"Perkembangan lebih seimbang": [
+"lang-id.js"
+],
+"Kenaikan dari latihan tidak lagi turun drastis saat pemainmu makin hebat.": [
+"lang-id.js"
+],
+"Laga pertamamu adalah": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -408451,9 +409159,6 @@
 "lang-id.js"
 ],
 "Pesepak bola tidak boleh bertaruh; federasi bisa menyelidiki dan menjatuhkan larangan panjang.": [
-"lang-id.js"
-],
-"Pertandingan pertamamu": [
 "lang-id.js"
 ],
 "Sudah waktunya mengakhiri kariermu.": [
@@ -417691,6 +418396,33 @@
 "ANIMASI MENU": [
 "lang-id.js"
 ],
+"ANIMASI DAN EFEK BARU": [
+"lang-id.js"
+],
+"BISA DIMATIKAN DI PENGATURAN.": [
+"lang-id.js"
+],
+"LEBIH SUKA LAYAR UTAMA LAMA?": [
+"lang-id.js"
+],
+"PENGATURAN > UMUM > LAYAR UTAMA KLASIK.": [
+"lang-id.js"
+],
+"PLAY-OFF TIMNAS": [
+"lang-id.js"
+],
+"BATALKAN PERMINTAAN TRANSFER": [
+"lang-id.js"
+],
+"GANTI NAMA LIGA": [
+"lang-id.js"
+],
+"PERKEMBANGAN LEBIH SEIMBANG": [
+"lang-id.js"
+],
+"LAGA PERTAMAMU ADALAH": [
+"lang-id.js"
+],
 "— KITA LOLOS!": [
 "lang-id.js"
 ],
@@ -421118,9 +421850,6 @@
 "WASIT: \\\"BAHKAN AKU PUN TERTIPU.\\\"": [
 "lang-id.js"
 ],
-"PERTANDINGAN PERTAMAMU": [
-"lang-id.js"
-],
 "SUDAH WAKTUNYA MENGAKHIRI KARIERMU.": [
 "lang-id.js"
 ],
@@ -421865,6 +422594,9 @@
 "Premium, Premium+, Pelatih, dan semua mode dalam sekali beli{}": [
 "lang-id.js"
 ],
+"Sekarang tahun {}. Kamu berusia {} dan belum punya klub. Laga pertamamu adalah": [
+"lang-id.js"
+],
 "{} dibuka. Belum ada tawaran; bermainlah bagus dan mungkin ada yang mengetuk pintu.": [
 "lang-id.js"
 ],
@@ -422208,6 +422940,9 @@
 "lang-id.js"
 ],
 "Akademi {0} menunggumu. Pilih tawaran untuk pindah.": [
+"lang-id.js"
+],
+"Sekarang tahun {}. Kamu berusia {} dan belum punya klub.": [
 "lang-id.js"
 ],
 "({} poin tersisa · pemain berusia {} tahun rata-rata {})": [
@@ -422939,6 +423674,9 @@
 "{} menyundul, {} menggagalkan gol.": [
 "lang-id.js"
 ],
+"Kamu berusia {} dan belum punya klub.": [
+"lang-id.js"
+],
 "Hari terindah dalam hidupmu! Teknik +{}, Dribel +{}": [
 "lang-id.js"
 ],
@@ -422949,9 +423687,6 @@
 "lang-id.js"
 ],
 "{} merebut bola dengan tekel sempurna!": [
-"lang-id.js"
-],
-"Kamu berusia {} dan belum punya klub.": [
 "lang-id.js"
 ],
 "{} JUARA! Trofi ini milik seluruh negeri.": [
@@ -425098,6 +425833,9 @@
 "{} poin di belakang pemuncak": [
 "lang-id.js"
 ],
+"Sekarang tahun {}.": [
+"lang-id.js"
+],
 "Lewat ({}). -{}": [
 "lang-id.js"
 ],
@@ -425145,9 +425883,6 @@
 "lang-id.js"
 ],
 "Bersama legenda {}.": [
-"lang-id.js"
-],
-"Sekarang tahun {}.": [
 "lang-id.js"
 ],
 "{} Skenario: {}.": [
@@ -438679,6 +439414,54 @@
 "Transizioni delle schede, ingresso delle card, effetti dei pulsanti.": [
 "lang-it.js"
 ],
+"Nuove animazioni ed effetti": [
+"lang-it.js"
+],
+"Transizioni fluide nei menu e conto alla rovescia sulla card della partita; scia del pallone nei tiri, flash e coriandoli sui gol. Puoi disattivarli nelle Impostazioni.": [
+"lang-it.js"
+],
+"Transizioni fluide nei menu e conto alla rovescia sulla card della partita; scia del pallone nei tiri, flash e coriandoli sui gol.": [
+"lang-it.js"
+],
+"Puoi disattivarli nelle Impostazioni.": [
+"lang-it.js"
+],
+"Preferisci la vecchia schermata iniziale? Impostazioni > Generale > Schermata iniziale classica.": [
+"lang-it.js"
+],
+"Preferisci la vecchia schermata iniziale?": [
+"lang-it.js"
+],
+"Impostazioni > Generale > Schermata iniziale classica.": [
+"lang-it.js"
+],
+"Spareggio della nazionale": [
+"lang-it.js"
+],
+"Se la tua nazionale manca il torneo, ti giochi l’ultimo biglietto in uno spareggio.": [
+"lang-it.js"
+],
+"Annulla richieste di trasferimento": [
+"lang-it.js"
+],
+"Ritira una richiesta in sospeso, vedi i club interessati durante il mercato e invia una richiesta con un tocco.": [
+"lang-it.js"
+],
+"Rinomina i campionati": [
+"lang-it.js"
+],
+"L’Editor ora rinomina anche i campionati, oltre a club e giocatori.": [
+"lang-it.js"
+],
+"Crescita più equilibrata": [
+"lang-it.js"
+],
+"I guadagni dell’allenamento non calano più così tanto man mano che il giocatore migliora.": [
+"lang-it.js"
+],
+"La tua prima partita è una": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -443070,9 +443853,6 @@
 "lang-it.js"
 ],
 "I calciatori non possono scommettere; la federazione può indagare e infliggere una lunga squalifica.": [
-"lang-it.js"
-],
-"La tua prima partita": [
 "lang-it.js"
 ],
 "È ora di chiudere la carriera.": [
@@ -452353,6 +453133,33 @@
 "ANIMAZIONI DEL MENU": [
 "lang-it.js"
 ],
+"NUOVE ANIMAZIONI ED EFFETTI": [
+"lang-it.js"
+],
+"PUOI DISATTIVARLI NELLE IMPOSTAZIONI.": [
+"lang-it.js"
+],
+"PREFERISCI LA VECCHIA SCHERMATA INIZIALE?": [
+"lang-it.js"
+],
+"IMPOSTAZIONI > GENERALE > SCHERMATA INIZIALE CLASSICA.": [
+"lang-it.js"
+],
+"SPAREGGIO DELLA NAZIONALE": [
+"lang-it.js"
+],
+"ANNULLA RICHIESTE DI TRASFERIMENTO": [
+"lang-it.js"
+],
+"RINOMINA I CAMPIONATI": [
+"lang-it.js"
+],
+"CRESCITA PIÙ EQUILIBRATA": [
+"lang-it.js"
+],
+"LA TUA PRIMA PARTITA È UNA": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -455776,9 +456583,6 @@
 "ARBITRO: \\\"PERSINO IO CI SONO CASCATO.\\\"": [
 "lang-it.js"
 ],
-"LA TUA PRIMA PARTITA": [
-"lang-it.js"
-],
 "È ORA DI CHIUDERE LA CARRIERA.": [
 "lang-it.js"
 ],
@@ -456523,6 +457327,9 @@
 "Premium, Premium+, Allenatore e tutte le modalità in un solo acquisto{}": [
 "lang-it.js"
 ],
+"Siamo nel {}. Hai {} anni e ancora nessuna squadra. La tua prima partita è una": [
+"lang-it.js"
+],
 "{} è aperto. Ancora nessuna offerta; gioca bene e qualcuno potrebbe bussare.": [
 "lang-it.js"
 ],
@@ -456866,6 +457673,9 @@
 "lang-it.js"
 ],
 "Il vivaio del {0} ti aspetta. Scegli l'offerta per trasferirti.": [
+"lang-it.js"
+],
+"Siamo nel {}. Hai {} anni e ancora nessuna squadra.": [
 "lang-it.js"
 ],
 "({} punti rimasti · un giocatore di {} anni ha in media {})": [
@@ -457597,6 +458407,9 @@
 "{} colpisce di testa, {} nega il gol.": [
 "lang-it.js"
 ],
+"Hai {} anni e non hai ancora un club.": [
+"lang-it.js"
+],
 "Il giorno della tua vita! Tecnica +{}, Dribbling +{}": [
 "lang-it.js"
 ],
@@ -457607,9 +458420,6 @@
 "lang-it.js"
 ],
 "{} ha recuperato palla con un contrasto perfetto!": [
-"lang-it.js"
-],
-"Hai {} anni e non hai ancora un club.": [
 "lang-it.js"
 ],
 "{} CAMPIONI! Questo trofeo appartiene a tutto il paese.": [
@@ -459749,6 +460559,9 @@
 "A {} punti dalla vetta": [
 "lang-it.js"
 ],
+"Siamo nel {}.": [
+"lang-it.js"
+],
 "Sballato ({}). -{}": [
 "lang-it.js"
 ],
@@ -459792,9 +460605,6 @@
 "lang-it.js"
 ],
 "Con la leggenda {}.": [
-"lang-it.js"
-],
-"Siamo nel {}.": [
 "lang-it.js"
 ],
 "{} I tuoi coetanei": [
@@ -474231,6 +475041,54 @@
 "Transições de abas, entrada de cartões, efeitos de botões.": [
 "lang-pt.js"
 ],
+"Novas animações e efeitos": [
+"lang-pt.js"
+],
+"Transições suaves nos menus e contagem regressiva no cartão do jogo; rastro da bola no chute, flash e confete no gol. Dá para desligar em Ajustes.": [
+"lang-pt.js"
+],
+"Transições suaves nos menus e contagem regressiva no cartão do jogo; rastro da bola no chute, flash e confete no gol.": [
+"lang-pt.js"
+],
+"Dá para desligar em Ajustes.": [
+"lang-pt.js"
+],
+"Prefere a tela inicial antiga? Ajustes > Geral > Tela inicial clássica.": [
+"lang-pt.js"
+],
+"Prefere a tela inicial antiga?": [
+"lang-pt.js"
+],
+"Ajustes > Geral > Tela inicial clássica.": [
+"lang-pt.js"
+],
+"Repescagem da seleção": [
+"lang-pt.js"
+],
+"Se sua seleção ficar fora do torneio, você disputa a última vaga numa repescagem.": [
+"lang-pt.js"
+],
+"Cancelar pedidos de transferência": [
+"lang-pt.js"
+],
+"Retire um pedido pendente, veja os clubes interessados em você na janela e envie um pedido com um toque.": [
+"lang-pt.js"
+],
+"Renomear ligas": [
+"lang-pt.js"
+],
+"O Editor agora renomeia ligas também, além de clubes e jogadores.": [
+"lang-pt.js"
+],
+"Evolução mais equilibrada": [
+"lang-pt.js"
+],
+"Os ganhos do treino não caem mais tanto conforme seu jogador evolui.": [
+"lang-pt.js"
+],
+"Seu primeiro jogo é uma": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -478534,9 +479392,6 @@
 "lang-pt.js"
 ],
 "Jogadores não podem apostar; a federação pode investigar e aplicar uma longa suspensão.": [
-"lang-pt.js"
-],
-"Seu primeiro jogo": [
 "lang-pt.js"
 ],
 "Chegou a hora de encerrar sua carreira.": [
@@ -487605,6 +488460,33 @@
 "ANIMAÇÕES DO MENU": [
 "lang-pt.js"
 ],
+"NOVAS ANIMAÇÕES E EFEITOS": [
+"lang-pt.js"
+],
+"DÁ PARA DESLIGAR EM AJUSTES.": [
+"lang-pt.js"
+],
+"PREFERE A TELA INICIAL ANTIGA?": [
+"lang-pt.js"
+],
+"AJUSTES > GERAL > TELA INICIAL CLÁSSICA.": [
+"lang-pt.js"
+],
+"REPESCAGEM DA SELEÇÃO": [
+"lang-pt.js"
+],
+"CANCELAR PEDIDOS DE TRANSFERÊNCIA": [
+"lang-pt.js"
+],
+"RENOMEAR LIGAS": [
+"lang-pt.js"
+],
+"EVOLUÇÃO MAIS EQUILIBRADA": [
+"lang-pt.js"
+],
+"SEU PRIMEIRO JOGO É UMA": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -490920,9 +491802,6 @@
 "O ÁRBITRO: \\\"ATÉ EU ACREDITEI\\\".": [
 "lang-pt.js"
 ],
-"SEU PRIMEIRO JOGO": [
-"lang-pt.js"
-],
 "CHEGOU A HORA DE ENCERRAR SUA CARREIRA.": [
 "lang-pt.js"
 ],
@@ -491667,6 +492546,9 @@
 "Premium, Premium+, Técnico e todos os modos em uma só compra{}": [
 "lang-pt.js"
 ],
+"Estamos em {}. Você tem {} anos e ainda não tem clube. Seu primeiro jogo é uma": [
+"lang-pt.js"
+],
 "{} está aberta. Ainda sem ofertas; jogue bem e alguém pode bater na porta.": [
 "lang-pt.js"
 ],
@@ -492010,6 +492892,9 @@
 "lang-pt.js"
 ],
 "A base do {0} te espera. Escolha a proposta para se transferir.": [
+"lang-pt.js"
+],
+"Estamos em {}. Você tem {} anos e ainda não tem clube.": [
 "lang-pt.js"
 ],
 "(restam {} pontos · um jogador de {} anos tem em média {})": [
@@ -492741,6 +493626,9 @@
 "{} cabeceou, {} evitou o gol.": [
 "lang-pt.js"
 ],
+"Você tem {} anos e ainda não tem clube.": [
+"lang-pt.js"
+],
 "O dia da sua vida! Técnica +{}, Drible +{}": [
 "lang-pt.js"
 ],
@@ -492751,9 +493639,6 @@
 "lang-pt.js"
 ],
 "{} roubou a bola com um desarme perfeito!": [
-"lang-pt.js"
-],
-"Você tem {} anos e ainda não tem clube.": [
 "lang-pt.js"
 ],
 "{} CAMPEÕES! Este troféu é do país inteiro.": [
@@ -494820,6 +495705,9 @@
 "A {} pts do líder": [
 "lang-pt.js"
 ],
+"Estamos em {}.": [
+"lang-pt.js"
+],
 "Estourou ({}). -{}": [
 "lang-pt.js"
 ],
@@ -494860,9 +495748,6 @@
 "lang-pt.js"
 ],
 "Com o ídolo {}.": [
-"lang-pt.js"
-],
-"Estamos em {}.": [
 "lang-pt.js"
 ],
 "{} Cenário: {}.": [
@@ -513237,6 +514122,36 @@
 "linear-gradient(135deg,#46e08f,#1f9d5c)": [
 "phone.js"
 ],
+"Maçtan önce ne yiyorsun? Makarna mı, pilav mı?": [
+"phone.js"
+],
+"Makarna anne, enerji veriyor": [
+"phone.js"
+],
+"Tamam, gelince bol bol yaparım.": [
+"phone.js"
+],
+"Hafif bir şeyler, midem rahat olsun": [
+"phone.js"
+],
+"Akıllı oğlum benim.": [
+"phone.js"
+],
+"Seni ne zaman arayayım, hangi saat daha rahat?": [
+"phone.js"
+],
+"Akşamları anne, antrenmandan sonra": [
+"phone.js"
+],
+"Tamam, akşam ararım.": [
+"phone.js"
+],
+"Maçtan önce arama, odaklanıyorum": [
+"phone.js"
+],
+"Peki, maçtan sonra ararım.": [
+"phone.js"
+],
 "Akşam yemeği 7\\'de, geç kalma!": [
 "phone.js"
 ],
@@ -513244,6 +514159,51 @@
 "phone.js"
 ],
 "linear-gradient(135deg,#34c4b0,#147a6c)": [
+"phone.js"
+],
+"Sence takımın en iyi oyuncusu kim? Sen hariç!": [
+"phone.js"
+],
+"Kaptanımız, sahada çok konuşuyor": [
+"phone.js"
+],
+"Liderlik önemli, ondan öğren.": [
+"phone.js"
+],
+"Bence hepimiz bir takımız baba": [
+"phone.js"
+],
+"Güzel cevap, hocalık yapacaksın sen.": [
+"phone.js"
+],
+"Penaltıda hangi köşeye vurursun?": [
+"phone.js"
+],
+"Kaleciye bakarım, son anda karar veririm": [
+"phone.js"
+],
+"Soğukkanlılık işte, aferin.": [
+"phone.js"
+],
+"Hep sağ alt, sırrım bu": [
+"phone.js"
+],
+"Sakın kimseye söyleme!": [
+"phone.js"
+],
+"Penaltıda hangi köşeye uçacağına nasıl karar veriyorsun?": [
+"phone.js"
+],
+"Forvetin bakışını okuyorum": [
+"phone.js"
+],
+"Göz göze gelmek her şey.": [
+"phone.js"
+],
+"İçgüdü baba, düşünmeye vakit yok": [
+"phone.js"
+],
+"Senin içgüdün sağlam.": [
 "phone.js"
 ],
 "Anlaştık, sabah 9\\'da parktayız!": [
@@ -513267,13 +514227,103 @@
 "linear-gradient(135deg,#9aa6c4,#4b5878)": [
 "phone.js"
 ],
+"Antrenmanda en çok neye çalışmak istiyorsun?": [
+"phone.js"
+],
+"Fizik gücüme hocam": [
+"phone.js"
+],
+"Kondisyon her şeyin temeli.": [
+"phone.js"
+],
+"Tekniğime hocam": [
+"phone.js"
+],
+"Tekrar, tekrar, tekrar. Başarı orada.": [
+"phone.js"
+],
+"Önümüzdeki maçta nasıl bir rol istersin?": [
+"phone.js"
+],
+"Hangi rolü verirseniz hocam": [
+"phone.js"
+],
+"Takım oyuncusu böyle olur.": [
+"phone.js"
+],
+"Daha ofansif bir rol isterim": [
+"phone.js"
+],
+"Antrenmanda göster, düşünürüm.": [
+"phone.js"
+],
 "linear-gradient(135deg,#7fb2ff,#1e5bd8)": [
+"phone.js"
+],
+"Kanka maçtan sonra soyunma odasında hangi şarkı çalsın?": [
+"phone.js"
+],
+"Hareketli bir şey, kutlama havası!": [
+"phone.js"
+],
+"Tamamdır, listeyi ben yapıyorum!": [
+"phone.js"
+],
+"Sen seç, ben dans ederim": [
+"phone.js"
+],
+"Anlaştık, kamerayı hazırlıyorum!": [
+"phone.js"
+],
+"Deplasmanda otelde oda arkadaşı olalım mı?": [
+"phone.js"
+],
+"Olur, horlamıyorsun değil mi?": [
+"phone.js"
+],
+"Söz vermem ama denerim!": [
+"phone.js"
+],
+"Ben tek kalmayı severim kanka": [
+"phone.js"
+],
+"Anladım, sessizlik lazım sana.": [
 "phone.js"
 ],
 "Saat 9\\'da kafede.": [
 "phone.js"
 ],
 "linear-gradient(135deg,#ffcf3f,#e08d0c)": [
+"phone.js"
+],
+"Gelecek sezon için hedefin ne? Ona göre plan yapalım.": [
+"phone.js"
+],
+"Daha büyük bir kulübe geçmek": [
+"phone.js"
+],
+"Kulaklarımı açık tutuyorum.": [
+"phone.js"
+],
+"Burada kalıp kendimi kanıtlamak": [
+"phone.js"
+],
+"Doğru karar, istikrar değerlidir.": [
+"phone.js"
+],
+"Sosyal medyada daha aktif mi olalım, sessiz mi kalalım?": [
+"phone.js"
+],
+"Aktif olalım, taraftarla bağ önemli": [
+"phone.js"
+],
+"Haftaya bir paylaşım planı hazırlıyorum.": [
+"phone.js"
+],
+"Sessiz kalalım, sahada konuşalım": [
+"phone.js"
+],
+"Sahada konuşmak en iyisi.": [
 "phone.js"
 ],
 "Bir kulübün scout\\'u seni izlemeye geldi.": [
@@ -513722,39 +514772,6 @@
 "star.js"
 ],
 "{} Lüks Yaşam Vitrini": [
-"star.js"
-],
-"Yeni animasyonlar ve efektler": [
-"star.js"
-],
-"Menülerde akıcı geçişler, maç kartında geri sayım; şutta top izi, golde flaş ve konfeti. Ayarlar’dan kapatabilirsin.": [
-"star.js"
-],
-"Eski ana ekranı mı seviyorsun? Ayarlar > Genel > Klasik ana ekran.": [
-"star.js"
-],
-"Milli takım play-off’u": [
-"star.js"
-],
-"Milli takımın turnuvaya giremezse son bileti play-off maçında sen kazanırsın.": [
-"star.js"
-],
-"Transfer talebi iptali": [
-"star.js"
-],
-"Bekleyen talebini geri çek; dönemde seninle ilgilenen kulüpleri gör ve tek dokunuşla talep gönder.": [
-"star.js"
-],
-"Lig adlarını değiştir": [
-"star.js"
-],
-"Editör’de kulüp ve oyuncuların yanında artık lig adları da değişiyor.": [
-"star.js"
-],
-"Daha dengeli gelişim": [
-"star.js"
-],
-"Oyuncun geliştikçe antrenman artışları eskisi kadar sert düşmüyor.": [
 "star.js"
 ],
 "Attığın golü ağır çekimde yeniden izle. \"Geç\" ile atla ya da Ayarlar’dan kapat.": [

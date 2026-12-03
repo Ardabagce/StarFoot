@@ -105,7 +105,7 @@
       N.state = 'walk';
       N.say = 'Bence bu görüşmeden bir şey çıkmayacak. İyi günler.';
       const o = N.o;
-      if (!o.own) { const Lst = Nego.list(N.ctx), k = Lst.indexOf(o); if (k >= 0) Lst.splice(k, 1); Game.news(`🚪 ${c.name} görüşmeden çekildi, teklifini geri aldı.`, 'bad'); }
+      if (!o.own && Nego.canDrop(N.ctx)) { const Lst = Nego.list(N.ctx), k = Lst.indexOf(o); if (k >= 0) Lst.splice(k, 1); Game.news(`🚪 ${c.name} görüşmeden çekildi, teklifini geri aldı.`, 'bad'); }
       else o.neg = 'no';
       Game.save();
     }

@@ -1,0 +1,77 @@
+10654|Nuovi club sono interessati a te. Scegline uno per continuare la tua carriera.
+10655|Nuovi club sono interessati a te.
+10656|Scegline uno per continuare la tua carriera.
+10657|Vedi contratto
+10658|Durata residua
+10659|Firmato nel
+10660|Il tuo numero di maglia
+10661|Valido questa stagione
+10662|Club di appartenenza
+10663|Diritto di riscatto
+10664|Contratto di prestito
+10665|Contratto professionistico
+10666|Puoi parlare con il tuo agente di un aumento e valutare nuove offerte quando il contratto scade.
+10667|Cosa mangi prima di una partita? Pasta o riso?
+10668|Cosa mangi prima di una partita?
+10669|Pasta o riso?
+10670|Pasta, mamma, dà energia
+10671|Va bene, quando vieni ne preparo tanta.
+10672|Qualcosa di leggero, per stare bene di stomaco
+10673|Questo è il mio ragazzo intelligente.
+10674|Quando ti chiamo? Che ora ti va meglio?
+10675|La sera, mamma, dopo l'allenamento
+10676|Va bene, chiamo la sera.
+10677|Non chiamarmi prima di una partita, mi concentro
+10678|D'accordo, chiamo dopo la partita.
+10679|Chi è il miglior giocatore della tua squadra? A parte te!
+10680|Chi è il miglior giocatore della tua squadra?
+10681|A parte te!
+10682|Il nostro capitano, parla molto in campo
+10683|La leadership conta, impara da lui.
+10684|Credo che siamo tutti una squadra, papà
+10685|Bella risposta, un giorno farai l'allenatore.
+10686|In che angolo tiri i rigori?
+10687|Guardo il portiere e decido all'ultimo momento
+10688|Questo è sangue freddo, bravo.
+10689|Sempre in basso a destra, è il mio segreto
+10690|Non dirlo a nessuno!
+10691|Come decidi da che parte tuffarti su un rigore?
+10692|Leggo lo sguardo dell'attaccante
+10693|Lo sguardo è tutto.
+10694|Istinto, papà, non c'è tempo per pensare
+10695|Il tuo istinto è solido.
+10696|Su cosa vuoi lavorare di più in allenamento?
+10697|Sulla mia forza fisica, mister
+10698|La condizione fisica è la base di tutto.
+10699|Sulla mia tecnica, mister
+10700|Ripetere, ripetere, ripetere. Lì sta il successo.
+10701|Ripetere, ripetere, ripetere.
+10702|Lì sta il successo.
+10703|Che ruolo vuoi nella prossima partita?
+10704|Quello che mi darà, mister
+10705|Così parla un giocatore di squadra.
+10706|Vorrei un ruolo più offensivo
+10707|Dimostralo in allenamento e ci penserò.
+10708|Fra, che canzone mettiamo nello spogliatoio dopo la partita?
+10709|Qualcosa di movimentato, aria di festa!
+10710|Fatto, la playlist la faccio io!
+10711|Scegli tu, io ballo
+10712|Affare fatto, preparo la telecamera!
+10713|Dividiamo la camera in albergo nelle trasferte?
+10714|Certo, non russi, vero?
+10715|Non prometto, ma ci provo!
+10716|Preferisco stare da solo, fra
+10717|Capito, ti serve tranquillità.
+10718|Qual è il tuo obiettivo per la prossima stagione? Pianifichiamo di conseguenza.
+10719|Qual è il tuo obiettivo per la prossima stagione?
+10720|Pianifichiamo di conseguenza.
+10721|Passare a un club più grande
+10722|Tengo le orecchie aperte.
+10723|Restare qui e dimostrare il mio valore
+10724|Scelta giusta, la stabilità vale molto.
+10725|Siamo più attivi sui social o restiamo in silenzio?
+10726|Siamo attivi, il legame con i tifosi conta
+10727|Preparo un piano di post per la prossima settimana.
+10728|Restiamo in silenzio e parliamo in campo
+10729|Parlare in campo è la cosa migliore.
+10730|Il mio contratto

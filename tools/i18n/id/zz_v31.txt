@@ -1,0 +1,77 @@
+10654|Klub-klub baru tertarik padamu. Pilih salah satu untuk melanjutkan kariermu.
+10655|Klub-klub baru tertarik padamu.
+10656|Pilih salah satu untuk melanjutkan kariermu.
+10657|Lihat kontrak
+10658|Sisa waktu
+10659|Ditandatangani
+10660|Nomor punggungmu
+10661|Berlaku musim ini
+10662|Klub induk
+10663|Opsi pembelian
+10664|Kontrak pinjaman
+10665|Kontrak profesional
+10666|Kamu bisa bicara dengan agenmu soal kenaikan gaji, dan menimbang tawaran baru saat kontrakmu habis.
+10667|Kamu makan apa sebelum pertandingan? Pasta atau nasi?
+10668|Kamu makan apa sebelum pertandingan?
+10669|Pasta atau nasi?
+10670|Pasta, Bu, bikin bertenaga
+10671|Oke, nanti kalau datang Ibu masakkan yang banyak.
+10672|Yang ringan saja, biar perut nyaman
+10673|Anakku yang pintar.
+10674|Kapan Ibu sebaiknya menelepon? Jam berapa yang paling enak?
+10675|Malam hari, Bu, setelah latihan
+10676|Oke, Ibu telepon malam.
+10677|Jangan telepon sebelum pertandingan, aku sedang fokus
+10678|Baiklah, Ibu telepon setelah pertandingan.
+10679|Siapa pemain terbaik di timmu? Selain kamu!
+10680|Siapa pemain terbaik di timmu?
+10681|Selain kamu!
+10682|Kapten kami, dia banyak bicara di lapangan
+10683|Kepemimpinan itu penting, belajarlah darinya.
+10684|Menurutku kami semua satu tim, Yah
+10685|Jawaban bagus, suatu hari kamu akan jadi pelatih.
+10686|Kamu menendang penalti ke sudut mana?
+10687|Aku lihat kipernya dan memutuskan di detik terakhir
+10688|Itu namanya tenang, bagus.
+10689|Selalu kanan bawah, itu rahasiaku
+10690|Jangan bilang siapa-siapa!
+10691|Bagaimana kamu memutuskan ke arah mana melompat saat penalti?
+10692|Aku membaca tatapan penyerangnya
+10693|Kontak mata adalah segalanya.
+10694|Insting, Yah, tidak ada waktu untuk berpikir
+10695|Instingmu kuat.
+10696|Apa yang paling ingin kamu latih?
+10697|Kekuatan fisikku, Coach
+10698|Kebugaran adalah dasar dari segalanya.
+10699|Teknikku, Coach
+10700|Ulangi, ulangi, ulangi. Di situlah kesuksesan.
+10701|Ulangi, ulangi, ulangi.
+10702|Di situlah kesuksesan.
+10703|Peran apa yang kamu mau di pertandingan berikutnya?
+10704|Peran apa pun yang Coach berikan
+10705|Begitulah pemain tim berbicara.
+10706|Aku ingin peran yang lebih menyerang
+10707|Tunjukkan di latihan, nanti aku pertimbangkan.
+10708|Bro, lagu apa yang diputar di ruang ganti setelah pertandingan?
+10709|Yang semangat, suasana pesta!
+10710|Beres, aku yang bikin playlist-nya!
+10711|Kamu yang pilih, aku yang joget
+10712|Sepakat, aku siapkan kameranya!
+10713|Mau sekamar di hotel saat laga tandang?
+10714|Boleh, kamu tidak mendengkur, kan?
+10715|Tidak janji, tapi akan kucoba!
+10716|Aku lebih suka sekamar sendiri, bro
+10717|Paham, kamu butuh ketenangan.
+10718|Apa targetmu untuk musim depan? Kita rencanakan dari situ.
+10719|Apa targetmu untuk musim depan?
+10720|Kita rencanakan dari situ.
+10721|Pindah ke klub yang lebih besar
+10722|Aku akan pasang telinga.
+10723|Bertahan di sini dan membuktikan diri
+10724|Keputusan tepat, stabilitas itu berharga.
+10725|Kita lebih aktif di media sosial atau diam saja?
+10726|Ayo aktif, kedekatan dengan suporter itu penting
+10727|Aku siapkan rencana unggahan untuk minggu depan.
+10728|Kita diam saja dan bicara di lapangan
+10729|Bicara di lapangan adalah yang terbaik.
+10730|Kontrakku

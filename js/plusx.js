@@ -195,6 +195,8 @@ const FF = {
     const s = Game.state;
     if (FF.stop) return 'Durduruldu.';
     if (s.pendingCup && t.cup) return FF.euCup(s.pendingCup) ? 'Avrupa maçı geldi.' : 'Kupa maçı geldi.';
+    // milli maçlar (hazırlık dahil) her zaman oyuncuya bırakılır; ilerleme bir milli maçla başladıysa o ilk maç simüle edilir
+    if (s.pendingIntl && !(start.intl && start.first)) return 'Milli maçlar seni bekliyor!';
     if (!s.pendingCup && !s.pendingIntl) {
       if (!Game.nextFixture()) return 'Sezonun son maçı oynandı.';
       if (s.season.round >= t.r) return 'Seçtiğin maça geldin.';
@@ -228,7 +230,7 @@ const FF = {
     const s0 = Game.state;
     if (!s0 || FF.on) return;
     FF.on = true; FF.stop = false;
-    const start = { tw: !!Game.tWindow(s0.season.round), offers: (s0.offers || []).length, y: s0.season.year };
+    const start = { tw: !!Game.tWindow(s0.season.round), offers: (s0.offers || []).length, y: s0.season.year, intl: !!s0.pendingIntl, first: true };
     const tally = { m: 0, g: 0, a: 0, r: 0, w: 0, d: 0, l: 0, train: 0, rest: 0, gain: 0 };
     const t0 = { g: s0.player.totals.goals, a: s0.player.totals.assists, apps: s0.player.totals.apps, rs: s0.player.totals.ratingSum };
     let weeks = 0, reason = '', lastRound = s0.season.round, guard = 0;
@@ -250,6 +252,7 @@ const FF = {
         }
         if (s.season.year !== start.y) { reason = 'Yeni sezon başladı.'; break; }
         reason = FF.why(t, start);
+        start.first = false;
         if (reason) break;
         FF.ov(`⏩ ${s.season.year} · ${Math.min(s.season.round + 1, Game.rounds())}. hafta simüle ediliyor`);
         while (s.ap > 0) FF.useAp(plan, tally);

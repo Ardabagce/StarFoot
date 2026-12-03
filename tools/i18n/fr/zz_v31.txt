@@ -1,0 +1,77 @@
+10654|De nouveaux clubs s'intéressent à toi. Choisis-en un pour poursuivre ta carrière.
+10655|De nouveaux clubs s'intéressent à toi.
+10656|Choisis-en un pour poursuivre ta carrière.
+10657|Voir le contrat
+10658|Durée restante
+10659|Signé en
+10660|Ton numéro de maillot
+10661|Valable cette saison
+10662|Club d'origine
+10663|Option d'achat
+10664|Contrat de prêt
+10665|Contrat professionnel
+10666|Tu peux parler d'une augmentation avec ton agent et étudier de nouvelles offres à la fin de ton contrat.
+10667|Tu manges quoi avant un match ? Pâtes ou riz ?
+10668|Tu manges quoi avant un match ?
+10669|Pâtes ou riz ?
+10670|Des pâtes, maman, ça donne de l'énergie
+10671|D'accord, je t'en ferai plein quand tu viendras.
+10672|Quelque chose de léger, pour avoir l'estomac tranquille
+10673|C'est mon fils intelligent.
+10674|Quand est-ce que je t'appelle ? Quelle heure te convient le mieux ?
+10675|Le soir, maman, après l'entraînement
+10676|D'accord, j'appelle le soir.
+10677|N'appelle pas avant un match, je me concentre
+10678|D'accord, j'appelle après le match.
+10679|Qui est le meilleur joueur de ton équipe ? À part toi !
+10680|Qui est le meilleur joueur de ton équipe ?
+10681|À part toi !
+10682|Notre capitaine, il parle beaucoup sur le terrain
+10683|Le leadership compte, apprends de lui.
+10684|Je pense qu'on est tous une équipe, papa
+10685|Bonne réponse, tu seras entraîneur un jour.
+10686|Tu tires tes penaltys dans quel coin ?
+10687|Je regarde le gardien et je décide au dernier moment
+10688|Ça, c'est du sang-froid, bravo.
+10689|Toujours en bas à droite, c'est mon secret
+10690|Ne le dis à personne !
+10691|Comment tu choisis de quel côté plonger sur un penalty ?
+10692|Je lis le regard de l'attaquant
+10693|Le regard, c'est tout.
+10694|L'instinct, papa, on n'a pas le temps de réfléchir
+10695|Ton instinct est solide.
+10696|Sur quoi veux-tu le plus travailler à l'entraînement ?
+10697|Ma condition physique, coach
+10698|La forme physique est la base de tout.
+10699|Ma technique, coach
+10700|Répéter, répéter, répéter. C'est là qu'est la réussite.
+10701|Répéter, répéter, répéter.
+10702|C'est là qu'est la réussite.
+10703|Quel rôle veux-tu pour le prochain match ?
+10704|Le rôle que vous me donnerez, coach
+10705|C'est ce que dit un joueur collectif.
+10706|J'aimerais un rôle plus offensif
+10707|Montre-le à l'entraînement et j'y réfléchirai.
+10708|Frérot, quelle chanson on met au vestiaire après le match ?
+10709|Un truc qui bouge, ambiance fête !
+10710|C'est fait, je m'occupe de la playlist !
+10711|Tu choisis, je danse
+10712|Marché conclu, je prépare la caméra !
+10713|On partage la chambre à l'hôtel pour les matchs à l'extérieur ?
+10714|D'accord, tu ne ronfles pas, hein ?
+10715|Je ne promets rien, mais j'essaierai !
+10716|Je préfère dormir seul, frérot
+10717|Compris, tu as besoin de calme.
+10718|Quel est ton objectif pour la saison prochaine ? On va s'organiser en fonction.
+10719|Quel est ton objectif pour la saison prochaine ?
+10720|On va s'organiser en fonction.
+10721|Rejoindre un plus grand club
+10722|Je garde l'oreille tendue.
+10723|Rester ici et faire mes preuves
+10724|Bonne décision, la stabilité a de la valeur.
+10725|On est plus actifs sur les réseaux sociaux ou on reste discrets ?
+10726|Soyons actifs, le lien avec les supporters compte
+10727|Je prépare un planning de publications pour la semaine prochaine.
+10728|Restons discrets et parlons sur le terrain
+10729|Parler sur le terrain, c'est le mieux.
+10730|Mon contrat

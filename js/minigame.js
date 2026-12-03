@@ -12,6 +12,15 @@ const Scenes = {
     const nx = o.narrow ? 6.5 : 14; // takım arkadaşlarının toptan yatay uzaklığı
     const sc = { type, defenders: [], mates: [], keeper: { x: 0, y: 0.7 }, ball: null, timeLimit: 0, creep: 0 };
     const mateNames = U.shuffle(o.mates || []);
+    // takım arkadaşlarının forma numaraları: kadrodaki gerçek numara, yoksa seninkiyle çakışmayan bir numara
+    const usedN = new Set([o.number || 10]);
+    const mateNum = (nm) => {
+      let n = 0;
+      try { const r = Game.state && Game.teamRoster(Game.state.clubId); const f = r && r.find((x) => x.n === nm); if (f && f.num && !usedN.has(f.num)) n = f.num; } catch (e) { n = 0; }
+      for (let k = 0; !n || (usedN.has(n) && k < 60); k++) n = U.randi(2, 23);
+      usedN.add(n);
+      return n;
+    };
     const free = (x, y, minD = 2.2) =>
       Math.abs(x) < 24 && y > 1.5 && y < 33 &&
       [sc.ball, ...sc.defenders, ...sc.mates].every((e) => !e || Math.hypot(e.x - x, e.y - y) > minD);
@@ -72,7 +81,7 @@ const Scenes = {
         return [x, U.rand(ymin, Math.max(ymin + 2, sc.ball.y - 3))];
       }, 4.5);
       if (p) {
-        sc.mates.push({ x: p[0], y: p[1], name: mateNames[i] || 'Takım arkadaşı', num: U.randi(2, 23) });
+        sc.mates.push({ x: p[0], y: p[1], name: mateNames[i] || 'Takım arkadaşı', num: mateNum(mateNames[i]) });
         if (U.chance(0.2 + 0.45 * s)) {
           const m = place(() => [p[0] + U.rand(-1.8, 1.8), p[1] - U.rand(1.4, 2.6)], 1.2);
           if (m) sc.defenders.push({ x: m[0], y: m[1], h: 1.9 });
@@ -216,7 +225,7 @@ const MiniGame = {
       const ctx = cv.getContext('2d');
       let liftIdx = defLift;
       let phase = 'aim';
-      let gesture = null, preview = null, passTarget = null, offAtKick = new Set();
+      let gesture = null, preview = null, passTarget = null, offAtKick = new Set(), shotAtGoal = false;
       const liftBtns = U.$$('[data-lift]', host);
       const setLift = (i) => {
         if (phase !== 'aim') return;
@@ -521,6 +530,8 @@ const MiniGame = {
         const sp = (isPass ? power * maxSpeed : chipSpeed(a, power * maxSpeed)) * (1 + U.gauss() * 0.035 * cond);
         chipKick = !isPass && liftIdx === 2;
         BallPhys.launch(ball, a, sp, (liftV != null ? liftV : LIFTS[liftIdx].v) * (1 + U.gauss() * 0.05 * cond), spin * (1 + U.gauss() * 0.08 * cond));
+        // kaleye (çerçeveye yakın) giden şut: yoldaki takım arkadaşı topu almaz, eğilip geçirir
+        shotAtGoal = !isPass && ball.vy < -0.5 && Math.abs(ball.x + ball.vx * (ball.y / -ball.vy)) < PITCH.GOAL_W / 2 + 1.5;
         phase = 'fly';
         kickT = t;
         if (keeper.pen) {
@@ -690,6 +701,7 @@ const MiniGame = {
           }
         }
         for (const m of mates) {
+          if (shotAtGoal && m !== passTarget) continue;
           const rr = 1.2 + (st.passing / 100) * 0.5 + (m === passTarget ? 0.35 : 0);
           if (Math.hypot(ball.x - m.x, ball.y - m.y) < rr && ball.z < 1.9 && hs < 31) {
             if (offAtKick.has(m)) { m.offside = true; return finish('offside', 'OFSAYT!', '#ffcf3f', { mate: m.name }); }
@@ -1896,7 +1908,7 @@ Object.assign(MiniGame, {
       const limit = U.clamp(4.2 + ps / 100 - sk, 3.2, 5.2);
       // en az biri her an boş kalsın diye fazlar eşit aralıklı
       const base = U.rand(0, 6);
-      const mates = [-0.62, 0, 0.62].map((x, i) => ({ x, y: [0.42, 0.6, 0.45][i], ph: base + i * 2.1, sp: U.rand(0.8, 1.1) * (1 + sk * 0.3), num: [3, 8, 11][i] }));
+      const mates = [-0.62, 0, 0.62].map((x, i) => ({ x, y: [0.42, 0.6, 0.45][i], ph: base + i * 2.1, sp: U.rand(0.8, 1.1) * (1 + sk * 0.3), num: [3, 8, 11].map((n) => (n === o.number ? 17 : n))[i] }));
       const free = (m, t) => Math.sin(t * m.sp + m.ph); // >0.35 boş, <-0.1 markajda
       const lookM = [Sprites.look(21), Sprites.look(33), Sprites.look(45)], lookO = Sprites.look(57);
       let pick = null, fin = null, stRef = null;

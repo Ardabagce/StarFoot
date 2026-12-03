@@ -1,0 +1,77 @@
+10654|Neue Vereine interessieren sich für dich. Wähle einen, um deine Karriere fortzusetzen.
+10655|Neue Vereine interessieren sich für dich.
+10656|Wähle einen, um deine Karriere fortzusetzen.
+10657|Vertrag ansehen
+10658|Restlaufzeit
+10659|Unterschrieben
+10660|Deine Rückennummer
+10661|Gilt diese Saison
+10662|Stammverein
+10663|Kaufoption
+10664|Leihvertrag
+10665|Profivertrag
+10666|Du kannst mit deinem Berater über eine Gehaltserhöhung sprechen und neue Angebote prüfen, wenn dein Vertrag ausläuft.
+10667|Was isst du vor einem Spiel? Nudeln oder Reis?
+10668|Was isst du vor einem Spiel?
+10669|Nudeln oder Reis?
+10670|Nudeln, Mama, die geben Energie
+10671|Gut, ich koche reichlich, wenn du kommst.
+10672|Etwas Leichtes, damit der Magen ruhig bleibt
+10673|Mein kluger Junge.
+10674|Wann soll ich dich anrufen? Welche Uhrzeit passt dir am besten?
+10675|Abends, Mama, nach dem Training
+10676|Gut, ich rufe abends an.
+10677|Ruf nicht vor einem Spiel an, ich konzentriere mich
+10678|In Ordnung, ich rufe nach dem Spiel an.
+10679|Wer ist der beste Spieler in deinem Team? Außer dir!
+10680|Wer ist der beste Spieler in deinem Team?
+10681|Außer dir!
+10682|Unser Kapitän, er redet viel auf dem Platz
+10683|Führung ist wichtig, lerne von ihm.
+10684|Ich finde, wir sind alle ein Team, Papa
+10685|Gute Antwort, du wirst mal Trainer.
+10686|In welche Ecke schießt du beim Elfmeter?
+10687|Ich schaue auf den Torwart und entscheide im letzten Moment
+10688|Das ist Coolness, gut gemacht.
+10689|Immer unten rechts, das ist mein Geheimnis
+10690|Sag es niemandem!
+10691|Wie entscheidest du beim Elfmeter, in welche Ecke du springst?
+10692|Ich lese den Blick des Stürmers
+10693|Blickkontakt ist alles.
+10694|Instinkt, Papa, zum Nachdenken ist keine Zeit
+10695|Dein Instinkt ist stark.
+10696|Woran willst du im Training am meisten arbeiten?
+10697|An meiner Kraft, Trainer
+10698|Kondition ist die Grundlage von allem.
+10699|An meiner Technik, Trainer
+10700|Wiederholen, wiederholen, wiederholen. Da liegt der Erfolg.
+10701|Wiederholen, wiederholen, wiederholen.
+10702|Da liegt der Erfolg.
+10703|Welche Rolle willst du im nächsten Spiel?
+10704|Welche Rolle Sie mir auch geben, Trainer
+10705|So redet ein Teamspieler.
+10706|Ich hätte gern eine offensivere Rolle
+10707|Zeig es mir im Training, dann denke ich darüber nach.
+10708|Kumpel, welcher Song soll nach dem Spiel in der Kabine laufen?
+10709|Etwas Flottes, Partystimmung!
+10710|Erledigt, ich mache die Playlist!
+10711|Du wählst, ich tanze
+10712|Abgemacht, ich mache die Kamera bereit!
+10713|Wollen wir bei Auswärtsspielen im Hotel Zimmernachbarn sein?
+10714|Klar, du schnarchst doch nicht, oder?
+10715|Kein Versprechen, aber ich versuche es!
+10716|Ich bin lieber allein im Zimmer, Kumpel
+10717|Verstanden, du brauchst deine Ruhe.
+10718|Was ist dein Ziel für die nächste Saison? Danach planen wir.
+10719|Was ist dein Ziel für die nächste Saison?
+10720|Danach planen wir.
+10721|Zu einem größeren Verein wechseln
+10722|Ich halte die Ohren offen.
+10723|Hierbleiben und mich beweisen
+10724|Richtige Entscheidung, Beständigkeit ist wertvoll.
+10725|Sollen wir in den sozialen Medien aktiver sein oder ruhig bleiben?
+10726|Lass uns aktiv sein, die Bindung zu den Fans ist wichtig
+10727|Ich bereite einen Posting-Plan für nächste Woche vor.
+10728|Lass uns ruhig bleiben und auf dem Platz sprechen
+10729|Auf dem Platz zu sprechen ist am besten.
+10730|Mein Vertrag

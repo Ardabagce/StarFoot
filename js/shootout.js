@@ -11,6 +11,37 @@ const Shootout = {
     const pois = (l) => { let k = 0, p = Math.exp(-l), s = p; const u = Math.random(); while (u > s && k < 4) { k++; p *= l / k; s += p; } return k; };
     return { h: pois(lam(rh + 2, ra)), a: pois(lam(ra, rh + 2)) };
   },
+  // Uzatma: kaleci sahadaysa rakibin uzatmadaki pozisyonlarını kendisi karşılar (gol yalnız bu anlarda olur)
+  async extraPlay(ctx, sum, s) {
+    const et = Shootout.extra(ctx);
+    const p = s && s.player;
+    if (!p || p.position !== 'GK' || Shootout.ff() || !sum || !sum.played || sum.onEnd === false || ctx.role === 'out') return et;
+    const th = ctx.side === 'home' ? 'a' : 'h';
+    const own = ctx.side === 'home' ? ctx.home : ctx.away, opp = ctx.side === 'home' ? ctx.away : ctx.home;
+    const n = U.clamp(et[th] + (U.chance(0.6) ? 1 : 0), 1, 3);
+    const mins = Array.from({ length: n }, () => U.randi(91, 120)).sort((a, b) => a - b);
+    let goals = 0;
+    for (let i = 0; i < n; i++) {
+      const r = await Shootout.etSave(ctx, s, own, opp, mins[i]);
+      if (r === 'fail' || (r === 'partial' && U.chance(0.3))) goals++;
+    }
+    et[th] = goals;
+    return et;
+  },
+  async etSave(ctx, s, own, opp, min) {
+    const p = s.player, st = Player.effStats(p);
+    const el = Shootout.host('🧤 Şut Geliyor!', 'Forvet şut çekiyor! Bakışını oku, top ayaktan çıkınca doğru köşeye uç (sol, orta ya da sağa dokun).', `${min}'`);
+    try {
+      const r = await MiniGame.keeper(el.querySelector('.dr-host'), { mode: 'shot', reflex: st.pace, handling: st.technique, skill: Shootout.skill(ctx, s, opp), kits: Shootout.kits(ctx, own, opp), number: p.shirt });
+      const res = r && r.result;
+      if (!res || res === 'auto') return U.chance(0.72) ? 'success' : 'fail';
+      return res === 'success' || res === 'partial' ? res : 'fail';
+    } catch (e) {
+      return U.chance(0.6) ? 'success' : 'fail';
+    } finally {
+      MiniGame._abort = null; el.remove();
+    }
+  },
   ff() { return typeof FF !== 'undefined' && FF.on; },
   // Simüle edilen atışın gol olma olasılığı
   pGoal(shooterR, keeperR) { return U.clamp(0.76 + (shooterR - keeperR) / 220, 0.62, 0.88); },
@@ -105,10 +136,10 @@ const Shootout = {
   },
 
   // Mini oyun kabı (maç ekranındaki an kutusuyla aynı görünüm)
-  host(title, desc) {
+  host(title, desc, tag) {
     const el = document.createElement('div');
     el.className = 'mt-moment drill pso-mg';
-    el.innerHTML = `<div class="mm-head"><div class="mm-min dr-tag">PEN</div><div class="mm-tt"><div class="mm-title">${U.esc(title)}</div><div class="mm-desc">${U.esc(desc)}</div></div><button class="btn btn-ghost mm-auto" type="button">Otomatik</button></div><div class="dr-host"></div>`;
+    el.innerHTML = `<div class="mm-head"><div class="mm-min dr-tag">${U.esc(tag || 'PEN')}</div><div class="mm-tt"><div class="mm-title">${U.esc(title)}</div><div class="mm-desc">${U.esc(desc)}</div></div><button class="btn btn-ghost mm-auto" type="button">Otomatik</button></div><div class="dr-host"></div>`;
     document.body.appendChild(el);
     el.querySelector('.mm-auto').onclick = () => { if (MiniGame._abort) MiniGame._abort(); };
     return el;

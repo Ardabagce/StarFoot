@@ -249,6 +249,8 @@
     momR.def = momR.love;
     out.push({ id: 'mom', n: 'Annem', role: 'Aile', c: 'linear-gradient(135deg,#46e08f,#1f9d5c)', i: 'A',
       ...conv('mom', [
+        E('qa', 'Maçtan önce ne yiyorsun? Makarna mı, pilav mı?', true, false, [T('Makarna anne, enerji veriyor', 'Tamam, gelince bol bol yaparım.'), T('Hafif bir şeyler, midem rahat olsun', 'Akıllı oğlum benim.')]),
+        E('qa', 'Seni ne zaman arayayım, hangi saat daha rahat?', true, false, [T('Akşamları anne, antrenmandan sonra', 'Tamam, akşam ararım.'), T('Maçtan önce arama, odaklanıyorum', 'Peki, maçtan sonra ararım.')]),
         E('care', 'Uyku düzenine dikkat et oğlum.'),
         E('care', 'Bu hafta soğuk olacakmış, kalın giyin.', X.winter), E('care', 'Hava çok sıcak, bol su iç oğlum.', X.summer),
         E('care', 'Akşam yemeği 7\'de, geç kalma!', X.young), E('care', 'Kramponlarını kapının önüne bırakma!', X.young), E('care', 'Antrenmandan sonra doğru eve.', X.young), E('care', 'Çantanı hazırladım, su şişeni unutma.', X.young),
@@ -285,6 +287,9 @@
     const winTxt = X.comp === 'intl' ? 'Milli formayla kazandın, gururlandım!' : X.comp === 'cup' ? 'Kupada bir tur daha! Aferin.' : '3 puan! Böyle devam.';
     out.push({ id: 'dad', n: 'Babam', role: 'Aile', c: 'linear-gradient(135deg,#34c4b0,#147a6c)', i: 'B',
       ...conv('dad', [
+        E('qa', 'Sence takımın en iyi oyuncusu kim? Sen hariç!', !X.street, false, [T('Kaptanımız, sahada çok konuşuyor', 'Liderlik önemli, ondan öğren.'), T('Bence hepimiz bir takımız baba', 'Güzel cevap, hocalık yapacaksın sen.')]),
+        E('qa', 'Penaltıda hangi köşeye vurursun?', !X.gk, false, [T('Kaleciye bakarım, son anda karar veririm', 'Soğukkanlılık işte, aferin.'), T('Hep sağ alt, sırrım bu', 'Sakın kimseye söyleme!')]),
+        E('qa', 'Penaltıda hangi köşeye uçacağına nasıl karar veriyorsun?', X.gk, false, [T('Forvetin bakışını okuyorum', 'Göz göze gelmek her şey.'), T('İçgüdü baba, düşünmeye vakit yok', 'Senin içgüdün sağlam.')]),
         X.young ? inv('Hafta sonu parka gidip şut çalışalım mı?', 'Olur baba, topu ben getiririm', 'Anlaştık, sabah 9\'da parktayız!', 'Bu hafta yorgunum baba, sonra', 'Tamam oğlum, dinlen.') : inv('Hafta sonu beraber maç izleyelim mi?', 'Olur baba, çekirdekleri sen al', 'Çekirdekler benden!', 'Bu hafta yoğunum baba, sonra', 'Tamam oğlum, sen bilirsin.'),
         !X.young ? inv('Bu hafta balığa gidelim mi?', 'Olur baba, gidelim', 'Anlaştık, oltaları hazırlıyorum!', 'Bu hafta olmaz baba, maç var', 'Peki, sezon arası gideriz.') : null,
         E('advice', 'Antrenmanlarını aksatma, yetenek tek başına yetmez.', !X.inj), E('advice', posTip, !X.inj),
@@ -343,6 +348,8 @@
       coachR.def = coachR.instr;
       out.push({ id: 'coach', n: 'Hoca', role: `Teknik direktör · ${Game.teamName()}`, c: 'linear-gradient(135deg,#9aa6c4,#4b5878)', i: 'H',
         ...conv('coach', [
+          E('qa', 'Antrenmanda en çok neye çalışmak istiyorsun?', true, false, [T('Fizik gücüme hocam', 'Kondisyon her şeyin temeli.'), T('Tekniğime hocam', 'Tekrar, tekrar, tekrar. Başarı orada.')]),
+          E('qa', 'Önümüzdeki maçta nasıl bir rol istersin?', X.nxL, false, [T('Hangi rolü verirseniz hocam', 'Takım oyuncusu böyle olur.'), T('Daha ofansif bir rol isterim', 'Antrenmanda göster, düşünürüm.')]),
           ...(X.inj ? [E('inj', 'Rehabilitasyon programını aksatma, takım seni bekliyor.'), E('inj', 'Fizyoterapistten iyi haberler alıyorum, sabırlı ol.')] : [
             E('instr', 'Antrenmanda daha fazla çalışmanı istiyorum.'), E('instr', 'Bu hafta seni izliyorum, hazır ol.'), E('instr', 'Dinlenmeyi ihmal etme, fikstür yoğun.'),
             E('instr', 'Takım savunmasına daha çok yardım et.', pos === 'FW' || pos === 'MF'), E('instr', 'Pres yaparken daha agresif ol.', out11), E('instr', 'İlk dokunuşun çok önemli, üzerinde çalış.', out11),
@@ -362,6 +369,8 @@
       const teamR = { def: [T('Aynen beyler', 'Haha, aynen!')] };
       out.push({ id: 'team', n: 'Takım Grubu', role: Game.teamName(), c: 'linear-gradient(135deg,#7fb2ff,#1e5bd8)', i: 'T',
         ...conv('team', [
+          E('qa', 'Kanka maçtan sonra soyunma odasında hangi şarkı çalsın?', !X.street, false, [T('Hareketli bir şey, kutlama havası!', 'Tamamdır, listeyi ben yapıyorum!'), T('Sen seç, ben dans ederim', 'Anlaştık, kamerayı hazırlıyorum!')]),
+          E('qa', 'Deplasmanda otelde oda arkadaşı olalım mı?', !X.street && !X.young, false, [T('Olur, horlamıyorsun değil mi?', 'Söz vermem ama denerim!'), T('Ben tek kalmayı severim kanka', 'Anladım, sessizlik lazım sana.')]),
           tinv('Akşam hep beraber yemeğe çıkıyoruz, geliyor musun?', 'Geliyorum!', 'Süper, masa ayırtıyoruz.'),
           tinv('Yarın antrenmandan önce kahve?', 'Ben varım!', 'Saat 9\'da kafede.'),
           E('chat', 'Malzemeci yine forma numaralarını karıştırmış.', true, false, [T('Hahaha, yine mi?', 'Her hafta aynı hikâye!'), T('Benimki doğru geldi neyse ki', 'Şanslısın!')]),
@@ -389,6 +398,8 @@
       out.push({ id: 'agent', n: L.manager.name, role: 'Menajer', c: 'linear-gradient(135deg,#ffcf3f,#e08d0c)', i: L.manager.name[0],
         ...(L.offers && L.offers.length ? { m: `${L.offers.length} sponsor teklifi seni bekliyor. Menajer uygulamasına koydum.`, mk: 'offers', force: true, r: [{ t: 'Teklifleri göster', open: 'agent', ok: 'Hepsini uygulamaya koydum.' }, T('Sonra bakarım', 'Tamam, beklemede tutuyorum.')] }
           : conv('agent', [
+            E('qa', 'Gelecek sezon için hedefin ne? Ona göre plan yapalım.', !X.young, false, [T('Daha büyük bir kulübe geçmek', 'Kulaklarımı açık tutuyorum.'), T('Burada kalıp kendimi kanıtlamak', 'Doğru karar, istikrar değerlidir.')]),
+            E('qa', 'Sosyal medyada daha aktif mi olalım, sessiz mi kalalım?', X.fame >= 10, false, [T('Aktif olalım, taraftarla bağ önemli', 'Haftaya bir paylaşım planı hazırlıyorum.'), T('Sessiz kalalım, sahada konuşalım', 'Sahada konuşmak en iyisi.')]),
             E('info', 'Transfer dönemi yaklaşıyor, kulaklarımız açık.'), E('info', 'Sözleşme maddelerini tekrar gözden geçirdim.'), E('info', 'Performansın değerini artırıyor, böyle devam.', X.played && !X.poor),
             E('info', 'Bir marka seninle çalışmak istiyor olabilir, takipteyim.', X.fame >= 10),
             E('scout', 'Bir kulübün scout\'u seni izlemeye geldi.'), E('tv', 'Bir televizyon programı seni konuk etmek istiyor.', X.fame >= 25),

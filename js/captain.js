@@ -79,14 +79,18 @@ const Shirt = {
   map() {
     const s = Game.state;
     const roster = Game.teamRoster(s.clubId) || [];
+    // senin numaran ve önceden verilmiş numaralar korunur; çakışan ya da eksik olanlara boş numara verilir
     const used = new Set([s.player.shirt]);
+    const redo = [];
     roster.forEach((x, i) => {
-      if (!x.num) {
-        let n = ((i * 7) % 30) + 2;
-        while (used.has(n)) n = (n % 98) + 1;
-        x.num = n;
-      }
-      used.add(x.num);
+      if (x.num && !used.has(x.num)) used.add(x.num);
+      else redo.push([x, i]);
+    });
+    redo.forEach(([x, i]) => {
+      let n = ((i * 7) % 30) + 2, k = 0;
+      while (used.has(n) && k++ < 99) n = (n % 98) + 1;
+      x.num = n;
+      used.add(n);
     });
     const m = {};
     roster.forEach((x) => (m[x.num] = x));

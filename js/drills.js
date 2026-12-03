@@ -74,7 +74,7 @@ const Drill = {
         let sum = 0;
         for (let i = 0; i < D.scenes.length && !auto; i++) {
           el.querySelector('#dr-desc').textContent = `${D.d} (${i + 1}/${D.scenes.length})`;
-          const scene = Scenes.make(D.scenes[i], { skill, mates, position: p.position, pace: st.pace, narrow });
+          const scene = Scenes.make(D.scenes[i], { skill, mates, number: p.shirt, position: p.position, pace: st.pace, narrow });
           const r = await MiniGame.play(hostEl, scene, { stats: st, skill, cond, kits, number: p.shirt, mateChance: () => 0.5 });
           if (r.outcome === 'auto') { auto = true; break; }
           sum += { goal: 1, post: 0.5, bar: 0.5, saved: 0.35, received: 0.4, claimed: 0.2 }[r.outcome] || 0.1;

@@ -208,6 +208,36 @@ const Deal = {
   },
 };
 
+// ---------- Sözleşmem: tüm maddeler tek ekranda (1.0.31) ----------
+const Contract = {
+  open() {
+    const s = Game.state, p = s && s.player;
+    if (!s || !s.contract || Game.isYouth() || Game.inStreet()) return;
+    const k = s.contract, c = Game.club(), L = s.loan;
+    const lg = LEAGUES.find((l) => l.id === c.league) || { name: '' };
+    const row = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`;
+    const pct = (n) => (I18N.lang === 'tr' ? '%' + n : n + '%');
+    const pr = k.promise && k.promise.clubId === s.clubId && k.promise.y === s.season.year;
+    const rows = [
+      row('Haftalık maaş', U.money(k.wage || 0)),
+      row('Kalan süre', `${k.years || 0} yıl`),
+      k.since ? row('İmza yılı', k.since.y) : '',
+      row('Forma numaran', p.shirt),
+      row('Forma satış payı', pct(k.shirt || 0)),
+      row('İlk 11 sözü', pr ? 'Bu sezon geçerli' : 'Yok'),
+      row('Serbest kalma maddesi', k.rc ? 'Var' : 'Yok'),
+      L ? row('Asıl kulübün', U.esc(Game.club(L.parent).name)) : '',
+      L ? row('Satın alma opsiyonu', U.money(L.buy || 0)) : '',
+    ].join('');
+    Game.modal(`<div class="ev-tag">${L ? 'Kiralık sözleşme' : 'Profesyonel sözleşme'}</div>
+      <div class="ofc" style="--c1:${c.c1};--c2:${c.c2}"><div class="ofc-band"></div>
+        <div class="ofc-head">${UI.shirt(c, 'big')}<div class="ofc-id"><b>${U.esc(c.name)}</b><small>${U.esc(lg.name)}</small></div></div>
+        <div class="ofc-terms">${rows}</div></div>
+      <p class="muted">Maaş artışı için menajerinle konuşabilir, sözleşmen bitince yeni teklifleri değerlendirebilirsin.</p>`, [{ t: 'Tamam' }], { wide: true });
+  },
+};
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-contract]'); if (b && Game.state) Contract.open(); });
+
 // ---------- Kişilik ----------
 const PERS = {
   agr: { t: 'Agresif', d: 'İkili mücadelede sertsin; taraftar sever ama kart riskin yüksek.' },

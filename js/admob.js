@@ -84,11 +84,15 @@
       if (!st.rw) await withTimeout(prepRewarded(), 8000);
       if (!st.rw) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
       st.rw = false;
+      // bazı reklam ağları ödül sinyalini göndermiyor: reklam ekranda en az 15 sn kaldıysa izlenmiş sayılır
+      // (yoksa oyuncu aynı ödül için reklamları baştan izliyordu)
+      const t0 = Date.now();
+      const watched = () => Date.now() - t0 >= 15000;
       try {
         const item = await (rwi ? AdMob.showRewardInterstitialAd() : AdMob.showRewardVideoAd());
-        return !!item;
+        return !!item || watched();
       } catch (e) {
-        return false;
+        return watched();
       } finally {
         prepRewarded();
       }

@@ -472,7 +472,7 @@ const Match = {
       $('mm-auto').onclick = () => { auto = true; if (MiniGame._abort) MiniGame._abort(); };
       // mahalle maçında ofsayt yok
       const sk = typeof Traits !== 'undefined' ? Traits.adj(skill, type, ctx, M) : skill;
-      const mkScene = () => { const sc = Scenes.make(type, { skill: sk, mates: mateNames, position: p.position, pace: st.pace, narrow: narrow() }); if (street) sc.offside = null; return sc; };
+      const mkScene = () => { const sc = Scenes.make(type, { skill: sk, mates: mateNames, number: p.shirt, position: p.position, pace: st.pace, narrow: narrow() }); if (street) sc.offside = null; return sc; };
       const opts = { stats: st, skill: sk, cond, kits, number: p.shirt, mateChance, captain: !!ctx.captain, weather };
       let r = await MiniGame.play($('mm-host'), mkScene(), opts);
       // Ödüllü reklam: kaçan şutu bir kez daha oyna (maç başına bir kez teklif edilir)

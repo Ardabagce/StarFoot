@@ -405,7 +405,7 @@ const Cups = {
     let win = sum.hs > sum.as ? 0 : sum.as > sum.hs ? 1 : null, pens = null, et = null, pso = null;
     // Eşitlik: uzatma (2x15), sonra penaltı atışları (oyuncu sahadaysa kendisi atar ya da kalede durur)
     const tie = async () => {
-      et = typeof Shootout !== 'undefined' ? Shootout.extra(ctx) : { h: 0, a: 0 };
+      et = typeof Shootout !== 'undefined' ? await Shootout.extraPlay(ctx, sum, s) : { h: 0, a: 0 };
       sum.hs += et.h; sum.as += et.a;
       if (et.h !== et.a) return et.h > et.a ? 0 : 1;
       pens = true;
@@ -579,7 +579,7 @@ const Cups = {
     if (s.tournament !== t) return;
     let won = sum.hs > sum.as ? true : sum.hs < sum.as ? false : null;
     if (won === null) {
-      const et = typeof Shootout !== 'undefined' ? Shootout.extra(ctx) : { h: 0, a: 0 };
+      const et = typeof Shootout !== 'undefined' ? await Shootout.extraPlay(ctx, sum, s) : { h: 0, a: 0 };
       sum.hs += et.h; sum.as += et.a;
       if (et.h !== et.a) won = et.h > et.a;
       else if (typeof Shootout !== 'undefined') won = !!(await Shootout.run(ctx, sum, s)).homeWon;
@@ -635,7 +635,7 @@ const Cups = {
         let win = sum.hs > sum.as ? 0 : sum.as > sum.hs ? 1 : null, pens = null, et = null, pso = null;
         if (win === null) {
           // eşitlik: uzatma, sonra penaltı atışları (oyuncu sahadaysa kendi atışını kullanır, kaleciyse kalede durur)
-          et = typeof Shootout !== 'undefined' ? Shootout.extra(ctx) : { h: 0, a: 0 };
+          et = typeof Shootout !== 'undefined' ? await Shootout.extraPlay(ctx, sum, s) : { h: 0, a: 0 };
           sum.hs += et.h; sum.as += et.a;
           if (et.h !== et.a) win = et.h > et.a ? 0 : 1;
           else {
