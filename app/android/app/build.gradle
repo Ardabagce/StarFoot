@@ -42,7 +42,12 @@ android {
     buildTypes {
         release {
             if (keystorePropsFile.exists()) signingConfig signingConfigs.release
-            minifyEnabled false
+            // R8: kullanılmayan kod ve kaynaklar atılır (adlar korunur, optimizasyon yok: proguard-rules.pro).
+            // Şimdilik KAPALI: açmak için ./gradlew bundleRelease -PstarfootR8=true
+            // UYARI: R8 açık ilk sürüm yayından önce gerçek cihazda reklam + satın alma ile denenmeli.
+            def useR8 = (project.findProperty('starfootR8') ?: 'false').toString() == 'true'
+            minifyEnabled useR8
+            shrinkResources useR8
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }

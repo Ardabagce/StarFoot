@@ -188,6 +188,11 @@ const Perf = {
     if (v == null) Perf.init(); else { Perf.low = !!v; Perf.apply(); }
   },
   pref() { try { return localStorage.getItem(Perf.KEY); } catch (e) { return null; } },
+  // zayıf Android (hafif mod): ek kısıntılar yalnız burada (iOS ve güçlü cihazlarda davranış aynı kalır)
+  weakAndroid() { return Perf.android && Perf.low; },
+  // Android'de ağır bir işi bir sonraki görev dilimine bırakır: önce dokunuşun karşılığı ekrana çizilir.
+  // Android dışında (iOS) iş hemen, aynı yerde çalışır.
+  later(fn, ms) { if (Perf.android) setTimeout(fn, ms == null ? 0 : ms); else fn(); },
   // canvas piksel oranı: hafif modda 1, Android'de en fazla 1.5, diğerlerinde 2
   dpr() { const d = window.devicePixelRatio || 1; return Perf.low ? 1 : Math.min(Perf.android ? 1.5 : 2, d); },
   // kare süresi izleyici: yavaşsa hafif moda geçer (kullanıcı elle kapattıysa dokunmaz)
@@ -283,7 +288,8 @@ const ScreenGuard = {
       if (/decod|EncodingError|NotAllowedError|NotSupportedError|AbortError|play\(\) request|interrupted/i.test(msg) || (r && /^(EncodingError|NotAllowedError|NotSupportedError|AbortError)$/.test(r.name || ''))) { try { e.preventDefault(); } catch (x) { /* yok */ } return; }
       ScreenGuard.report(r && (r.message || r), 'promise', 0, r); setTimeout(ScreenGuard.heal, 60);
     });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) ScreenGuard.repaint(); });
+    // ön plana dönüş: Android'de zorunlu yeniden yerleşim (reflow) ilk kare çizildikten sonra yapılır (hızlı açılış)
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) Perf.later(() => { if (!document.hidden) ScreenGuard.repaint(); }, 300); });
     // iOS'ta çizim alanlarının (canvas) toplam bellek sınırı var; sayfadan kaldırılan canvas'lar hemen boşalmıyor
     // ve sınır dolunca getContext null dönüyor. Sayfadan çıkan canvas'ın belleği sıfırlanır.
     try {

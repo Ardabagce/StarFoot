@@ -75,6 +75,8 @@
     enter(root, o) {
       o = o || {};
       if (!root || !SFA.enabled()) return;
+      // zayıf Android (hafif mod): kartlar animasyonsuz gelir (zorunlu reflow ve 12 animasyon yok)
+      if (typeof Perf !== 'undefined' && Perf.weakAndroid && Perf.weakAndroid()) return;
       const cls = o.dir > 0 ? 'sfa-rise sfa-rise-r' : o.dir < 0 ? 'sfa-rise sfa-rise-l' : 'sfa-rise';
       let i = 0;
       const items = [];

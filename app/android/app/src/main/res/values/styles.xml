@@ -13,6 +13,9 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Kenardan kenara görünümde sistem çubuklarının arkası (eski WebView'de içerik çubukların altına itilir)
+             ve sayfa yüklenmeden önceki an beyaz/siyah değil oyunun lacivert rengi görünsün -->
+        <item name="android:windowBackground">@color/starfoot_bg</item>
     </style>
 
 

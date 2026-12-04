@@ -1361,7 +1361,9 @@ const Game = {
     const main = document.getElementById('main');
     main.innerHTML = UI[Game.tab]();
     // sekme değişince kartlar kayarak gelir (aynı sekmede yeniden çizimde değil)
-    if (Game._lastTab !== Game.tab) { Game._lastTab = Game.tab; main.classList.remove('tab-anim'); void main.offsetWidth; main.classList.add('tab-anim'); clearTimeout(Game._taT); Game._taT = setTimeout(() => main.classList.remove('tab-anim'), 700); }
+    // zayıf Android: bu giriş animasyonu ve zorunlu reflow'u yok (sekme geçişi daha hızlı)
+    if (Game._lastTab !== Game.tab && Perf.weakAndroid()) Game._lastTab = Game.tab;
+    else if (Game._lastTab !== Game.tab) { Game._lastTab = Game.tab; main.classList.remove('tab-anim'); void main.offsetWidth; main.classList.add('tab-anim'); clearTimeout(Game._taT); Game._taT = setTimeout(() => main.classList.remove('tab-anim'), 700); }
     UI.drawFigure();
     Social.drawAvatar();
     UI.paintPaper();
@@ -2849,17 +2851,28 @@ const Create = {
       UI.strip(el.querySelector('.heir-tag'));
       updYear();
     }
+    let going = false;
     document.getElementById('cr-go').onclick = () => {
+      if (going) return;
       const name = document.getElementById('cr-name').value.trim() || I18N.defName()[0];
       const surname = document.getElementById('cr-sur').value.trim() || I18N.defName()[1];
-      Game.newCareer({
+      const opts = {
         name, surname, nation: document.getElementById('cr-nat').value, mother: document.getElementById('cr-mom').value, foot: Create.foot,
         position: Create.pos, alloc: Create.alloc, difficulty: Create.diff,
         year: +yearSel.value, age: +ageSel.value, heir: Create.heir || null,
         fastYouth: +ageSel.value <= 15 && !!(document.getElementById('cr-fast') || {}).checked,
-      });
-      if (typeof Pers !== 'undefined' && C2.feat() && Game.state) { Pers.init(Create.pers || 'pro'); Game.save(); }
-      Create.heir = null;
+      };
+      const start = () => {
+        Game.newCareer(opts);
+        if (typeof Pers !== 'undefined' && C2.feat() && Game.state) { Pers.init(Create.pers || 'pro'); Game.save(); }
+        Create.heir = null;
+      };
+      // Android: dünya oluşturma ağır bir iş; önce "Yükleniyor…" çizilir, iş sonraki dilimde yapılır
+      // (devam et düğmesindeki gibi; çift dokunuş ikinci kariyer açmaz). iOS'ta aynen hemen başlar.
+      if (!Perf.android) return start();
+      going = true;
+      Game.busy(true);
+      setTimeout(() => { try { start(); } finally { going = false; Game.busy(false); } }, 40);
     };
   },
   // Oyuncunun başlayacağı yaşa göre taban stat (Player.create ile aynı)

@@ -266,7 +266,8 @@ const Notify = {
     } catch (e) { /* yok */ }
   },
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden) Notify.schedule(); else Notify.cancel(); });
+// ön plana dönüşte iptal (yerel köprü çağrısı) Android'de açılış karesinden sonraya bırakılır
+document.addEventListener('visibilitychange', () => { if (document.hidden) Notify.schedule(); else Perf.later(() => { if (!document.hidden) Notify.cancel(); }, 1500); });
 
 // ---------- Ezeli rakip ----------
 const RIVAL_NATS = [['BRA', 'BR'], ['ARG', 'AR'], ['FRA', 'FR'], ['ESP', 'ES'], ['ENG', 'EN'], ['POR', 'PT'], ['GER', 'DE'], ['ITA', 'IT'], ['NED', 'NL'], ['TUR', 'TR']];

@@ -41,7 +41,9 @@ const FX = {
     const c = cv.getContext('2d');
     const C = cols || ['#ffcf3f', '#ffffff', '#3ddc84', '#4aa3ff', '#ff5a5f'];
     const P = [];
-    const cnt = Math.round((n || 110) * (FX.lite() ? 0.35 : 1));
+    // zayıf Android'de daha da az parçacık
+    const weak = typeof Perf !== 'undefined' && Perf.weakAndroid && Perf.weakAndroid();
+    const cnt = Math.round((n || 110) * (weak ? 0.2 : FX.lite() ? 0.35 : 1));
     for (let i = 0; i < cnt; i++) {
       P.push({ x: cv.width * (0.2 + Math.random() * 0.6), y: cv.height * (0.35 + Math.random() * 0.2), vx: (Math.random() - 0.5) * 900 * dpr, vy: -(300 + Math.random() * 700) * dpr, w: (4 + Math.random() * 5) * dpr, h: (6 + Math.random() * 8) * dpr, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14, c: C[i % C.length], life: 1.4 + Math.random() * 1.1 });
     }

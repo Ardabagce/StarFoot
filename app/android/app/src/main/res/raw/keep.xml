@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kaynak küçültme (shrinkResources): "safe" kipte, kodda adıyla (getIdentifier) aranan kaynaklar silinmez.
+     Cordova/Capacitor eklenti ayarı (xml/config), dosya paylaşım yolları ve açılış görseli ayrıca korunur.
+     Bu dosya derlemede uygulamaya eklenmez. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:shrinkMode="safe"
+    tools:keep="@xml/config,@xml/file_paths,@drawable/splash,@mipmap/ic_launcher*" />

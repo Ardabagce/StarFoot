@@ -11,6 +11,9 @@ const CELEBRATIONS = [
   { id: 'flip', name: 'Ters Takla', desc: 'Havada ters takla atıp yere kon.', goals: 70 },
 ];
 
+// zayıf Android (hafif mod): tören parçacıkları azaltılır; diğer cihazlarda sayı aynı
+const celebFew = (n) => (typeof Perf !== 'undefined' && Perf.weakAndroid && Perf.weakAndroid() ? Math.round(n * 0.35) : n);
+
 const Celebrate = {
   // Oyuncunun seçtiği sevinç (kilitliyse kollar havada)
   pick(p) {
@@ -246,7 +249,7 @@ const Celebrate = {
         // havai fişekler
         if (t > 2 && Math.random() < dt * 2.2) {
           const fx = W * (0.15 + Math.random() * 0.7), fy = H * (0.08 + Math.random() * 0.22), col = cols[Math.floor(Math.random() * cols.length)];
-          for (let i = 0; i < 46; i++) { const a = (i / 46) * Math.PI * 2, sp = (60 + Math.random() * 90) * dpr; fw.push({ x: fx, y: fy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.3, col }); }
+          for (let i = 0, nf = celebFew(46); i < nf; i++) { const a = (i / nf) * Math.PI * 2, sp = (60 + Math.random() * 90) * dpr; fw.push({ x: fx, y: fy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.3, col }); }
         }
         c.save(); c.globalCompositeOperation = 'lighter';
         for (let i = fw.length - 1; i >= 0; i--) {
@@ -280,7 +283,7 @@ const Celebrate = {
         // konfeti
         if (lifted && !burst) {
           burst = true;
-          for (let i = 0; i < 260; i++) conf.push({ x: W * Math.random(), y: -H * Math.random() * 0.6, vy: (60 + Math.random() * 120) * dpr, vx: (Math.random() - 0.5) * 40 * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 8, col: cols[Math.floor(Math.random() * cols.length)], s: (4 + Math.random() * 6) * dpr });
+          for (let i = 0, nc = celebFew(260); i < nc; i++) conf.push({ x: W * Math.random(), y: -H * Math.random() * 0.6, vy: (60 + Math.random() * 120) * dpr, vx: (Math.random() - 0.5) * 40 * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 8, col: cols[Math.floor(Math.random() * cols.length)], s: (4 + Math.random() * 6) * dpr });
         }
         conf.forEach((q) => {
           q.y += q.vy * dt; q.x += q.vx * dt + Math.sin(t * 3 + q.r) * 0.6 * dpr; q.r += q.vr * dt;
@@ -503,7 +506,7 @@ const Welcome = {
           if (k < 1) { const [u, vv] = sig[Math.round(k * (sig.length - 1))]; c.fillStyle = '#d9b44a'; c.save(); c.translate(cx - cw * 0.35 + u * cw * 0.7, cy + chh * 0.5 + vv * chh * 0.35); c.rotate(-0.7); c.fillRect(0, -2 * dpr, 26 * dpr, 4 * dpr); c.restore(); }
           if (st >= 1 && !conf.length) {
             const cols = ['#ffd84a', '#ffffff', P.c1, P.c2];
-            for (let i = 0; i < 180; i++) conf.push({ x: W * Math.random(), y: -H * Math.random() * 0.5, vy: (60 + Math.random() * 110) * dpr, vx: (Math.random() - 0.5) * 40 * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 8, col: cols[i % 4], s: (4 + Math.random() * 5) * dpr });
+            for (let i = 0, nc = celebFew(180); i < nc; i++) conf.push({ x: W * Math.random(), y: -H * Math.random() * 0.5, vy: (60 + Math.random() * 110) * dpr, vx: (Math.random() - 0.5) * 40 * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 8, col: cols[i % 4], s: (4 + Math.random() * 5) * dpr });
           }
         }
         Celebrate.flashes(c, W, H, t, signT >= 0 && t - signT > 1.2 ? 7 : 2);
