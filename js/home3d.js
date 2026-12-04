@@ -516,6 +516,17 @@ const Home3D = (() => {
     grp.position.set(0.01, 1.2, u + w / 2); grp.rotation.y = Math.PI / 2;
     room.add(grp);
   }
+  // paylaşılan (önbellekteki) geometri/malzeme/dokular kapanan çiziciye 'dispose' dinleyicisiyle bağlı kalır;
+  // bu bağ kopmazsa her açılışın tüm sahnesi bellekte kalıyordu. Bağlam zaten kapatıldığı için dinleyiciyi silmek güvenli.
+  const TEXK = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'envMap', 'lightMap'];
+  function unlink(x) { if (x && x._listeners && x._listeners.dispose) delete x._listeners.dispose; }
+  function releaseShared(root) {
+    if (!root) return;
+    root.traverse((m) => {
+      if (m.geometry) unlink(m.geometry);
+      (Array.isArray(m.material) ? m.material : m.material ? [m.material] : []).forEach((mt) => { unlink(mt); TEXK.forEach((k) => unlink(mt[k])); });
+    });
+  }
   function disposeTree(o) {
     o.traverse((m) => {
       if (m.isMesh || m.isSprite) {
@@ -983,6 +994,7 @@ const Home3D = (() => {
       if (R.room) disposeTree(R.room);
       if (R.char) { if (R.char.dispose) R.char.dispose(); else disposeTree(R.char.g); }
       if (R.ren) { R.ren.dispose(); if (R.ren.forceContextLoss) R.ren.forceContextLoss(); }
+      releaseShared(R.scene);
     } catch (e) { /* yok */ }
     R.el.remove();
     R = null;
@@ -998,7 +1010,7 @@ const Home3D = (() => {
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone };
   }
   return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();

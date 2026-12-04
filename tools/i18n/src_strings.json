@@ -3231,7 +3231,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Oyuncular daha hızlı gelişir.": [
 "coach.js",
@@ -6115,6 +6116,7 @@
 "lang-zh.js",
 "msgx.js",
 "phone.js",
+"phonemap.js",
 "places.js",
 "starlife.js",
 "wc.js"
@@ -37836,6 +37838,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "profedit.js"
 ],
 "Erken erişim": [
@@ -48592,6 +48595,7 @@
 "lang-zh.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "school.js",
 "starlife.js"
 ],
@@ -54287,7 +54291,8 @@
 "home3d-models.js"
 ],
 "iceWater": [
-"home3d-models.js"
+"home3d-models.js",
+"places-models.js"
 ],
 "iceCube": [
 "home3d-models.js"
@@ -54488,7 +54493,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Akvaryum": [
 "home3d.js",
@@ -55030,8 +55036,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"places.js"
+"lang-zh.js"
 ],
 "Ağırlık çalış": [
 "home3d.js",
@@ -55409,7 +55414,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Odan": [
 "home3d.js",
@@ -55608,6 +55614,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places.js"
 ],
 "Tüm ev": [
@@ -55766,6 +55773,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places.js"
 ],
 "Mobilya": [
@@ -96291,7 +96299,8 @@
 "lang-id.js",
 "lang-it.js",
 "lang-ja.js",
-"lang-pt.js"
+"lang-pt.js",
+"places-models.js"
 ],
 "Laf sokarsan iki takım da maça daha hırslı çıkar.": [
 "lang-ar.js",
@@ -102830,7 +102839,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"places.js"
 ],
 "Teklifleri artırır": [
 "lang-ar.js",
@@ -105337,7 +105347,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"places.js"
 ],
 "Sakatlığın nasıl? İlaçlarını aksatma, merak ediyorum.": [
 "lang-ar.js",
@@ -107143,7 +107154,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"places-models.js"
 ],
 "Tatil": [
 "lang-ar.js",
@@ -116050,6 +116062,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"places.js",
 "starlife.js"
 ],
 "Bir günlük çekim, iyi bir ücret.": [
@@ -137304,8 +137317,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"places.js"
+"lang-zh.js"
 ],
 "Yola çık": [
 "lang-ar.js",
@@ -137319,6 +137331,71 @@
 "lang-pt.js",
 "lang-zh.js",
 "phonemap.js"
+],
+"3D Evim": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Evin artık 3D: aldığın mobilyaları odalara yerleştir, karakterinle gez, uyu, antrenman yap ve dinlen.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Telefondaki Harita ile eve, restorana, sahile ve ailenin evine yol tarifi al ve git.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Yeni mekânlar": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Restoranda sevgilinle yemek, sahilde koşu ve güneş, ailenle ev yemeği: her mekânda haftalık aktiviteler var.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -143695,7 +143772,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Veda Zamanı": [
 "lang-ar.js",
@@ -223343,6 +223421,30 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"3D EVİM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YENİ MEKÂNLAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -289469,6 +289571,21 @@
 "Aktionen": [
 "lang-de.js"
 ],
+"3D-Zuhause": [
+"lang-de.js"
+],
+"Dein Zuhause ist jetzt in 3D: Stell gekaufte Möbel in die Zimmer, lauf mit deiner Figur herum, schlafe, trainiere und erhol dich.": [
+"lang-de.js"
+],
+"Mit der Karte auf deinem Handy bekommst du Wegbeschreibungen nach Hause, zum Restaurant, zum Strand oder zu deinen Eltern.": [
+"lang-de.js"
+],
+"Neue Orte": [
+"lang-de.js"
+],
+"Abendessen mit deinem Schatz im Restaurant, Laufen und Sonne am Strand, Hausmannskost bei der Familie: Jeder Ort hat wöchentliche Aktivitäten.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -295513,7 +295630,8 @@
 ],
 "PHYSIO": [
 "lang-de.js",
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "ZUM BENUTZEN TIPPEN": [
 "lang-de.js"
@@ -307301,6 +307419,12 @@
 "AKTIONEN": [
 "lang-de.js"
 ],
+"3D-ZUHAUSE": [
+"lang-de.js"
+],
+"NEUE ORTE": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -317829,7 +317953,8 @@
 "lang-en.js"
 ],
 "DAY": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "Foot": [
 "lang-en.js"
@@ -332342,6 +332467,21 @@
 "Set off": [
 "lang-en.js"
 ],
+"3D Home": [
+"lang-en.js"
+],
+"Your home is now 3D: place the furniture you buy in rooms, walk around as your character, sleep, train and rest.": [
+"lang-en.js"
+],
+"Use the Map on your phone to get directions and go home, to the restaurant, the beach or your parents' house.": [
+"lang-en.js"
+],
+"New places": [
+"lang-en.js"
+],
+"Dinner with your partner at the restaurant, running and sun at the beach, home cooking with your family: every place has weekly activities.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -337109,7 +337249,8 @@
 "lang-en.js"
 ],
 "GOAL": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "CHANGE LEAGUE": [
 "lang-en.js"
@@ -341825,7 +341966,8 @@
 "lang-en.js"
 ],
 "CONTRACT": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "HAGGLE (−10%)": [
 "lang-en.js"
@@ -349426,6 +349568,12 @@
 "ACTIONS": [
 "lang-en.js",
 "lang-fr.js"
+],
+"3D HOME": [
+"lang-en.js"
+],
+"NEW PLACES": [
+"lang-en.js"
 ],
 "— WE QUALIFIED!": [
 "lang-en.js"
@@ -374597,6 +374745,23 @@
 "Ponerse en marcha": [
 "lang-es.js"
 ],
+"Casa 3D": [
+"lang-es.js",
+"lang-it.js",
+"lang-pt.js"
+],
+"Tu casa ahora es 3D: coloca los muebles que compres en las habitaciones, pasea con tu personaje, duerme, entrena y descansa.": [
+"lang-es.js"
+],
+"Usa el Mapa del móvil para ir a casa, al restaurante, a la playa o a casa de tus padres.": [
+"lang-es.js"
+],
+"Nuevos lugares": [
+"lang-es.js"
+],
+"Cena con tu pareja en el restaurante, carrera y sol en la playa, comida casera con tu familia: cada lugar tiene actividades semanales.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -391776,6 +391941,14 @@
 "lang-es.js"
 ],
 "ACCIONES": [
+"lang-es.js"
+],
+"CASA 3D": [
+"lang-es.js",
+"lang-it.js",
+"lang-pt.js"
+],
+"NUEVOS LUGARES": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -416547,6 +416720,21 @@
 "lang-fr.js",
 "lang-pt.js"
 ],
+"Maison 3D": [
+"lang-fr.js"
+],
+"Ta maison passe en 3D : place les meubles achetés dans les pièces, promène-toi avec ton personnage, dors, entraîne-toi et repose-toi.": [
+"lang-fr.js"
+],
+"Avec la Carte de ton téléphone, obtiens l'itinéraire et va chez toi, au restaurant, à la plage ou chez tes parents.": [
+"lang-fr.js"
+],
+"Nouveaux lieux": [
+"lang-fr.js"
+],
+"Dîner en amoureux au restaurant, course et soleil à la plage, cuisine maison en famille : chaque lieu propose des activités hebdomadaires.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -433206,6 +433394,12 @@
 "PARTIR": [
 "lang-fr.js",
 "lang-pt.js"
+],
+"MAISON 3D": [
+"lang-fr.js"
+],
+"NOUVEAUX LIEUX": [
+"lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
@@ -457489,6 +457683,21 @@
 "Berangkat": [
 "lang-id.js"
 ],
+"Rumah 3D": [
+"lang-id.js"
+],
+"Rumahmu kini 3D: taruh furnitur yang kamu beli di kamar, jalan-jalan dengan karaktermu, tidur, latihan, dan istirahat.": [
+"lang-id.js"
+],
+"Pakai Peta di ponselmu untuk petunjuk arah ke rumah, restoran, pantai, atau rumah orang tuamu.": [
+"lang-id.js"
+],
+"Tempat baru": [
+"lang-id.js"
+],
+"Makan malam dengan pasangan di restoran, lari dan berjemur di pantai, masakan rumah bersama keluarga: setiap tempat punya aktivitas mingguan.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -473892,6 +474101,12 @@
 "lang-id.js"
 ],
 "AKSI": [
+"lang-id.js"
+],
+"RUMAH 3D": [
+"lang-id.js"
+],
+"TEMPAT BARU": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -498172,7 +498387,19 @@
 "Torna alla mappa": [
 "lang-it.js"
 ],
-"Esci dal locale": [
+"Esci da qui": [
+"lang-it.js"
+],
+"La tua casa ora è in 3D: sistema i mobili che compri nelle stanze, gira con il tuo personaggio, dormi, allenati e riposa.": [
+"lang-it.js"
+],
+"Con la Mappa del telefono ottieni le indicazioni e vai a casa, al ristorante, in spiaggia o dai tuoi genitori.": [
+"lang-it.js"
+],
+"Nuovi luoghi": [
+"lang-it.js"
+],
+"Cena con il partner al ristorante, corsa e sole in spiaggia, cucina di casa con la famiglia: ogni luogo ha attività settimanali.": [
 "lang-it.js"
 ],
 "— ci siamo qualificati!": [
@@ -514592,10 +514819,13 @@
 "TORNA ALLA MAPPA": [
 "lang-it.js"
 ],
-"ESCI DAL LOCALE": [
+"ESCI DA QUI": [
 "lang-it.js"
 ],
 "AZIONI": [
+"lang-it.js"
+],
+"NUOVI LUOGHI": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -539755,6 +539985,18 @@
 "ações": [
 "lang-pt.js"
 ],
+"Sua casa agora é 3D: coloque os móveis que comprar nos cômodos, ande com seu personagem, durma, treine e descanse.": [
+"lang-pt.js"
+],
+"Use o Mapa do celular para ir para casa, ao restaurante, à praia ou à casa dos seus pais.": [
+"lang-pt.js"
+],
+"Novos locais": [
+"lang-pt.js"
+],
+"Jantar com seu amor no restaurante, corrida e sol na praia, comida caseira com a família: cada local tem atividades semanais.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -555830,6 +556072,9 @@
 "lang-pt.js"
 ],
 "AÇÕES": [
+"lang-pt.js"
+],
+"NOVOS LOCAIS": [
 "lang-pt.js"
 ],
 "— NOS CLASSIFICAMOS!": [
@@ -581648,7 +581893,24 @@
 "[data-phone-open], #tabs [data-phone]": [
 "phone.js"
 ],
-"· {} km · {}": [
+"Fizyoterapi merkezi": [
+"phonemap.js",
+"places.js"
+],
+"Menajer ofisi": [
+"phonemap.js",
+"places.js"
+],
+"Bilet": [
+"phonemap.js"
+],
+"Buradasın": [
+"phonemap.js"
+],
+"İçeri gir": [
+"phonemap.js"
+],
+"· {} km · {} ·": [
 "phonemap.js"
 ],
 "linear-gradient(145deg,#4a9bff,#1f5fd6 60%,#2fae6b)": [
@@ -582005,6 +582267,438 @@
 "pennantM": [
 "places-models.js"
 ],
+"leafSph": [
+"places-models.js"
+],
+"tgoalF": [
+"places-models.js"
+],
+"tgoalBack": [
+"places-models.js"
+],
+"tgoalNet": [
+"places-models.js"
+],
+"tgoalWheels": [
+"places-models.js"
+],
+"tgoalBalls": [
+"places-models.js"
+],
+"saucerCone": [
+"places-models.js"
+],
+"conesSet": [
+"places-models.js"
+],
+"ladderStraps": [
+"places-models.js"
+],
+"ladderRungs": [
+"places-models.js"
+],
+"mannBody": [
+"places-models.js"
+],
+"mannBase": [
+"places-models.js"
+],
+"mannStripe": [
+"places-models.js"
+],
+"bcFrame": [
+"places-models.js"
+],
+"bcWheels": [
+"places-models.js"
+],
+"bcNet": [
+"places-models.js"
+],
+"bcBalls": [
+"places-models.js"
+],
+"tbFrame": [
+"places-models.js"
+],
+"tbSides": [
+"places-models.js"
+],
+"tbBeam": [
+"places-models.js"
+],
+"tbSeats": [
+"places-models.js"
+],
+"tbBottles": [
+"places-models.js"
+],
+"tbdEasel": [
+"places-models.js"
+],
+"tacticsT": [
+"places-models.js"
+],
+"700 18px Arial, sans-serif": [
+"places-models.js"
+],
+"italic 700 13px Arial, sans-serif": [
+"places-models.js"
+],
+"PRESS HIGH!": [
+"places-models.js"
+],
+"tacticsM": [
+"places-models.js"
+],
+"tbdMarkers": [
+"places-models.js"
+],
+"tbdMagnets": [
+"places-models.js"
+],
+"sledFrame": [
+"places-models.js"
+],
+"sledPlates": [
+"places-models.js"
+],
+"sledStrap": [
+"places-models.js"
+],
+"chuteT": [
+"places-models.js"
+],
+"chuteLines": [
+"places-models.js"
+],
+"flMast": [
+"places-models.js"
+],
+"flHead": [
+"places-models.js"
+],
+"flFaces": [
+"places-models.js"
+],
+"flCable": [
+"places-models.js"
+],
+"weCrate": [
+"places-models.js"
+],
+"sqBottle": [
+"places-models.js"
+],
+"weBottles": [
+"places-models.js"
+],
+"weCaps": [
+"places-models.js"
+],
+"weJug": [
+"places-models.js"
+],
+"tbdBase": [
+"places-models.js"
+],
+"tbdCast": [
+"places-models.js"
+],
+"tbdRollBr": [
+"places-models.js"
+],
+"iceTub": [
+"places-models.js"
+],
+"iceTubM": [
+"places-models.js"
+],
+"iceCubes": [
+"places-models.js"
+],
+"iceSteps": [
+"places-models.js"
+],
+"iceTread": [
+"places-models.js"
+],
+"iceThermo": [
+"places-models.js"
+],
+"tileTeal": [
+"places-models.js"
+],
+"hpWalls": [
+"places-models.js"
+],
+"tileTealM": [
+"places-models.js"
+],
+"hpCoping": [
+"places-models.js"
+],
+"tileBlue": [
+"places-models.js"
+],
+"tileBlueM": [
+"places-models.js"
+],
+"poolWater": [
+"places-models.js"
+],
+"hpLights": [
+"places-models.js"
+],
+"hpSteps": [
+"places-models.js"
+],
+"hpRail": [
+"places-models.js"
+],
+"msLegs": [
+"places-models.js"
+],
+"cradleRing": [
+"places-models.js"
+],
+"msTrolley": [
+"places-models.js"
+],
+"msOils": [
+"places-models.js"
+],
+"msTowels": [
+"places-models.js"
+],
+"pdDesk": [
+"places-models.js"
+],
+"physioFront": [
+"places-models.js"
+],
+"700 26px Arial, sans-serif": [
+"places-models.js"
+],
+"physioFrontM": [
+"places-models.js"
+],
+"pdScreen": [
+"places-models.js"
+],
+"pdScreenT": [
+"places-models.js"
+],
+"pdMon": [
+"places-models.js"
+],
+"pdItems": [
+"places-models.js"
+],
+"rbFrame": [
+"places-models.js"
+],
+"rbDark": [
+"places-models.js"
+],
+"frFrame": [
+"places-models.js"
+],
+"frRollers": [
+"places-models.js"
+],
+"frBalls": [
+"places-models.js"
+],
+"frBands": [
+"places-models.js"
+],
+"skStand": [
+"places-models.js"
+],
+"skBones": [
+"places-models.js"
+],
+"skDark": [
+"places-models.js"
+],
+"cryoGlass": [
+"places-models.js"
+],
+"frostT": [
+"places-models.js"
+],
+"cryoTrim": [
+"places-models.js"
+],
+"cryoMist": [
+"places-models.js"
+],
+"edDesk": [
+"places-models.js"
+],
+"edDrawers": [
+"places-models.js"
+],
+"edPulls": [
+"places-models.js"
+],
+"edDocs": [
+"places-models.js"
+],
+"edPens": [
+"places-models.js"
+],
+"agentPlate": [
+"places-models.js"
+],
+"SPORTS MANAGEMENT": [
+"places-models.js"
+],
+"agentPlateM": [
+"places-models.js"
+],
+"vcLegs": [
+"places-models.js"
+],
+"vcBody": [
+"places-models.js"
+],
+"vcCush": [
+"places-models.js"
+],
+"vcPiping": [
+"places-models.js"
+],
+"lsFeet": [
+"places-models.js"
+],
+"lsBody": [
+"places-models.js"
+],
+"tuftT": [
+"places-models.js"
+],
+"tuftM": [
+"places-models.js"
+],
+"lsButtons": [
+"places-models.js"
+],
+"lsCush": [
+"places-models.js"
+],
+"900 20px Arial, sans-serif": [
+"places-models.js"
+],
+"KICK!": [
+"places-models.js"
+],
+"PITCH": [
+"places-models.js"
+],
+"700 10px Arial, sans-serif": [
+"places-models.js"
+],
+"TOP 50": [
+"places-models.js"
+],
+"SPECIAL": [
+"places-models.js"
+],
+"AGENTS": [
+"places-models.js"
+],
+"gtFrame": [
+"places-models.js"
+],
+"glassTint": [
+"places-models.js"
+],
+"magM0": [
+"places-models.js"
+],
+"magM1": [
+"places-models.js"
+],
+"gtStack": [
+"places-models.js"
+],
+"swFrame": [
+"places-models.js"
+],
+"swDoors": [
+"places-models.js"
+],
+"swKnobs": [
+"places-models.js"
+],
+"signedShirt": [
+"places-models.js"
+],
+"900 64px Arial, sans-serif": [
+"places-models.js"
+],
+"signedShirtM": [
+"places-models.js"
+],
+"swLed": [
+"places-models.js"
+],
+"swBinders": [
+"places-models.js"
+],
+"swBooks": [
+"places-models.js"
+],
+"swTrophy": [
+"places-models.js"
+],
+"skylineT": [
+"places-models.js"
+],
+"skylineM": [
+"places-models.js"
+],
+"cwFrame": [
+"places-models.js"
+],
+"wcBits": [
+"places-models.js"
+],
+"coolerBottle": [
+"places-models.js"
+],
+"coolBottle": [
+"places-models.js"
+],
+"coolerWater": [
+"places-models.js"
+],
+"figTrunk": [
+"places-models.js"
+],
+"figLeaves": [
+"places-models.js"
+],
+"cbTable": [
+"places-models.js"
+],
+"cbBase": [
+"places-models.js"
+],
+"contractT": [
+"places-models.js"
+],
+"700 15px Georgia, serif": [
+"places-models.js"
+],
+"contractM": [
+"places-models.js"
+],
+"cbPen": [
+"places-models.js"
+],
 "PlaceModels: build failed for": [
 "places-models.js"
 ],
@@ -582024,6 +582718,105 @@
 "places.js"
 ],
 "plantD": [
+"places.js"
+],
+"Hız ve kondisyon": [
+"places.js"
+],
+"Antrenman günü": [
+"places.js"
+],
+"Şut antrenmanı": [
+"places.js"
+],
+"Serbest vuruş çalış": [
+"places.js"
+],
+"Teknik antrenmanı": [
+"places.js"
+],
+"Koni slalomu": [
+"places.js"
+],
+"Top sürme antrenmanı": [
+"places.js"
+],
+"Çeviklik merdiveni": [
+"places.js"
+],
+"Hız antrenmanı": [
+"places.js"
+],
+"Kuvvet kızağı": [
+"places.js"
+],
+"Fizik antrenmanı": [
+"places.js"
+],
+"Hocayla görüş": [
+"places.js"
+],
+"Hocanla ilişki +3": [
+"places.js"
+],
+"Toparlanma ve tedavi": [
+"places.js"
+],
+"Spor masajı": [
+"places.js"
+],
+"Enerji +8": [
+"places.js"
+],
+"Enerji +6": [
+"places.js"
+],
+"Kriyoterapi": [
+"places.js"
+],
+"Rehabilitasyon bisikleti": [
+"places.js"
+],
+"Dayanıklılık antrenmanı": [
+"places.js"
+],
+"Sakatlık tedavisi": [
+"places.js"
+],
+"Sakatlık süresi -1 hafta": [
+"places.js"
+],
+"Kariyerini konuş": [
+"places.js"
+],
+"Menajerinle görüş": [
+"places.js"
+],
+"Moral +3 · Ün +0.2": [
+"places.js"
+],
+"Para · Ün +0.4 · Enerji -6": [
+"places.js"
+],
+"Sözleşmeni incele": [
+"places.js"
+],
+"Sözleşmem ekranını açar": [
+"places.js"
+],
+"Sponsor tekliflerine bak": [
+"places.js"
+],
+"Menajer uygulamasını açar": [
+"places.js"
+],
+"Sahaya çıkıyorsun…": [
+"places.js"
+],
+"Fizyoterapi merkezine gidiyorsun…": [
+"places.js"
+],
+"Menajerinin ofisine gidiyorsun…": [
 "places.js"
 ],
 "[data-p3],[data-p3act]": [
@@ -582343,21 +583136,6 @@
 "star.js"
 ],
 "{} Lüks Yaşam Vitrini": [
-"star.js"
-],
-"3D Evim": [
-"star.js"
-],
-"Evin artık 3D: aldığın mobilyaları odalara yerleştir, karakterinle gez, uyu, antrenman yap ve dinlen.": [
-"star.js"
-],
-"Telefondaki Harita ile eve, restorana, sahile ve ailenin evine yol tarifi al ve git.": [
-"star.js"
-],
-"Yeni mekânlar": [
-"star.js"
-],
-"Restoranda sevgilinle yemek, sahilde koşu ve güneş, ailenle ev yemeği: her mekânda haftalık aktiviteler var.": [
 "star.js"
 ],
 "Attığın golü ağır çekimde yeniden izle. \"Geç\" ile atla ya da Ayarlar’dan kapat.": [

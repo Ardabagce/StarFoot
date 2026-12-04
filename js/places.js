@@ -767,6 +767,7 @@ const Places = (() => {
       if (P.char) { if (P.char.dispose) P.char.dispose(); else K.disposeTree(P.char.g); }
       if (P.room) K.disposeTree(P.room);
       if (P.ren) { P.ren.dispose(); if (P.ren.forceContextLoss) P.ren.forceContextLoss(); }
+      if (K.releaseShared) K.releaseShared(P.scene);
     } catch (e) { /* yok */ }
     P.el.remove();
     P = null;

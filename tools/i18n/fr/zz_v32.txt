@@ -166,3 +166,43 @@
 11750|Avec la Carte de ton téléphone, obtiens l'itinéraire et va chez toi, au restaurant, à la plage ou chez tes parents.
 11751|Nouveaux lieux
 11752|Dîner en amoureux au restaurant, course et soleil à la plage, cuisine maison en famille : chaque lieu propose des activités hebdomadaires.
+11753|Vitesse et condition
+11754|Jour d'entraînement
+11755|Travail de tir
+11756|Travailler les coups francs
+11757|Travail technique
+11758|Slalom entre plots
+11759|Travail de dribble
+11760|Échelle de rythme
+11761|Travail de vitesse
+11762|Traîneau de force
+11763|Travail physique
+11764|Voir le coach
+11765|Lien avec le coach +3
+11766|Centre de kiné
+11767|Récupération et soins
+11768|Massage sportif
+11769|Énergie +8
+11770|Énergie +6
+11771|Cryothérapie
+11772|Vélo de rééducation
+11773|Travail d'endurance
+11774|Soin de la blessure
+11775|Durée de blessure -1 semaine
+11776|Bureau de l'agent
+11777|Parle de ta carrière
+11778|Voir ton agent
+11779|Moral +3 · Célébrité +0.2
+11780|Argent · Célébrité +0.4 · Énergie -6
+11781|Examiner ton contrat
+11782|Ouvre Mon contrat
+11783|Voir les offres de sponsors
+11784|Ouvre l'appli Agent
+11785|Tu entres sur le terrain…
+11786|En route pour le centre de kiné…
+11787|En route pour le bureau de ton agent…
+11788|Ticket
+11789|Tu es ici
+11790|Entrer
+11791|1 action
+11792|semaine

@@ -166,3 +166,43 @@
 11750|Usa el Mapa del móvil para ir a casa, al restaurante, a la playa o a casa de tus padres.
 11751|Nuevos lugares
 11752|Cena con tu pareja en el restaurante, carrera y sol en la playa, comida casera con tu familia: cada lugar tiene actividades semanales.
+11753|Velocidad y forma física
+11754|Día de entrenamiento
+11755|Entreno de disparo
+11756|Practicar faltas
+11757|Entreno de técnica
+11758|Slalom entre conos
+11759|Entreno de regate
+11760|Escalera de agilidad
+11761|Entreno de velocidad
+11762|Trineo de fuerza
+11763|Entreno físico
+11764|Hablar con el entrenador
+11765|Vínculo con el entrenador +3
+11766|Centro de fisioterapia
+11767|Recuperación y tratamiento
+11768|Masaje deportivo
+11769|Energía +8
+11770|Energía +6
+11771|Crioterapia
+11772|Bici de rehabilitación
+11773|Entreno de resistencia
+11774|Tratamiento de lesión
+11775|Duración de lesión -1 semana
+11776|Oficina del agente
+11777|Habla de tu carrera
+11778|Reunirte con tu agente
+11779|Moral +3 · Fama +0.2
+11780|Dinero · Fama +0.4 · Energía -6
+11781|Revisar tu contrato
+11782|Abre Mi contrato
+11783|Ver ofertas de patrocinio
+11784|Abre la app del agente
+11785|Sales al campo…
+11786|Vas al centro de fisioterapia…
+11787|Vas a la oficina de tu agente…
+11788|Billete
+11789|Estás aquí
+11790|Entrar
+11791|1 acción
+11792|semana

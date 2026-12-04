@@ -166,3 +166,43 @@
 11750|Con la Mappa del telefono ottieni le indicazioni e vai a casa, al ristorante, in spiaggia o dai tuoi genitori.
 11751|Nuovi luoghi
 11752|Cena con il partner al ristorante, corsa e sole in spiaggia, cucina di casa con la famiglia: ogni luogo ha attività settimanali.
+11753|Velocità e condizione
+11754|Giorno di allenamento
+11755|Allenamento al tiro
+11756|Allena le punizioni
+11757|Allenamento tecnico
+11758|Slalom tra i coni
+11759|Allenamento di dribbling
+11760|Scaletta di agilità
+11761|Allenamento velocità
+11762|Slitta di forza
+11763|Allenamento fisico
+11764|Parla con l'allenatore
+11765|Rapporto con l'allenatore +3
+11766|Centro di fisioterapia
+11767|Recupero e cure
+11768|Massaggio sportivo
+11769|Energia +8
+11770|Energia +6
+11771|Crioterapia
+11772|Cyclette riabilitativa
+11773|Allenamento di resistenza
+11774|Cura dell'infortunio
+11775|Durata infortunio -1 settimana
+11776|Ufficio del procuratore
+11777|Parla della tua carriera
+11778|Incontra il procuratore
+11779|Morale +3 · Fama +0.2
+11780|Soldi · Fama +0.4 · Energia -6
+11781|Rivedi il contratto
+11782|Apre Il mio contratto
+11783|Guarda le offerte degli sponsor
+11784|Apre l'app del procuratore
+11785|Scendi in campo…
+11786|Si va al centro di fisioterapia…
+11787|Si va dal tuo procuratore…
+11788|Biglietto
+11789|Sei qui
+11790|Entra
+11791|1 azione
+11792|settimana

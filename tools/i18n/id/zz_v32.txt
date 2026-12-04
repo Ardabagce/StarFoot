@@ -166,3 +166,43 @@
 11750|Pakai Peta di ponselmu untuk petunjuk arah ke rumah, restoran, pantai, atau rumah orang tuamu.
 11751|Tempat baru
 11752|Makan malam dengan pasangan di restoran, lari dan berjemur di pantai, masakan rumah bersama keluarga: setiap tempat punya aktivitas mingguan.
+11753|Kecepatan dan kebugaran
+11754|Hari latihan
+11755|Latihan tembakan
+11756|Latihan tendangan bebas
+11757|Latihan teknik
+11758|Slalom kerucut
+11759|Latihan menggiring
+11760|Tangga kelincahan
+11761|Latihan kecepatan
+11762|Kereta beban
+11763|Latihan fisik
+11764|Temui pelatih
+11765|Ikatan dengan pelatih +3
+11766|Pusat fisioterapi
+11767|Pemulihan dan perawatan
+11768|Pijat olahraga
+11769|Energi +8
+11770|Energi +6
+11771|Krioterapi
+11772|Sepeda rehabilitasi
+11773|Latihan stamina
+11774|Perawatan cedera
+11775|Masa cedera -1 minggu
+11776|Kantor agen
+11777|Bahas kariermu
+11778|Temui agenmu
+11779|Moral +3 · Ketenaran +0.2
+11780|Uang · Ketenaran +0.4 · Energi -6
+11781|Tinjau kontrakmu
+11782|Membuka layar Kontrakku
+11783|Lihat tawaran sponsor
+11784|Membuka aplikasi Agen
+11785|Menuju lapangan…
+11786|Menuju pusat fisioterapi…
+11787|Menuju kantor agenmu…
+11788|Tiket
+11789|Kamu di sini
+11790|Masuk
+11791|1 aksi
+11792|minggu

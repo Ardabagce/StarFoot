@@ -166,3 +166,43 @@
 11750|Mit der Karte auf deinem Handy bekommst du Wegbeschreibungen nach Hause, zum Restaurant, zum Strand oder zu deinen Eltern.
 11751|Neue Orte
 11752|Abendessen mit deinem Schatz im Restaurant, Laufen und Sonne am Strand, Hausmannskost bei der Familie: Jeder Ort hat wöchentliche Aktivitäten.
+11753|Tempo und Fitness
+11754|Trainingstag
+11755|Schusstraining
+11756|Freistöße üben
+11757|Techniktraining
+11758|Hütchenslalom
+11759|Dribbeltraining
+11760|Koordinationsleiter
+11761|Tempotraining
+11762|Kraftschlitten
+11763|Athletiktraining
+11764|Mit dem Trainer sprechen
+11765|Bindung zum Trainer +3
+11766|Physiozentrum
+11767|Regeneration und Behandlung
+11768|Sportmassage
+11769|Energie +8
+11770|Energie +6
+11771|Kryotherapie
+11772|Reha-Fahrrad
+11773|Ausdauertraining
+11774|Verletzungsbehandlung
+11775|Verletzungsdauer -1 Woche
+11776|Beraterbüro
+11777|Sprich über deine Karriere
+11778|Mit deinem Berater sprechen
+11779|Moral +3 · Ruhm +0.2
+11780|Geld · Ruhm +0.4 · Energie -6
+11781|Vertrag prüfen
+11782|Öffnet „Mein Vertrag“
+11783|Sponsorenangebote ansehen
+11784|Öffnet die Berater-App
+11785|Auf den Platz…
+11786|Auf zum Physiozentrum…
+11787|Auf zum Büro deines Beraters…
+11788|Ticket
+11789|Du bist hier
+11790|Reingehen
+11791|1 Aktion
+11792|Woche
