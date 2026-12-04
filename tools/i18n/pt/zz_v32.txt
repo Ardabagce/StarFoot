@@ -1,0 +1,113 @@
+11585|Vaso de planta
+11586|Tapete
+11587|Poltrona
+11588|Pufe
+11589|Estante de livros
+11590|Escrivaninha
+11591|Mesa de jantar
+11592|Camisa emoldurada
+11593|Minigol
+11594|Esteira
+11595|Banco de musculação
+11596|Banho de gelo
+11597|Aquário
+11598|Lareira
+11599|Piano
+11600|Bar em casa
+11601|Mesa de sinuca
+11602|Cama
+11603|Criado-mudo
+11604|Mesa de centro
+11605|Banheira
+11606|Vaso sanitário
+11607|Pia
+11608|Chuveiro
+11609|Máquina de lavar
+11610|Ilha de cozinha
+11611|Geladeira
+11612|Cozinha
+11613|Guarda-roupa
+11614|Dormir
+11615|Recupera energia; mais quanto mais confortável for sua casa
+11616|Energia +6 · Moral +2
+11617|Assistir a um jogo
+11618|Estudar rivais · Moral +3
+11619|Jogar videogame
+11620|Moral +4
+11621|Fazer um lanche
+11622|Energia +5
+11623|Cozinhar
+11624|Comer bem · Energia +8
+11625|Tomar um café
+11626|1 ação · Treino de velocidade
+11627|Andar de bike
+11628|1 ação · Velocidade e condição
+11629|Puxar ferro
+11630|1 ação · Treino físico
+11631|Treinar chutes
+11632|1 ação · Treino de chute
+11633|Recuperar · Energia +10
+11634|Admirar seus troféus
+11635|Moral +3
+11636|Admirar sua camisa
+11637|Moral +2
+11638|Tocar violão
+11639|Tocar piano
+11640|Jogar xadrez
+11641|Ler um livro
+11642|Ver vídeos de jogos
+11643|Vínculo com o técnico +2
+11644|Se arrumar
+11645|Moral +1
+11646|Ver os peixes
+11647|Energia +3 · Moral +2
+11648|Se aquecer na lareira
+11649|Jogar sinuca
+11650|Vitamina de frutas
+11651|Ligar uma música
+11652|Tomar banho de banheira
+11653|Relaxar · Energia +6
+11654|Tomar banho
+11655|Se refrescar · Energia +4
+11656|Preparar o café da manhã
+11657|Energia +5 · Moral +1
+11658|Seu quarto
+11659|Quarto
+11660|Sala de estar
+11661|Banheiro
+11662|Academia
+11663|Escritório
+11664|Seu quarto de infância
+11665|Não dá para chegar lá
+11666|Você já fez isso esta semana
+11667|Sem ações esta semana
+11668|Você não pode treinar lesionado
+11669|Energia insuficiente
+11670|Casa toda
+11671|Conforto
+11672|Toque em um espaço livre do chão para movê-lo.
+11673|Toque no item que quer mover e depois em um espaço livre do chão.
+11674|Depósito
+11675|Guardar no depósito
+11676|Girar
+11677|Feito esta semana
+11678|Arrumar a casa
+11679|Loja de móveis
+11680|Os móveis que você compra vão para sua casa; se não houver espaço, vão para o depósito. Quanto mais conforto, mais energia o sono te dá.
+11681|Os móveis que você compra vão para sua casa; se não houver espaço, vão para o depósito.
+11682|Quanto mais conforto, mais energia o sono te dá.
+11683|Móveis
+11684|colocado na sua casa
+11685|enviado ao depósito
+11686|Não cabe aqui ou bloqueia a passagem
+11687|Sem espaço, guarde outro item no depósito
+11688|Sem espaço para girar
+11689|Minha casa
+11690|Preparando sua casa…
+11691|Colocando os móveis…
+11692|Não foi possível abrir a casa 3D neste dispositivo.
+11693|itens esperando no depósito · Arrumar a casa
+11694|Abrindo sua casa…
+11695|{} itens esperando no depósito · Arrumar a casa
+11696|{} colocado na sua casa
+11697|{} enviado ao depósito

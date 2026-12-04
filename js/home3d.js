@@ -716,9 +716,9 @@ const Home3D = (() => {
     if (P.only && P.only.indexOf(s.m) < 0) { R.pl.anchor = { x: R.pl.x + 0.5, z: R.pl.y + 0.5, face: R.pl.face, pose: P.p === 'sit' ? 'watch' : P.p, t: 4.5 }; return; }
     if (P.on) {
       const cx = f.x + f.w / 2, cz = f.y + f.d / 2, rot = o.r * Math.PI / 2;
-      const off = (P.dz || 0) * Math.max(f.w, f.d);
-      // yatak: baş arka tarafta; oturma: yüz eşyanın önüne dönük
-      R.pl.anchor = { x: cx + fc[0] * off, z: cz + fc[1] * off, y: s.m === 'treadmill' ? 0.16 : 0, face: k === 'sleep' ? rot : rot, pose: P.p };
+      const tm = s.m === 'treadmill', off = tm ? 0.18 : (P.dz || 0) * Math.max(f.w, f.d);
+      // yatak: baş arka tarafta; oturma: yüz eşyanın önüne dönük; koşu bandı: yüz konsola (arkaya) dönük, bant üstünde
+      R.pl.anchor = { x: cx + fc[0] * off, z: cz + fc[1] * off, y: tm ? 0.21 : 0, face: tm ? rot + Math.PI : rot, pose: P.p };
       return;
     }
     R.pl.anchor = { x: R.pl.x + 0.5, z: R.pl.y + 0.5, face: R.pl.face, pose: P.p, t: 4.5 };

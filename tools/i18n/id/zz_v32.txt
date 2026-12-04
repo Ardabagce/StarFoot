@@ -1,0 +1,113 @@
+11585|Tanaman pot
+11586|Karpet
+11587|Kursi berlengan
+11588|Bean bag
+11589|Rak buku
+11590|Meja kerja
+11591|Meja makan
+11592|Jersey berbingkai
+11593|Gawang mini
+11594|Treadmill
+11595|Bangku angkat beban
+11596|Mandi es
+11597|Akuarium
+11598|Perapian
+11599|Piano
+11600|Bar rumah
+11601|Meja biliar
+11602|Kasur
+11603|Nakas
+11604|Meja tamu
+11605|Bathtub
+11606|Toilet
+11607|Wastafel
+11608|Shower
+11609|Mesin cuci
+11610|Meja dapur pulau
+11611|Kulkas
+11612|Dapur
+11613|Lemari pakaian
+11614|Tidur
+11615|Memulihkan energi; makin nyaman rumahmu, makin banyak
+11616|Energi +6 · Moral +2
+11617|Nonton pertandingan
+11618|Pelajari lawan · Moral +3
+11619|Main game
+11620|Moral +4
+11621|Ngemil
+11622|Energi +5
+11623|Masak
+11624|Makan sehat · Energi +8
+11625|Minum kopi
+11626|1 aksi · Latihan kecepatan
+11627|Bersepeda
+11628|1 aksi · Kecepatan dan kebugaran
+11629|Angkat beban
+11630|1 aksi · Latihan fisik
+11631|Latihan menembak
+11632|1 aksi · Latihan tembakan
+11633|Pulihkan diri · Energi +10
+11634|Lihat trofimu
+11635|Moral +3
+11636|Lihat jerseymu
+11637|Moral +2
+11638|Main gitar
+11639|Main piano
+11640|Main catur
+11641|Baca buku
+11642|Tonton video pertandingan
+11643|Ikatan dengan pelatih +2
+11644|Berpakaian rapi
+11645|Moral +1
+11646|Lihat ikan
+11647|Energi +3 · Moral +2
+11648|Hangatkan diri di perapian
+11649|Main biliar
+11650|Smoothie buah
+11651|Putar musik
+11652|Berendam
+11653|Bersantai · Energi +6
+11654|Mandi
+11655|Segarkan diri · Energi +4
+11656|Siapkan sarapan
+11657|Energi +5 · Moral +1
+11658|Kamarmu
+11659|Kamar tidur
+11660|Ruang tamu
+11661|Kamar mandi
+11662|Ruang gym
+11663|Ruang kerja
+11664|Kamar masa kecilmu
+11665|Tidak bisa ke sana
+11666|Kamu sudah melakukannya minggu ini
+11667|Tidak ada aksi tersisa minggu ini
+11668|Kamu tidak bisa latihan saat cedera
+11669|Energi tidak cukup
+11670|Seluruh rumah
+11671|Kenyamanan
+11672|Ketuk lantai kosong untuk memindahkannya.
+11673|Ketuk barang yang ingin dipindah, lalu ketuk lantai kosong.
+11674|Gudang
+11675|Simpan ke gudang
+11676|Putar
+11677|Sudah minggu ini
+11678|Atur rumah
+11679|Toko furnitur
+11680|Furnitur yang kamu beli ditaruh di rumahmu; jika tidak ada tempat, masuk ke gudang. Makin nyaman rumahmu, makin banyak energi dari tidur.
+11681|Furnitur yang kamu beli ditaruh di rumahmu; jika tidak ada tempat, masuk ke gudang.
+11682|Makin nyaman rumahmu, makin banyak energi dari tidur.
+11683|Furnitur
+11684|ditaruh di rumahmu
+11685|masuk ke gudang
+11686|Tidak muat di sini atau menghalangi jalan
+11687|Tidak ada tempat, simpan barang lain ke gudang
+11688|Tidak ada ruang untuk memutar
+11689|Rumahku
+11690|Menyiapkan rumahmu…
+11691|Menata furnitur…
+11692|Rumah 3D tidak bisa dibuka di perangkat ini.
+11693|barang menunggu di gudang · Atur rumah
+11694|Membuka rumahmu…
+11695|{} barang menunggu di gudang · Atur rumah
+11696|{} ditaruh di rumahmu
+11697|{} masuk ke gudang

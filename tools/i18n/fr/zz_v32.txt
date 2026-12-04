@@ -1,0 +1,113 @@
+11585|Plante en pot
+11586|Tapis
+11587|Fauteuil
+11588|Pouf
+11589|Bibliothèque
+11590|Bureau
+11591|Table à manger
+11592|Maillot encadré
+11593|Mini-but
+11594|Tapis de course
+11595|Banc de musculation
+11596|Bain de glace
+11597|Aquarium
+11598|Cheminée
+11599|Piano
+11600|Bar maison
+11601|Table de billard
+11602|Lit
+11603|Table de chevet
+11604|Table basse
+11605|Baignoire
+11606|Toilettes
+11607|Lavabo
+11608|Douche
+11609|Lave-linge
+11610|Îlot de cuisine
+11611|Frigo
+11612|Cuisine
+11613|Armoire
+11614|Dormir
+11615|Recharge ton énergie ; plus ta maison est confortable, plus c'est efficace
+11616|Énergie +6 · Moral +2
+11617|Regarder un match
+11618|Étudier les adversaires · Moral +3
+11619|Jouer aux jeux vidéo
+11620|Moral +4
+11621|Grignoter
+11622|Énergie +5
+11623|Cuisiner
+11624|Manger sain · Énergie +8
+11625|Boire un café
+11626|1 action · Travail de vitesse
+11627|Faire du vélo
+11628|1 action · Vitesse et condition
+11629|Soulever des poids
+11630|1 action · Travail physique
+11631|Travailler les tirs
+11632|1 action · Travail de tir
+11633|Récupérer · Énergie +10
+11634|Admirer tes trophées
+11635|Moral +3
+11636|Admirer ton maillot
+11637|Moral +2
+11638|Jouer de la guitare
+11639|Jouer du piano
+11640|Jouer aux échecs
+11641|Lire un livre
+11642|Regarder des vidéos de match
+11643|Lien avec le coach +2
+11644|Te faire beau
+11645|Moral +1
+11646|Regarder les poissons
+11647|Énergie +3 · Moral +2
+11648|Te réchauffer au coin du feu
+11649|Jouer au billard
+11650|Smoothie aux fruits
+11651|Mettre de la musique
+11652|Prendre un bain
+11653|Te détendre · Énergie +6
+11654|Prendre une douche
+11655|Te rafraîchir · Énergie +4
+11656|Préparer le petit-déj
+11657|Énergie +5 · Moral +1
+11658|Ta chambre
+11659|Chambre
+11660|Salon
+11661|Salle de bain
+11662|Salle de sport
+11663|Bureau
+11664|Ta chambre d'enfant
+11665|Impossible d'y aller
+11666|Tu l'as déjà fait cette semaine
+11667|Plus d'actions cette semaine
+11668|Tu ne peux pas t'entraîner blessé
+11669|Pas assez d'énergie
+11670|Toute la maison
+11671|Confort
+11672|Touche un espace libre au sol pour le déplacer.
+11673|Touche l'objet à déplacer, puis un espace libre au sol.
+11674|Réserve
+11675|Mettre en réserve
+11676|Tourner
+11677|Fait cette semaine
+11678|Aménager la maison
+11679|Magasin de meubles
+11680|Les meubles achetés s'installent chez toi ; s'il n'y a pas de place, ils vont en réserve. Plus il y a de confort, plus le sommeil te donne d'énergie.
+11681|Les meubles achetés s'installent chez toi ; s'il n'y a pas de place, ils vont en réserve.
+11682|Plus il y a de confort, plus le sommeil te donne d'énergie.
+11683|Meubles
+11684|installé chez toi
+11685|mis en réserve
+11686|Ne rentre pas ici ou bloque le passage
+11687|Plus de place, mets un autre objet en réserve
+11688|Pas de place pour tourner
+11689|Ma maison
+11690|Préparation de ta maison…
+11691|Installation des meubles…
+11692|Impossible d'ouvrir la maison 3D sur cet appareil.
+11693|objets attendent en réserve · Aménager la maison
+11694|Ouverture de ta maison…
+11695|{} objets attendent en réserve · Aménager la maison
+11696|{} installé chez toi
+11697|{} mis en réserve

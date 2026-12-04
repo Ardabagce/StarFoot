@@ -1,0 +1,113 @@
+11585|Pianta in vaso
+11586|Tappeto
+11587|Poltrona
+11588|Pouf
+11589|Libreria
+11590|Scrivania
+11591|Tavolo da pranzo
+11592|Maglia incorniciata
+11593|Mini porta
+11594|Tapis roulant
+11595|Panca pesi
+11596|Bagno nel ghiaccio
+11597|Acquario
+11598|Camino
+11599|Pianoforte
+11600|Angolo bar
+11601|Tavolo da biliardo
+11602|Letto
+11603|Comodino
+11604|Tavolino
+11605|Vasca da bagno
+11606|WC
+11607|Lavandino
+11608|Doccia
+11609|Lavatrice
+11610|Isola da cucina
+11611|Frigorifero
+11612|Cucina
+11613|Armadio
+11614|Dormi
+11615|Recupera energia; di più quanto più è comoda la casa
+11616|Energia +6 · Morale +2
+11617|Guarda una partita
+11618|Studia gli avversari · Morale +3
+11619|Gioca ai videogiochi
+11620|Morale +4
+11621|Fai uno spuntino
+11622|Energia +5
+11623|Prepara da mangiare
+11624|Mangia sano · Energia +8
+11625|Bevi un caffè
+11626|1 azione · Allenamento velocità
+11627|Vai in bici
+11628|1 azione · Velocità e condizione
+11629|Solleva pesi
+11630|1 azione · Allenamento fisico
+11631|Allena il tiro
+11632|1 azione · Allenamento al tiro
+11633|Recupera · Energia +10
+11634|Ammira i tuoi trofei
+11635|Morale +3
+11636|Ammira la tua maglia
+11637|Morale +2
+11638|Suona la chitarra
+11639|Suona il pianoforte
+11640|Gioca a scacchi
+11641|Leggi un libro
+11642|Guarda video delle partite
+11643|Legame con l'allenatore +2
+11644|Vestiti elegante
+11645|Morale +1
+11646|Guarda i pesci
+11647|Energia +3 · Morale +2
+11648|Scaldati al camino
+11649|Gioca a biliardo
+11650|Frullato di frutta
+11651|Metti musica
+11652|Fai un bagno
+11653|Rilassati · Energia +6
+11654|Fai la doccia
+11655|Rinfrescati · Energia +4
+11656|Prepara la colazione
+11657|Energia +5 · Morale +1
+11658|La tua stanza
+11659|Camera da letto
+11660|Soggiorno
+11661|Bagno
+11662|Palestra
+11663|Studio
+11664|La tua cameretta
+11665|Non puoi arrivarci
+11666|L'hai già fatto questa settimana
+11667|Nessuna azione rimasta questa settimana
+11668|Non puoi allenarti da infortunato
+11669|Energia insufficiente
+11670|Tutta la casa
+11671|Comfort
+11672|Tocca un punto libero del pavimento per spostarlo.
+11673|Tocca l'oggetto da spostare, poi un punto libero del pavimento.
+11674|Deposito
+11675|Metti in deposito
+11676|Ruota
+11677|Fatto questa settimana
+11678|Arreda casa
+11679|Negozio di mobili
+11680|I mobili che compri vanno in casa; se non c'è spazio, finiscono in deposito. Più comfort hai, più energia ti dà il sonno.
+11681|I mobili che compri vanno in casa; se non c'è spazio, finiscono in deposito.
+11682|Più comfort hai, più energia ti dà il sonno.
+11683|Mobili
+11684|sistemato in casa
+11685|messo in deposito
+11686|Non entra qui o blocca il passaggio
+11687|Spazio esaurito, metti un altro oggetto in deposito
+11688|Non c'è spazio per ruotarlo
+11689|La mia casa
+11690|Preparo la tua casa…
+11691|Sistemo i mobili…
+11692|Impossibile aprire la casa 3D su questo dispositivo.
+11693|oggetti in attesa nel deposito · Arreda casa
+11694|Apro la tua casa…
+11695|{} oggetti in attesa nel deposito · Arreda casa
+11696|{} sistemato in casa
+11697|{} messo in deposito

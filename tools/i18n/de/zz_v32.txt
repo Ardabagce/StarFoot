@@ -1,0 +1,113 @@
+11585|Topfpflanze
+11586|Teppich
+11587|Sessel
+11588|Sitzsack
+11589|Bücherregal
+11590|Schreibtisch
+11591|Esstisch
+11592|Gerahmtes Trikot
+11593|Mini-Tor
+11594|Laufband
+11595|Hantelbank
+11596|Eisbad
+11597|Aquarium
+11598|Kamin
+11599|Klavier
+11600|Hausbar
+11601|Billardtisch
+11602|Bett
+11603|Nachttisch
+11604|Couchtisch
+11605|Badewanne
+11606|Toilette
+11607|Waschbecken
+11608|Dusche
+11609|Waschmaschine
+11610|Kücheninsel
+11611|Kühlschrank
+11612|Küche
+11613|Kleiderschrank
+11614|Schlafen
+11615|Bringt Energie; je gemütlicher dein Zuhause, desto mehr
+11616|Energie +6 · Moral +2
+11617|Spiel ansehen
+11618|Gegner studieren · Moral +3
+11619|Zocken
+11620|Moral +4
+11621|Snack essen
+11622|Energie +5
+11623|Kochen
+11624|Gesund essen · Energie +8
+11625|Kaffee trinken
+11626|1 Aktion · Tempotraining
+11627|Rad fahren
+11628|1 Aktion · Tempo und Fitness
+11629|Gewichte stemmen
+11630|1 Aktion · Athletiktraining
+11631|Schüsse üben
+11632|1 Aktion · Schusstraining
+11633|Erholen · Energie +10
+11634|Trophäen bewundern
+11635|Moral +3
+11636|Trikot bewundern
+11637|Moral +2
+11638|Gitarre spielen
+11639|Klavier spielen
+11640|Schach spielen
+11641|Buch lesen
+11642|Spielvideos ansehen
+11643|Bindung zum Trainer +2
+11644|Schick anziehen
+11645|Moral +1
+11646|Fische beobachten
+11647|Energie +3 · Moral +2
+11648|Am Kamin aufwärmen
+11649|Billard spielen
+11650|Obst-Smoothie
+11651|Musik anmachen
+11652|Baden
+11653|Entspannen · Energie +6
+11654|Duschen
+11655|Frisch machen · Energie +4
+11656|Frühstück machen
+11657|Energie +5 · Moral +1
+11658|Dein Zimmer
+11659|Schlafzimmer
+11660|Wohnzimmer
+11661|Badezimmer
+11662|Fitnessraum
+11663|Arbeitszimmer
+11664|Dein Kinderzimmer
+11665|Da kommst du nicht hin
+11666|Das hast du diese Woche schon gemacht
+11667|Diese Woche keine Aktionen mehr
+11668|Verletzt kannst du nicht trainieren
+11669|Nicht genug Energie
+11670|Ganzes Haus
+11671|Komfort
+11672|Tippe auf eine freie Stelle am Boden, um es zu verschieben.
+11673|Tippe auf den Gegenstand, den du verschieben willst, dann auf eine freie Stelle am Boden.
+11674|Lager
+11675|Einlagern
+11676|Drehen
+11677|Diese Woche erledigt
+11678|Zuhause einrichten
+11679|Möbelhaus
+11680|Gekaufte Möbel kommen in dein Zuhause; ist kein Platz, landen sie im Lager. Je mehr Komfort, desto mehr Energie gibt dir der Schlaf.
+11681|Gekaufte Möbel kommen in dein Zuhause; ist kein Platz, landen sie im Lager.
+11682|Je mehr Komfort, desto mehr Energie gibt dir der Schlaf.
+11683|Möbel
+11684|in dein Zuhause gestellt
+11685|ins Lager gebracht
+11686|Passt hier nicht oder versperrt den Weg
+11687|Kein Platz mehr, lagere einen anderen Gegenstand ein
+11688|Kein Platz zum Drehen
+11689|Mein Zuhause
+11690|Dein Zuhause wird vorbereitet…
+11691|Möbel werden aufgestellt…
+11692|Das 3D-Zuhause konnte auf diesem Gerät nicht geöffnet werden.
+11693|Gegenstände warten im Lager · Zuhause einrichten
+11694|Dein Zuhause wird geöffnet…
+11695|{} Gegenstände warten im Lager · Zuhause einrichten
+11696|{} in dein Zuhause gestellt
+11697|{} ins Lager gebracht
