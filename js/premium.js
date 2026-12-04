@@ -292,6 +292,10 @@ const Plus = {
   owned(list) {
     return (list || []).some((t) => t && PLUS_ALL.includes(t.productIdentifier) && !/pending|refund|revok/i.test(String(t.purchaseState || '')));
   },
+  // Android: Premium+ zaten alınmışsa yükseltme ürünü bir daha satın alınmasın
+  ownedAndroid() {
+    try { return Plus.active && !!window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android'; } catch (e) { return false; }
+  },
   // Premium+ özellikleri: sahibi ya da (tanıtım için) satın alınabildiği yerde görünür
   has() { return Plus.active || !!window.SF_PLUS_PREVIEW; },
   on() { return Plus.has() || Premium.available() || !!window.SF_PREVIEW; },
@@ -317,6 +321,7 @@ const Plus = {
     } catch (e) { return false; }
   },
   async buy(src) {
+    if (Plus.ownedAndroid()) { Game.toast('⭐ Premium+ zaten sende.', 'good'); return true; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return false;
     Premium.busy = true;
@@ -370,6 +375,7 @@ const Plus = {
     src = src || 'plus';
     Premium.track('plus_view', { source: src });
     if (typeof Nudge !== 'undefined') Nudge.seen();
+    if (Plus.ownedAndroid()) { Game.modal(`<div class="ev-tag">Premium+</div><h2>${Icon('star')} Premium+</h2><p>Premium+ sende! Tüm özellikler açık.</p>${Plus.perksHtml(false)}`, [{ t: 'Harika', cls: 'btn-big' }]); return; }
     const up = Premium.active;
     const pr = Plus.priceOf();
     const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
