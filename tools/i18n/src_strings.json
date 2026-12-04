@@ -3230,7 +3230,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"phonemap.js"
 ],
 "Oyuncular daha hızlı gelişir.": [
 "coach.js",
@@ -3284,7 +3285,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"phonemap.js"
 ],
 "Kapasite ve bilet geliri artar.": [
 "coach.js",
@@ -30880,7 +30882,8 @@
 "data.js"
 ],
 "PIA": [
-"data.js"
+"data.js",
+"lang-pt.js"
 ],
 "Gliviçe Kometleri": [
 "data.js",
@@ -82692,6 +82695,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "socialart.js"
 ],
 "Hazır ol": [
@@ -113622,7 +113626,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"mall.js"
+"mall.js",
+"phonemap.js"
 ],
 "Tepe": [
 "lang-ar.js",
@@ -115560,6 +115565,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "starlife.js"
 ],
 "Şimdi rezervasyon yap, sezon bitince tatile çık.": [
@@ -116394,6 +116400,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "starlife.js"
 ],
 "Şehir merkezinde akşam restoranı. İyi haftada çok kazandırır, kötü haftada zarar.": [
@@ -136595,1159 +136602,7 @@
 "lang-zh.js",
 "star.js"
 ],
-"Potted plant": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Rug": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Armchair": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Beanbag": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Bookcase": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Desk": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Dining table": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Framed shirt": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Mini goal": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Treadmill": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Weight bench": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Ice bath": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Aquarium": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Fireplace": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Piano": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Home bar": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Pool table": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Bed": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Nightstand": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Coffee table": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Bathtub": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Toilet": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Sink": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Shower": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Washing machine": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Kitchen island": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Fridge": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Kitchen": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Wardrobe": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Sleep": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Restores energy; more as your home gets comfier": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Energy +6 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Watch a match": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Scout rivals · Morale +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play games": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Morale +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Grab a snack": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Energy +5": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Cook": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Eat healthy · Energy +8": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Have a coffee": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"1 action · Pace training": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Ride the bike": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"1 action · Pace and fitness": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Lift weights": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"1 action · Physical training": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Practise shooting": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"1 action · Shooting training": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Recover · Energy +10": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Admire your trophies": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Morale +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Admire your shirt": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play guitar": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play piano": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play chess": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Read a book": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Watch match footage": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Coach bond +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Dress up": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Morale +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Watch the fish": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Energy +3 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Warm up by the fire": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play pool": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Fruit smoothie": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Play music": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Take a bath": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Relax · Energy +6": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Take a shower": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Freshen up · Energy +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Make breakfast": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Energy +5 · Morale +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Your room": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Bedroom": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Living room": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Bathroom": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Gym": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Your childhood room": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Can't get there": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"You already did this this week": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"No actions left this week": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"You can't train while injured": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Not enough energy": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Whole home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Comfort": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Tap an empty spot on the floor to move it.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Tap the item you want to move, then tap an empty spot on the floor.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Storage": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Put in storage": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Rotate": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Done this week": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Arrange home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Furniture shop": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Furniture you buy is placed in your home; if there's no room, it goes to storage. The more comfort, the more energy sleep gives you.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Aldığın mobilyalar evine yerleşir; yer yoksa depoya gelir.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Furniture you buy is placed in your home; if there's no room, it goes to storage.": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -137771,30 +136626,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"The more comfort, the more energy sleep gives you.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Furniture": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "evine yerleşti": [
 "lang-ar.js",
 "lang-de.js",
@@ -137807,115 +136638,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Doesn't fit here or blocks the way": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"No room left, put another item in storage": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"No room to rotate": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"My Home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Getting your home ready…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Placing furniture…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"The 3D home couldn't open on this device.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "eşya depoda bekliyor · Evi düzenle": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"items waiting in storage · Arrange home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Opening your home…": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -144299,7 +143022,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"phonemap.js"
 ],
 "Veda Zamanı": [
 "lang-ar.js",
@@ -222099,31 +220823,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"POTTED PLANT": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "HALI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"RUG": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222147,31 +220847,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ARMCHAIR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ARMUT KOLTUK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BEANBAG": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222195,31 +220871,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"BOOKCASE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ÇALIŞMA MASASI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"DESK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222243,31 +220895,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"DINING TABLE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ÇERÇEVELİ FORMA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FRAMED SHIRT": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222291,31 +220919,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"MINI GOAL": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "KOŞU BANDI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"TREADMILL": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222339,31 +220943,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WEIGHT BENCH": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BUZ BANYOSU": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ICE BATH": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222387,31 +220967,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"AQUARIUM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ŞÖMİNE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FIREPLACE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222435,31 +220991,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PIANO": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EV BARI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"HOME BAR": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222483,31 +221015,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"POOL TABLE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "YATAK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BED": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222531,31 +221039,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"NIGHTSTAND": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SEHPA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"COFFEE TABLE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222579,31 +221063,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"BATHTUB": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "TUVALET": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"TOILET": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222627,31 +221087,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"SINK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "DUŞ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"SHOWER": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222675,31 +221111,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WASHING MACHINE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MUTFAK ADASI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"KITCHEN ISLAND": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222723,31 +221135,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"FRIDGE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MUTFAK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"KITCHEN": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222771,31 +221159,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WARDROBE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "UYU": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"SLEEP": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222819,31 +221183,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +6 · MORALE +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MAÇ İZLE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"WATCH A MATCH": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222867,31 +221207,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"SCOUT RIVALS · MORALE +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "OYUN OYNA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLAY GAMES": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222915,31 +221231,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"MORALE +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ATIŞTIR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"GRAB A SNACK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -222963,31 +221255,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +5": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "YEMEK YAP": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"COOK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223011,31 +221279,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"EAT HEALTHY · ENERGY +8": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "KAHVE İÇ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"HAVE A COFFEE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223059,31 +221303,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"1 ACTION · PACE TRAINING": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BİSİKLET SÜR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"RIDE THE BIKE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223107,31 +221327,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"1 ACTION · PACE AND FITNESS": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "AĞIRLIK ÇALIŞ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"LIFT WEIGHTS": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223155,31 +221351,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"1 ACTION · PHYSICAL TRAINING": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ŞUT ÇALIŞ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PRACTISE SHOOTING": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223203,31 +221375,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"1 ACTION · SHOOTING TRAINING": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "TOPARLAN · ENERJİ +10": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"RECOVER · ENERGY +10": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223251,31 +221399,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ADMIRE YOUR TROPHIES": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MORAL +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"MORALE +3": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223299,31 +221423,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ADMIRE YOUR SHIRT": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MORAL +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"MORALE +2": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223347,31 +221447,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PLAY GUITAR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "PİYANO ÇAL": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLAY PIANO": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223395,31 +221471,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PLAY CHESS": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "KİTAP OKU": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"READ A BOOK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223443,31 +221495,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WATCH MATCH FOOTAGE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "HOCANLA İLİŞKİ +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"COACH BOND +2": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223491,31 +221519,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"DRESS UP": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MORAL +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"MORALE +1": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223539,31 +221543,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WATCH THE FISH": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ENERJİ +3 · MORAL +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ENERGY +3 · MORALE +2": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223587,31 +221567,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WARM UP BY THE FIRE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BİLARDO OYNA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLAY POOL": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223635,31 +221591,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"FRUIT SMOOTHIE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MÜZİK AÇ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLAY MUSIC": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223683,31 +221615,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TAKE A BATH": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "RAHATLA · ENERJİ +6": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"RELAX · ENERGY +6": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223731,31 +221639,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TAKE A SHOWER": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "TAZELEN · ENERJİ +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FRESHEN UP · ENERGY +4": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223779,31 +221663,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"MAKE BREAKFAST": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ENERJİ +5 · MORAL +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ENERGY +5 · MORALE +1": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223827,31 +221687,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"YOUR ROOM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "YATAK ODASI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BEDROOM": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223875,18 +221711,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"LIVING ROOM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BANYO": [
 "lang-ar.js",
 "lang-de.js",
@@ -223899,31 +221723,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"BATHROOM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SPOR ODASI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"GYM": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223959,31 +221759,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"YOUR CHILDHOOD ROOM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ORAYA YOL YOK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"CAN'T GET THERE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224007,31 +221783,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"YOU ALREADY DID THIS THIS WEEK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BU HAFTA AKSİYON HAKKIN KALMADI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"NO ACTIONS LEFT THIS WEEK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224055,31 +221807,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"YOU CAN'T TRAIN WHILE INJURED": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ENERJİN YETERSİZ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"NOT ENOUGH ENERGY": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224103,31 +221831,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WHOLE HOME": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "KONFOR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"COMFORT": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224151,31 +221855,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TAP AN EMPTY SPOT ON THE FLOOR TO MOVE IT.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "DEPO": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"STORAGE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224199,31 +221879,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PUT IN STORAGE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "DÖNDÜR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ROTATE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224247,18 +221903,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"DONE THIS WEEK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EVİ DÜZENLE": [
 "lang-ar.js",
 "lang-de.js",
@@ -224271,31 +221915,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ARRANGE HOME": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MOBİLYA MAĞAZASI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FURNITURE SHOP": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224331,31 +221951,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"FURNITURE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EVİNE YERLEŞTİ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLACED IN YOUR HOME": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224379,31 +221975,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"SENT TO STORAGE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BURAYA SIĞMIYOR YA DA YOLU KAPATIYOR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"DOESN'T FIT HERE OR BLOCKS THE WAY": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224427,31 +221999,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"NO ROOM TO ROTATE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EVİM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"MY HOME": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224475,31 +222023,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"GETTING YOUR HOME READY…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "MOBİLYALAR YERLEŞTİRİLİYOR…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"PLACING FURNITURE…": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224523,18 +222047,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"THE 3D HOME COULDN'T OPEN ON THIS DEVICE.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EŞYA DEPODA BEKLİYOR · EVİ DÜZENLE": [
 "lang-ar.js",
 "lang-de.js",
@@ -224547,31 +222059,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ITEMS WAITING IN STORAGE · ARRANGE HOME": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EVİN AÇILIYOR…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"OPENING YOUR HOME…": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -261907,18 +259395,6 @@
 "lang-ja.js",
 "lang-pt.js"
 ],
-"{} items waiting in storage · Arrange home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "{} ile sponsorluk anlaşman sona erdi.": [
 "lang-ar.js",
 "lang-de.js",
@@ -269466,18 +266942,6 @@
 "lang-ja.js",
 "lang-pt.js"
 ],
-"{} placed in your home": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Aile ilişkisi +{}": [
 "lang-ar.js",
 "lang-de.js",
@@ -270552,18 +268016,6 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js"
-],
-"{} sent to storage": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "ile {} ayrıldı.": [
 "lang-ar.js",
@@ -290276,7 +287728,324 @@
 "Nach der Jugend festhängende Karrieren werden gerettet, Mitspieler blocken deine Torschüsse nicht mehr und Rückennummern doppeln sich nicht mehr.": [
 "lang-de.js"
 ],
-"Lernen": [
+"Topfpflanze": [
+"lang-de.js"
+],
+"Teppich": [
+"lang-de.js"
+],
+"Sessel": [
+"lang-de.js"
+],
+"Sitzsack": [
+"lang-de.js"
+],
+"Bücherregal": [
+"lang-de.js"
+],
+"Schreibtisch": [
+"lang-de.js"
+],
+"Esstisch": [
+"lang-de.js"
+],
+"Gerahmtes Trikot": [
+"lang-de.js"
+],
+"Mini-Tor": [
+"lang-de.js"
+],
+"Laufband": [
+"lang-de.js"
+],
+"Hantelbank": [
+"lang-de.js"
+],
+"Eisbad": [
+"lang-de.js"
+],
+"Aquarium": [
+"lang-de.js",
+"lang-en.js",
+"lang-fr.js"
+],
+"Kamin": [
+"lang-de.js"
+],
+"Klavier": [
+"lang-de.js"
+],
+"Hausbar": [
+"lang-de.js"
+],
+"Billardtisch": [
+"lang-de.js"
+],
+"Bett": [
+"lang-de.js"
+],
+"Nachttisch": [
+"lang-de.js"
+],
+"Couchtisch": [
+"lang-de.js"
+],
+"Badewanne": [
+"lang-de.js"
+],
+"Toilette": [
+"lang-de.js"
+],
+"Waschbecken": [
+"lang-de.js"
+],
+"Dusche": [
+"lang-de.js"
+],
+"Waschmaschine": [
+"lang-de.js"
+],
+"Kücheninsel": [
+"lang-de.js"
+],
+"Kühlschrank": [
+"lang-de.js"
+],
+"Küche": [
+"lang-de.js"
+],
+"Kleiderschrank": [
+"lang-de.js"
+],
+"Schlafen": [
+"lang-de.js"
+],
+"Bringt Energie; je gemütlicher dein Zuhause, desto mehr": [
+"lang-de.js"
+],
+"Energie +6 · Moral +2": [
+"lang-de.js"
+],
+"Spiel ansehen": [
+"lang-de.js"
+],
+"Gegner studieren · Moral +3": [
+"lang-de.js"
+],
+"Zocken": [
+"lang-de.js"
+],
+"Snack essen": [
+"lang-de.js"
+],
+"Energie +5": [
+"lang-de.js"
+],
+"Kochen": [
+"lang-de.js"
+],
+"Gesund essen · Energie +8": [
+"lang-de.js"
+],
+"Kaffee trinken": [
+"lang-de.js"
+],
+"1 Aktion · Tempotraining": [
+"lang-de.js"
+],
+"Rad fahren": [
+"lang-de.js"
+],
+"1 Aktion · Tempo und Fitness": [
+"lang-de.js"
+],
+"Gewichte stemmen": [
+"lang-de.js"
+],
+"1 Aktion · Athletiktraining": [
+"lang-de.js"
+],
+"Schüsse üben": [
+"lang-de.js"
+],
+"1 Aktion · Schusstraining": [
+"lang-de.js"
+],
+"Erholen · Energie +10": [
+"lang-de.js"
+],
+"Trophäen bewundern": [
+"lang-de.js"
+],
+"Trikot bewundern": [
+"lang-de.js"
+],
+"Gitarre spielen": [
+"lang-de.js"
+],
+"Klavier spielen": [
+"lang-de.js"
+],
+"Schach spielen": [
+"lang-de.js"
+],
+"Buch lesen": [
+"lang-de.js"
+],
+"Spielvideos ansehen": [
+"lang-de.js"
+],
+"Bindung zum Trainer +2": [
+"lang-de.js"
+],
+"Schick anziehen": [
+"lang-de.js"
+],
+"Fische beobachten": [
+"lang-de.js"
+],
+"Energie +3 · Moral +2": [
+"lang-de.js"
+],
+"Am Kamin aufwärmen": [
+"lang-de.js"
+],
+"Billard spielen": [
+"lang-de.js"
+],
+"Obst-Smoothie": [
+"lang-de.js"
+],
+"Musik anmachen": [
+"lang-de.js"
+],
+"Baden": [
+"lang-de.js"
+],
+"Entspannen · Energie +6": [
+"lang-de.js"
+],
+"Duschen": [
+"lang-de.js"
+],
+"Frisch machen · Energie +4": [
+"lang-de.js"
+],
+"Frühstück machen": [
+"lang-de.js"
+],
+"Energie +5 · Moral +1": [
+"lang-de.js"
+],
+"Dein Zimmer": [
+"lang-de.js"
+],
+"Schlafzimmer": [
+"lang-de.js"
+],
+"Wohnzimmer": [
+"lang-de.js"
+],
+"Badezimmer": [
+"lang-de.js"
+],
+"Fitnessraum": [
+"lang-de.js"
+],
+"Arbeitszimmer": [
+"lang-de.js"
+],
+"Dein Kinderzimmer": [
+"lang-de.js"
+],
+"Da kommst du nicht hin": [
+"lang-de.js"
+],
+"Das hast du diese Woche schon gemacht": [
+"lang-de.js"
+],
+"Diese Woche keine Aktionen mehr": [
+"lang-de.js"
+],
+"Verletzt kannst du nicht trainieren": [
+"lang-de.js"
+],
+"Nicht genug Energie": [
+"lang-de.js"
+],
+"Ganzes Haus": [
+"lang-de.js"
+],
+"Komfort": [
+"lang-de.js"
+],
+"Tippe auf eine freie Stelle am Boden, um es zu verschieben.": [
+"lang-de.js"
+],
+"Tippe auf den Gegenstand, den du verschieben willst, dann auf eine freie Stelle am Boden.": [
+"lang-de.js"
+],
+"Lager": [
+"lang-de.js"
+],
+"Einlagern": [
+"lang-de.js"
+],
+"Drehen": [
+"lang-de.js"
+],
+"Diese Woche erledigt": [
+"lang-de.js"
+],
+"Zuhause einrichten": [
+"lang-de.js"
+],
+"Möbelhaus": [
+"lang-de.js"
+],
+"Gekaufte Möbel kommen in dein Zuhause; ist kein Platz, landen sie im Lager. Je mehr Komfort, desto mehr Energie gibt dir der Schlaf.": [
+"lang-de.js"
+],
+"Gekaufte Möbel kommen in dein Zuhause; ist kein Platz, landen sie im Lager.": [
+"lang-de.js"
+],
+"Je mehr Komfort, desto mehr Energie gibt dir der Schlaf.": [
+"lang-de.js"
+],
+"Möbel": [
+"lang-de.js"
+],
+"in dein Zuhause gestellt": [
+"lang-de.js"
+],
+"ins Lager gebracht": [
+"lang-de.js"
+],
+"Passt hier nicht oder versperrt den Weg": [
+"lang-de.js"
+],
+"Kein Platz mehr, lagere einen anderen Gegenstand ein": [
+"lang-de.js"
+],
+"Kein Platz zum Drehen": [
+"lang-de.js"
+],
+"Mein Zuhause": [
+"lang-de.js"
+],
+"Dein Zuhause wird vorbereitet…": [
+"lang-de.js"
+],
+"Möbel werden aufgestellt…": [
+"lang-de.js"
+],
+"Das 3D-Zuhause konnte auf diesem Gerät nicht geöffnet werden.": [
+"lang-de.js"
+],
+"Gegenstände warten im Lager · Zuhause einrichten": [
+"lang-de.js"
+],
+"Dein Zuhause wird geöffnet…": [
 "lang-de.js"
 ],
 "– wir haben uns qualifiziert!": [
@@ -291054,9 +288823,6 @@
 "lang-de.js"
 ],
 "Dein verdrehter Knöchel ist schlimmer geworden,": [
-"lang-de.js"
-],
-"Eisbad": [
 "lang-de.js"
 ],
 "Eisball": [
@@ -294363,6 +292129,9 @@
 "lang-de.js"
 ],
 "📚 Lernen": [
+"lang-de.js"
+],
+"Lernen": [
 "lang-de.js"
 ],
 "🔥 Ich zeig's allen": [
@@ -307670,7 +305439,306 @@
 "SCHNELLVORLAUF STOPPT BEI LÄNDERSPIELEN": [
 "lang-de.js"
 ],
-"LERNEN": [
+"TOPFPFLANZE": [
+"lang-de.js"
+],
+"TEPPICH": [
+"lang-de.js"
+],
+"SESSEL": [
+"lang-de.js"
+],
+"SITZSACK": [
+"lang-de.js"
+],
+"BÜCHERREGAL": [
+"lang-de.js"
+],
+"SCHREIBTISCH": [
+"lang-de.js"
+],
+"ESSTISCH": [
+"lang-de.js"
+],
+"GERAHMTES TRIKOT": [
+"lang-de.js"
+],
+"MINI-TOR": [
+"lang-de.js"
+],
+"LAUFBAND": [
+"lang-de.js"
+],
+"HANTELBANK": [
+"lang-de.js"
+],
+"EISBAD": [
+"lang-de.js"
+],
+"AQUARIUM": [
+"lang-de.js",
+"lang-en.js",
+"lang-fr.js"
+],
+"KAMIN": [
+"lang-de.js"
+],
+"KLAVIER": [
+"lang-de.js"
+],
+"HAUSBAR": [
+"lang-de.js"
+],
+"BILLARDTISCH": [
+"lang-de.js"
+],
+"BETT": [
+"lang-de.js"
+],
+"NACHTTISCH": [
+"lang-de.js"
+],
+"COUCHTISCH": [
+"lang-de.js"
+],
+"BADEWANNE": [
+"lang-de.js"
+],
+"TOILETTE": [
+"lang-de.js"
+],
+"WASCHBECKEN": [
+"lang-de.js"
+],
+"DUSCHE": [
+"lang-de.js"
+],
+"WASCHMASCHINE": [
+"lang-de.js"
+],
+"KÜCHENINSEL": [
+"lang-de.js"
+],
+"KÜHLSCHRANK": [
+"lang-de.js"
+],
+"KÜCHE": [
+"lang-de.js"
+],
+"KLEIDERSCHRANK": [
+"lang-de.js"
+],
+"SCHLAFEN": [
+"lang-de.js"
+],
+"ENERGIE +6 · MORAL +2": [
+"lang-de.js"
+],
+"SPIEL ANSEHEN": [
+"lang-de.js"
+],
+"GEGNER STUDIEREN · MORAL +3": [
+"lang-de.js"
+],
+"ZOCKEN": [
+"lang-de.js"
+],
+"SNACK ESSEN": [
+"lang-de.js"
+],
+"ENERGIE +5": [
+"lang-de.js"
+],
+"KOCHEN": [
+"lang-de.js"
+],
+"GESUND ESSEN · ENERGIE +8": [
+"lang-de.js"
+],
+"KAFFEE TRINKEN": [
+"lang-de.js"
+],
+"1 AKTION · TEMPOTRAINING": [
+"lang-de.js"
+],
+"RAD FAHREN": [
+"lang-de.js"
+],
+"1 AKTION · TEMPO UND FITNESS": [
+"lang-de.js"
+],
+"GEWICHTE STEMMEN": [
+"lang-de.js"
+],
+"1 AKTION · ATHLETIKTRAINING": [
+"lang-de.js"
+],
+"SCHÜSSE ÜBEN": [
+"lang-de.js"
+],
+"1 AKTION · SCHUSSTRAINING": [
+"lang-de.js"
+],
+"ERHOLEN · ENERGIE +10": [
+"lang-de.js"
+],
+"TROPHÄEN BEWUNDERN": [
+"lang-de.js"
+],
+"TRIKOT BEWUNDERN": [
+"lang-de.js"
+],
+"GITARRE SPIELEN": [
+"lang-de.js"
+],
+"KLAVIER SPIELEN": [
+"lang-de.js"
+],
+"SCHACH SPIELEN": [
+"lang-de.js"
+],
+"BUCH LESEN": [
+"lang-de.js"
+],
+"SPIELVIDEOS ANSEHEN": [
+"lang-de.js"
+],
+"BINDUNG ZUM TRAINER +2": [
+"lang-de.js"
+],
+"SCHICK ANZIEHEN": [
+"lang-de.js"
+],
+"FISCHE BEOBACHTEN": [
+"lang-de.js"
+],
+"ENERGIE +3 · MORAL +2": [
+"lang-de.js"
+],
+"AM KAMIN AUFWÄRMEN": [
+"lang-de.js"
+],
+"BILLARD SPIELEN": [
+"lang-de.js"
+],
+"OBST-SMOOTHIE": [
+"lang-de.js"
+],
+"MUSIK ANMACHEN": [
+"lang-de.js"
+],
+"BADEN": [
+"lang-de.js"
+],
+"ENTSPANNEN · ENERGIE +6": [
+"lang-de.js"
+],
+"DUSCHEN": [
+"lang-de.js"
+],
+"FRISCH MACHEN · ENERGIE +4": [
+"lang-de.js"
+],
+"FRÜHSTÜCK MACHEN": [
+"lang-de.js"
+],
+"ENERGIE +5 · MORAL +1": [
+"lang-de.js"
+],
+"DEIN ZIMMER": [
+"lang-de.js"
+],
+"SCHLAFZIMMER": [
+"lang-de.js"
+],
+"WOHNZIMMER": [
+"lang-de.js"
+],
+"BADEZIMMER": [
+"lang-de.js"
+],
+"FITNESSRAUM": [
+"lang-de.js"
+],
+"ARBEITSZIMMER": [
+"lang-de.js"
+],
+"DEIN KINDERZIMMER": [
+"lang-de.js"
+],
+"DA KOMMST DU NICHT HIN": [
+"lang-de.js"
+],
+"DAS HAST DU DIESE WOCHE SCHON GEMACHT": [
+"lang-de.js"
+],
+"DIESE WOCHE KEINE AKTIONEN MEHR": [
+"lang-de.js"
+],
+"VERLETZT KANNST DU NICHT TRAINIEREN": [
+"lang-de.js"
+],
+"NICHT GENUG ENERGIE": [
+"lang-de.js"
+],
+"GANZES HAUS": [
+"lang-de.js"
+],
+"KOMFORT": [
+"lang-de.js"
+],
+"TIPPE AUF EINE FREIE STELLE AM BODEN, UM ES ZU VERSCHIEBEN.": [
+"lang-de.js"
+],
+"LAGER": [
+"lang-de.js"
+],
+"EINLAGERN": [
+"lang-de.js"
+],
+"DREHEN": [
+"lang-de.js"
+],
+"DIESE WOCHE ERLEDIGT": [
+"lang-de.js"
+],
+"ZUHAUSE EINRICHTEN": [
+"lang-de.js"
+],
+"MÖBELHAUS": [
+"lang-de.js"
+],
+"MÖBEL": [
+"lang-de.js"
+],
+"IN DEIN ZUHAUSE GESTELLT": [
+"lang-de.js"
+],
+"INS LAGER GEBRACHT": [
+"lang-de.js"
+],
+"PASST HIER NICHT ODER VERSPERRT DEN WEG": [
+"lang-de.js"
+],
+"KEIN PLATZ ZUM DREHEN": [
+"lang-de.js"
+],
+"MEIN ZUHAUSE": [
+"lang-de.js"
+],
+"DEIN ZUHAUSE WIRD VORBEREITET…": [
+"lang-de.js"
+],
+"MÖBEL WERDEN AUFGESTELLT…": [
+"lang-de.js"
+],
+"DAS 3D-ZUHAUSE KONNTE AUF DIESEM GERÄT NICHT GEÖFFNET WERDEN.": [
+"lang-de.js"
+],
+"GEGENSTÄNDE WARTEN IM LAGER · ZUHAUSE EINRICHTEN": [
+"lang-de.js"
+],
+"DEIN ZUHAUSE WIRD GEÖFFNET…": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -310678,6 +308746,9 @@
 "📚 LERNEN": [
 "lang-de.js"
 ],
+"LERNEN": [
+"lang-de.js"
+],
 "🔥 ICH ZEIG'S ALLEN": [
 "lang-de.js"
 ],
@@ -313219,6 +311290,9 @@
 "Trainiere {} und entwickle dich weiter.": [
 "lang-de.js"
 ],
+"{} Gegenstände warten im Lager · Zuhause einrichten": [
+"lang-de.js"
+],
 "Dein Sponsorenvertrag mit {} ist ausgelaufen.": [
 "lang-de.js"
 ],
@@ -314886,6 +312960,9 @@
 "({}-{} nach Verlängerung)": [
 "lang-de.js"
 ],
+"{} in dein Zuhause gestellt": [
+"lang-de.js"
+],
 "Familienbindung +{}": [
 "lang-de.js"
 ],
@@ -315131,6 +313208,9 @@
 "lang-de.js"
 ],
 "{0} verkaufen?": [
+"lang-de.js"
+],
+"{} ins Lager gebracht": [
 "lang-de.js"
 ],
 "+{} Moral und Ruhm": [
@@ -332221,9 +330301,339 @@
 "Careers stuck after the academy are rescued, teammates no longer block your shots on goal, and shirt numbers no longer clash.": [
 "lang-en.js"
 ],
-"Study": [
+"Potted plant": [
+"lang-en.js"
+],
+"Rug": [
+"lang-en.js"
+],
+"Armchair": [
+"lang-en.js"
+],
+"Beanbag": [
+"lang-en.js"
+],
+"Bookcase": [
+"lang-en.js"
+],
+"Desk": [
+"lang-en.js"
+],
+"Dining table": [
+"lang-en.js"
+],
+"Framed shirt": [
+"lang-en.js"
+],
+"Mini goal": [
+"lang-en.js"
+],
+"Treadmill": [
 "lang-en.js",
-"mall.js"
+"lang-id.js"
+],
+"Weight bench": [
+"lang-en.js"
+],
+"Ice bath": [
+"lang-en.js"
+],
+"Fireplace": [
+"lang-en.js"
+],
+"Piano": [
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-pt.js"
+],
+"Home bar": [
+"lang-en.js"
+],
+"Pool table": [
+"lang-en.js"
+],
+"Bed": [
+"lang-en.js"
+],
+"Nightstand": [
+"lang-en.js"
+],
+"Coffee table": [
+"lang-en.js"
+],
+"Bathtub": [
+"lang-en.js",
+"lang-id.js"
+],
+"Toilet": [
+"lang-en.js",
+"lang-id.js"
+],
+"Sink": [
+"lang-en.js"
+],
+"Shower": [
+"lang-en.js",
+"lang-id.js"
+],
+"Washing machine": [
+"lang-en.js"
+],
+"Kitchen island": [
+"lang-en.js"
+],
+"Fridge": [
+"lang-en.js"
+],
+"Kitchen": [
+"lang-en.js"
+],
+"Wardrobe": [
+"lang-en.js"
+],
+"Sleep": [
+"lang-en.js"
+],
+"Restores energy; more as your home gets comfier": [
+"lang-en.js"
+],
+"Energy +6 · Morale +2": [
+"lang-en.js"
+],
+"Watch a match": [
+"lang-en.js"
+],
+"Scout rivals · Morale +3": [
+"lang-en.js"
+],
+"Play games": [
+"lang-en.js"
+],
+"Morale +4": [
+"lang-en.js",
+"lang-it.js"
+],
+"Grab a snack": [
+"lang-en.js"
+],
+"Energy +5": [
+"lang-en.js"
+],
+"Cook": [
+"lang-en.js"
+],
+"Eat healthy · Energy +8": [
+"lang-en.js"
+],
+"Have a coffee": [
+"lang-en.js"
+],
+"1 action · Pace training": [
+"lang-en.js"
+],
+"Ride the bike": [
+"lang-en.js"
+],
+"1 action · Pace and fitness": [
+"lang-en.js"
+],
+"Lift weights": [
+"lang-en.js"
+],
+"1 action · Physical training": [
+"lang-en.js"
+],
+"Practise shooting": [
+"lang-en.js"
+],
+"1 action · Shooting training": [
+"lang-en.js"
+],
+"Recover · Energy +10": [
+"lang-en.js"
+],
+"Admire your trophies": [
+"lang-en.js"
+],
+"Morale +3": [
+"lang-en.js",
+"lang-it.js"
+],
+"Admire your shirt": [
+"lang-en.js"
+],
+"Morale +2": [
+"lang-en.js",
+"lang-it.js"
+],
+"Play guitar": [
+"lang-en.js"
+],
+"Play piano": [
+"lang-en.js"
+],
+"Play chess": [
+"lang-en.js"
+],
+"Read a book": [
+"lang-en.js"
+],
+"Watch match footage": [
+"lang-en.js"
+],
+"Coach bond +2": [
+"lang-en.js"
+],
+"Dress up": [
+"lang-en.js"
+],
+"Morale +1": [
+"lang-en.js",
+"lang-it.js"
+],
+"Watch the fish": [
+"lang-en.js"
+],
+"Energy +3 · Morale +2": [
+"lang-en.js"
+],
+"Warm up by the fire": [
+"lang-en.js"
+],
+"Play pool": [
+"lang-en.js"
+],
+"Fruit smoothie": [
+"lang-en.js"
+],
+"Play music": [
+"lang-en.js"
+],
+"Take a bath": [
+"lang-en.js"
+],
+"Relax · Energy +6": [
+"lang-en.js"
+],
+"Take a shower": [
+"lang-en.js"
+],
+"Freshen up · Energy +4": [
+"lang-en.js"
+],
+"Make breakfast": [
+"lang-en.js"
+],
+"Energy +5 · Morale +1": [
+"lang-en.js"
+],
+"Your room": [
+"lang-en.js"
+],
+"Bedroom": [
+"lang-en.js"
+],
+"Living room": [
+"lang-en.js"
+],
+"Bathroom": [
+"lang-en.js"
+],
+"Gym": [
+"lang-en.js"
+],
+"Study room": [
+"lang-en.js"
+],
+"Your childhood room": [
+"lang-en.js"
+],
+"Can't get there": [
+"lang-en.js"
+],
+"You already did this this week": [
+"lang-en.js"
+],
+"No actions left this week": [
+"lang-en.js"
+],
+"You can't train while injured": [
+"lang-en.js"
+],
+"Not enough energy": [
+"lang-en.js"
+],
+"Whole home": [
+"lang-en.js"
+],
+"Comfort": [
+"lang-en.js",
+"lang-it.js"
+],
+"Tap an empty spot on the floor to move it.": [
+"lang-en.js"
+],
+"Tap the item you want to move, then tap an empty spot on the floor.": [
+"lang-en.js"
+],
+"Storage": [
+"lang-en.js"
+],
+"Put in storage": [
+"lang-en.js"
+],
+"Rotate": [
+"lang-en.js"
+],
+"Done this week": [
+"lang-en.js"
+],
+"Arrange home": [
+"lang-en.js"
+],
+"Furniture shop": [
+"lang-en.js"
+],
+"Furniture you buy is placed in your home; if there's no room, it goes to storage. The more comfort, the more energy sleep gives you.": [
+"lang-en.js"
+],
+"Furniture you buy is placed in your home; if there's no room, it goes to storage.": [
+"lang-en.js"
+],
+"The more comfort, the more energy sleep gives you.": [
+"lang-en.js"
+],
+"Furniture": [
+"lang-en.js"
+],
+"Doesn't fit here or blocks the way": [
+"lang-en.js"
+],
+"No room left, put another item in storage": [
+"lang-en.js"
+],
+"No room to rotate": [
+"lang-en.js"
+],
+"My Home": [
+"lang-en.js"
+],
+"Getting your home ready…": [
+"lang-en.js"
+],
+"Placing furniture…": [
+"lang-en.js"
+],
+"The 3D home couldn't open on this device.": [
+"lang-en.js"
+],
+"items waiting in storage · Arrange home": [
+"lang-en.js"
+],
+"Opening your home…": [
+"lang-en.js"
 ],
 "— we qualified!": [
 "lang-en.js"
@@ -336083,6 +334493,10 @@
 ],
 "📚 Study": [
 "lang-en.js"
+],
+"Study": [
+"lang-en.js",
+"mall.js"
 ],
 "🔥 I'll show myself": [
 "lang-en.js"
@@ -348828,7 +347242,326 @@
 "FAST FORWARD STOPS FOR NATIONAL MATCHES": [
 "lang-en.js"
 ],
-"STUDY": [
+"POTTED PLANT": [
+"lang-en.js"
+],
+"RUG": [
+"lang-en.js"
+],
+"ARMCHAIR": [
+"lang-en.js"
+],
+"BEANBAG": [
+"lang-en.js"
+],
+"BOOKCASE": [
+"lang-en.js"
+],
+"DESK": [
+"lang-en.js"
+],
+"DINING TABLE": [
+"lang-en.js"
+],
+"FRAMED SHIRT": [
+"lang-en.js"
+],
+"MINI GOAL": [
+"lang-en.js"
+],
+"TREADMILL": [
+"lang-en.js",
+"lang-id.js"
+],
+"WEIGHT BENCH": [
+"lang-en.js"
+],
+"ICE BATH": [
+"lang-en.js"
+],
+"FIREPLACE": [
+"lang-en.js"
+],
+"PIANO": [
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-pt.js"
+],
+"HOME BAR": [
+"lang-en.js"
+],
+"POOL TABLE": [
+"lang-en.js"
+],
+"BED": [
+"lang-en.js"
+],
+"NIGHTSTAND": [
+"lang-en.js"
+],
+"COFFEE TABLE": [
+"lang-en.js"
+],
+"BATHTUB": [
+"lang-en.js",
+"lang-id.js"
+],
+"TOILET": [
+"lang-en.js",
+"lang-id.js"
+],
+"SINK": [
+"lang-en.js"
+],
+"SHOWER": [
+"lang-en.js",
+"lang-id.js"
+],
+"WASHING MACHINE": [
+"lang-en.js"
+],
+"KITCHEN ISLAND": [
+"lang-en.js"
+],
+"FRIDGE": [
+"lang-en.js"
+],
+"KITCHEN": [
+"lang-en.js"
+],
+"WARDROBE": [
+"lang-en.js"
+],
+"SLEEP": [
+"lang-en.js"
+],
+"ENERGY +6 · MORALE +2": [
+"lang-en.js"
+],
+"WATCH A MATCH": [
+"lang-en.js"
+],
+"SCOUT RIVALS · MORALE +3": [
+"lang-en.js"
+],
+"PLAY GAMES": [
+"lang-en.js"
+],
+"MORALE +4": [
+"lang-en.js",
+"lang-it.js"
+],
+"GRAB A SNACK": [
+"lang-en.js"
+],
+"ENERGY +5": [
+"lang-en.js"
+],
+"COOK": [
+"lang-en.js"
+],
+"EAT HEALTHY · ENERGY +8": [
+"lang-en.js"
+],
+"HAVE A COFFEE": [
+"lang-en.js"
+],
+"1 ACTION · PACE TRAINING": [
+"lang-en.js"
+],
+"RIDE THE BIKE": [
+"lang-en.js"
+],
+"1 ACTION · PACE AND FITNESS": [
+"lang-en.js"
+],
+"LIFT WEIGHTS": [
+"lang-en.js"
+],
+"1 ACTION · PHYSICAL TRAINING": [
+"lang-en.js"
+],
+"PRACTISE SHOOTING": [
+"lang-en.js"
+],
+"1 ACTION · SHOOTING TRAINING": [
+"lang-en.js"
+],
+"RECOVER · ENERGY +10": [
+"lang-en.js"
+],
+"ADMIRE YOUR TROPHIES": [
+"lang-en.js"
+],
+"MORALE +3": [
+"lang-en.js",
+"lang-it.js"
+],
+"ADMIRE YOUR SHIRT": [
+"lang-en.js"
+],
+"MORALE +2": [
+"lang-en.js",
+"lang-it.js"
+],
+"PLAY GUITAR": [
+"lang-en.js"
+],
+"PLAY PIANO": [
+"lang-en.js"
+],
+"PLAY CHESS": [
+"lang-en.js"
+],
+"READ A BOOK": [
+"lang-en.js"
+],
+"WATCH MATCH FOOTAGE": [
+"lang-en.js"
+],
+"COACH BOND +2": [
+"lang-en.js"
+],
+"DRESS UP": [
+"lang-en.js"
+],
+"MORALE +1": [
+"lang-en.js",
+"lang-it.js"
+],
+"WATCH THE FISH": [
+"lang-en.js"
+],
+"ENERGY +3 · MORALE +2": [
+"lang-en.js"
+],
+"WARM UP BY THE FIRE": [
+"lang-en.js"
+],
+"PLAY POOL": [
+"lang-en.js"
+],
+"FRUIT SMOOTHIE": [
+"lang-en.js"
+],
+"PLAY MUSIC": [
+"lang-en.js"
+],
+"TAKE A BATH": [
+"lang-en.js"
+],
+"RELAX · ENERGY +6": [
+"lang-en.js"
+],
+"TAKE A SHOWER": [
+"lang-en.js"
+],
+"FRESHEN UP · ENERGY +4": [
+"lang-en.js"
+],
+"MAKE BREAKFAST": [
+"lang-en.js"
+],
+"ENERGY +5 · MORALE +1": [
+"lang-en.js"
+],
+"YOUR ROOM": [
+"lang-en.js"
+],
+"BEDROOM": [
+"lang-en.js"
+],
+"LIVING ROOM": [
+"lang-en.js"
+],
+"BATHROOM": [
+"lang-en.js"
+],
+"GYM": [
+"lang-en.js"
+],
+"STUDY ROOM": [
+"lang-en.js"
+],
+"YOUR CHILDHOOD ROOM": [
+"lang-en.js"
+],
+"CAN'T GET THERE": [
+"lang-en.js"
+],
+"YOU ALREADY DID THIS THIS WEEK": [
+"lang-en.js"
+],
+"NO ACTIONS LEFT THIS WEEK": [
+"lang-en.js"
+],
+"YOU CAN'T TRAIN WHILE INJURED": [
+"lang-en.js"
+],
+"NOT ENOUGH ENERGY": [
+"lang-en.js"
+],
+"WHOLE HOME": [
+"lang-en.js"
+],
+"COMFORT": [
+"lang-en.js",
+"lang-it.js"
+],
+"TAP AN EMPTY SPOT ON THE FLOOR TO MOVE IT.": [
+"lang-en.js"
+],
+"STORAGE": [
+"lang-en.js"
+],
+"PUT IN STORAGE": [
+"lang-en.js"
+],
+"ROTATE": [
+"lang-en.js"
+],
+"DONE THIS WEEK": [
+"lang-en.js"
+],
+"ARRANGE HOME": [
+"lang-en.js"
+],
+"FURNITURE SHOP": [
+"lang-en.js"
+],
+"FURNITURE": [
+"lang-en.js"
+],
+"PLACED IN YOUR HOME": [
+"lang-en.js"
+],
+"SENT TO STORAGE": [
+"lang-en.js"
+],
+"DOESN'T FIT HERE OR BLOCKS THE WAY": [
+"lang-en.js"
+],
+"NO ROOM TO ROTATE": [
+"lang-en.js"
+],
+"MY HOME": [
+"lang-en.js"
+],
+"GETTING YOUR HOME READY…": [
+"lang-en.js"
+],
+"PLACING FURNITURE…": [
+"lang-en.js"
+],
+"THE 3D HOME COULDN'T OPEN ON THIS DEVICE.": [
+"lang-en.js"
+],
+"ITEMS WAITING IN STORAGE · ARRANGE HOME": [
+"lang-en.js"
+],
+"OPENING YOUR HOME…": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -351790,6 +350523,9 @@
 "📚 STUDY": [
 "lang-en.js"
 ],
+"STUDY": [
+"lang-en.js"
+],
 "🔥 I'LL SHOW MYSELF": [
 "lang-en.js"
 ],
@@ -354332,6 +353068,9 @@
 "Do {} training and keep improving.": [
 "lang-en.js"
 ],
+"{} items waiting in storage · Arrange home": [
+"lang-en.js"
+],
 "Your sponsorship deal with {} has ended.": [
 "lang-en.js"
 ],
@@ -356010,6 +354749,9 @@
 "({}-{} after extra time)": [
 "lang-en.js"
 ],
+"{} placed in your home": [
+"lang-en.js"
+],
 "Family bond +{}": [
 "lang-en.js"
 ],
@@ -356266,6 +355008,9 @@
 "lang-en.js"
 ],
 "Sell {0}?": [
+"lang-en.js"
+],
+"{} sent to storage": [
 "lang-en.js"
 ],
 "+{} morale and fame": [
@@ -373526,7 +372271,316 @@
 "Se rescatan las carreras atascadas tras la cantera, los compañeros ya no bloquean tus tiros a puerta y los dorsales ya no se repiten.": [
 "lang-es.js"
 ],
-"Estudiar": [
+"Planta en maceta": [
+"lang-es.js"
+],
+"Alfombra": [
+"lang-es.js"
+],
+"Sillón": [
+"lang-es.js"
+],
+"Puf": [
+"lang-es.js"
+],
+"Estantería": [
+"lang-es.js"
+],
+"Escritorio": [
+"lang-es.js"
+],
+"Mesa de comedor": [
+"lang-es.js"
+],
+"Camiseta enmarcada": [
+"lang-es.js"
+],
+"Miniportería": [
+"lang-es.js"
+],
+"Cinta de correr": [
+"lang-es.js"
+],
+"Banco de pesas": [
+"lang-es.js"
+],
+"Baño de hielo": [
+"lang-es.js"
+],
+"Acuario": [
+"lang-es.js"
+],
+"Chimenea": [
+"lang-es.js"
+],
+"Bar en casa": [
+"lang-es.js"
+],
+"Mesa de billar": [
+"lang-es.js"
+],
+"Cama": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Mesita de noche": [
+"lang-es.js"
+],
+"Mesa de centro": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Bañera": [
+"lang-es.js"
+],
+"Inodoro": [
+"lang-es.js"
+],
+"Ducha": [
+"lang-es.js"
+],
+"Lavadora": [
+"lang-es.js"
+],
+"Isla de cocina": [
+"lang-es.js"
+],
+"Nevera": [
+"lang-es.js"
+],
+"Cocina": [
+"lang-es.js"
+],
+"Armario": [
+"lang-es.js"
+],
+"Dormir": [
+"lang-es.js",
+"lang-fr.js",
+"lang-pt.js"
+],
+"Recupera energía; más cuanto más cómoda sea tu casa": [
+"lang-es.js"
+],
+"Energía +6 · Moral +2": [
+"lang-es.js"
+],
+"Ver un partido": [
+"lang-es.js"
+],
+"Estudiar rivales · Moral +3": [
+"lang-es.js"
+],
+"Jugar a videojuegos": [
+"lang-es.js"
+],
+"Picar algo": [
+"lang-es.js"
+],
+"Energía +5": [
+"lang-es.js"
+],
+"Cocinar": [
+"lang-es.js"
+],
+"Comer sano · Energía +8": [
+"lang-es.js"
+],
+"Tomar un café": [
+"lang-es.js"
+],
+"1 acción · Entreno de velocidad": [
+"lang-es.js"
+],
+"Montar en bici": [
+"lang-es.js"
+],
+"1 acción · Velocidad y forma física": [
+"lang-es.js"
+],
+"Hacer pesas": [
+"lang-es.js"
+],
+"1 acción · Entreno físico": [
+"lang-es.js"
+],
+"Practicar disparos": [
+"lang-es.js"
+],
+"1 acción · Entreno de disparo": [
+"lang-es.js"
+],
+"Recuperarte · Energía +10": [
+"lang-es.js"
+],
+"Admirar tus trofeos": [
+"lang-es.js"
+],
+"Admirar tu camiseta": [
+"lang-es.js"
+],
+"Tocar la guitarra": [
+"lang-es.js"
+],
+"Tocar el piano": [
+"lang-es.js"
+],
+"Jugar al ajedrez": [
+"lang-es.js"
+],
+"Leer un libro": [
+"lang-es.js"
+],
+"Ver vídeos de partidos": [
+"lang-es.js"
+],
+"Vínculo con el entrenador +2": [
+"lang-es.js"
+],
+"Ponerte elegante": [
+"lang-es.js"
+],
+"Mirar los peces": [
+"lang-es.js"
+],
+"Energía +3 · Moral +2": [
+"lang-es.js"
+],
+"Calentarte junto al fuego": [
+"lang-es.js"
+],
+"Jugar al billar": [
+"lang-es.js"
+],
+"Batido de frutas": [
+"lang-es.js"
+],
+"Poner música": [
+"lang-es.js"
+],
+"Darte un baño": [
+"lang-es.js"
+],
+"Relajarte · Energía +6": [
+"lang-es.js"
+],
+"Ducharte": [
+"lang-es.js"
+],
+"Refrescarte · Energía +4": [
+"lang-es.js"
+],
+"Preparar el desayuno": [
+"lang-es.js"
+],
+"Energía +5 · Moral +1": [
+"lang-es.js"
+],
+"Tu habitación": [
+"lang-es.js"
+],
+"Dormitorio": [
+"lang-es.js"
+],
+"Salón": [
+"lang-es.js"
+],
+"Baño": [
+"lang-es.js"
+],
+"Gimnasio": [
+"lang-es.js"
+],
+"Despacho": [
+"lang-es.js"
+],
+"Tu habitación de la infancia": [
+"lang-es.js"
+],
+"No se puede llegar ahí": [
+"lang-es.js"
+],
+"Ya lo hiciste esta semana": [
+"lang-es.js"
+],
+"No te quedan acciones esta semana": [
+"lang-es.js"
+],
+"No puedes entrenar lesionado": [
+"lang-es.js"
+],
+"Energía insuficiente": [
+"lang-es.js"
+],
+"Toda la casa": [
+"lang-es.js"
+],
+"Confort": [
+"lang-es.js",
+"lang-fr.js"
+],
+"Toca un hueco libre del suelo para moverlo.": [
+"lang-es.js"
+],
+"Toca el objeto que quieres mover y luego un hueco libre del suelo.": [
+"lang-es.js"
+],
+"Almacén": [
+"lang-es.js"
+],
+"Guardar en el almacén": [
+"lang-es.js"
+],
+"Girar": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Hecho esta semana": [
+"lang-es.js"
+],
+"Decorar la casa": [
+"lang-es.js"
+],
+"Tienda de muebles": [
+"lang-es.js"
+],
+"Los muebles que compres se colocan en tu casa; si no hay sitio, van al almacén. Cuanto más confort, más energía te da dormir.": [
+"lang-es.js"
+],
+"Los muebles que compres se colocan en tu casa; si no hay sitio, van al almacén.": [
+"lang-es.js"
+],
+"Cuanto más confort, más energía te da dormir.": [
+"lang-es.js"
+],
+"Muebles": [
+"lang-es.js"
+],
+"No cabe aquí o bloquea el paso": [
+"lang-es.js"
+],
+"No queda sitio, guarda otro objeto en el almacén": [
+"lang-es.js"
+],
+"No hay sitio para girarlo": [
+"lang-es.js"
+],
+"Mi casa": [
+"lang-es.js"
+],
+"Preparando tu casa…": [
+"lang-es.js"
+],
+"Colocando los muebles…": [
+"lang-es.js"
+],
+"No se pudo abrir la casa 3D en este dispositivo.": [
+"lang-es.js"
+],
+"objetos esperan en el almacén · Decorar la casa": [
+"lang-es.js"
+],
+"Abriendo tu casa…": [
 "lang-es.js"
 ],
 "— ¡nos hemos clasificado!": [
@@ -374225,9 +373279,6 @@
 "lang-es.js"
 ],
 "Tu esguince de tobillo empeoró,": [
-"lang-es.js"
-],
-"Baño de hielo": [
 "lang-es.js"
 ],
 "Balón de hielo": [
@@ -377324,6 +376375,9 @@
 "lang-es.js"
 ],
 "📚 Estudiar": [
+"lang-es.js"
+],
+"Estudiar": [
 "lang-es.js"
 ],
 "🔥 Voy a demostrarlo": [
@@ -390256,7 +389310,304 @@
 "EL AVANCE RÁPIDO SE DETIENE EN PARTIDOS DE SELECCIÓN": [
 "lang-es.js"
 ],
-"ESTUDIAR": [
+"PLANTA EN MACETA": [
+"lang-es.js"
+],
+"ALFOMBRA": [
+"lang-es.js"
+],
+"SILLÓN": [
+"lang-es.js"
+],
+"PUF": [
+"lang-es.js"
+],
+"ESTANTERÍA": [
+"lang-es.js"
+],
+"ESCRITORIO": [
+"lang-es.js"
+],
+"MESA DE COMEDOR": [
+"lang-es.js"
+],
+"CAMISETA ENMARCADA": [
+"lang-es.js"
+],
+"MINIPORTERÍA": [
+"lang-es.js"
+],
+"CINTA DE CORRER": [
+"lang-es.js"
+],
+"BANCO DE PESAS": [
+"lang-es.js"
+],
+"BAÑO DE HIELO": [
+"lang-es.js"
+],
+"ACUARIO": [
+"lang-es.js"
+],
+"CHIMENEA": [
+"lang-es.js"
+],
+"BAR EN CASA": [
+"lang-es.js"
+],
+"MESA DE BILLAR": [
+"lang-es.js"
+],
+"CAMA": [
+"lang-es.js",
+"lang-pt.js"
+],
+"MESITA DE NOCHE": [
+"lang-es.js"
+],
+"MESA DE CENTRO": [
+"lang-es.js",
+"lang-pt.js"
+],
+"BAÑERA": [
+"lang-es.js"
+],
+"INODORO": [
+"lang-es.js"
+],
+"DUCHA": [
+"lang-es.js"
+],
+"LAVADORA": [
+"lang-es.js"
+],
+"ISLA DE COCINA": [
+"lang-es.js"
+],
+"NEVERA": [
+"lang-es.js"
+],
+"COCINA": [
+"lang-es.js"
+],
+"ARMARIO": [
+"lang-es.js"
+],
+"DORMIR": [
+"lang-es.js",
+"lang-fr.js",
+"lang-pt.js"
+],
+"ENERGÍA +6 · MORAL +2": [
+"lang-es.js"
+],
+"VER UN PARTIDO": [
+"lang-es.js"
+],
+"ESTUDIAR RIVALES · MORAL +3": [
+"lang-es.js"
+],
+"JUGAR A VIDEOJUEGOS": [
+"lang-es.js"
+],
+"PICAR ALGO": [
+"lang-es.js"
+],
+"ENERGÍA +5": [
+"lang-es.js"
+],
+"COCINAR": [
+"lang-es.js"
+],
+"COMER SANO · ENERGÍA +8": [
+"lang-es.js"
+],
+"TOMAR UN CAFÉ": [
+"lang-es.js"
+],
+"1 ACCIÓN · ENTRENO DE VELOCIDAD": [
+"lang-es.js"
+],
+"MONTAR EN BICI": [
+"lang-es.js"
+],
+"1 ACCIÓN · VELOCIDAD Y FORMA FÍSICA": [
+"lang-es.js"
+],
+"HACER PESAS": [
+"lang-es.js"
+],
+"1 ACCIÓN · ENTRENO FÍSICO": [
+"lang-es.js"
+],
+"PRACTICAR DISPAROS": [
+"lang-es.js"
+],
+"1 ACCIÓN · ENTRENO DE DISPARO": [
+"lang-es.js"
+],
+"RECUPERARTE · ENERGÍA +10": [
+"lang-es.js"
+],
+"ADMIRAR TUS TROFEOS": [
+"lang-es.js"
+],
+"ADMIRAR TU CAMISETA": [
+"lang-es.js"
+],
+"TOCAR LA GUITARRA": [
+"lang-es.js"
+],
+"TOCAR EL PIANO": [
+"lang-es.js"
+],
+"JUGAR AL AJEDREZ": [
+"lang-es.js"
+],
+"LEER UN LIBRO": [
+"lang-es.js"
+],
+"VER VÍDEOS DE PARTIDOS": [
+"lang-es.js"
+],
+"VÍNCULO CON EL ENTRENADOR +2": [
+"lang-es.js"
+],
+"PONERTE ELEGANTE": [
+"lang-es.js"
+],
+"MIRAR LOS PECES": [
+"lang-es.js"
+],
+"ENERGÍA +3 · MORAL +2": [
+"lang-es.js"
+],
+"CALENTARTE JUNTO AL FUEGO": [
+"lang-es.js"
+],
+"JUGAR AL BILLAR": [
+"lang-es.js"
+],
+"BATIDO DE FRUTAS": [
+"lang-es.js"
+],
+"PONER MÚSICA": [
+"lang-es.js"
+],
+"DARTE UN BAÑO": [
+"lang-es.js"
+],
+"RELAJARTE · ENERGÍA +6": [
+"lang-es.js"
+],
+"DUCHARTE": [
+"lang-es.js"
+],
+"REFRESCARTE · ENERGÍA +4": [
+"lang-es.js"
+],
+"PREPARAR EL DESAYUNO": [
+"lang-es.js"
+],
+"ENERGÍA +5 · MORAL +1": [
+"lang-es.js"
+],
+"TU HABITACIÓN": [
+"lang-es.js"
+],
+"DORMITORIO": [
+"lang-es.js"
+],
+"SALÓN": [
+"lang-es.js"
+],
+"BAÑO": [
+"lang-es.js"
+],
+"GIMNASIO": [
+"lang-es.js"
+],
+"DESPACHO": [
+"lang-es.js"
+],
+"TU HABITACIÓN DE LA INFANCIA": [
+"lang-es.js"
+],
+"NO SE PUEDE LLEGAR AHÍ": [
+"lang-es.js"
+],
+"YA LO HICISTE ESTA SEMANA": [
+"lang-es.js"
+],
+"NO TE QUEDAN ACCIONES ESTA SEMANA": [
+"lang-es.js"
+],
+"NO PUEDES ENTRENAR LESIONADO": [
+"lang-es.js"
+],
+"ENERGÍA INSUFICIENTE": [
+"lang-es.js"
+],
+"TODA LA CASA": [
+"lang-es.js"
+],
+"CONFORT": [
+"lang-es.js",
+"lang-fr.js"
+],
+"TOCA UN HUECO LIBRE DEL SUELO PARA MOVERLO.": [
+"lang-es.js"
+],
+"ALMACÉN": [
+"lang-es.js"
+],
+"GUARDAR EN EL ALMACÉN": [
+"lang-es.js"
+],
+"GIRAR": [
+"lang-es.js",
+"lang-pt.js"
+],
+"HECHO ESTA SEMANA": [
+"lang-es.js"
+],
+"DECORAR LA CASA": [
+"lang-es.js"
+],
+"TIENDA DE MUEBLES": [
+"lang-es.js"
+],
+"MUEBLES": [
+"lang-es.js"
+],
+"COLOCADO EN TU CASA": [
+"lang-es.js"
+],
+"ENVIADO AL ALMACÉN": [
+"lang-es.js"
+],
+"NO CABE AQUÍ O BLOQUEA EL PASO": [
+"lang-es.js"
+],
+"NO HAY SITIO PARA GIRARLO": [
+"lang-es.js"
+],
+"MI CASA": [
+"lang-es.js"
+],
+"PREPARANDO TU CASA…": [
+"lang-es.js"
+],
+"COLOCANDO LOS MUEBLES…": [
+"lang-es.js"
+],
+"NO SE PUDO ABRIR LA CASA 3D EN ESTE DISPOSITIVO.": [
+"lang-es.js"
+],
+"OBJETOS ESPERAN EN EL ALMACÉN · DECORAR LA CASA": [
+"lang-es.js"
+],
+"ABRIENDO TU CASA…": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -393225,6 +392576,9 @@
 "📚 ESTUDIAR": [
 "lang-es.js"
 ],
+"ESTUDIAR": [
+"lang-es.js"
+],
 "🔥 VOY A DEMOSTRARLO": [
 "lang-es.js"
 ],
@@ -395765,6 +395119,9 @@
 "Entrena {} y sigue mejorando.": [
 "lang-es.js"
 ],
+"{} objetos esperan en el almacén · Decorar la casa": [
+"lang-es.js"
+],
 "Tu patrocinio con {} ha terminado.": [
 "lang-es.js"
 ],
@@ -397453,6 +396810,9 @@
 "({}-{} en la prórroga)": [
 "lang-es.js"
 ],
+"{} colocado en tu casa": [
+"lang-es.js"
+],
 "Vínculo familiar +{}": [
 "lang-es.js",
 "lang-pt.js"
@@ -397708,6 +397068,9 @@
 "lang-pt.js"
 ],
 "¿Vender {0}?": [
+"lang-es.js"
+],
+"{} enviado al almacén": [
 "lang-es.js"
 ],
 "+{} de moral y fama": [
@@ -414574,7 +413937,296 @@
 "Les carrières bloquées après le centre de formation sont débloquées, tes coéquipiers ne bloquent plus tes tirs cadrés et les numéros de maillot ne se répètent plus.": [
 "lang-fr.js"
 ],
-"Étudier": [
+"Plante en pot": [
+"lang-fr.js"
+],
+"Tapis": [
+"lang-fr.js"
+],
+"Fauteuil": [
+"lang-fr.js"
+],
+"Pouf": [
+"lang-fr.js",
+"lang-it.js"
+],
+"Bibliothèque": [
+"lang-fr.js"
+],
+"Bureau": [
+"lang-fr.js"
+],
+"Table à manger": [
+"lang-fr.js"
+],
+"Maillot encadré": [
+"lang-fr.js"
+],
+"Mini-but": [
+"lang-fr.js"
+],
+"Tapis de course": [
+"lang-fr.js"
+],
+"Banc de musculation": [
+"lang-fr.js"
+],
+"Bain de glace": [
+"lang-fr.js"
+],
+"Cheminée": [
+"lang-fr.js"
+],
+"Bar maison": [
+"lang-fr.js"
+],
+"Table de billard": [
+"lang-fr.js"
+],
+"Lit": [
+"lang-fr.js"
+],
+"Table de chevet": [
+"lang-fr.js"
+],
+"Table basse": [
+"lang-fr.js"
+],
+"Baignoire": [
+"lang-fr.js"
+],
+"Toilettes": [
+"lang-fr.js"
+],
+"Douche": [
+"lang-fr.js"
+],
+"Lave-linge": [
+"lang-fr.js"
+],
+"Îlot de cuisine": [
+"lang-fr.js"
+],
+"Frigo": [
+"lang-fr.js"
+],
+"Cuisine": [
+"lang-fr.js"
+],
+"Armoire": [
+"lang-fr.js"
+],
+"Recharge ton énergie ; plus ta maison est confortable, plus c'est efficace": [
+"lang-fr.js"
+],
+"Énergie +6 · Moral +2": [
+"lang-fr.js"
+],
+"Regarder un match": [
+"lang-fr.js"
+],
+"Étudier les adversaires · Moral +3": [
+"lang-fr.js"
+],
+"Jouer aux jeux vidéo": [
+"lang-fr.js"
+],
+"Grignoter": [
+"lang-fr.js"
+],
+"Énergie +5": [
+"lang-fr.js"
+],
+"Cuisiner": [
+"lang-fr.js"
+],
+"Manger sain · Énergie +8": [
+"lang-fr.js"
+],
+"Boire un café": [
+"lang-fr.js"
+],
+"1 action · Travail de vitesse": [
+"lang-fr.js"
+],
+"Faire du vélo": [
+"lang-fr.js"
+],
+"1 action · Vitesse et condition": [
+"lang-fr.js"
+],
+"Soulever des poids": [
+"lang-fr.js"
+],
+"1 action · Travail physique": [
+"lang-fr.js"
+],
+"Travailler les tirs": [
+"lang-fr.js"
+],
+"1 action · Travail de tir": [
+"lang-fr.js"
+],
+"Récupérer · Énergie +10": [
+"lang-fr.js"
+],
+"Admirer tes trophées": [
+"lang-fr.js"
+],
+"Admirer ton maillot": [
+"lang-fr.js"
+],
+"Jouer de la guitare": [
+"lang-fr.js"
+],
+"Jouer du piano": [
+"lang-fr.js"
+],
+"Jouer aux échecs": [
+"lang-fr.js"
+],
+"Lire un livre": [
+"lang-fr.js"
+],
+"Regarder des vidéos de match": [
+"lang-fr.js"
+],
+"Lien avec le coach +2": [
+"lang-fr.js"
+],
+"Te faire beau": [
+"lang-fr.js"
+],
+"Regarder les poissons": [
+"lang-fr.js"
+],
+"Énergie +3 · Moral +2": [
+"lang-fr.js"
+],
+"Te réchauffer au coin du feu": [
+"lang-fr.js"
+],
+"Jouer au billard": [
+"lang-fr.js"
+],
+"Smoothie aux fruits": [
+"lang-fr.js"
+],
+"Mettre de la musique": [
+"lang-fr.js"
+],
+"Prendre un bain": [
+"lang-fr.js"
+],
+"Te détendre · Énergie +6": [
+"lang-fr.js"
+],
+"Prendre une douche": [
+"lang-fr.js"
+],
+"Te rafraîchir · Énergie +4": [
+"lang-fr.js"
+],
+"Préparer le petit-déj": [
+"lang-fr.js"
+],
+"Énergie +5 · Moral +1": [
+"lang-fr.js"
+],
+"Ta chambre": [
+"lang-fr.js"
+],
+"Chambre": [
+"lang-fr.js"
+],
+"Salle de bain": [
+"lang-fr.js"
+],
+"Salle de sport": [
+"lang-fr.js"
+],
+"Ta chambre d'enfant": [
+"lang-fr.js"
+],
+"Impossible d'y aller": [
+"lang-fr.js"
+],
+"Tu l'as déjà fait cette semaine": [
+"lang-fr.js"
+],
+"Plus d'actions cette semaine": [
+"lang-fr.js"
+],
+"Tu ne peux pas t'entraîner blessé": [
+"lang-fr.js"
+],
+"Pas assez d'énergie": [
+"lang-fr.js"
+],
+"Toute la maison": [
+"lang-fr.js"
+],
+"Touche un espace libre au sol pour le déplacer.": [
+"lang-fr.js"
+],
+"Touche l'objet à déplacer, puis un espace libre au sol.": [
+"lang-fr.js"
+],
+"Réserve": [
+"lang-fr.js"
+],
+"Mettre en réserve": [
+"lang-fr.js"
+],
+"Tourner": [
+"lang-fr.js"
+],
+"Fait cette semaine": [
+"lang-fr.js"
+],
+"Aménager la maison": [
+"lang-fr.js"
+],
+"Magasin de meubles": [
+"lang-fr.js"
+],
+"Les meubles achetés s'installent chez toi ; s'il n'y a pas de place, ils vont en réserve. Plus il y a de confort, plus le sommeil te donne d'énergie.": [
+"lang-fr.js"
+],
+"Les meubles achetés s'installent chez toi ; s'il n'y a pas de place, ils vont en réserve.": [
+"lang-fr.js"
+],
+"Plus il y a de confort, plus le sommeil te donne d'énergie.": [
+"lang-fr.js"
+],
+"Meubles": [
+"lang-fr.js"
+],
+"Ne rentre pas ici ou bloque le passage": [
+"lang-fr.js"
+],
+"Plus de place, mets un autre objet en réserve": [
+"lang-fr.js"
+],
+"Pas de place pour tourner": [
+"lang-fr.js"
+],
+"Ma maison": [
+"lang-fr.js"
+],
+"Préparation de ta maison…": [
+"lang-fr.js"
+],
+"Installation des meubles…": [
+"lang-fr.js"
+],
+"Impossible d'ouvrir la maison 3D sur cet appareil.": [
+"lang-fr.js"
+],
+"objets attendent en réserve · Aménager la maison": [
+"lang-fr.js"
+],
+"Ouverture de ta maison…": [
 "lang-fr.js"
 ],
 "— on est qualifiés !": [
@@ -418237,6 +417889,9 @@
 "lang-fr.js"
 ],
 "📚 Étudier": [
+"lang-fr.js"
+],
+"Étudier": [
 "lang-fr.js"
 ],
 "🔥 Je vais me montrer": [
@@ -430807,7 +430462,284 @@
 "L'AVANCE RAPIDE S'ARRÊTE AUX MATCHS DE SÉLECTION": [
 "lang-fr.js"
 ],
-"ÉTUDIER": [
+"PLANTE EN POT": [
+"lang-fr.js"
+],
+"TAPIS": [
+"lang-fr.js"
+],
+"FAUTEUIL": [
+"lang-fr.js"
+],
+"POUF": [
+"lang-fr.js",
+"lang-it.js"
+],
+"BIBLIOTHÈQUE": [
+"lang-fr.js"
+],
+"BUREAU": [
+"lang-fr.js"
+],
+"TABLE À MANGER": [
+"lang-fr.js"
+],
+"MAILLOT ENCADRÉ": [
+"lang-fr.js"
+],
+"MINI-BUT": [
+"lang-fr.js"
+],
+"TAPIS DE COURSE": [
+"lang-fr.js"
+],
+"BANC DE MUSCULATION": [
+"lang-fr.js"
+],
+"BAIN DE GLACE": [
+"lang-fr.js"
+],
+"CHEMINÉE": [
+"lang-fr.js"
+],
+"BAR MAISON": [
+"lang-fr.js"
+],
+"TABLE DE BILLARD": [
+"lang-fr.js"
+],
+"LIT": [
+"lang-fr.js"
+],
+"TABLE DE CHEVET": [
+"lang-fr.js"
+],
+"TABLE BASSE": [
+"lang-fr.js"
+],
+"BAIGNOIRE": [
+"lang-fr.js"
+],
+"TOILETTES": [
+"lang-fr.js"
+],
+"DOUCHE": [
+"lang-fr.js"
+],
+"LAVE-LINGE": [
+"lang-fr.js"
+],
+"ÎLOT DE CUISINE": [
+"lang-fr.js"
+],
+"FRIGO": [
+"lang-fr.js"
+],
+"CUISINE": [
+"lang-fr.js"
+],
+"ARMOIRE": [
+"lang-fr.js"
+],
+"ÉNERGIE +6 · MORAL +2": [
+"lang-fr.js"
+],
+"REGARDER UN MATCH": [
+"lang-fr.js"
+],
+"ÉTUDIER LES ADVERSAIRES · MORAL +3": [
+"lang-fr.js"
+],
+"JOUER AUX JEUX VIDÉO": [
+"lang-fr.js"
+],
+"GRIGNOTER": [
+"lang-fr.js"
+],
+"ÉNERGIE +5": [
+"lang-fr.js"
+],
+"CUISINER": [
+"lang-fr.js"
+],
+"MANGER SAIN · ÉNERGIE +8": [
+"lang-fr.js"
+],
+"BOIRE UN CAFÉ": [
+"lang-fr.js"
+],
+"1 ACTION · TRAVAIL DE VITESSE": [
+"lang-fr.js"
+],
+"FAIRE DU VÉLO": [
+"lang-fr.js"
+],
+"1 ACTION · VITESSE ET CONDITION": [
+"lang-fr.js"
+],
+"SOULEVER DES POIDS": [
+"lang-fr.js"
+],
+"1 ACTION · TRAVAIL PHYSIQUE": [
+"lang-fr.js"
+],
+"TRAVAILLER LES TIRS": [
+"lang-fr.js"
+],
+"1 ACTION · TRAVAIL DE TIR": [
+"lang-fr.js"
+],
+"RÉCUPÉRER · ÉNERGIE +10": [
+"lang-fr.js"
+],
+"ADMIRER TES TROPHÉES": [
+"lang-fr.js"
+],
+"ADMIRER TON MAILLOT": [
+"lang-fr.js"
+],
+"JOUER DE LA GUITARE": [
+"lang-fr.js"
+],
+"JOUER DU PIANO": [
+"lang-fr.js"
+],
+"JOUER AUX ÉCHECS": [
+"lang-fr.js"
+],
+"LIRE UN LIVRE": [
+"lang-fr.js"
+],
+"REGARDER DES VIDÉOS DE MATCH": [
+"lang-fr.js"
+],
+"LIEN AVEC LE COACH +2": [
+"lang-fr.js"
+],
+"TE FAIRE BEAU": [
+"lang-fr.js"
+],
+"REGARDER LES POISSONS": [
+"lang-fr.js"
+],
+"ÉNERGIE +3 · MORAL +2": [
+"lang-fr.js"
+],
+"TE RÉCHAUFFER AU COIN DU FEU": [
+"lang-fr.js"
+],
+"JOUER AU BILLARD": [
+"lang-fr.js"
+],
+"SMOOTHIE AUX FRUITS": [
+"lang-fr.js"
+],
+"METTRE DE LA MUSIQUE": [
+"lang-fr.js"
+],
+"PRENDRE UN BAIN": [
+"lang-fr.js"
+],
+"TE DÉTENDRE · ÉNERGIE +6": [
+"lang-fr.js"
+],
+"PRENDRE UNE DOUCHE": [
+"lang-fr.js"
+],
+"TE RAFRAÎCHIR · ÉNERGIE +4": [
+"lang-fr.js"
+],
+"PRÉPARER LE PETIT-DÉJ": [
+"lang-fr.js"
+],
+"ÉNERGIE +5 · MORAL +1": [
+"lang-fr.js"
+],
+"TA CHAMBRE": [
+"lang-fr.js"
+],
+"CHAMBRE": [
+"lang-fr.js"
+],
+"SALLE DE BAIN": [
+"lang-fr.js"
+],
+"SALLE DE SPORT": [
+"lang-fr.js"
+],
+"TA CHAMBRE D'ENFANT": [
+"lang-fr.js"
+],
+"IMPOSSIBLE D'Y ALLER": [
+"lang-fr.js"
+],
+"TU L'AS DÉJÀ FAIT CETTE SEMAINE": [
+"lang-fr.js"
+],
+"PLUS D'ACTIONS CETTE SEMAINE": [
+"lang-fr.js"
+],
+"TU NE PEUX PAS T'ENTRAÎNER BLESSÉ": [
+"lang-fr.js"
+],
+"PAS ASSEZ D'ÉNERGIE": [
+"lang-fr.js"
+],
+"TOUTE LA MAISON": [
+"lang-fr.js"
+],
+"TOUCHE UN ESPACE LIBRE AU SOL POUR LE DÉPLACER.": [
+"lang-fr.js"
+],
+"RÉSERVE": [
+"lang-fr.js"
+],
+"METTRE EN RÉSERVE": [
+"lang-fr.js"
+],
+"TOURNER": [
+"lang-fr.js"
+],
+"FAIT CETTE SEMAINE": [
+"lang-fr.js"
+],
+"AMÉNAGER LA MAISON": [
+"lang-fr.js"
+],
+"MAGASIN DE MEUBLES": [
+"lang-fr.js"
+],
+"MEUBLES": [
+"lang-fr.js"
+],
+"INSTALLÉ CHEZ TOI": [
+"lang-fr.js"
+],
+"MIS EN RÉSERVE": [
+"lang-fr.js"
+],
+"NE RENTRE PAS ICI OU BLOQUE LE PASSAGE": [
+"lang-fr.js"
+],
+"PAS DE PLACE POUR TOURNER": [
+"lang-fr.js"
+],
+"MA MAISON": [
+"lang-fr.js"
+],
+"PRÉPARATION DE TA MAISON…": [
+"lang-fr.js"
+],
+"INSTALLATION DES MEUBLES…": [
+"lang-fr.js"
+],
+"IMPOSSIBLE D'OUVRIR LA MAISON 3D SUR CET APPAREIL.": [
+"lang-fr.js"
+],
+"OBJETS ATTENDENT EN RÉSERVE · AMÉNAGER LA MAISON": [
+"lang-fr.js"
+],
+"OUVERTURE DE TA MAISON…": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -433650,6 +433582,9 @@
 "📚 ÉTUDIER": [
 "lang-fr.js"
 ],
+"ÉTUDIER": [
+"lang-fr.js"
+],
 "🔥 JE VAIS ME MONTRER": [
 "lang-fr.js"
 ],
@@ -436182,6 +436117,9 @@
 "Travaille ton {} et continue de progresser.": [
 "lang-fr.js"
 ],
+"{} objets attendent en réserve · Aménager la maison": [
+"lang-fr.js"
+],
 "Ton contrat de sponsoring avec {} a pris fin.": [
 "lang-fr.js"
 ],
@@ -437845,6 +437783,9 @@
 "({}-{} après prolongation)": [
 "lang-fr.js"
 ],
+"{} installé chez toi": [
+"lang-fr.js"
+],
 "Lien familial +{}": [
 "lang-fr.js"
 ],
@@ -438080,6 +438021,9 @@
 "lang-fr.js"
 ],
 "Vendre {0} ?": [
+"lang-fr.js"
+],
+"{} mis en réserve": [
 "lang-fr.js"
 ],
 "+{} moral et célébrité": [
@@ -454642,7 +454586,301 @@
 "Karier yang macet setelah akademi kini pulih, rekan setim tidak lagi menghalangi tembakanmu ke gawang, dan nomor punggung tidak lagi bentrok.": [
 "lang-id.js"
 ],
-"Belajar": [
+"Tanaman pot": [
+"lang-id.js"
+],
+"Karpet": [
+"lang-id.js"
+],
+"Kursi berlengan": [
+"lang-id.js"
+],
+"Bean bag": [
+"lang-id.js"
+],
+"Rak buku": [
+"lang-id.js"
+],
+"Meja kerja": [
+"lang-id.js"
+],
+"Meja makan": [
+"lang-id.js"
+],
+"Jersey berbingkai": [
+"lang-id.js"
+],
+"Gawang mini": [
+"lang-id.js"
+],
+"Bangku angkat beban": [
+"lang-id.js"
+],
+"Mandi es": [
+"lang-id.js"
+],
+"Akuarium": [
+"lang-id.js"
+],
+"Perapian": [
+"lang-id.js"
+],
+"Bar rumah": [
+"lang-id.js"
+],
+"Meja biliar": [
+"lang-id.js"
+],
+"Kasur": [
+"lang-id.js"
+],
+"Nakas": [
+"lang-id.js"
+],
+"Meja tamu": [
+"lang-id.js"
+],
+"Wastafel": [
+"lang-id.js"
+],
+"Mesin cuci": [
+"lang-id.js"
+],
+"Meja dapur pulau": [
+"lang-id.js"
+],
+"Kulkas": [
+"lang-id.js"
+],
+"Dapur": [
+"lang-id.js"
+],
+"Lemari pakaian": [
+"lang-id.js"
+],
+"Tidur": [
+"lang-id.js"
+],
+"Memulihkan energi; makin nyaman rumahmu, makin banyak": [
+"lang-id.js"
+],
+"Energi +6 · Moral +2": [
+"lang-id.js"
+],
+"Nonton pertandingan": [
+"lang-id.js"
+],
+"Pelajari lawan · Moral +3": [
+"lang-id.js"
+],
+"Main game": [
+"lang-id.js"
+],
+"Ngemil": [
+"lang-id.js"
+],
+"Energi +5": [
+"lang-id.js"
+],
+"Masak": [
+"lang-id.js"
+],
+"Makan sehat · Energi +8": [
+"lang-id.js"
+],
+"Minum kopi": [
+"lang-id.js"
+],
+"1 aksi · Latihan kecepatan": [
+"lang-id.js"
+],
+"Bersepeda": [
+"lang-id.js"
+],
+"1 aksi · Kecepatan dan kebugaran": [
+"lang-id.js"
+],
+"Angkat beban": [
+"lang-id.js"
+],
+"1 aksi · Latihan fisik": [
+"lang-id.js"
+],
+"Latihan menembak": [
+"lang-id.js"
+],
+"1 aksi · Latihan tembakan": [
+"lang-id.js"
+],
+"Pulihkan diri · Energi +10": [
+"lang-id.js"
+],
+"Lihat trofimu": [
+"lang-id.js"
+],
+"Lihat jerseymu": [
+"lang-id.js"
+],
+"Main gitar": [
+"lang-id.js"
+],
+"Main piano": [
+"lang-id.js"
+],
+"Main catur": [
+"lang-id.js"
+],
+"Baca buku": [
+"lang-id.js"
+],
+"Tonton video pertandingan": [
+"lang-id.js"
+],
+"Ikatan dengan pelatih +2": [
+"lang-id.js"
+],
+"Berpakaian rapi": [
+"lang-id.js"
+],
+"Lihat ikan": [
+"lang-id.js"
+],
+"Energi +3 · Moral +2": [
+"lang-id.js"
+],
+"Hangatkan diri di perapian": [
+"lang-id.js"
+],
+"Main biliar": [
+"lang-id.js"
+],
+"Smoothie buah": [
+"lang-id.js"
+],
+"Putar musik": [
+"lang-id.js"
+],
+"Berendam": [
+"lang-id.js"
+],
+"Bersantai · Energi +6": [
+"lang-id.js"
+],
+"Mandi": [
+"lang-id.js"
+],
+"Segarkan diri · Energi +4": [
+"lang-id.js"
+],
+"Siapkan sarapan": [
+"lang-id.js"
+],
+"Energi +5 · Moral +1": [
+"lang-id.js"
+],
+"Kamarmu": [
+"lang-id.js"
+],
+"Kamar tidur": [
+"lang-id.js"
+],
+"Ruang tamu": [
+"lang-id.js"
+],
+"Kamar mandi": [
+"lang-id.js"
+],
+"Ruang gym": [
+"lang-id.js"
+],
+"Ruang kerja": [
+"lang-id.js"
+],
+"Kamar masa kecilmu": [
+"lang-id.js"
+],
+"Tidak bisa ke sana": [
+"lang-id.js"
+],
+"Kamu sudah melakukannya minggu ini": [
+"lang-id.js"
+],
+"Tidak ada aksi tersisa minggu ini": [
+"lang-id.js"
+],
+"Kamu tidak bisa latihan saat cedera": [
+"lang-id.js"
+],
+"Energi tidak cukup": [
+"lang-id.js"
+],
+"Seluruh rumah": [
+"lang-id.js"
+],
+"Kenyamanan": [
+"lang-id.js"
+],
+"Ketuk lantai kosong untuk memindahkannya.": [
+"lang-id.js"
+],
+"Ketuk barang yang ingin dipindah, lalu ketuk lantai kosong.": [
+"lang-id.js"
+],
+"Gudang": [
+"lang-id.js"
+],
+"Simpan ke gudang": [
+"lang-id.js"
+],
+"Putar": [
+"lang-id.js"
+],
+"Sudah minggu ini": [
+"lang-id.js"
+],
+"Atur rumah": [
+"lang-id.js"
+],
+"Toko furnitur": [
+"lang-id.js"
+],
+"Furnitur yang kamu beli ditaruh di rumahmu; jika tidak ada tempat, masuk ke gudang. Makin nyaman rumahmu, makin banyak energi dari tidur.": [
+"lang-id.js"
+],
+"Furnitur yang kamu beli ditaruh di rumahmu; jika tidak ada tempat, masuk ke gudang.": [
+"lang-id.js"
+],
+"Makin nyaman rumahmu, makin banyak energi dari tidur.": [
+"lang-id.js"
+],
+"Furnitur": [
+"lang-id.js"
+],
+"Tidak muat di sini atau menghalangi jalan": [
+"lang-id.js"
+],
+"Tidak ada tempat, simpan barang lain ke gudang": [
+"lang-id.js"
+],
+"Tidak ada ruang untuk memutar": [
+"lang-id.js"
+],
+"Rumahku": [
+"lang-id.js"
+],
+"Menyiapkan rumahmu…": [
+"lang-id.js"
+],
+"Menata furnitur…": [
+"lang-id.js"
+],
+"Rumah 3D tidak bisa dibuka di perangkat ini.": [
+"lang-id.js"
+],
+"barang menunggu di gudang · Atur rumah": [
+"lang-id.js"
+],
+"Membuka rumahmu…": [
 "lang-id.js"
 ],
 "— kita lolos!": [
@@ -458288,6 +458526,9 @@
 "lang-id.js"
 ],
 "📚 Belajar": [
+"lang-id.js"
+],
+"Belajar": [
 "lang-id.js"
 ],
 "🔥 Aku akan unjuk diri": [
@@ -470624,7 +470865,286 @@
 "MAJU CEPAT BERHENTI DI LAGA TIM NASIONAL": [
 "lang-id.js"
 ],
-"BELAJAR": [
+"TANAMAN POT": [
+"lang-id.js"
+],
+"KARPET": [
+"lang-id.js"
+],
+"KURSI BERLENGAN": [
+"lang-id.js"
+],
+"BEAN BAG": [
+"lang-id.js"
+],
+"RAK BUKU": [
+"lang-id.js"
+],
+"MEJA KERJA": [
+"lang-id.js"
+],
+"MEJA MAKAN": [
+"lang-id.js"
+],
+"JERSEY BERBINGKAI": [
+"lang-id.js"
+],
+"GAWANG MINI": [
+"lang-id.js"
+],
+"BANGKU ANGKAT BEBAN": [
+"lang-id.js"
+],
+"MANDI ES": [
+"lang-id.js"
+],
+"AKUARIUM": [
+"lang-id.js"
+],
+"PERAPIAN": [
+"lang-id.js"
+],
+"BAR RUMAH": [
+"lang-id.js"
+],
+"MEJA BILIAR": [
+"lang-id.js"
+],
+"KASUR": [
+"lang-id.js"
+],
+"NAKAS": [
+"lang-id.js"
+],
+"MEJA TAMU": [
+"lang-id.js"
+],
+"WASTAFEL": [
+"lang-id.js"
+],
+"MESIN CUCI": [
+"lang-id.js"
+],
+"MEJA DAPUR PULAU": [
+"lang-id.js"
+],
+"KULKAS": [
+"lang-id.js"
+],
+"DAPUR": [
+"lang-id.js"
+],
+"LEMARI PAKAIAN": [
+"lang-id.js"
+],
+"TIDUR": [
+"lang-id.js"
+],
+"ENERGI +6 · MORAL +2": [
+"lang-id.js"
+],
+"NONTON PERTANDINGAN": [
+"lang-id.js"
+],
+"PELAJARI LAWAN · MORAL +3": [
+"lang-id.js"
+],
+"MAIN GAME": [
+"lang-id.js"
+],
+"NGEMIL": [
+"lang-id.js"
+],
+"ENERGI +5": [
+"lang-id.js"
+],
+"MASAK": [
+"lang-id.js"
+],
+"MAKAN SEHAT · ENERGI +8": [
+"lang-id.js"
+],
+"MINUM KOPI": [
+"lang-id.js"
+],
+"1 AKSI · LATIHAN KECEPATAN": [
+"lang-id.js"
+],
+"BERSEPEDA": [
+"lang-id.js"
+],
+"1 AKSI · KECEPATAN DAN KEBUGARAN": [
+"lang-id.js"
+],
+"ANGKAT BEBAN": [
+"lang-id.js"
+],
+"1 AKSI · LATIHAN FISIK": [
+"lang-id.js"
+],
+"LATIHAN MENEMBAK": [
+"lang-id.js"
+],
+"1 AKSI · LATIHAN TEMBAKAN": [
+"lang-id.js"
+],
+"PULIHKAN DIRI · ENERGI +10": [
+"lang-id.js"
+],
+"LIHAT TROFIMU": [
+"lang-id.js"
+],
+"LIHAT JERSEYMU": [
+"lang-id.js"
+],
+"MAIN GITAR": [
+"lang-id.js"
+],
+"MAIN PIANO": [
+"lang-id.js"
+],
+"MAIN CATUR": [
+"lang-id.js"
+],
+"BACA BUKU": [
+"lang-id.js"
+],
+"TONTON VIDEO PERTANDINGAN": [
+"lang-id.js"
+],
+"IKATAN DENGAN PELATIH +2": [
+"lang-id.js"
+],
+"BERPAKAIAN RAPI": [
+"lang-id.js"
+],
+"LIHAT IKAN": [
+"lang-id.js"
+],
+"ENERGI +3 · MORAL +2": [
+"lang-id.js"
+],
+"HANGATKAN DIRI DI PERAPIAN": [
+"lang-id.js"
+],
+"MAIN BILIAR": [
+"lang-id.js"
+],
+"SMOOTHIE BUAH": [
+"lang-id.js"
+],
+"PUTAR MUSIK": [
+"lang-id.js"
+],
+"BERENDAM": [
+"lang-id.js"
+],
+"BERSANTAI · ENERGI +6": [
+"lang-id.js"
+],
+"MANDI": [
+"lang-id.js"
+],
+"SEGARKAN DIRI · ENERGI +4": [
+"lang-id.js"
+],
+"SIAPKAN SARAPAN": [
+"lang-id.js"
+],
+"ENERGI +5 · MORAL +1": [
+"lang-id.js"
+],
+"KAMARMU": [
+"lang-id.js"
+],
+"KAMAR TIDUR": [
+"lang-id.js"
+],
+"RUANG TAMU": [
+"lang-id.js"
+],
+"KAMAR MANDI": [
+"lang-id.js"
+],
+"RUANG GYM": [
+"lang-id.js"
+],
+"RUANG KERJA": [
+"lang-id.js"
+],
+"KAMAR MASA KECILMU": [
+"lang-id.js"
+],
+"TIDAK BISA KE SANA": [
+"lang-id.js"
+],
+"KAMU SUDAH MELAKUKANNYA MINGGU INI": [
+"lang-id.js"
+],
+"TIDAK ADA AKSI TERSISA MINGGU INI": [
+"lang-id.js"
+],
+"KAMU TIDAK BISA LATIHAN SAAT CEDERA": [
+"lang-id.js"
+],
+"ENERGI TIDAK CUKUP": [
+"lang-id.js"
+],
+"SELURUH RUMAH": [
+"lang-id.js"
+],
+"KENYAMANAN": [
+"lang-id.js"
+],
+"KETUK LANTAI KOSONG UNTUK MEMINDAHKANNYA.": [
+"lang-id.js"
+],
+"GUDANG": [
+"lang-id.js"
+],
+"SIMPAN KE GUDANG": [
+"lang-id.js"
+],
+"PUTAR": [
+"lang-id.js"
+],
+"SUDAH MINGGU INI": [
+"lang-id.js"
+],
+"ATUR RUMAH": [
+"lang-id.js"
+],
+"TOKO FURNITUR": [
+"lang-id.js"
+],
+"FURNITUR": [
+"lang-id.js"
+],
+"DITARUH DI RUMAHMU": [
+"lang-id.js"
+],
+"MASUK KE GUDANG": [
+"lang-id.js"
+],
+"TIDAK MUAT DI SINI ATAU MENGHALANGI JALAN": [
+"lang-id.js"
+],
+"TIDAK ADA RUANG UNTUK MEMUTAR": [
+"lang-id.js"
+],
+"MENYIAPKAN RUMAHMU…": [
+"lang-id.js"
+],
+"MENATA FURNITUR…": [
+"lang-id.js"
+],
+"RUMAH 3D TIDAK BISA DIBUKA DI PERANGKAT INI.": [
+"lang-id.js"
+],
+"BARANG MENUNGGU DI GUDANG · ATUR RUMAH": [
+"lang-id.js"
+],
+"MEMBUKA RUMAHMU…": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -473439,6 +473959,9 @@
 "📚 BELAJAR": [
 "lang-id.js"
 ],
+"BELAJAR": [
+"lang-id.js"
+],
 "🔥 AKU AKAN UNJUK DIRI": [
 "lang-id.js"
 ],
@@ -475980,6 +476503,9 @@
 "Latih {} dan terus berkembang.": [
 "lang-id.js"
 ],
+"{} barang menunggu di gudang · Atur rumah": [
+"lang-id.js"
+],
 "Kontrak sponsormu dengan {} telah berakhir.": [
 "lang-id.js"
 ],
@@ -477634,6 +478160,9 @@
 "({}-{} di perpanjangan waktu)": [
 "lang-id.js"
 ],
+"{} ditaruh di rumahmu": [
+"lang-id.js"
+],
 "Ikatan keluarga +{}": [
 "lang-id.js"
 ],
@@ -477881,6 +478410,9 @@
 "lang-id.js"
 ],
 "Jual {0}?": [
+"lang-id.js"
+],
+"{} masuk ke gudang": [
 "lang-id.js"
 ],
 "+{} moral dan ketenaran": [
@@ -494450,7 +494982,313 @@
 "Le carriere bloccate dopo il settore giovanile sono state sbloccate, i compagni non bloccano più i tuoi tiri in porta e i numeri di maglia non si ripetono più.": [
 "lang-it.js"
 ],
-"Studia": [
+"Pianta in vaso": [
+"lang-it.js"
+],
+"Tappeto": [
+"lang-it.js"
+],
+"Poltrona": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Libreria": [
+"lang-it.js"
+],
+"Scrivania": [
+"lang-it.js"
+],
+"Tavolo da pranzo": [
+"lang-it.js"
+],
+"Maglia incorniciata": [
+"lang-it.js"
+],
+"Mini porta": [
+"lang-it.js"
+],
+"Tapis roulant": [
+"lang-it.js"
+],
+"Panca pesi": [
+"lang-it.js"
+],
+"Bagno nel ghiaccio": [
+"lang-it.js"
+],
+"Acquario": [
+"lang-it.js"
+],
+"Camino": [
+"lang-it.js"
+],
+"Pianoforte": [
+"lang-it.js"
+],
+"Angolo bar": [
+"lang-it.js"
+],
+"Tavolo da biliardo": [
+"lang-it.js"
+],
+"Letto": [
+"lang-it.js"
+],
+"Comodino": [
+"lang-it.js"
+],
+"Tavolino": [
+"lang-it.js"
+],
+"Vasca da bagno": [
+"lang-it.js"
+],
+"WC": [
+"lang-it.js"
+],
+"Lavandino": [
+"lang-it.js"
+],
+"Doccia": [
+"lang-it.js"
+],
+"Lavatrice": [
+"lang-it.js"
+],
+"Isola da cucina": [
+"lang-it.js"
+],
+"Frigorifero": [
+"lang-it.js"
+],
+"Cucina": [
+"lang-it.js"
+],
+"Armadio": [
+"lang-it.js"
+],
+"Dormi": [
+"lang-it.js"
+],
+"Recupera energia; di più quanto più è comoda la casa": [
+"lang-it.js"
+],
+"Energia +6 · Morale +2": [
+"lang-it.js"
+],
+"Guarda una partita": [
+"lang-it.js"
+],
+"Studia gli avversari · Morale +3": [
+"lang-it.js"
+],
+"Gioca ai videogiochi": [
+"lang-it.js"
+],
+"Fai uno spuntino": [
+"lang-it.js"
+],
+"Energia +5": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Prepara da mangiare": [
+"lang-it.js"
+],
+"Mangia sano · Energia +8": [
+"lang-it.js"
+],
+"Bevi un caffè": [
+"lang-it.js"
+],
+"1 azione · Allenamento velocità": [
+"lang-it.js"
+],
+"Vai in bici": [
+"lang-it.js"
+],
+"1 azione · Velocità e condizione": [
+"lang-it.js"
+],
+"Solleva pesi": [
+"lang-it.js"
+],
+"1 azione · Allenamento fisico": [
+"lang-it.js"
+],
+"Allena il tiro": [
+"lang-it.js"
+],
+"1 azione · Allenamento al tiro": [
+"lang-it.js"
+],
+"Recupera · Energia +10": [
+"lang-it.js"
+],
+"Ammira i tuoi trofei": [
+"lang-it.js"
+],
+"Ammira la tua maglia": [
+"lang-it.js"
+],
+"Suona la chitarra": [
+"lang-it.js"
+],
+"Suona il pianoforte": [
+"lang-it.js"
+],
+"Gioca a scacchi": [
+"lang-it.js"
+],
+"Leggi un libro": [
+"lang-it.js"
+],
+"Guarda video delle partite": [
+"lang-it.js"
+],
+"Legame con l'allenatore +2": [
+"lang-it.js"
+],
+"Vestiti elegante": [
+"lang-it.js"
+],
+"Guarda i pesci": [
+"lang-it.js"
+],
+"Energia +3 · Morale +2": [
+"lang-it.js"
+],
+"Scaldati al camino": [
+"lang-it.js"
+],
+"Gioca a biliardo": [
+"lang-it.js"
+],
+"Frullato di frutta": [
+"lang-it.js"
+],
+"Metti musica": [
+"lang-it.js"
+],
+"Fai un bagno": [
+"lang-it.js"
+],
+"Rilassati · Energia +6": [
+"lang-it.js"
+],
+"Fai la doccia": [
+"lang-it.js"
+],
+"Rinfrescati · Energia +4": [
+"lang-it.js"
+],
+"Prepara la colazione": [
+"lang-it.js"
+],
+"Energia +5 · Morale +1": [
+"lang-it.js"
+],
+"La tua stanza": [
+"lang-it.js"
+],
+"Camera da letto": [
+"lang-it.js"
+],
+"Soggiorno": [
+"lang-it.js"
+],
+"Bagno": [
+"lang-it.js"
+],
+"Palestra": [
+"lang-it.js"
+],
+"Studio": [
+"lang-it.js",
+"mall.js"
+],
+"La tua cameretta": [
+"lang-it.js"
+],
+"Non puoi arrivarci": [
+"lang-it.js"
+],
+"L'hai già fatto questa settimana": [
+"lang-it.js"
+],
+"Nessuna azione rimasta questa settimana": [
+"lang-it.js"
+],
+"Non puoi allenarti da infortunato": [
+"lang-it.js"
+],
+"Energia insufficiente": [
+"lang-it.js"
+],
+"Tutta la casa": [
+"lang-it.js"
+],
+"Tocca un punto libero del pavimento per spostarlo.": [
+"lang-it.js"
+],
+"Tocca l'oggetto da spostare, poi un punto libero del pavimento.": [
+"lang-it.js"
+],
+"Deposito": [
+"lang-it.js"
+],
+"Metti in deposito": [
+"lang-it.js"
+],
+"Ruota": [
+"lang-it.js"
+],
+"Fatto questa settimana": [
+"lang-it.js"
+],
+"Arreda casa": [
+"lang-it.js"
+],
+"Negozio di mobili": [
+"lang-it.js"
+],
+"I mobili che compri vanno in casa; se non c'è spazio, finiscono in deposito. Più comfort hai, più energia ti dà il sonno.": [
+"lang-it.js"
+],
+"I mobili che compri vanno in casa; se non c'è spazio, finiscono in deposito.": [
+"lang-it.js"
+],
+"Più comfort hai, più energia ti dà il sonno.": [
+"lang-it.js"
+],
+"Mobili": [
+"lang-it.js"
+],
+"Non entra qui o blocca il passaggio": [
+"lang-it.js"
+],
+"Spazio esaurito, metti un altro oggetto in deposito": [
+"lang-it.js"
+],
+"Non c'è spazio per ruotarlo": [
+"lang-it.js"
+],
+"La mia casa": [
+"lang-it.js"
+],
+"Preparo la tua casa…": [
+"lang-it.js"
+],
+"Sistemo i mobili…": [
+"lang-it.js"
+],
+"Impossibile aprire la casa 3D su questo dispositivo.": [
+"lang-it.js"
+],
+"oggetti in attesa nel deposito · Arreda casa": [
+"lang-it.js"
+],
+"Apro la tua casa…": [
 "lang-it.js"
 ],
 "— ci siamo qualificati!": [
@@ -495120,9 +495958,6 @@
 "lang-it.js"
 ],
 "La tua distorsione alla caviglia è peggiorata,": [
-"lang-it.js"
-],
-"Bagno nel ghiaccio": [
 "lang-it.js"
 ],
 "Pallone di ghiaccio": [
@@ -498064,6 +498899,9 @@
 "lang-it.js"
 ],
 "📚 Studia": [
+"lang-it.js"
+],
+"Studia": [
 "lang-it.js"
 ],
 "🔥 Mi farò vedere": [
@@ -510443,7 +511281,297 @@
 "L'AVANZAMENTO RAPIDO SI FERMA ALLE PARTITE DELLA NAZIONALE": [
 "lang-it.js"
 ],
-"STUDIA": [
+"PIANTA IN VASO": [
+"lang-it.js"
+],
+"TAPPETO": [
+"lang-it.js"
+],
+"POLTRONA": [
+"lang-it.js",
+"lang-pt.js"
+],
+"LIBRERIA": [
+"lang-it.js"
+],
+"SCRIVANIA": [
+"lang-it.js"
+],
+"TAVOLO DA PRANZO": [
+"lang-it.js"
+],
+"MAGLIA INCORNICIATA": [
+"lang-it.js"
+],
+"MINI PORTA": [
+"lang-it.js"
+],
+"TAPIS ROULANT": [
+"lang-it.js"
+],
+"PANCA PESI": [
+"lang-it.js"
+],
+"BAGNO NEL GHIACCIO": [
+"lang-it.js"
+],
+"ACQUARIO": [
+"lang-it.js"
+],
+"CAMINO": [
+"lang-it.js"
+],
+"PIANOFORTE": [
+"lang-it.js"
+],
+"ANGOLO BAR": [
+"lang-it.js"
+],
+"TAVOLO DA BILIARDO": [
+"lang-it.js"
+],
+"LETTO": [
+"lang-it.js"
+],
+"COMODINO": [
+"lang-it.js"
+],
+"TAVOLINO": [
+"lang-it.js"
+],
+"VASCA DA BAGNO": [
+"lang-it.js"
+],
+"LAVANDINO": [
+"lang-it.js"
+],
+"DOCCIA": [
+"lang-it.js"
+],
+"LAVATRICE": [
+"lang-it.js"
+],
+"ISOLA DA CUCINA": [
+"lang-it.js"
+],
+"FRIGORIFERO": [
+"lang-it.js"
+],
+"CUCINA": [
+"lang-it.js"
+],
+"ARMADIO": [
+"lang-it.js"
+],
+"DORMI": [
+"lang-it.js"
+],
+"ENERGIA +6 · MORALE +2": [
+"lang-it.js"
+],
+"GUARDA UNA PARTITA": [
+"lang-it.js"
+],
+"STUDIA GLI AVVERSARI · MORALE +3": [
+"lang-it.js"
+],
+"GIOCA AI VIDEOGIOCHI": [
+"lang-it.js"
+],
+"FAI UNO SPUNTINO": [
+"lang-it.js"
+],
+"ENERGIA +5": [
+"lang-it.js",
+"lang-pt.js"
+],
+"PREPARA DA MANGIARE": [
+"lang-it.js"
+],
+"MANGIA SANO · ENERGIA +8": [
+"lang-it.js"
+],
+"BEVI UN CAFFÈ": [
+"lang-it.js"
+],
+"1 AZIONE · ALLENAMENTO VELOCITÀ": [
+"lang-it.js"
+],
+"VAI IN BICI": [
+"lang-it.js"
+],
+"1 AZIONE · VELOCITÀ E CONDIZIONE": [
+"lang-it.js"
+],
+"SOLLEVA PESI": [
+"lang-it.js"
+],
+"1 AZIONE · ALLENAMENTO FISICO": [
+"lang-it.js"
+],
+"ALLENA IL TIRO": [
+"lang-it.js"
+],
+"1 AZIONE · ALLENAMENTO AL TIRO": [
+"lang-it.js"
+],
+"RECUPERA · ENERGIA +10": [
+"lang-it.js"
+],
+"AMMIRA I TUOI TROFEI": [
+"lang-it.js"
+],
+"AMMIRA LA TUA MAGLIA": [
+"lang-it.js"
+],
+"SUONA LA CHITARRA": [
+"lang-it.js"
+],
+"SUONA IL PIANOFORTE": [
+"lang-it.js"
+],
+"GIOCA A SCACCHI": [
+"lang-it.js"
+],
+"LEGGI UN LIBRO": [
+"lang-it.js"
+],
+"GUARDA VIDEO DELLE PARTITE": [
+"lang-it.js"
+],
+"LEGAME CON L'ALLENATORE +2": [
+"lang-it.js"
+],
+"VESTITI ELEGANTE": [
+"lang-it.js"
+],
+"GUARDA I PESCI": [
+"lang-it.js"
+],
+"ENERGIA +3 · MORALE +2": [
+"lang-it.js"
+],
+"SCALDATI AL CAMINO": [
+"lang-it.js"
+],
+"GIOCA A BILIARDO": [
+"lang-it.js"
+],
+"FRULLATO DI FRUTTA": [
+"lang-it.js"
+],
+"METTI MUSICA": [
+"lang-it.js"
+],
+"FAI UN BAGNO": [
+"lang-it.js"
+],
+"RILASSATI · ENERGIA +6": [
+"lang-it.js"
+],
+"FAI LA DOCCIA": [
+"lang-it.js"
+],
+"RINFRESCATI · ENERGIA +4": [
+"lang-it.js"
+],
+"PREPARA LA COLAZIONE": [
+"lang-it.js"
+],
+"ENERGIA +5 · MORALE +1": [
+"lang-it.js"
+],
+"LA TUA STANZA": [
+"lang-it.js"
+],
+"CAMERA DA LETTO": [
+"lang-it.js"
+],
+"SOGGIORNO": [
+"lang-it.js"
+],
+"BAGNO": [
+"lang-it.js"
+],
+"PALESTRA": [
+"lang-it.js"
+],
+"STUDIO": [
+"lang-it.js"
+],
+"LA TUA CAMERETTA": [
+"lang-it.js"
+],
+"NON PUOI ARRIVARCI": [
+"lang-it.js"
+],
+"L'HAI GIÀ FATTO QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"NESSUNA AZIONE RIMASTA QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"NON PUOI ALLENARTI DA INFORTUNATO": [
+"lang-it.js"
+],
+"ENERGIA INSUFFICIENTE": [
+"lang-it.js"
+],
+"TUTTA LA CASA": [
+"lang-it.js"
+],
+"TOCCA UN PUNTO LIBERO DEL PAVIMENTO PER SPOSTARLO.": [
+"lang-it.js"
+],
+"DEPOSITO": [
+"lang-it.js"
+],
+"METTI IN DEPOSITO": [
+"lang-it.js"
+],
+"RUOTA": [
+"lang-it.js"
+],
+"FATTO QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"ARREDA CASA": [
+"lang-it.js"
+],
+"NEGOZIO DI MOBILI": [
+"lang-it.js"
+],
+"MOBILI": [
+"lang-it.js"
+],
+"SISTEMATO IN CASA": [
+"lang-it.js"
+],
+"MESSO IN DEPOSITO": [
+"lang-it.js"
+],
+"NON ENTRA QUI O BLOCCA IL PASSAGGIO": [
+"lang-it.js"
+],
+"NON C'È SPAZIO PER RUOTARLO": [
+"lang-it.js"
+],
+"LA MIA CASA": [
+"lang-it.js"
+],
+"PREPARO LA TUA CASA…": [
+"lang-it.js"
+],
+"SISTEMO I MOBILI…": [
+"lang-it.js"
+],
+"IMPOSSIBILE APRIRE LA CASA 3D SU QUESTO DISPOSITIVO.": [
+"lang-it.js"
+],
+"OGGETTI IN ATTESA NEL DEPOSITO · ARREDA CASA": [
+"lang-it.js"
+],
+"APRO LA TUA CASA…": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -513260,6 +514388,9 @@
 "📚 STUDIA": [
 "lang-it.js"
 ],
+"STUDIA": [
+"lang-it.js"
+],
 "🔥 MI FARÒ VEDERE": [
 "lang-it.js"
 ],
@@ -515795,6 +516926,9 @@
 "Allena {} e continua a crescere.": [
 "lang-it.js"
 ],
+"{} oggetti in attesa nel deposito · Arreda casa": [
+"lang-it.js"
+],
 "La tua sponsorizzazione con {} è terminata.": [
 "lang-it.js"
 ],
@@ -517451,6 +518585,9 @@
 "({}-{} ai supplementari)": [
 "lang-it.js"
 ],
+"{} sistemato in casa": [
+"lang-it.js"
+],
 "Legame familiare +{}": [
 "lang-it.js"
 ],
@@ -517692,6 +518829,9 @@
 "lang-it.js"
 ],
 "Vendere {0}?": [
+"lang-it.js"
+],
+"{} messo in deposito": [
 "lang-it.js"
 ],
 "+{} morale e fama": [
@@ -535174,7 +536314,295 @@
 "Carreiras travadas depois da base foram recuperadas, companheiros não bloqueiam mais seus chutes a gol e os números de camisa não se repetem.": [
 "lang-pt.js"
 ],
-"Estudar": [
+"Vaso de planta": [
+"lang-pt.js"
+],
+"Tapete": [
+"lang-pt.js"
+],
+"Pufe": [
+"lang-pt.js"
+],
+"Estante de livros": [
+"lang-pt.js"
+],
+"Escrivaninha": [
+"lang-pt.js"
+],
+"Mesa de jantar": [
+"lang-pt.js"
+],
+"Camisa emoldurada": [
+"lang-pt.js"
+],
+"Minigol": [
+"lang-pt.js"
+],
+"Esteira": [
+"lang-pt.js"
+],
+"Banco de musculação": [
+"lang-pt.js"
+],
+"Banho de gelo": [
+"lang-pt.js"
+],
+"Aquário": [
+"lang-pt.js"
+],
+"Lareira": [
+"lang-pt.js"
+],
+"Bar em casa": [
+"lang-pt.js"
+],
+"Mesa de sinuca": [
+"lang-pt.js"
+],
+"Criado-mudo": [
+"lang-pt.js"
+],
+"Banheira": [
+"lang-pt.js"
+],
+"Vaso sanitário": [
+"lang-pt.js"
+],
+"Pia": [
+"lang-pt.js"
+],
+"Chuveiro": [
+"lang-pt.js"
+],
+"Máquina de lavar": [
+"lang-pt.js"
+],
+"Ilha de cozinha": [
+"lang-pt.js"
+],
+"Geladeira": [
+"lang-pt.js"
+],
+"Cozinha": [
+"lang-pt.js"
+],
+"Guarda-roupa": [
+"lang-pt.js"
+],
+"Recupera energia; mais quanto mais confortável for sua casa": [
+"lang-pt.js"
+],
+"Energia +6 · Moral +2": [
+"lang-pt.js"
+],
+"Assistir a um jogo": [
+"lang-pt.js"
+],
+"Estudar rivais · Moral +3": [
+"lang-pt.js"
+],
+"Jogar videogame": [
+"lang-pt.js"
+],
+"Fazer um lanche": [
+"lang-pt.js"
+],
+"Cozinhar": [
+"lang-pt.js"
+],
+"Comer bem · Energia +8": [
+"lang-pt.js"
+],
+"Tomar um café": [
+"lang-pt.js"
+],
+"1 ação · Treino de velocidade": [
+"lang-pt.js"
+],
+"Andar de bike": [
+"lang-pt.js"
+],
+"1 ação · Velocidade e condição": [
+"lang-pt.js"
+],
+"Puxar ferro": [
+"lang-pt.js"
+],
+"1 ação · Treino físico": [
+"lang-pt.js"
+],
+"Treinar chutes": [
+"lang-pt.js"
+],
+"1 ação · Treino de chute": [
+"lang-pt.js"
+],
+"Recuperar · Energia +10": [
+"lang-pt.js"
+],
+"Admirar seus troféus": [
+"lang-pt.js"
+],
+"Admirar sua camisa": [
+"lang-pt.js"
+],
+"Tocar violão": [
+"lang-pt.js"
+],
+"Tocar piano": [
+"lang-pt.js"
+],
+"Jogar xadrez": [
+"lang-pt.js"
+],
+"Ler um livro": [
+"lang-pt.js"
+],
+"Ver vídeos de jogos": [
+"lang-pt.js"
+],
+"Vínculo com o técnico +2": [
+"lang-pt.js"
+],
+"Se arrumar": [
+"lang-pt.js"
+],
+"Ver os peixes": [
+"lang-pt.js"
+],
+"Energia +3 · Moral +2": [
+"lang-pt.js"
+],
+"Se aquecer na lareira": [
+"lang-pt.js"
+],
+"Jogar sinuca": [
+"lang-pt.js"
+],
+"Vitamina de frutas": [
+"lang-pt.js"
+],
+"Ligar uma música": [
+"lang-pt.js"
+],
+"Tomar banho de banheira": [
+"lang-pt.js"
+],
+"Relaxar · Energia +6": [
+"lang-pt.js"
+],
+"Tomar banho": [
+"lang-pt.js"
+],
+"Se refrescar · Energia +4": [
+"lang-pt.js"
+],
+"Preparar o café da manhã": [
+"lang-pt.js"
+],
+"Energia +5 · Moral +1": [
+"lang-pt.js"
+],
+"Seu quarto": [
+"lang-pt.js"
+],
+"Quarto": [
+"lang-pt.js"
+],
+"Sala de estar": [
+"lang-pt.js"
+],
+"Banheiro": [
+"lang-pt.js"
+],
+"Academia": [
+"lang-pt.js"
+],
+"Escritório": [
+"lang-pt.js"
+],
+"Seu quarto de infância": [
+"lang-pt.js"
+],
+"Não dá para chegar lá": [
+"lang-pt.js"
+],
+"Você já fez isso esta semana": [
+"lang-pt.js"
+],
+"Sem ações esta semana": [
+"lang-pt.js"
+],
+"Você não pode treinar lesionado": [
+"lang-pt.js"
+],
+"Energia insuficiente": [
+"lang-pt.js"
+],
+"Casa toda": [
+"lang-pt.js"
+],
+"Conforto": [
+"lang-pt.js"
+],
+"Toque em um espaço livre do chão para movê-lo.": [
+"lang-pt.js"
+],
+"Toque no item que quer mover e depois em um espaço livre do chão.": [
+"lang-pt.js"
+],
+"Depósito": [
+"lang-pt.js"
+],
+"Guardar no depósito": [
+"lang-pt.js"
+],
+"Feito esta semana": [
+"lang-pt.js"
+],
+"Arrumar a casa": [
+"lang-pt.js"
+],
+"Loja de móveis": [
+"lang-pt.js"
+],
+"Os móveis que você compra vão para sua casa; se não houver espaço, vão para o depósito. Quanto mais conforto, mais energia o sono te dá.": [
+"lang-pt.js"
+],
+"Os móveis que você compra vão para sua casa; se não houver espaço, vão para o depósito.": [
+"lang-pt.js"
+],
+"Quanto mais conforto, mais energia o sono te dá.": [
+"lang-pt.js"
+],
+"Móveis": [
+"lang-pt.js"
+],
+"Não cabe aqui ou bloqueia a passagem": [
+"lang-pt.js"
+],
+"Sem espaço, guarde outro item no depósito": [
+"lang-pt.js"
+],
+"Sem espaço para girar": [
+"lang-pt.js"
+],
+"Minha casa": [
+"lang-pt.js"
+],
+"Preparando sua casa…": [
+"lang-pt.js"
+],
+"Colocando os móveis…": [
+"lang-pt.js"
+],
+"Não foi possível abrir a casa 3D neste dispositivo.": [
+"lang-pt.js"
+],
+"itens esperando no depósito · Arrumar a casa": [
+"lang-pt.js"
+],
+"Abrindo sua casa…": [
 "lang-pt.js"
 ],
 "— nos classificamos!": [
@@ -535814,9 +537242,6 @@
 "lang-pt.js"
 ],
 "Sua torção no tornozelo piorou,": [
-"lang-pt.js"
-],
-"Banho de gelo": [
 "lang-pt.js"
 ],
 "Bola de gelo": [
@@ -538712,6 +540137,9 @@
 "lang-pt.js"
 ],
 "📚 Estudar": [
+"lang-pt.js"
+],
+"Estudar": [
 "lang-pt.js"
 ],
 "🔥 Vou mostrar meu valor": [
@@ -550855,7 +552283,280 @@
 "O AVANÇO RÁPIDO PARA EM JOGOS DA SELEÇÃO": [
 "lang-pt.js"
 ],
-"ESTUDAR": [
+"VASO DE PLANTA": [
+"lang-pt.js"
+],
+"TAPETE": [
+"lang-pt.js"
+],
+"PUFE": [
+"lang-pt.js"
+],
+"ESTANTE DE LIVROS": [
+"lang-pt.js"
+],
+"ESCRIVANINHA": [
+"lang-pt.js"
+],
+"MESA DE JANTAR": [
+"lang-pt.js"
+],
+"CAMISA EMOLDURADA": [
+"lang-pt.js"
+],
+"MINIGOL": [
+"lang-pt.js"
+],
+"ESTEIRA": [
+"lang-pt.js"
+],
+"BANCO DE MUSCULAÇÃO": [
+"lang-pt.js"
+],
+"BANHO DE GELO": [
+"lang-pt.js"
+],
+"AQUÁRIO": [
+"lang-pt.js"
+],
+"LAREIRA": [
+"lang-pt.js"
+],
+"BAR EM CASA": [
+"lang-pt.js"
+],
+"MESA DE SINUCA": [
+"lang-pt.js"
+],
+"CRIADO-MUDO": [
+"lang-pt.js"
+],
+"BANHEIRA": [
+"lang-pt.js"
+],
+"VASO SANITÁRIO": [
+"lang-pt.js"
+],
+"CHUVEIRO": [
+"lang-pt.js"
+],
+"MÁQUINA DE LAVAR": [
+"lang-pt.js"
+],
+"ILHA DE COZINHA": [
+"lang-pt.js"
+],
+"GELADEIRA": [
+"lang-pt.js"
+],
+"COZINHA": [
+"lang-pt.js"
+],
+"GUARDA-ROUPA": [
+"lang-pt.js"
+],
+"ENERGIA +6 · MORAL +2": [
+"lang-pt.js"
+],
+"ASSISTIR A UM JOGO": [
+"lang-pt.js"
+],
+"ESTUDAR RIVAIS · MORAL +3": [
+"lang-pt.js"
+],
+"JOGAR VIDEOGAME": [
+"lang-pt.js"
+],
+"FAZER UM LANCHE": [
+"lang-pt.js"
+],
+"COZINHAR": [
+"lang-pt.js"
+],
+"COMER BEM · ENERGIA +8": [
+"lang-pt.js"
+],
+"TOMAR UM CAFÉ": [
+"lang-pt.js"
+],
+"1 AÇÃO · TREINO DE VELOCIDADE": [
+"lang-pt.js"
+],
+"ANDAR DE BIKE": [
+"lang-pt.js"
+],
+"1 AÇÃO · VELOCIDADE E CONDIÇÃO": [
+"lang-pt.js"
+],
+"PUXAR FERRO": [
+"lang-pt.js"
+],
+"1 AÇÃO · TREINO FÍSICO": [
+"lang-pt.js"
+],
+"TREINAR CHUTES": [
+"lang-pt.js"
+],
+"1 AÇÃO · TREINO DE CHUTE": [
+"lang-pt.js"
+],
+"RECUPERAR · ENERGIA +10": [
+"lang-pt.js"
+],
+"ADMIRAR SEUS TROFÉUS": [
+"lang-pt.js"
+],
+"ADMIRAR SUA CAMISA": [
+"lang-pt.js"
+],
+"TOCAR VIOLÃO": [
+"lang-pt.js"
+],
+"TOCAR PIANO": [
+"lang-pt.js"
+],
+"JOGAR XADREZ": [
+"lang-pt.js"
+],
+"LER UM LIVRO": [
+"lang-pt.js"
+],
+"VER VÍDEOS DE JOGOS": [
+"lang-pt.js"
+],
+"VÍNCULO COM O TÉCNICO +2": [
+"lang-pt.js"
+],
+"SE ARRUMAR": [
+"lang-pt.js"
+],
+"VER OS PEIXES": [
+"lang-pt.js"
+],
+"ENERGIA +3 · MORAL +2": [
+"lang-pt.js"
+],
+"SE AQUECER NA LAREIRA": [
+"lang-pt.js"
+],
+"JOGAR SINUCA": [
+"lang-pt.js"
+],
+"VITAMINA DE FRUTAS": [
+"lang-pt.js"
+],
+"LIGAR UMA MÚSICA": [
+"lang-pt.js"
+],
+"TOMAR BANHO DE BANHEIRA": [
+"lang-pt.js"
+],
+"RELAXAR · ENERGIA +6": [
+"lang-pt.js"
+],
+"TOMAR BANHO": [
+"lang-pt.js"
+],
+"SE REFRESCAR · ENERGIA +4": [
+"lang-pt.js"
+],
+"PREPARAR O CAFÉ DA MANHÃ": [
+"lang-pt.js"
+],
+"ENERGIA +5 · MORAL +1": [
+"lang-pt.js"
+],
+"SEU QUARTO": [
+"lang-pt.js"
+],
+"QUARTO": [
+"lang-pt.js"
+],
+"SALA DE ESTAR": [
+"lang-pt.js"
+],
+"BANHEIRO": [
+"lang-pt.js"
+],
+"ACADEMIA": [
+"lang-pt.js"
+],
+"ESCRITÓRIO": [
+"lang-pt.js"
+],
+"SEU QUARTO DE INFÂNCIA": [
+"lang-pt.js"
+],
+"NÃO DÁ PARA CHEGAR LÁ": [
+"lang-pt.js"
+],
+"VOCÊ JÁ FEZ ISSO ESTA SEMANA": [
+"lang-pt.js"
+],
+"SEM AÇÕES ESTA SEMANA": [
+"lang-pt.js"
+],
+"VOCÊ NÃO PODE TREINAR LESIONADO": [
+"lang-pt.js"
+],
+"ENERGIA INSUFICIENTE": [
+"lang-pt.js"
+],
+"CASA TODA": [
+"lang-pt.js"
+],
+"CONFORTO": [
+"lang-pt.js"
+],
+"TOQUE EM UM ESPAÇO LIVRE DO CHÃO PARA MOVÊ-LO.": [
+"lang-pt.js"
+],
+"DEPÓSITO": [
+"lang-pt.js"
+],
+"GUARDAR NO DEPÓSITO": [
+"lang-pt.js"
+],
+"FEITO ESTA SEMANA": [
+"lang-pt.js"
+],
+"ARRUMAR A CASA": [
+"lang-pt.js"
+],
+"LOJA DE MÓVEIS": [
+"lang-pt.js"
+],
+"MÓVEIS": [
+"lang-pt.js"
+],
+"COLOCADO NA SUA CASA": [
+"lang-pt.js"
+],
+"ENVIADO AO DEPÓSITO": [
+"lang-pt.js"
+],
+"NÃO CABE AQUI OU BLOQUEIA A PASSAGEM": [
+"lang-pt.js"
+],
+"SEM ESPAÇO PARA GIRAR": [
+"lang-pt.js"
+],
+"MINHA CASA": [
+"lang-pt.js"
+],
+"PREPARANDO SUA CASA…": [
+"lang-pt.js"
+],
+"COLOCANDO OS MÓVEIS…": [
+"lang-pt.js"
+],
+"NÃO FOI POSSÍVEL ABRIR A CASA 3D NESTE DISPOSITIVO.": [
+"lang-pt.js"
+],
+"ITENS ESPERANDO NO DEPÓSITO · ARRUMAR A CASA": [
+"lang-pt.js"
+],
+"ABRINDO SUA CASA…": [
 "lang-pt.js"
 ],
 "— NOS CLASSIFICAMOS!": [
@@ -553573,6 +555274,9 @@
 "📚 ESTUDAR": [
 "lang-pt.js"
 ],
+"ESTUDAR": [
+"lang-pt.js"
+],
 "🔥 VOU MOSTRAR MEU VALOR": [
 "lang-pt.js"
 ],
@@ -556099,6 +557803,9 @@
 "Treine {} e continue evoluindo.": [
 "lang-pt.js"
 ],
+"{} itens esperando no depósito · Arrumar a casa": [
+"lang-pt.js"
+],
 "Seu patrocínio com {} terminou.": [
 "lang-pt.js"
 ],
@@ -557722,6 +559429,9 @@
 "({}-{} na prorrogação)": [
 "lang-pt.js"
 ],
+"{} colocado na sua casa": [
+"lang-pt.js"
+],
 "{} jogos por este clube": [
 "lang-pt.js"
 ],
@@ -557945,6 +559655,9 @@
 "lang-pt.js"
 ],
 "Vender {0}?": [
+"lang-pt.js"
+],
+"{} enviado ao depósito": [
 "lang-pt.js"
 ],
 "+{} de moral e fama": [
@@ -560992,9 +562705,6 @@
 "mall.js"
 ],
 "Sport": [
-"mall.js"
-],
-"Studio": [
 "mall.js"
 ],
 "Pulse": [
@@ -576488,6 +578198,7 @@
 ],
 "currentColor": [
 "phone.js",
+"phonemap.js",
 "socialart.js"
 ],
 "linear-gradient(135deg,#46e08f,#1f9d5c)": [
@@ -576663,6 +578374,42 @@
 ],
 "[data-phone-open], #tabs [data-phone]": [
 "phone.js"
+],
+"Alışveriş merkezi": [
+"phonemap.js"
+],
+"Gece kulübü": [
+"phonemap.js"
+],
+"Araba": [
+"phonemap.js"
+],
+"Toplu taşıma": [
+"phonemap.js"
+],
+"Yürüyüş": [
+"phonemap.js"
+],
+"· {} km · {}": [
+"phonemap.js"
+],
+"Yakında açılacak": [
+"phonemap.js"
+],
+"Bu mekân yakında haritaya eklenecek.": [
+"phonemap.js"
+],
+"Kayıtlı yerler": [
+"phonemap.js"
+],
+"Yakında": [
+"phonemap.js"
+],
+"Harita": [
+"phonemap.js"
+],
+"linear-gradient(145deg,#4a9bff,#1f5fd6 60%,#2fae6b)": [
+"phonemap.js"
 ],
 "{}maçtan sonra olan her şey silinir; maç öncesine dönersin. Bu sezon için tek hakkın.": [
 "plusx.js"

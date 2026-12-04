@@ -111,3 +111,14 @@
 11695|{} oggetti in attesa nel deposito · Arreda casa
 11696|{} sistemato in casa
 11697|{} messo in deposito
+11698|Mappa
+11699|Centro commerciale
+11700|Discoteca
+11701|Auto
+11702|Mezzi pubblici
+11703|A piedi
+11704|min
+11705|Luoghi salvati
+11706|Presto
+11707|Apre presto
+11708|Questo luogo verrà aggiunto presto alla mappa.

@@ -111,3 +111,14 @@
 11695|{} barang menunggu di gudang · Atur rumah
 11696|{} ditaruh di rumahmu
 11697|{} masuk ke gudang
+11698|Peta
+11699|Mal
+11700|Kelab malam
+11701|Mobil
+11702|Transportasi umum
+11703|Jalan kaki
+11704|mnt
+11705|Tempat tersimpan
+11706|Segera
+11707|Segera dibuka
+11708|Tempat ini akan segera ditambahkan ke peta.

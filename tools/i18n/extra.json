@@ -6522,5 +6522,16 @@
  "Mobilyalar yerleştiriliyor…": "Placing furniture…",
  "Bu cihazda 3D ev açılamadı.": "The 3D home couldn't open on this device.",
  "{} eşya depoda bekliyor · Evi düzenle": "{} items waiting in storage · Arrange home",
- "Evin açılıyor…": "Opening your home…"
+ "Evin açılıyor…": "Opening your home…",
+ "Harita": "Map",
+ "Alışveriş merkezi": "Shopping mall",
+ "Gece kulübü": "Nightclub",
+ "Araba": "Car",
+ "Toplu taşıma": "Public transport",
+ "Yürüyüş": "Walk",
+ "dk": "min",
+ "Kayıtlı yerler": "Saved places",
+ "Yakında": "Coming soon",
+ "Yakında açılacak": "Opening soon",
+ "Bu mekân yakında haritaya eklenecek.": "This place will be added to the map soon."
 }

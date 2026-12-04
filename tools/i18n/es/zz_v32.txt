@@ -111,3 +111,14 @@
 11695|{} objetos esperan en el almacén · Decorar la casa
 11696|{} colocado en tu casa
 11697|{} enviado al almacén
+11698|Mapa
+11699|Centro comercial
+11700|Discoteca
+11701|Coche
+11702|Transporte público
+11703|A pie
+11704|min
+11705|Lugares guardados
+11706|Próximamente
+11707|Abre pronto
+11708|Este lugar se añadirá pronto al mapa.

@@ -111,3 +111,14 @@
 11695|{} itens esperando no depósito · Arrumar a casa
 11696|{} colocado na sua casa
 11697|{} enviado ao depósito
+11698|Mapa
+11699|Shopping
+11700|Balada
+11701|Carro
+11702|Transporte público
+11703|A pé
+11704|min
+11705|Locais salvos
+11706|Em breve
+11707|Abre em breve
+11708|Este lugar será adicionado ao mapa em breve.

@@ -111,3 +111,14 @@
 11695|{} objets attendent en réserve · Aménager la maison
 11696|{} installé chez toi
 11697|{} mis en réserve
+11698|Carte
+11699|Centre commercial
+11700|Boîte de nuit
+11701|Voiture
+11702|Transports en commun
+11703|À pied
+11704|min
+11705|Lieux enregistrés
+11706|Bientôt
+11707|Ouverture prochaine
+11708|Ce lieu sera bientôt ajouté à la carte.

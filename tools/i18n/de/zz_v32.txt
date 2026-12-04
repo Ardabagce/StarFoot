@@ -111,3 +111,14 @@
 11695|{} Gegenstände warten im Lager · Zuhause einrichten
 11696|{} in dein Zuhause gestellt
 11697|{} ins Lager gebracht
+11698|Karte
+11699|Einkaufszentrum
+11700|Nachtclub
+11701|Auto
+11702|Öffis
+11703|Zu Fuß
+11704|Min.
+11705|Gespeicherte Orte
+11706|Demnächst
+11707|Eröffnet bald
+11708|Dieser Ort wird bald zur Karte hinzugefügt.
