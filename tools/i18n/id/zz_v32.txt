@@ -122,3 +122,42 @@
 11706|Segera
 11707|Segera dibuka
 11708|Tempat ini akan segera ditambahkan ke peta.
+11709|Waktunya makan malam
+11710|Makan malam dengan pasangan
+11711|Hubungan +5 · Moral +4
+11712|Makan dengan rekan setim
+11713|Tim +3 · Moral +3
+11714|Makan bersama keluarga
+11715|Keluarga +4 · Moral +2
+11716|Menu sehat koki
+11717|Energi +7
+11718|Ngopi di bar
+11719|Energi +3 · Moral +1
+11720|Hari yang cerah
+11721|Lari di pantai
+11722|Berjemur
+11723|Energi +5 · Moral +2
+11724|Sepak bola pantai
+11725|Foto dan bagikan
+11726|Ketenaran +0.3 · Moral +1
+11727|Hari yang indah di pantai.
+11728|Sedikit laut, sedikit matahari.
+11729|Minum jus
+11730|Energi +3
+11731|Rumah orang tua
+11732|Rumah ibu dan ayahmu
+11733|Ngobrol dengan ibu
+11734|Keluarga +3 · Moral +2
+11735|Nonton bola dengan ayah
+11736|Masakan rumah
+11737|Energi +6 · Keluarga +2
+11738|Lihat trofi masa kecil
+11739|Beri uang untuk keluarga
+11740|Keluarga +5 · Moral +2
+11741|Menyiapkan mejamu…
+11742|Menuju pantai…
+11743|Menuju rumah orang tuamu…
+11744|Tempat 3D tidak bisa dibuka di perangkat ini.
+11745|Kembali ke peta
+11746|Berangkat
+11747|Keluar dari tempat

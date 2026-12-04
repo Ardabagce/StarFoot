@@ -122,3 +122,42 @@
 11706|Presto
 11707|Apre presto
 11708|Questo luogo verrà aggiunto presto alla mappa.
+11709|Ora di cena
+11710|Cena con il partner
+11711|Rapporto +5 · Morale +4
+11712|Cena con i compagni
+11713|Squadra +3 · Morale +3
+11714|Cena in famiglia
+11715|Famiglia +4 · Morale +2
+11716|Menù sano dello chef
+11717|Energia +7
+11718|Caffè al bancone
+11719|Energia +3 · Morale +1
+11720|Una giornata di sole
+11721|Corri sulla spiaggia
+11722|Prendi il sole
+11723|Energia +5 · Morale +2
+11724|Beach soccer
+11725|Scatta una foto e condividila
+11726|Fama +0.3 · Morale +1
+11727|Una bella giornata al mare.
+11728|Un po' di mare, un po' di sole.
+11729|Bevi un succo
+11730|Energia +3
+11731|Casa dei genitori
+11732|La casa di mamma e papà
+11733|Chiacchiera con la mamma
+11734|Famiglia +3 · Morale +2
+11735|Guarda una partita con papà
+11736|Cucina di casa
+11737|Energia +6 · Famiglia +2
+11738|Guarda i trofei d'infanzia
+11739|Dai una mano economica alla famiglia
+11740|Famiglia +5 · Morale +2
+11741|Preparo il tuo tavolo…
+11742|Si va al mare…
+11743|Si va dai tuoi genitori…
+11744|Impossibile aprire il luogo 3D su questo dispositivo.
+11745|Torna alla mappa
+11746|Parti
+11747|Esci dal locale

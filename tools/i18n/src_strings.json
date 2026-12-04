@@ -6115,6 +6115,7 @@
 "lang-zh.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "starlife.js",
 "wc.js"
 ],
@@ -6253,6 +6254,7 @@
 "lang-zh.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "star.js",
 "starlife.js",
 "wc.js"
@@ -11535,6 +11537,7 @@
 "mall.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "school.js",
 "starlife.js",
 "wc.js"
@@ -20778,7 +20781,8 @@
 "namefix.js"
 ],
 "MAL": [
-"data.js"
+"data.js",
+"lang-id.js"
 ],
 "Malatya Ateşi": [
 "data.js",
@@ -23374,7 +23378,8 @@
 "namefix.js"
 ],
 "CAR": [
-"data.js"
+"data.js",
+"lang-en.js"
 ],
 "Kardif Dorukları": [
 "data.js",
@@ -24559,7 +24564,8 @@
 "namefix.js"
 ],
 "MNT": [
-"data.js"
+"data.js",
+"lang-id.js"
 ],
 "Mantova Gücü": [
 "data.js",
@@ -30057,6 +30063,16 @@
 ],
 "DK": [
 "data.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
 "league.js",
 "wc.js"
 ],
@@ -48609,6 +48625,7 @@
 "mall.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "starlife.js"
 ],
 "MVP": [
@@ -54245,7 +54262,8 @@
 "home3d-models.js"
 ],
 "cupA": [
-"home3d-models.js"
+"home3d-models.js",
+"places-models.js"
 ],
 "cupB": [
 "home3d-models.js"
@@ -55012,7 +55030,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Ağırlık çalış": [
 "home3d.js",
@@ -55103,7 +55122,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Formana bak": [
 "home3d.js",
@@ -55531,7 +55551,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Bunu bu hafta zaten yaptın": [
 "home3d.js",
@@ -55544,7 +55565,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Bu hafta aksiyon hakkın kalmadı": [
 "home3d.js",
@@ -55557,7 +55579,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Sakatken antrenman yapamazsın": [
 "home3d.js",
@@ -55570,7 +55593,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Enerjin yetersiz": [
 "home3d.js",
@@ -55583,7 +55607,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Tüm ev": [
 "home3d.js",
@@ -55687,7 +55712,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Evi düzenle": [
 "home3d.js",
@@ -55739,7 +55765,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Mobilya": [
 "home3d.js",
@@ -55863,7 +55890,8 @@
 "lang-zh.js"
 ],
 ".h3-pb i": [
-"home3d.js"
+"home3d.js",
+"places.js"
 ],
 "Bu cihazda 3D ev açılamadı.": [
 "home3d.js",
@@ -102318,7 +102346,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Rest day.": [
 "lang-ar.js",
@@ -113627,7 +113656,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Tepe": [
 "lang-ar.js",
@@ -116401,6 +116431,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "phonemap.js",
+"places.js",
 "starlife.js"
 ],
 "Şehir merkezinde akşam restoranı. İyi haftada çok kazandırır, kötü haftada zarar.": [
@@ -136650,6 +136681,1100 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Harita": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Alışveriş merkezi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Gece kulübü": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Araba": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Toplu taşıma": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Yürüyüş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Kayıtlı yerler": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Yakında": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Yakında açılacak": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Bu mekân yakında haritaya eklenecek.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Akşam yemeği zamanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dinner time": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sevgilinle akşam yemeği": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dinner with your partner": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İlişki +5 · Moral +4": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Relationship +5 · Morale +4": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Takım arkadaşlarınla yemek": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dinner with teammates": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Takım +3 · Moral +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Team +3 · Morale +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ailenle yemek": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dinner with family": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Aile +4 · Moral +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Family +4 · Morale +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Şefin sağlıklı menüsü": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Chef's healthy menu": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Enerji +7": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Energy +7": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Barda kahve iç": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Coffee at the bar": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Enerji +3 · Moral +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Energy +3 · Morale +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Güneşli bir gün": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"A sunny day": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sahilde koş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Run on the beach": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Güneşlen": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sunbathe": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Enerji +5 · Moral +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Energy +5 · Morale +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Plaj futbolu": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Beach football": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Fotoğraf çek ve paylaş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Take a photo and share": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ün +0.3 · Moral +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Fame +0.3 · Morale +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sahilde güzel bir gün.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"A great day at the beach.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Biraz deniz, biraz güneş.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"A bit of sea, a bit of sun.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Meyve suyu iç": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Have a juice": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Enerji +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Energy +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ailenin evi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js",
+"places.js"
+],
+"Parents' house": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Annenle babanın evi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Your mum and dad's house": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Annenle sohbet et": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Chat with your mum": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Aile +3 · Moral +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Family +3 · Morale +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Babanla maç izle": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Watch a match with your dad": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ev yemeği": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Home cooking": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Enerji +6 · Aile +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Energy +6 · Family +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Çocukluk kupalarına bak": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Look at your childhood trophies": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ailene harçlık ver": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Give your family some money": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Aile +5 · Moral +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Family +5 · Morale +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Masan hazırlanıyor…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Getting your table ready…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sahile gidiyorsun…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Heading to the beach…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ailenin evine gidiyorsun…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Heading to your parents' house…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Bu cihazda 3D mekân açılamadı.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"The 3D place couldn't open on this device.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Haritaya dön": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Back to map": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Mekândan çık": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Yola çık": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Set off": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "(Asist)": [
 "lang-ar.js",
 "lang-de.js",
@@ -136933,6 +138058,7 @@
 "lang-zh.js",
 "life.js",
 "phone.js",
+"places.js",
 "school.js",
 "starlife.js"
 ],
@@ -142617,6 +143743,7 @@
 "life.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "starlife.js"
 ],
 "İlişki güçlenir, moral artar": [
@@ -222071,6 +223198,1062 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"HARİTA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ALIŞVERİŞ MERKEZİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GECE KULÜBÜ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ARABA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOPLU TAŞIMA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YÜRÜYÜŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KAYITLI YERLER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YAKINDA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YAKINDA AÇILACAK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU MEKÂN YAKINDA HARİTAYA EKLENECEK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AKŞAM YEMEĞİ ZAMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DINNER TIME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SEVGİLİNLE AKŞAM YEMEĞİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DINNER WITH YOUR PARTNER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İLİŞKİ +5 · MORAL +4": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"RELATIONSHIP +5 · MORALE +4": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAKIM ARKADAŞLARINLA YEMEK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DINNER WITH TEAMMATES": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAKIM +3 · MORAL +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEAM +3 · MORALE +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLENLE YEMEK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DINNER WITH FAMILY": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLE +4 · MORAL +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FAMILY +4 · MORALE +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ŞEFİN SAĞLIKLI MENÜSÜ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"CHEF'S HEALTHY MENU": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +7": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERGY +7": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BARDA KAHVE İÇ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"COFFEE AT THE BAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +3 · MORAL +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERGY +3 · MORALE +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GÜNEŞLİ BİR GÜN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"A SUNNY DAY": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAHİLDE KOŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"RUN ON THE BEACH": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GÜNEŞLEN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SUNBATHE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +5 · MORAL +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERGY +5 · MORALE +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PLAJ FUTBOLU": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BEACH FOOTBALL": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FOTOĞRAF ÇEK VE PAYLAŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAKE A PHOTO AND SHARE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ÜN +0.3 · MORAL +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FAME +0.3 · MORALE +1": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAHİLDE GÜZEL BİR GÜN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"A GREAT DAY AT THE BEACH.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BİRAZ DENİZ, BİRAZ GÜNEŞ.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"A BIT OF SEA, A BIT OF SUN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MEYVE SUYU İÇ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HAVE A JUICE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERGY +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLENİN EVİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PARENTS' HOUSE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANNENLE BABANIN EVİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YOUR MUM AND DAD'S HOUSE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANNENLE SOHBET ET": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"CHAT WITH YOUR MUM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLE +3 · MORAL +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FAMILY +3 · MORALE +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BABANLA MAÇ İZLE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"WATCH A MATCH WITH YOUR DAD": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"EV YEMEĞİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HOME COOKING": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +6 · AİLE +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERGY +6 · FAMILY +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ÇOCUKLUK KUPALARINA BAK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"LOOK AT YOUR CHILDHOOD TROPHIES": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLENE HARÇLIK VER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GIVE YOUR FAMILY SOME MONEY": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLE +5 · MORAL +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FAMILY +5 · MORALE +2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MASAN HAZIRLANIYOR…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GETTING YOUR TABLE READY…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAHİLE GİDİYORSUN…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HEADING TO THE BEACH…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AİLENİN EVİNE GİDİYORSUN…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HEADING TO YOUR PARENTS' HOUSE…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU CİHAZDA 3D MEKÂN AÇILAMADI.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"THE 3D PLACE COULDN'T OPEN ON THIS DEVICE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HARİTAYA DÖN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BACK TO MAP": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MEKÂNDAN ÇIK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YOLA ÇIK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SET OFF": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AKSİYON": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -264358,7 +266541,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"life.js"
+"life.js",
+"places.js"
 ],
 "📜 Karne günü: {} aldın!": [
 "lang-ar.js",
@@ -281868,7 +284052,8 @@
 "lang-de.js",
 "lang-en.js",
 "lang-fr.js",
-"lang-it.js"
+"lang-it.js",
+"lang-pt.js"
 ],
 "Neu: Dein Handy": [
 "lang-de.js"
@@ -288048,6 +290233,39 @@
 "Dein Zuhause wird geöffnet…": [
 "lang-de.js"
 ],
+"Karte": [
+"lang-de.js"
+],
+"Einkaufszentrum": [
+"lang-de.js"
+],
+"Nachtclub": [
+"lang-de.js"
+],
+"Öffis": [
+"lang-de.js"
+],
+"Zu Fuß": [
+"lang-de.js"
+],
+"Min.": [
+"lang-de.js"
+],
+"Gespeicherte Orte": [
+"lang-de.js"
+],
+"Demnächst": [
+"lang-de.js"
+],
+"Eröffnet bald": [
+"lang-de.js"
+],
+"Dieser Ort wird bald zur Karte hinzugefügt.": [
+"lang-de.js"
+],
+"Aktionen": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -289716,9 +291934,6 @@
 "lang-de.js"
 ],
 "Verschneit": [
-"lang-de.js"
-],
-"Karte": [
 "lang-de.js"
 ],
 "Karten geben": [
@@ -291436,9 +293651,6 @@
 "lang-de.js"
 ],
 "Wechsel und Rotation": [
-"lang-de.js"
-],
-"Aktionen": [
 "lang-de.js"
 ],
 "kam im Pyjama zum Training. Trainer: „Immerhin passten die Farben zum Verein.“": [
@@ -300021,7 +302233,8 @@
 "lang-de.js",
 "lang-en.js",
 "lang-fr.js",
-"lang-it.js"
+"lang-it.js",
+"lang-pt.js"
 ],
 "NACHRICHTEN": [
 "lang-de.js"
@@ -305741,6 +307954,39 @@
 "DEIN ZUHAUSE WIRD GEÖFFNET…": [
 "lang-de.js"
 ],
+"EINKAUFSZENTRUM": [
+"lang-de.js"
+],
+"NACHTCLUB": [
+"lang-de.js"
+],
+"ÖFFIS": [
+"lang-de.js"
+],
+"ZU FUSS": [
+"lang-de.js"
+],
+"MIN.": [
+"lang-de.js"
+],
+"GESPEICHERTE ORTE": [
+"lang-de.js"
+],
+"DEMNÄCHST": [
+"lang-de.js"
+],
+"ERÖFFNET BALD": [
+"lang-de.js"
+],
+"DIESER ORT WIRD BALD ZUR KARTE HINZUGEFÜGT.": [
+"lang-de.js"
+],
+"VERLASSEN": [
+"lang-de.js"
+],
+"AKTIONEN": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -306119,9 +308365,6 @@
 "lang-de.js"
 ],
 "DU HAST SCHON EINEN SPONSOR DIESER ART.": [
-"lang-de.js"
-],
-"VERLASSEN": [
 "lang-de.js"
 ],
 "ASERBAIDSCHAN": [
@@ -330635,6 +332878,36 @@
 "Opening your home…": [
 "lang-en.js"
 ],
+"Map": [
+"lang-en.js"
+],
+"Shopping mall": [
+"lang-en.js"
+],
+"Nightclub": [
+"lang-en.js"
+],
+"Car": [
+"lang-en.js"
+],
+"Public transport": [
+"lang-en.js"
+],
+"Walk": [
+"lang-en.js"
+],
+"Saved places": [
+"lang-en.js"
+],
+"Coming soon": [
+"lang-en.js"
+],
+"Opening soon": [
+"lang-en.js"
+],
+"This place will be added to the map soon.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -347564,6 +349837,48 @@
 "OPENING YOUR HOME…": [
 "lang-en.js"
 ],
+"MAP": [
+"lang-en.js"
+],
+"SHOPPING MALL": [
+"lang-en.js"
+],
+"NIGHTCLUB": [
+"lang-en.js"
+],
+"PUBLIC TRANSPORT": [
+"lang-en.js"
+],
+"WALK": [
+"lang-en.js"
+],
+"MIN": [
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-pt.js"
+],
+"SAVED PLACES": [
+"lang-en.js"
+],
+"COMING SOON": [
+"lang-en.js"
+],
+"OPENING SOON": [
+"lang-en.js"
+],
+"THIS PLACE WILL BE ADDED TO THE MAP SOON.": [
+"lang-en.js"
+],
+"LEAVE": [
+"lang-en.js"
+],
+"ACTIONS": [
+"lang-en.js",
+"lang-fr.js"
+],
 "— WE QUALIFIED!": [
 "lang-en.js"
 ],
@@ -347927,9 +350242,6 @@
 "lang-en.js"
 ],
 "YOU ALREADY HAVE A SPONSOR OF THAT TYPE.": [
-"lang-en.js"
-],
-"LEAVE": [
 "lang-en.js"
 ],
 "AZERBAIJAN": [
@@ -372583,6 +374895,39 @@
 "Abriendo tu casa…": [
 "lang-es.js"
 ],
+"Mapa": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Centro comercial": [
+"lang-es.js"
+],
+"Discoteca": [
+"lang-es.js",
+"lang-it.js"
+],
+"Coche": [
+"lang-es.js"
+],
+"Transporte público": [
+"lang-es.js",
+"lang-pt.js"
+],
+"A pie": [
+"lang-es.js"
+],
+"Lugares guardados": [
+"lang-es.js"
+],
+"Próximamente": [
+"lang-es.js"
+],
+"Abre pronto": [
+"lang-es.js"
+],
+"Este lugar se añadirá pronto al mapa.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -389608,6 +391953,42 @@
 "lang-es.js"
 ],
 "ABRIENDO TU CASA…": [
+"lang-es.js"
+],
+"MAPA": [
+"lang-es.js",
+"lang-pt.js"
+],
+"CENTRO COMERCIAL": [
+"lang-es.js"
+],
+"DISCOTECA": [
+"lang-es.js",
+"lang-it.js"
+],
+"COCHE": [
+"lang-es.js"
+],
+"TRANSPORTE PÚBLICO": [
+"lang-es.js",
+"lang-pt.js"
+],
+"A PIE": [
+"lang-es.js"
+],
+"LUGARES GUARDADOS": [
+"lang-es.js"
+],
+"PRÓXIMAMENTE": [
+"lang-es.js"
+],
+"ABRE PRONTO": [
+"lang-es.js"
+],
+"ESTE LUGAR SE AÑADIRÁ PRONTO AL MAPA.": [
+"lang-es.js"
+],
+"ACCIONES": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -414229,6 +416610,36 @@
 "Ouverture de ta maison…": [
 "lang-fr.js"
 ],
+"Carte": [
+"lang-fr.js"
+],
+"Centre commercial": [
+"lang-fr.js"
+],
+"Boîte de nuit": [
+"lang-fr.js"
+],
+"Voiture": [
+"lang-fr.js"
+],
+"Transports en commun": [
+"lang-fr.js"
+],
+"À pied": [
+"lang-fr.js"
+],
+"Lieux enregistrés": [
+"lang-fr.js"
+],
+"Bientôt": [
+"lang-fr.js"
+],
+"Ouverture prochaine": [
+"lang-fr.js"
+],
+"Ce lieu sera bientôt ajouté à la carte.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -415759,9 +418170,6 @@
 "lang-fr.js"
 ],
 "Neigeux": [
-"lang-fr.js"
-],
-"Carte": [
 "lang-fr.js"
 ],
 "Distribuer": [
@@ -430742,6 +433150,39 @@
 "OUVERTURE DE TA MAISON…": [
 "lang-fr.js"
 ],
+"CARTE": [
+"lang-fr.js"
+],
+"CENTRE COMMERCIAL": [
+"lang-fr.js"
+],
+"BOÎTE DE NUIT": [
+"lang-fr.js"
+],
+"VOITURE": [
+"lang-fr.js"
+],
+"TRANSPORTS EN COMMUN": [
+"lang-fr.js"
+],
+"À PIED": [
+"lang-fr.js"
+],
+"LIEUX ENREGISTRÉS": [
+"lang-fr.js"
+],
+"BIENTÔT": [
+"lang-fr.js"
+],
+"OUVERTURE PROCHAINE": [
+"lang-fr.js"
+],
+"CE LIEU SERA BIENTÔT AJOUTÉ À LA CARTE.": [
+"lang-fr.js"
+],
+"QUITTER": [
+"lang-fr.js"
+],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
 ],
@@ -431085,9 +433526,6 @@
 "lang-fr.js"
 ],
 "TU AS DÉJÀ UN SPONSOR DE CE TYPE.": [
-"lang-fr.js"
-],
-"QUITTER": [
 "lang-fr.js"
 ],
 "AZERBAÏDJAN": [
@@ -431896,9 +434334,6 @@
 "lang-fr.js"
 ],
 "NEIGEUX": [
-"lang-fr.js"
-],
-"CARTE": [
 "lang-fr.js"
 ],
 "DISTRIBUER": [
@@ -454883,6 +457318,33 @@
 "Membuka rumahmu…": [
 "lang-id.js"
 ],
+"Peta": [
+"lang-id.js"
+],
+"Mal": [
+"lang-id.js"
+],
+"Kelab malam": [
+"lang-id.js"
+],
+"Transportasi umum": [
+"lang-id.js"
+],
+"Jalan kaki": [
+"lang-id.js"
+],
+"Tempat tersimpan": [
+"lang-id.js"
+],
+"Segera": [
+"lang-id.js"
+],
+"Segera dibuka": [
+"lang-id.js"
+],
+"Tempat ini akan segera ditambahkan ke peta.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -465432,9 +467894,6 @@
 "lang-id.js",
 "lang-it.js"
 ],
-"MIN": [
-"lang-id.js"
-],
 "SENIN": [
 "lang-id.js"
 ],
@@ -471145,6 +473604,33 @@
 "lang-id.js"
 ],
 "MEMBUKA RUMAHMU…": [
+"lang-id.js"
+],
+"PETA": [
+"lang-id.js"
+],
+"KELAB MALAM": [
+"lang-id.js"
+],
+"TRANSPORTASI UMUM": [
+"lang-id.js"
+],
+"JALAN KAKI": [
+"lang-id.js"
+],
+"TEMPAT TERSIMPAN": [
+"lang-id.js"
+],
+"SEGERA": [
+"lang-id.js"
+],
+"SEGERA DIBUKA": [
+"lang-id.js"
+],
+"TEMPAT INI AKAN SEGERA DITAMBAHKAN KE PETA.": [
+"lang-id.js"
+],
+"AKSI": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -495291,6 +497777,30 @@
 "Apro la tua casa…": [
 "lang-it.js"
 ],
+"Mappa": [
+"lang-it.js"
+],
+"Centro commerciale": [
+"lang-it.js"
+],
+"Mezzi pubblici": [
+"lang-it.js"
+],
+"A piedi": [
+"lang-it.js"
+],
+"Luoghi salvati": [
+"lang-it.js"
+],
+"Presto": [
+"lang-it.js"
+],
+"Apre presto": [
+"lang-it.js"
+],
+"Questo luogo verrà aggiunto presto alla mappa.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -511572,6 +514082,33 @@
 "lang-it.js"
 ],
 "APRO LA TUA CASA…": [
+"lang-it.js"
+],
+"MAPPA": [
+"lang-it.js"
+],
+"CENTRO COMMERCIALE": [
+"lang-it.js"
+],
+"MEZZI PUBBLICI": [
+"lang-it.js"
+],
+"A PIEDI": [
+"lang-it.js"
+],
+"LUOGHI SALVATI": [
+"lang-it.js"
+],
+"PRESTO": [
+"lang-it.js"
+],
+"APRE PRESTO": [
+"lang-it.js"
+],
+"QUESTO LUOGO VERRÀ AGGIUNTO PRESTO ALLA MAPPA.": [
+"lang-it.js"
+],
+"AZIONI": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -536605,6 +539142,27 @@
 "Abrindo sua casa…": [
 "lang-pt.js"
 ],
+"Balada": [
+"lang-pt.js"
+],
+"Carro": [
+"lang-pt.js"
+],
+"Locais salvos": [
+"lang-pt.js"
+],
+"Em breve": [
+"lang-pt.js"
+],
+"Abre em breve": [
+"lang-pt.js"
+],
+"Este lugar será adicionado ao mapa em breve.": [
+"lang-pt.js"
+],
+"ações": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -539498,9 +542056,6 @@
 "lang-pt.js"
 ],
 "Reservas e rodízio": [
-"lang-pt.js"
-],
-"ações": [
 "lang-pt.js"
 ],
 "chegou ao treino de pijama. O técnico: \\\"Pelo menos as cores combinavam com o clube\\\".": [
@@ -552557,6 +555112,27 @@
 "lang-pt.js"
 ],
 "ABRINDO SUA CASA…": [
+"lang-pt.js"
+],
+"BALADA": [
+"lang-pt.js"
+],
+"CARRO": [
+"lang-pt.js"
+],
+"LOCAIS SALVOS": [
+"lang-pt.js"
+],
+"EM BREVE": [
+"lang-pt.js"
+],
+"ABRE EM BREVE": [
+"lang-pt.js"
+],
+"ESTE LUGAR SERÁ ADICIONADO AO MAPA EM BREVE.": [
+"lang-pt.js"
+],
+"AÇÕES": [
 "lang-pt.js"
 ],
 "— NOS CLASSIFICAMOS!": [
@@ -578375,41 +580951,386 @@
 "[data-phone-open], #tabs [data-phone]": [
 "phone.js"
 ],
-"Alışveriş merkezi": [
-"phonemap.js"
-],
-"Gece kulübü": [
-"phonemap.js"
-],
-"Araba": [
-"phonemap.js"
-],
-"Toplu taşıma": [
-"phonemap.js"
-],
-"Yürüyüş": [
-"phonemap.js"
-],
 "· {} km · {}": [
-"phonemap.js"
-],
-"Yakında açılacak": [
-"phonemap.js"
-],
-"Bu mekân yakında haritaya eklenecek.": [
-"phonemap.js"
-],
-"Kayıtlı yerler": [
-"phonemap.js"
-],
-"Yakında": [
-"phonemap.js"
-],
-"Harita": [
 "phonemap.js"
 ],
 "linear-gradient(145deg,#4a9bff,#1f5fd6 60%,#2fae6b)": [
 "phonemap.js"
+],
+"glassP": [
+"places-models.js"
+],
+"Georgia, serif": [
+"places-models.js"
+],
+"chairF": [
+"places-models.js"
+],
+"chairP": [
+"places-models.js"
+],
+"barstoolM": [
+"places-models.js"
+],
+"boothF": [
+"places-models.js"
+],
+"boothRolls": [
+"places-models.js"
+],
+"menuM": [
+"places-models.js"
+],
+"menuT": [
+"places-models.js"
+],
+"MENU": [
+"places-models.js"
+],
+"barpanelM": [
+"places-models.js"
+],
+"barBot": [
+"places-models.js"
+],
+"rshDoors": [
+"places-models.js"
+],
+"rshKnobs": [
+"places-models.js"
+],
+"rshShelves": [
+"places-models.js"
+],
+"rshLed": [
+"places-models.js"
+],
+"rshBot": [
+"places-models.js"
+],
+"rshGlass": [
+"places-models.js"
+],
+"rshWash": [
+"places-models.js"
+],
+"subwayM": [
+"places-models.js"
+],
+"passGantry": [
+"places-models.js"
+],
+"passShades": [
+"places-models.js"
+],
+"passBulbs": [
+"places-models.js"
+],
+"passCords": [
+"places-models.js"
+],
+"hostPlate": [
+"places-models.js"
+],
+"hostPlateT": [
+"places-models.js"
+],
+"BISTRO": [
+"places-models.js"
+],
+"resbookM": [
+"places-models.js"
+],
+"YXZ": [
+"places-models.js"
+],
+"oliveTrunk": [
+"places-models.js"
+],
+"oliveLeaves": [
+"places-models.js"
+],
+"palmTrunk": [
+"places-models.js"
+],
+"palmbarkM": [
+"places-models.js"
+],
+"loungerF": [
+"places-models.js"
+],
+"loungerC": [
+"places-models.js"
+],
+"towelM": [
+"places-models.js"
+],
+"deckM": [
+"places-models.js"
+],
+"kioskPosts": [
+"places-models.js"
+],
+"bambooM": [
+"places-models.js"
+],
+"kioskBot": [
+"places-models.js"
+],
+"kioskMenu": [
+"places-models.js"
+],
+"Mojito 6": [
+"places-models.js"
+],
+"Beer 4": [
+"places-models.js"
+],
+"Coco 3": [
+"places-models.js"
+],
+"Fries 5": [
+"places-models.js"
+],
+"Arial, sans-serif": [
+"places-models.js"
+],
+"kioskMenuM": [
+"places-models.js"
+],
+"kioskSign": [
+"places-models.js"
+],
+"BEACH BAR": [
+"places-models.js"
+],
+"kioskSignM": [
+"places-models.js"
+],
+"kioskBulbs": [
+"places-models.js"
+],
+"kioskDrinks": [
+"places-models.js"
+],
+"bgoalF": [
+"places-models.js"
+],
+"netW": [
+"places-models.js"
+],
+"bgoalPads": [
+"places-models.js"
+],
+"volPoles": [
+"places-models.js"
+],
+"volPads": [
+"places-models.js"
+],
+"netK": [
+"places-models.js"
+],
+"volBands": [
+"places-models.js"
+],
+"volAnt": [
+"places-models.js"
+],
+"volRopes": [
+"places-models.js"
+],
+"vballT": [
+"places-models.js"
+],
+"lgLegs": [
+"places-models.js"
+],
+"lgWalls": [
+"places-models.js"
+],
+"lgTrim": [
+"places-models.js"
+],
+"lgSign": [
+"places-models.js"
+],
+"LIFEGUARD": [
+"places-models.js"
+],
+"lgSignM": [
+"places-models.js"
+],
+"lgLadder": [
+"places-models.js"
+],
+"lgFlag": [
+"places-models.js"
+],
+"towelBag": [
+"places-models.js"
+],
+"sandcastleM": [
+"places-models.js"
+],
+"castleFlag": [
+"places-models.js"
+],
+"bucketM": [
+"places-models.js"
+],
+"kayakDeck": [
+"places-models.js"
+],
+"ginghamM": [
+"places-models.js"
+],
+"soupPot": [
+"places-models.js"
+],
+"potSteam": [
+"places-models.js"
+],
+"porcelainT": [
+"places-models.js"
+],
+"cabFeet": [
+"places-models.js"
+],
+"cabDoors": [
+"places-models.js"
+],
+"cabKnobs": [
+"places-models.js"
+],
+"cabUpper": [
+"places-models.js"
+],
+"cabShelves": [
+"places-models.js"
+],
+"cabPanes": [
+"places-models.js"
+],
+"cabPlates": [
+"places-models.js"
+],
+"famphotoM3": [
+"places-models.js"
+],
+"cabClock": [
+"places-models.js"
+],
+"fwFrames": [
+"places-models.js"
+],
+"fwMats": [
+"places-models.js"
+],
+"famphotoM": [
+"places-models.js"
+],
+"tvStandLegs": [
+"places-models.js"
+],
+"crtScreen": [
+"places-models.js"
+],
+"crtT": [
+"places-models.js"
+],
+"700 10px Arial": [
+"places-models.js"
+],
+"tvgrilleM": [
+"places-models.js"
+],
+"tvKnobs": [
+"places-models.js"
+],
+"tvAnt": [
+"places-models.js"
+],
+"radioTable": [
+"places-models.js"
+],
+"doilyM": [
+"places-models.js"
+],
+"doilyT": [
+"places-models.js"
+],
+"radioGrille": [
+"places-models.js"
+],
+"radioGrilleM": [
+"places-models.js"
+],
+"radioKnobs": [
+"places-models.js"
+],
+"readGlasses": [
+"places-models.js"
+],
+"crFrame": [
+"places-models.js"
+],
+"crHat": [
+"places-models.js"
+],
+"crUmb": [
+"places-models.js"
+],
+"crShoes": [
+"places-models.js"
+],
+"ktCase": [
+"places-models.js"
+],
+"ktGold": [
+"places-models.js"
+],
+"ktSilver": [
+"places-models.js"
+],
+"ktBases": [
+"places-models.js"
+],
+"ktMedals": [
+"places-models.js"
+],
+"famphotoM2": [
+"places-models.js"
+],
+"700 16px Arial": [
+"places-models.js"
+],
+"pennantM": [
+"places-models.js"
+],
+"PlaceModels: build failed for": [
+"places-models.js"
+],
+"js/places-models.js": [
+"places.js"
+],
+"yüklenemedi": [
+"places.js"
+],
+"plantA": [
+"places.js"
+],
+"plantB": [
+"places.js"
+],
+"plantC": [
+"places.js"
+],
+"plantD": [
+"places.js"
+],
+"[data-p3],[data-p3act]": [
+"places.js"
 ],
 "{}maçtan sonra olan her şey silinir; maç öncesine dönersin. Bu sezon için tek hakkın.": [
 "plusx.js"

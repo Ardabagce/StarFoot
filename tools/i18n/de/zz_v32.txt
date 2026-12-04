@@ -122,3 +122,42 @@
 11706|Demnächst
 11707|Eröffnet bald
 11708|Dieser Ort wird bald zur Karte hinzugefügt.
+11709|Zeit fürs Abendessen
+11710|Abendessen mit deinem Schatz
+11711|Beziehung +5 · Moral +4
+11712|Essen mit Teamkollegen
+11713|Team +3 · Moral +3
+11714|Essen mit der Familie
+11715|Familie +4 · Moral +2
+11716|Gesundes Menü vom Chef
+11717|Energie +7
+11718|Kaffee an der Bar
+11719|Energie +3 · Moral +1
+11720|Ein sonniger Tag
+11721|Am Strand laufen
+11722|Sonnenbaden
+11723|Energie +5 · Moral +2
+11724|Beachsoccer
+11725|Foto machen und teilen
+11726|Ruhm +0.3 · Moral +1
+11727|Ein schöner Tag am Strand.
+11728|Ein bisschen Meer, ein bisschen Sonne.
+11729|Saft trinken
+11730|Energie +3
+11731|Elternhaus
+11732|Das Haus von Mama und Papa
+11733|Mit Mama plaudern
+11734|Familie +3 · Moral +2
+11735|Mit Papa ein Spiel schauen
+11736|Hausmannskost
+11737|Energie +6 · Familie +2
+11738|Kindheitstrophäen ansehen
+11739|Der Familie Geld geben
+11740|Familie +5 · Moral +2
+11741|Dein Tisch wird vorbereitet…
+11742|Auf zum Strand…
+11743|Auf zu deinen Eltern…
+11744|Der 3D-Ort konnte auf diesem Gerät nicht geöffnet werden.
+11745|Zurück zur Karte
+11746|Losfahren
+11747|Ort verlassen
