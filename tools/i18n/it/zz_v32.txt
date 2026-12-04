@@ -206,3 +206,14 @@
 11790|Entra
 11791|1 azione
 11792|settimana
+11793|Azione da spot
+11794|Azione bonus Premium
+11795|Hai finito le azioni
+11796|Guarda un breve spot per fare questa attività.
+11797|Spot rimasti questa settimana
+11798|Guarda spot
+11799|Esaurite
+11800|Anche le azioni bonus sono finite questa settimana
+11801|Anche le azioni da spot sono finite questa settimana
+11802|Spot non completato
+11803|Lo spot non è pronto ora

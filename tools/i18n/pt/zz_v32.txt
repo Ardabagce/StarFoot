@@ -206,3 +206,14 @@
 11790|Entrar
 11791|1 ação
 11792|semana
+11793|Ação por anúncio
+11794|Ação extra Premium
+11795|Suas ações acabaram
+11796|Assista a um anúncio curto para fazer esta atividade.
+11797|Anúncios restantes esta semana
+11798|Ver anúncio
+11799|Nada restante
+11800|Suas ações extras também acabaram esta semana
+11801|Suas ações por anúncio também acabaram esta semana
+11802|Anúncio não concluído
+11803|O anúncio não está pronto agora

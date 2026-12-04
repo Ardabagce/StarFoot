@@ -920,6 +920,7 @@
 "life.js",
 "lpath.js",
 "mall.js",
+"places.js",
 "plusx.js",
 "profedit.js",
 "star.js",
@@ -48651,6 +48652,7 @@
 "Reklam izle": [
 "game.js",
 "match.js",
+"places.js",
 "premium.js"
 ],
 "{} {} · Primi 2 katına çıkar": [
@@ -55523,6 +55525,33 @@
 "phone.js"
 ],
 "700 {}px Barlow, sans-serif": [
+"home3d.js"
+],
+"normalMap": [
+"home3d.js"
+],
+"roughnessMap": [
+"home3d.js"
+],
+"metalnessMap": [
+"home3d.js"
+],
+"emissiveMap": [
+"home3d.js"
+],
+"alphaMap": [
+"home3d.js"
+],
+"aoMap": [
+"home3d.js"
+],
+"bumpMap": [
+"home3d.js"
+],
+"envMap": [
+"home3d.js"
+],
+"lightMap": [
 "home3d.js"
 ],
 "GOL!": [
@@ -137396,6 +137425,502 @@
 "lang-pt.js",
 "lang-zh.js",
 "star.js"
+],
+"Hız ve kondisyon": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Antrenman günü": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Şut antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Serbest vuruş çalış": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Teknik antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Koni slalomu": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Top sürme antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Çeviklik merdiveni": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Hız antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Kuvvet kızağı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Fizik antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Hocayla görüş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Hocanla ilişki +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Fizyoterapi merkezi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js",
+"places.js"
+],
+"Toparlanma ve tedavi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Spor masajı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Enerji +8": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Enerji +6": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Kriyoterapi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Rehabilitasyon bisikleti": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dayanıklılık antrenmanı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sakatlık tedavisi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sakatlık süresi -1 hafta": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Menajer ofisi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js",
+"places.js"
+],
+"Kariyerini konuş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Menajerinle görüş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Moral +3 · Ün +0.2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Para · Ün +0.4 · Enerji -6": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sözleşmeni incele": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sözleşmem ekranını açar": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sponsor tekliflerine bak": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Menajer uygulamasını açar": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Sahaya çıkıyorsun…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Fizyoterapi merkezine gidiyorsun…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Menajerinin ofisine gidiyorsun…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Bilet": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"Buradasın": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
+],
+"İçeri gir": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phonemap.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -223445,6 +223970,474 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"HIZ VE KONDİSYON": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANTRENMAN GÜNÜ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ŞUT ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SERBEST VURUŞ ÇALIŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEKNİK ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KONİ SLALOMU": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOP SÜRME ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ÇEVİKLİK MERDİVENİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HIZ ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KUVVET KIZAĞI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FİZİK ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HOCAYLA GÖRÜŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HOCANLA İLİŞKİ +3": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FİZYOTERAPİ MERKEZİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOPARLANMA VE TEDAVİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SPOR MASAJI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +8": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ENERJİ +6": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KRİYOTERAPİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REHABİLİTASYON BİSİKLETİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DAYANIKLILIK ANTRENMANI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAKATLIK TEDAVİSİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAKATLIK SÜRESİ -1 HAFTA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MENAJER OFİSİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KARİYERİNİ KONUŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MENAJERİNLE GÖRÜŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MORAL +3 · ÜN +0.2": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PARA · ÜN +0.4 · ENERJİ -6": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SÖZLEŞMENİ İNCELE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SÖZLEŞMEM EKRANINI AÇAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SPONSOR TEKLİFLERİNE BAK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MENAJER UYGULAMASINI AÇAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAHAYA ÇIKIYORSUN…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FİZYOTERAPİ MERKEZİNE GİDİYORSUN…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MENAJERİNİN OFİSİNE GİDİYORSUN…": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BİLET": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BURADASIN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İÇERİ GİR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"1 AKSİYON": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -231128,18 +232121,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"SPOR MASAJI": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SPOR SALONU ÜYELİĞİ": [
 "lang-ar.js",
 "lang-de.js",
@@ -234138,18 +235119,6 @@
 "lang-zh.js"
 ],
 "ÇAMUR KRAMPONU (UZUN KRAMPON)": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ÇEVİKLİK MERDİVENİ": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -289586,6 +290555,125 @@
 "Abendessen mit deinem Schatz im Restaurant, Laufen und Sonne am Strand, Hausmannskost bei der Familie: Jeder Ort hat wöchentliche Aktivitäten.": [
 "lang-de.js"
 ],
+"Tempo und Fitness": [
+"lang-de.js"
+],
+"Trainingstag": [
+"lang-de.js"
+],
+"Schusstraining": [
+"lang-de.js"
+],
+"Freistöße üben": [
+"lang-de.js"
+],
+"Techniktraining": [
+"lang-de.js"
+],
+"Hütchenslalom": [
+"lang-de.js"
+],
+"Dribbeltraining": [
+"lang-de.js"
+],
+"Koordinationsleiter": [
+"lang-de.js"
+],
+"Tempotraining": [
+"lang-de.js"
+],
+"Kraftschlitten": [
+"lang-de.js"
+],
+"Athletiktraining": [
+"lang-de.js"
+],
+"Mit dem Trainer sprechen": [
+"lang-de.js"
+],
+"Bindung zum Trainer +3": [
+"lang-de.js"
+],
+"Physiozentrum": [
+"lang-de.js"
+],
+"Regeneration und Behandlung": [
+"lang-de.js"
+],
+"Sportmassage": [
+"lang-de.js"
+],
+"Energie +8": [
+"lang-de.js"
+],
+"Energie +6": [
+"lang-de.js"
+],
+"Kryotherapie": [
+"lang-de.js"
+],
+"Reha-Fahrrad": [
+"lang-de.js"
+],
+"Ausdauertraining": [
+"lang-de.js"
+],
+"Verletzungsbehandlung": [
+"lang-de.js"
+],
+"Verletzungsdauer -1 Woche": [
+"lang-de.js"
+],
+"Beraterbüro": [
+"lang-de.js"
+],
+"Sprich über deine Karriere": [
+"lang-de.js"
+],
+"Mit deinem Berater sprechen": [
+"lang-de.js"
+],
+"Moral +3 · Ruhm +0.2": [
+"lang-de.js"
+],
+"Geld · Ruhm +0.4 · Energie -6": [
+"lang-de.js"
+],
+"Vertrag prüfen": [
+"lang-de.js"
+],
+"Öffnet „Mein Vertrag“": [
+"lang-de.js"
+],
+"Sponsorenangebote ansehen": [
+"lang-de.js"
+],
+"Öffnet die Berater-App": [
+"lang-de.js"
+],
+"Auf den Platz…": [
+"lang-de.js"
+],
+"Auf zum Physiozentrum…": [
+"lang-de.js"
+],
+"Auf zum Büro deines Beraters…": [
+"lang-de.js"
+],
+"Ticket": [
+"lang-de.js",
+"lang-en.js",
+"lang-fr.js"
+],
+"Du bist hier": [
+"lang-de.js"
+],
+"Reingehen": [
+"lang-de.js"
+],
+"1 Aktion": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -292222,9 +293310,6 @@
 "Sportwagen": [
 "lang-de.js"
 ],
-"Sportmassage": [
-"lang-de.js"
-],
 "Fitnessstudio-Abo": [
 "lang-de.js"
 ],
@@ -293186,16 +294271,10 @@
 "lang-de.js",
 "lang-it.js"
 ],
-"Dribbeltraining": [
-"lang-de.js"
-],
 "Wir haben geackert, wir haben gewonnen. Und obendrauf eine Torprämie.": [
 "lang-de.js"
 ],
 "Schlammschuhe (lange Stollen)": [
-"lang-de.js"
-],
-"Koordinationsleiter": [
 "lang-de.js"
 ],
 "Viertelfinale": [
@@ -307425,6 +308504,125 @@
 "NEUE ORTE": [
 "lang-de.js"
 ],
+"TEMPO UND FITNESS": [
+"lang-de.js"
+],
+"TRAININGSTAG": [
+"lang-de.js"
+],
+"SCHUSSTRAINING": [
+"lang-de.js"
+],
+"FREISTÖSSE ÜBEN": [
+"lang-de.js"
+],
+"TECHNIKTRAINING": [
+"lang-de.js"
+],
+"HÜTCHENSLALOM": [
+"lang-de.js"
+],
+"DRIBBELTRAINING": [
+"lang-de.js"
+],
+"KOORDINATIONSLEITER": [
+"lang-de.js"
+],
+"TEMPOTRAINING": [
+"lang-de.js"
+],
+"KRAFTSCHLITTEN": [
+"lang-de.js"
+],
+"ATHLETIKTRAINING": [
+"lang-de.js"
+],
+"MIT DEM TRAINER SPRECHEN": [
+"lang-de.js"
+],
+"BINDUNG ZUM TRAINER +3": [
+"lang-de.js"
+],
+"PHYSIOZENTRUM": [
+"lang-de.js"
+],
+"REGENERATION UND BEHANDLUNG": [
+"lang-de.js"
+],
+"SPORTMASSAGE": [
+"lang-de.js"
+],
+"ENERGIE +8": [
+"lang-de.js"
+],
+"ENERGIE +6": [
+"lang-de.js"
+],
+"KRYOTHERAPIE": [
+"lang-de.js"
+],
+"REHA-FAHRRAD": [
+"lang-de.js"
+],
+"AUSDAUERTRAINING": [
+"lang-de.js"
+],
+"VERLETZUNGSBEHANDLUNG": [
+"lang-de.js"
+],
+"VERLETZUNGSDAUER -1 WOCHE": [
+"lang-de.js"
+],
+"BERATERBÜRO": [
+"lang-de.js"
+],
+"SPRICH ÜBER DEINE KARRIERE": [
+"lang-de.js"
+],
+"MIT DEINEM BERATER SPRECHEN": [
+"lang-de.js"
+],
+"MORAL +3 · RUHM +0.2": [
+"lang-de.js"
+],
+"GELD · RUHM +0.4 · ENERGIE -6": [
+"lang-de.js"
+],
+"VERTRAG PRÜFEN": [
+"lang-de.js"
+],
+"ÖFFNET „MEIN VERTRAG“": [
+"lang-de.js"
+],
+"SPONSORENANGEBOTE ANSEHEN": [
+"lang-de.js"
+],
+"ÖFFNET DIE BERATER-APP": [
+"lang-de.js"
+],
+"AUF DEN PLATZ…": [
+"lang-de.js"
+],
+"AUF ZUM PHYSIOZENTRUM…": [
+"lang-de.js"
+],
+"AUF ZUM BÜRO DEINES BERATERS…": [
+"lang-de.js"
+],
+"TICKET": [
+"lang-de.js",
+"lang-en.js",
+"lang-fr.js"
+],
+"DU BIST HIER": [
+"lang-de.js"
+],
+"REINGEHEN": [
+"lang-de.js"
+],
+"1 AKTION": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -309321,9 +310519,6 @@
 "SPORTWAGEN": [
 "lang-de.js"
 ],
-"SPORTMASSAGE": [
-"lang-de.js"
-],
 "FITNESSSTUDIO-ABO": [
 "lang-de.js"
 ],
@@ -310031,13 +311226,7 @@
 "· FÜR BEIDE NATIONALTEAMS SPIELBERECHTIGT": [
 "lang-de.js"
 ],
-"DRIBBELTRAINING": [
-"lang-de.js"
-],
 "SCHLAMMSCHUHE (LANGE STOLLEN)": [
-"lang-de.js"
-],
-"KOORDINATIONSLEITER": [
 "lang-de.js"
 ],
 "VIERTELFINALE": [
@@ -332482,6 +333671,117 @@
 "Dinner with your partner at the restaurant, running and sun at the beach, home cooking with your family: every place has weekly activities.": [
 "lang-en.js"
 ],
+"Pace and fitness": [
+"lang-en.js"
+],
+"Training day": [
+"lang-en.js"
+],
+"Shooting drill": [
+"lang-en.js"
+],
+"Practise free kicks": [
+"lang-en.js"
+],
+"Technique training": [
+"lang-en.js"
+],
+"Cone slalom": [
+"lang-en.js"
+],
+"Dribbling training": [
+"lang-en.js"
+],
+"Agility ladder": [
+"lang-en.js"
+],
+"Pace training": [
+"lang-en.js"
+],
+"Power sled": [
+"lang-en.js"
+],
+"Physical training": [
+"lang-en.js"
+],
+"Meet the coach": [
+"lang-en.js"
+],
+"Coach bond +3": [
+"lang-en.js"
+],
+"Physio centre": [
+"lang-en.js"
+],
+"Recovery and treatment": [
+"lang-en.js"
+],
+"Sports massage": [
+"lang-en.js"
+],
+"Energy +8": [
+"lang-en.js"
+],
+"Energy +6": [
+"lang-en.js"
+],
+"Cryotherapy": [
+"lang-en.js"
+],
+"Rehab bike": [
+"lang-en.js"
+],
+"Stamina training": [
+"lang-en.js"
+],
+"Injury treatment": [
+"lang-en.js"
+],
+"Injury time -1 week": [
+"lang-en.js"
+],
+"Agent's office": [
+"lang-en.js"
+],
+"Talk about your career": [
+"lang-en.js"
+],
+"Meet your agent": [
+"lang-en.js"
+],
+"Morale +3 · Fame +0.2": [
+"lang-en.js"
+],
+"Money · Fame +0.4 · Energy -6": [
+"lang-en.js"
+],
+"Review your contract": [
+"lang-en.js"
+],
+"Opens the My Contract screen": [
+"lang-en.js"
+],
+"Check sponsor offers": [
+"lang-en.js"
+],
+"Opens the Agent app": [
+"lang-en.js"
+],
+"Heading out to the pitch…": [
+"lang-en.js"
+],
+"Heading to the physio centre…": [
+"lang-en.js"
+],
+"Heading to your agent's office…": [
+"lang-en.js"
+],
+"You are here": [
+"lang-en.js"
+],
+"Go inside": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -349575,6 +350875,121 @@
 "NEW PLACES": [
 "lang-en.js"
 ],
+"PACE AND FITNESS": [
+"lang-en.js"
+],
+"TRAINING DAY": [
+"lang-en.js"
+],
+"SHOOTING DRILL": [
+"lang-en.js"
+],
+"PRACTISE FREE KICKS": [
+"lang-en.js"
+],
+"TECHNIQUE TRAINING": [
+"lang-en.js"
+],
+"CONE SLALOM": [
+"lang-en.js"
+],
+"DRIBBLING TRAINING": [
+"lang-en.js"
+],
+"AGILITY LADDER": [
+"lang-en.js"
+],
+"PACE TRAINING": [
+"lang-en.js"
+],
+"POWER SLED": [
+"lang-en.js"
+],
+"PHYSICAL TRAINING": [
+"lang-en.js"
+],
+"MEET THE COACH": [
+"lang-en.js"
+],
+"COACH BOND +3": [
+"lang-en.js"
+],
+"PHYSIO CENTRE": [
+"lang-en.js"
+],
+"RECOVERY AND TREATMENT": [
+"lang-en.js"
+],
+"SPORTS MASSAGE": [
+"lang-en.js"
+],
+"ENERGY +8": [
+"lang-en.js"
+],
+"ENERGY +6": [
+"lang-en.js"
+],
+"CRYOTHERAPY": [
+"lang-en.js"
+],
+"REHAB BIKE": [
+"lang-en.js"
+],
+"STAMINA TRAINING": [
+"lang-en.js"
+],
+"INJURY TREATMENT": [
+"lang-en.js"
+],
+"INJURY TIME -1 WEEK": [
+"lang-en.js"
+],
+"AGENT'S OFFICE": [
+"lang-en.js"
+],
+"TALK ABOUT YOUR CAREER": [
+"lang-en.js"
+],
+"MEET YOUR AGENT": [
+"lang-en.js"
+],
+"MORALE +3 · FAME +0.2": [
+"lang-en.js"
+],
+"MONEY · FAME +0.4 · ENERGY -6": [
+"lang-en.js"
+],
+"REVIEW YOUR CONTRACT": [
+"lang-en.js"
+],
+"OPENS THE MY CONTRACT SCREEN": [
+"lang-en.js"
+],
+"CHECK SPONSOR OFFERS": [
+"lang-en.js"
+],
+"OPENS THE AGENT APP": [
+"lang-en.js"
+],
+"HEADING OUT TO THE PITCH…": [
+"lang-en.js"
+],
+"HEADING TO THE PHYSIO CENTRE…": [
+"lang-en.js"
+],
+"HEADING TO YOUR AGENT'S OFFICE…": [
+"lang-en.js"
+],
+"YOU ARE HERE": [
+"lang-en.js"
+],
+"GO INSIDE": [
+"lang-en.js"
+],
+"1 ACTION": [
+"lang-en.js",
+"lang-fr.js"
+],
 "— WE QUALIFIED!": [
 "lang-en.js"
 ],
@@ -351436,9 +352851,6 @@
 "SPORTS CAR": [
 "lang-en.js"
 ],
-"SPORTS MASSAGE": [
-"lang-en.js"
-],
 "GYM MEMBERSHIP": [
 "lang-en.js"
 ],
@@ -352142,9 +353554,6 @@
 "lang-en.js"
 ],
 "MUD BOOTS (LONG STUDS)": [
-"lang-en.js"
-],
-"AGILITY LADDER": [
 "lang-en.js"
 ],
 "QUARTER-FINAL": [
@@ -364087,6 +365496,7 @@
 ],
 "Entra": [
 "lang-es.js",
+"lang-it.js",
 "lang-pt.js"
 ],
 "No hay suplentes disponibles.": [
@@ -374762,6 +376172,122 @@
 "Cena con tu pareja en el restaurante, carrera y sol en la playa, comida casera con tu familia: cada lugar tiene actividades semanales.": [
 "lang-es.js"
 ],
+"Velocidad y forma física": [
+"lang-es.js"
+],
+"Día de entrenamiento": [
+"lang-es.js"
+],
+"Entreno de disparo": [
+"lang-es.js"
+],
+"Practicar faltas": [
+"lang-es.js"
+],
+"Entreno de técnica": [
+"lang-es.js"
+],
+"Slalom entre conos": [
+"lang-es.js"
+],
+"Entreno de regate": [
+"lang-es.js"
+],
+"Escalera de agilidad": [
+"lang-es.js"
+],
+"Entreno de velocidad": [
+"lang-es.js"
+],
+"Trineo de fuerza": [
+"lang-es.js"
+],
+"Entreno físico": [
+"lang-es.js"
+],
+"Vínculo con el entrenador +3": [
+"lang-es.js"
+],
+"Centro de fisioterapia": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Recuperación y tratamiento": [
+"lang-es.js"
+],
+"Masaje deportivo": [
+"lang-es.js"
+],
+"Energía +8": [
+"lang-es.js"
+],
+"Energía +6": [
+"lang-es.js"
+],
+"Crioterapia": [
+"lang-es.js",
+"lang-it.js",
+"lang-pt.js"
+],
+"Bici de rehabilitación": [
+"lang-es.js"
+],
+"Entreno de resistencia": [
+"lang-es.js"
+],
+"Tratamiento de lesión": [
+"lang-es.js"
+],
+"Duración de lesión -1 semana": [
+"lang-es.js"
+],
+"Oficina del agente": [
+"lang-es.js"
+],
+"Habla de tu carrera": [
+"lang-es.js"
+],
+"Reunirte con tu agente": [
+"lang-es.js"
+],
+"Moral +3 · Fama +0.2": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Dinero · Fama +0.4 · Energía -6": [
+"lang-es.js"
+],
+"Revisar tu contrato": [
+"lang-es.js"
+],
+"Abre Mi contrato": [
+"lang-es.js"
+],
+"Ver ofertas de patrocinio": [
+"lang-es.js"
+],
+"Abre la app del agente": [
+"lang-es.js"
+],
+"Sales al campo…": [
+"lang-es.js"
+],
+"Vas al centro de fisioterapia…": [
+"lang-es.js"
+],
+"Vas a la oficina de tu agente…": [
+"lang-es.js"
+],
+"Billete": [
+"lang-es.js"
+],
+"Estás aquí": [
+"lang-es.js"
+],
+"Entrar": [
+"lang-es.js",
+"lang-pt.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -377211,9 +378737,6 @@
 "Deportivo": [
 "lang-es.js"
 ],
-"Masaje deportivo": [
-"lang-es.js"
-],
 "Cuota de gimnasio": [
 "lang-es.js"
 ],
@@ -378086,9 +379609,6 @@
 "lang-es.js"
 ],
 "Botas para barro (tacos largos)": [
-"lang-es.js"
-],
-"Escalera de agilidad": [
 "lang-es.js"
 ],
 "Cuartos de final": [
@@ -383641,6 +385161,7 @@
 ],
 "ENTRA": [
 "lang-es.js",
+"lang-it.js",
 "lang-pt.js"
 ],
 "NO HAY SUPLENTES DISPONIBLES.": [
@@ -391951,6 +393472,125 @@
 "NUEVOS LUGARES": [
 "lang-es.js"
 ],
+"VELOCIDAD Y FORMA FÍSICA": [
+"lang-es.js"
+],
+"DÍA DE ENTRENAMIENTO": [
+"lang-es.js"
+],
+"ENTRENO DE DISPARO": [
+"lang-es.js"
+],
+"PRACTICAR FALTAS": [
+"lang-es.js"
+],
+"ENTRENO DE TÉCNICA": [
+"lang-es.js"
+],
+"SLALOM ENTRE CONOS": [
+"lang-es.js"
+],
+"ENTRENO DE REGATE": [
+"lang-es.js"
+],
+"ESCALERA DE AGILIDAD": [
+"lang-es.js"
+],
+"ENTRENO DE VELOCIDAD": [
+"lang-es.js"
+],
+"TRINEO DE FUERZA": [
+"lang-es.js"
+],
+"ENTRENO FÍSICO": [
+"lang-es.js"
+],
+"VÍNCULO CON EL ENTRENADOR +3": [
+"lang-es.js"
+],
+"CENTRO DE FISIOTERAPIA": [
+"lang-es.js",
+"lang-pt.js"
+],
+"RECUPERACIÓN Y TRATAMIENTO": [
+"lang-es.js"
+],
+"MASAJE DEPORTIVO": [
+"lang-es.js"
+],
+"ENERGÍA +8": [
+"lang-es.js"
+],
+"ENERGÍA +6": [
+"lang-es.js"
+],
+"CRIOTERAPIA": [
+"lang-es.js",
+"lang-it.js",
+"lang-pt.js"
+],
+"BICI DE REHABILITACIÓN": [
+"lang-es.js"
+],
+"ENTRENO DE RESISTENCIA": [
+"lang-es.js"
+],
+"TRATAMIENTO DE LESIÓN": [
+"lang-es.js"
+],
+"DURACIÓN DE LESIÓN -1 SEMANA": [
+"lang-es.js"
+],
+"OFICINA DEL AGENTE": [
+"lang-es.js"
+],
+"HABLA DE TU CARRERA": [
+"lang-es.js"
+],
+"REUNIRTE CON TU AGENTE": [
+"lang-es.js"
+],
+"MORAL +3 · FAMA +0.2": [
+"lang-es.js",
+"lang-pt.js"
+],
+"DINERO · FAMA +0.4 · ENERGÍA -6": [
+"lang-es.js"
+],
+"REVISAR TU CONTRATO": [
+"lang-es.js"
+],
+"ABRE MI CONTRATO": [
+"lang-es.js"
+],
+"VER OFERTAS DE PATROCINIO": [
+"lang-es.js"
+],
+"ABRE LA APP DEL AGENTE": [
+"lang-es.js"
+],
+"SALES AL CAMPO…": [
+"lang-es.js"
+],
+"VAS AL CENTRO DE FISIOTERAPIA…": [
+"lang-es.js"
+],
+"VAS A LA OFICINA DE TU AGENTE…": [
+"lang-es.js"
+],
+"BILLETE": [
+"lang-es.js"
+],
+"ESTÁS AQUÍ": [
+"lang-es.js"
+],
+"ENTRAR": [
+"lang-es.js",
+"lang-pt.js"
+],
+"1 ACCIÓN": [
+"lang-es.js"
+],
 "— ¡NOS HEMOS CLASIFICADO!": [
 "lang-es.js"
 ],
@@ -393794,9 +395434,6 @@
 "DEPORTIVO": [
 "lang-es.js"
 ],
-"MASAJE DEPORTIVO": [
-"lang-es.js"
-],
 "CUOTA DE GIMNASIO": [
 "lang-es.js"
 ],
@@ -394514,9 +396151,6 @@
 "lang-es.js"
 ],
 "BOTAS PARA BARRO (TACOS LARGOS)": [
-"lang-es.js"
-],
-"ESCALERA DE AGILIDAD": [
 "lang-es.js"
 ],
 "CUARTOS DE FINAL": [
@@ -416735,6 +418369,117 @@
 "Dîner en amoureux au restaurant, course et soleil à la plage, cuisine maison en famille : chaque lieu propose des activités hebdomadaires.": [
 "lang-fr.js"
 ],
+"Vitesse et condition": [
+"lang-fr.js"
+],
+"Jour d'entraînement": [
+"lang-fr.js"
+],
+"Travail de tir": [
+"lang-fr.js"
+],
+"Travailler les coups francs": [
+"lang-fr.js"
+],
+"Travail technique": [
+"lang-fr.js"
+],
+"Slalom entre plots": [
+"lang-fr.js"
+],
+"Travail de dribble": [
+"lang-fr.js"
+],
+"Échelle de rythme": [
+"lang-fr.js"
+],
+"Travail de vitesse": [
+"lang-fr.js"
+],
+"Traîneau de force": [
+"lang-fr.js"
+],
+"Travail physique": [
+"lang-fr.js"
+],
+"Voir le coach": [
+"lang-fr.js"
+],
+"Lien avec le coach +3": [
+"lang-fr.js"
+],
+"Centre de kiné": [
+"lang-fr.js"
+],
+"Récupération et soins": [
+"lang-fr.js"
+],
+"Massage sportif": [
+"lang-fr.js"
+],
+"Énergie +8": [
+"lang-fr.js"
+],
+"Énergie +6": [
+"lang-fr.js"
+],
+"Cryothérapie": [
+"lang-fr.js"
+],
+"Vélo de rééducation": [
+"lang-fr.js"
+],
+"Travail d'endurance": [
+"lang-fr.js"
+],
+"Soin de la blessure": [
+"lang-fr.js"
+],
+"Durée de blessure -1 semaine": [
+"lang-fr.js"
+],
+"Bureau de l'agent": [
+"lang-fr.js"
+],
+"Parle de ta carrière": [
+"lang-fr.js"
+],
+"Voir ton agent": [
+"lang-fr.js"
+],
+"Moral +3 · Célébrité +0.2": [
+"lang-fr.js"
+],
+"Argent · Célébrité +0.4 · Énergie -6": [
+"lang-fr.js"
+],
+"Examiner ton contrat": [
+"lang-fr.js"
+],
+"Ouvre Mon contrat": [
+"lang-fr.js"
+],
+"Voir les offres de sponsors": [
+"lang-fr.js"
+],
+"Ouvre l'appli Agent": [
+"lang-fr.js"
+],
+"Tu entres sur le terrain…": [
+"lang-fr.js"
+],
+"En route pour le centre de kiné…": [
+"lang-fr.js"
+],
+"En route pour le bureau de ton agent…": [
+"lang-fr.js"
+],
+"Tu es ici": [
+"lang-fr.js"
+],
+"Entrer": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -419085,9 +420830,6 @@
 "Voiture de sport": [
 "lang-fr.js"
 ],
-"Massage sportif": [
-"lang-fr.js"
-],
 "Abonnement à la salle": [
 "lang-fr.js"
 ],
@@ -419963,9 +421705,6 @@
 "lang-fr.js"
 ],
 "Crampons boue (longs crampons)": [
-"lang-fr.js"
-],
-"Échelle de rythme": [
 "lang-fr.js"
 ],
 "Quart de finale": [
@@ -433401,6 +435140,117 @@
 "NOUVEAUX LIEUX": [
 "lang-fr.js"
 ],
+"VITESSE ET CONDITION": [
+"lang-fr.js"
+],
+"JOUR D'ENTRAÎNEMENT": [
+"lang-fr.js"
+],
+"TRAVAIL DE TIR": [
+"lang-fr.js"
+],
+"TRAVAILLER LES COUPS FRANCS": [
+"lang-fr.js"
+],
+"TRAVAIL TECHNIQUE": [
+"lang-fr.js"
+],
+"SLALOM ENTRE PLOTS": [
+"lang-fr.js"
+],
+"TRAVAIL DE DRIBBLE": [
+"lang-fr.js"
+],
+"ÉCHELLE DE RYTHME": [
+"lang-fr.js"
+],
+"TRAVAIL DE VITESSE": [
+"lang-fr.js"
+],
+"TRAÎNEAU DE FORCE": [
+"lang-fr.js"
+],
+"TRAVAIL PHYSIQUE": [
+"lang-fr.js"
+],
+"VOIR LE COACH": [
+"lang-fr.js"
+],
+"LIEN AVEC LE COACH +3": [
+"lang-fr.js"
+],
+"CENTRE DE KINÉ": [
+"lang-fr.js"
+],
+"RÉCUPÉRATION ET SOINS": [
+"lang-fr.js"
+],
+"MASSAGE SPORTIF": [
+"lang-fr.js"
+],
+"ÉNERGIE +8": [
+"lang-fr.js"
+],
+"ÉNERGIE +6": [
+"lang-fr.js"
+],
+"CRYOTHÉRAPIE": [
+"lang-fr.js"
+],
+"VÉLO DE RÉÉDUCATION": [
+"lang-fr.js"
+],
+"TRAVAIL D'ENDURANCE": [
+"lang-fr.js"
+],
+"SOIN DE LA BLESSURE": [
+"lang-fr.js"
+],
+"DURÉE DE BLESSURE -1 SEMAINE": [
+"lang-fr.js"
+],
+"BUREAU DE L'AGENT": [
+"lang-fr.js"
+],
+"PARLE DE TA CARRIÈRE": [
+"lang-fr.js"
+],
+"VOIR TON AGENT": [
+"lang-fr.js"
+],
+"MORAL +3 · CÉLÉBRITÉ +0.2": [
+"lang-fr.js"
+],
+"ARGENT · CÉLÉBRITÉ +0.4 · ÉNERGIE -6": [
+"lang-fr.js"
+],
+"EXAMINER TON CONTRAT": [
+"lang-fr.js"
+],
+"OUVRE MON CONTRAT": [
+"lang-fr.js"
+],
+"VOIR LES OFFRES DE SPONSORS": [
+"lang-fr.js"
+],
+"OUVRE L'APPLI AGENT": [
+"lang-fr.js"
+],
+"TU ENTRES SUR LE TERRAIN…": [
+"lang-fr.js"
+],
+"EN ROUTE POUR LE CENTRE DE KINÉ…": [
+"lang-fr.js"
+],
+"EN ROUTE POUR LE BUREAU DE TON AGENT…": [
+"lang-fr.js"
+],
+"TU ES ICI": [
+"lang-fr.js"
+],
+"ENTRER": [
+"lang-fr.js"
+],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
 ],
@@ -435175,9 +437025,6 @@
 "VOITURE DE SPORT": [
 "lang-fr.js"
 ],
-"MASSAGE SPORTIF": [
-"lang-fr.js"
-],
 "ABONNEMENT À LA SALLE": [
 "lang-fr.js"
 ],
@@ -435864,9 +437711,6 @@
 "lang-fr.js"
 ],
 "CRAMPONS BOUE (LONGS CRAMPONS)": [
-"lang-fr.js"
-],
-"ÉCHELLE DE RYTHME": [
 "lang-fr.js"
 ],
 "QUART DE FINALE": [
@@ -457698,6 +459542,120 @@
 "Makan malam dengan pasangan di restoran, lari dan berjemur di pantai, masakan rumah bersama keluarga: setiap tempat punya aktivitas mingguan.": [
 "lang-id.js"
 ],
+"Kecepatan dan kebugaran": [
+"lang-id.js"
+],
+"Hari latihan": [
+"lang-id.js"
+],
+"Latihan tembakan": [
+"lang-id.js"
+],
+"Latihan tendangan bebas": [
+"lang-id.js"
+],
+"Latihan teknik": [
+"lang-id.js"
+],
+"Slalom kerucut": [
+"lang-id.js"
+],
+"Latihan menggiring": [
+"lang-id.js"
+],
+"Tangga kelincahan": [
+"lang-id.js"
+],
+"Latihan kecepatan": [
+"lang-id.js"
+],
+"Kereta beban": [
+"lang-id.js"
+],
+"Latihan fisik": [
+"lang-id.js"
+],
+"Temui pelatih": [
+"lang-id.js"
+],
+"Ikatan dengan pelatih +3": [
+"lang-id.js"
+],
+"Pusat fisioterapi": [
+"lang-id.js"
+],
+"Pemulihan dan perawatan": [
+"lang-id.js"
+],
+"Pijat olahraga": [
+"lang-id.js"
+],
+"Energi +8": [
+"lang-id.js"
+],
+"Energi +6": [
+"lang-id.js"
+],
+"Krioterapi": [
+"lang-id.js"
+],
+"Sepeda rehabilitasi": [
+"lang-id.js"
+],
+"Latihan stamina": [
+"lang-id.js"
+],
+"Perawatan cedera": [
+"lang-id.js"
+],
+"Masa cedera -1 minggu": [
+"lang-id.js"
+],
+"Kantor agen": [
+"lang-id.js"
+],
+"Bahas kariermu": [
+"lang-id.js"
+],
+"Temui agenmu": [
+"lang-id.js"
+],
+"Moral +3 · Ketenaran +0.2": [
+"lang-id.js"
+],
+"Uang · Ketenaran +0.4 · Energi -6": [
+"lang-id.js"
+],
+"Tinjau kontrakmu": [
+"lang-id.js"
+],
+"Membuka layar Kontrakku": [
+"lang-id.js"
+],
+"Lihat tawaran sponsor": [
+"lang-id.js"
+],
+"Membuka aplikasi Agen": [
+"lang-id.js"
+],
+"Menuju lapangan…": [
+"lang-id.js"
+],
+"Menuju pusat fisioterapi…": [
+"lang-id.js"
+],
+"Menuju kantor agenmu…": [
+"lang-id.js"
+],
+"Tiket": [
+"lang-id.js"
+],
+"Kamu di sini": [
+"lang-id.js"
+],
+"Masuk": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -474109,6 +476067,123 @@
 "TEMPAT BARU": [
 "lang-id.js"
 ],
+"KECEPATAN DAN KEBUGARAN": [
+"lang-id.js"
+],
+"HARI LATIHAN": [
+"lang-id.js"
+],
+"LATIHAN TEMBAKAN": [
+"lang-id.js"
+],
+"LATIHAN TENDANGAN BEBAS": [
+"lang-id.js"
+],
+"LATIHAN TEKNIK": [
+"lang-id.js"
+],
+"SLALOM KERUCUT": [
+"lang-id.js"
+],
+"LATIHAN MENGGIRING": [
+"lang-id.js"
+],
+"TANGGA KELINCAHAN": [
+"lang-id.js"
+],
+"LATIHAN KECEPATAN": [
+"lang-id.js"
+],
+"KERETA BEBAN": [
+"lang-id.js"
+],
+"LATIHAN FISIK": [
+"lang-id.js"
+],
+"TEMUI PELATIH": [
+"lang-id.js"
+],
+"IKATAN DENGAN PELATIH +3": [
+"lang-id.js"
+],
+"PUSAT FISIOTERAPI": [
+"lang-id.js"
+],
+"PEMULIHAN DAN PERAWATAN": [
+"lang-id.js"
+],
+"PIJAT OLAHRAGA": [
+"lang-id.js"
+],
+"ENERGI +8": [
+"lang-id.js"
+],
+"ENERGI +6": [
+"lang-id.js"
+],
+"KRIOTERAPI": [
+"lang-id.js"
+],
+"SEPEDA REHABILITASI": [
+"lang-id.js"
+],
+"LATIHAN STAMINA": [
+"lang-id.js"
+],
+"PERAWATAN CEDERA": [
+"lang-id.js"
+],
+"MASA CEDERA -1 MINGGU": [
+"lang-id.js"
+],
+"KANTOR AGEN": [
+"lang-id.js"
+],
+"BAHAS KARIERMU": [
+"lang-id.js"
+],
+"TEMUI AGENMU": [
+"lang-id.js"
+],
+"MORAL +3 · KETENARAN +0.2": [
+"lang-id.js"
+],
+"UANG · KETENARAN +0.4 · ENERGI -6": [
+"lang-id.js"
+],
+"TINJAU KONTRAKMU": [
+"lang-id.js"
+],
+"MEMBUKA LAYAR KONTRAKKU": [
+"lang-id.js"
+],
+"LIHAT TAWARAN SPONSOR": [
+"lang-id.js"
+],
+"MEMBUKA APLIKASI AGEN": [
+"lang-id.js"
+],
+"MENUJU LAPANGAN…": [
+"lang-id.js"
+],
+"MENUJU PUSAT FISIOTERAPI…": [
+"lang-id.js"
+],
+"MENUJU KANTOR AGENMU…": [
+"lang-id.js"
+],
+"TIKET": [
+"lang-id.js"
+],
+"KAMU DI SINI": [
+"lang-id.js"
+],
+"MASUK": [
+"lang-id.js"
+],
+"1 AKSI": [
+"lang-id.js"
+],
 "— KITA LOLOS!": [
 "lang-id.js"
 ],
@@ -475859,9 +477934,6 @@
 "MOBIL SPORT": [
 "lang-id.js"
 ],
-"PIJAT OLAHRAGA": [
-"lang-id.js"
-],
 "KEANGGOTAAN GYM": [
 "lang-id.js"
 ],
@@ -476550,9 +478622,6 @@
 "lang-id.js"
 ],
 "SEPATU LUMPUR (PUL PANJANG)": [
-"lang-id.js"
-],
-"TANGGA KELINCAHAN": [
 "lang-id.js"
 ],
 "PEREMPAT FINAL": [
@@ -498402,6 +500471,116 @@
 "Cena con il partner al ristorante, corsa e sole in spiaggia, cucina di casa con la famiglia: ogni luogo ha attività settimanali.": [
 "lang-it.js"
 ],
+"Velocità e condizione": [
+"lang-it.js"
+],
+"Giorno di allenamento": [
+"lang-it.js"
+],
+"Allenamento al tiro": [
+"lang-it.js"
+],
+"Allena le punizioni": [
+"lang-it.js"
+],
+"Allenamento tecnico": [
+"lang-it.js"
+],
+"Slalom tra i coni": [
+"lang-it.js"
+],
+"Allenamento di dribbling": [
+"lang-it.js"
+],
+"Scaletta di agilità": [
+"lang-it.js"
+],
+"Allenamento velocità": [
+"lang-it.js"
+],
+"Slitta di forza": [
+"lang-it.js"
+],
+"Allenamento fisico": [
+"lang-it.js"
+],
+"Parla con l'allenatore": [
+"lang-it.js"
+],
+"Rapporto con l'allenatore +3": [
+"lang-it.js"
+],
+"Centro di fisioterapia": [
+"lang-it.js"
+],
+"Recupero e cure": [
+"lang-it.js"
+],
+"Massaggio sportivo": [
+"lang-it.js"
+],
+"Energia +8": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Energia +6": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Cyclette riabilitativa": [
+"lang-it.js"
+],
+"Allenamento di resistenza": [
+"lang-it.js"
+],
+"Cura dell'infortunio": [
+"lang-it.js"
+],
+"Durata infortunio -1 settimana": [
+"lang-it.js"
+],
+"Ufficio del procuratore": [
+"lang-it.js"
+],
+"Parla della tua carriera": [
+"lang-it.js"
+],
+"Incontra il procuratore": [
+"lang-it.js"
+],
+"Morale +3 · Fama +0.2": [
+"lang-it.js"
+],
+"Soldi · Fama +0.4 · Energia -6": [
+"lang-it.js"
+],
+"Rivedi il contratto": [
+"lang-it.js"
+],
+"Apre Il mio contratto": [
+"lang-it.js"
+],
+"Guarda le offerte degli sponsor": [
+"lang-it.js"
+],
+"Apre l'app del procuratore": [
+"lang-it.js"
+],
+"Scendi in campo…": [
+"lang-it.js"
+],
+"Si va al centro di fisioterapia…": [
+"lang-it.js"
+],
+"Si va dal tuo procuratore…": [
+"lang-it.js"
+],
+"Biglietto": [
+"lang-it.js"
+],
+"Sei qui": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -499710,9 +501889,6 @@
 "All'allenatore è piaciuto il tuo riscaldamento, entri nel secondo tempo!": [
 "lang-it.js"
 ],
-"Parla con l'allenatore": [
-"lang-it.js"
-],
 "Con un buon legame con l'allenatore parti titolare. Poca energia peggiora la tua prestazione.": [
 "lang-it.js"
 ],
@@ -500730,9 +502906,6 @@
 "Auto sportiva": [
 "lang-it.js"
 ],
-"Massaggio sportivo": [
-"lang-it.js"
-],
 "Abbonamento in palestra": [
 "lang-it.js"
 ],
@@ -501575,9 +503748,6 @@
 "lang-it.js"
 ],
 "Scarpe da fango (tacchetti lunghi)": [
-"lang-it.js"
-],
-"Scaletta di agilità": [
 "lang-it.js"
 ],
 "Quarti di finale": [
@@ -514828,6 +516998,119 @@
 "NUOVI LUOGHI": [
 "lang-it.js"
 ],
+"VELOCITÀ E CONDIZIONE": [
+"lang-it.js"
+],
+"GIORNO DI ALLENAMENTO": [
+"lang-it.js"
+],
+"ALLENAMENTO AL TIRO": [
+"lang-it.js"
+],
+"ALLENA LE PUNIZIONI": [
+"lang-it.js"
+],
+"ALLENAMENTO TECNICO": [
+"lang-it.js"
+],
+"SLALOM TRA I CONI": [
+"lang-it.js"
+],
+"ALLENAMENTO DI DRIBBLING": [
+"lang-it.js"
+],
+"SCALETTA DI AGILITÀ": [
+"lang-it.js"
+],
+"ALLENAMENTO VELOCITÀ": [
+"lang-it.js"
+],
+"SLITTA DI FORZA": [
+"lang-it.js"
+],
+"ALLENAMENTO FISICO": [
+"lang-it.js"
+],
+"PARLA CON L'ALLENATORE": [
+"lang-it.js"
+],
+"RAPPORTO CON L'ALLENATORE +3": [
+"lang-it.js"
+],
+"CENTRO DI FISIOTERAPIA": [
+"lang-it.js"
+],
+"RECUPERO E CURE": [
+"lang-it.js"
+],
+"MASSAGGIO SPORTIVO": [
+"lang-it.js"
+],
+"ENERGIA +8": [
+"lang-it.js",
+"lang-pt.js"
+],
+"ENERGIA +6": [
+"lang-it.js",
+"lang-pt.js"
+],
+"CYCLETTE RIABILITATIVA": [
+"lang-it.js"
+],
+"ALLENAMENTO DI RESISTENZA": [
+"lang-it.js"
+],
+"CURA DELL'INFORTUNIO": [
+"lang-it.js"
+],
+"DURATA INFORTUNIO -1 SETTIMANA": [
+"lang-it.js"
+],
+"UFFICIO DEL PROCURATORE": [
+"lang-it.js"
+],
+"PARLA DELLA TUA CARRIERA": [
+"lang-it.js"
+],
+"INCONTRA IL PROCURATORE": [
+"lang-it.js"
+],
+"MORALE +3 · FAMA +0.2": [
+"lang-it.js"
+],
+"SOLDI · FAMA +0.4 · ENERGIA -6": [
+"lang-it.js"
+],
+"RIVEDI IL CONTRATTO": [
+"lang-it.js"
+],
+"APRE IL MIO CONTRATTO": [
+"lang-it.js"
+],
+"GUARDA LE OFFERTE DEGLI SPONSOR": [
+"lang-it.js"
+],
+"APRE L'APP DEL PROCURATORE": [
+"lang-it.js"
+],
+"SCENDI IN CAMPO…": [
+"lang-it.js"
+],
+"SI VA AL CENTRO DI FISIOTERAPIA…": [
+"lang-it.js"
+],
+"SI VA DAL TUO PROCURATORE…": [
+"lang-it.js"
+],
+"BIGLIETTO": [
+"lang-it.js"
+],
+"SEI QUI": [
+"lang-it.js"
+],
+"1 AZIONE": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -516567,9 +518850,6 @@
 "AUTO SPORTIVA": [
 "lang-it.js"
 ],
-"MASSAGGIO SPORTIVO": [
-"lang-it.js"
-],
 "ABBONAMENTO IN PALESTRA": [
 "lang-it.js"
 ],
@@ -517265,9 +519545,6 @@
 "lang-it.js"
 ],
 "SCARPE DA FANGO (TACCHETTI LUNGHI)": [
-"lang-it.js"
-],
-"SCALETTA DI AGILITÀ": [
 "lang-it.js"
 ],
 "QUARTI DI FINALE": [
@@ -539997,6 +542274,102 @@
 "Jantar com seu amor no restaurante, corrida e sol na praia, comida caseira com a família: cada local tem atividades semanais.": [
 "lang-pt.js"
 ],
+"Velocidade e condição": [
+"lang-pt.js"
+],
+"Dia de treino": [
+"lang-pt.js"
+],
+"Treino de chute": [
+"lang-pt.js"
+],
+"Treinar faltas": [
+"lang-pt.js"
+],
+"Treino de técnica": [
+"lang-pt.js"
+],
+"Slalom de cones": [
+"lang-pt.js"
+],
+"Treino de drible": [
+"lang-pt.js"
+],
+"Escada de agilidade": [
+"lang-pt.js"
+],
+"Treino de velocidade": [
+"lang-pt.js"
+],
+"Trenó de força": [
+"lang-pt.js"
+],
+"Treino físico": [
+"lang-pt.js"
+],
+"Vínculo com o técnico +3": [
+"lang-pt.js"
+],
+"Recuperação e tratamento": [
+"lang-pt.js"
+],
+"Massagem esportiva": [
+"lang-pt.js"
+],
+"Bike de reabilitação": [
+"lang-pt.js"
+],
+"Treino de resistência": [
+"lang-pt.js"
+],
+"Tratamento de lesão": [
+"lang-pt.js"
+],
+"Tempo de lesão -1 semana": [
+"lang-pt.js"
+],
+"Escritório do empresário": [
+"lang-pt.js"
+],
+"Fale sobre sua carreira": [
+"lang-pt.js"
+],
+"Falar com seu empresário": [
+"lang-pt.js"
+],
+"Dinheiro · Fama +0.4 · Energia -6": [
+"lang-pt.js"
+],
+"Revisar seu contrato": [
+"lang-pt.js"
+],
+"Abre Meu contrato": [
+"lang-pt.js"
+],
+"Ver ofertas de patrocínio": [
+"lang-pt.js"
+],
+"Abre o app do empresário": [
+"lang-pt.js"
+],
+"Entrando em campo…": [
+"lang-pt.js"
+],
+"Indo ao centro de fisioterapia…": [
+"lang-pt.js"
+],
+"Indo ao escritório do seu empresário…": [
+"lang-pt.js"
+],
+"Passagem": [
+"lang-pt.js"
+],
+"Você está aqui": [
+"lang-pt.js"
+],
+"1 ação": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -542265,9 +544638,6 @@
 "Carro esportivo": [
 "lang-pt.js"
 ],
-"Massagem esportiva": [
-"lang-pt.js"
-],
 "Mensalidade da academia": [
 "lang-pt.js"
 ],
@@ -543093,16 +545463,10 @@
 "DRIBLE!": [
 "lang-pt.js"
 ],
-"Treino de drible": [
-"lang-pt.js"
-],
 "Trabalhamos e vencemos. E ainda tem bônus por gol.": [
 "lang-pt.js"
 ],
 "Chuteiras para lama (travas longas)": [
-"lang-pt.js"
-],
-"Escada de agilidade": [
 "lang-pt.js"
 ],
 "Quartas de final": [
@@ -556077,6 +558441,102 @@
 "NOVOS LOCAIS": [
 "lang-pt.js"
 ],
+"VELOCIDADE E CONDIÇÃO": [
+"lang-pt.js"
+],
+"DIA DE TREINO": [
+"lang-pt.js"
+],
+"TREINO DE CHUTE": [
+"lang-pt.js"
+],
+"TREINAR FALTAS": [
+"lang-pt.js"
+],
+"TREINO DE TÉCNICA": [
+"lang-pt.js"
+],
+"SLALOM DE CONES": [
+"lang-pt.js"
+],
+"TREINO DE DRIBLE": [
+"lang-pt.js"
+],
+"ESCADA DE AGILIDADE": [
+"lang-pt.js"
+],
+"TREINO DE VELOCIDADE": [
+"lang-pt.js"
+],
+"TRENÓ DE FORÇA": [
+"lang-pt.js"
+],
+"TREINO FÍSICO": [
+"lang-pt.js"
+],
+"VÍNCULO COM O TÉCNICO +3": [
+"lang-pt.js"
+],
+"RECUPERAÇÃO E TRATAMENTO": [
+"lang-pt.js"
+],
+"MASSAGEM ESPORTIVA": [
+"lang-pt.js"
+],
+"BIKE DE REABILITAÇÃO": [
+"lang-pt.js"
+],
+"TREINO DE RESISTÊNCIA": [
+"lang-pt.js"
+],
+"TRATAMENTO DE LESÃO": [
+"lang-pt.js"
+],
+"TEMPO DE LESÃO -1 SEMANA": [
+"lang-pt.js"
+],
+"ESCRITÓRIO DO EMPRESÁRIO": [
+"lang-pt.js"
+],
+"FALE SOBRE SUA CARREIRA": [
+"lang-pt.js"
+],
+"FALAR COM SEU EMPRESÁRIO": [
+"lang-pt.js"
+],
+"DINHEIRO · FAMA +0.4 · ENERGIA -6": [
+"lang-pt.js"
+],
+"REVISAR SEU CONTRATO": [
+"lang-pt.js"
+],
+"ABRE MEU CONTRATO": [
+"lang-pt.js"
+],
+"VER OFERTAS DE PATROCÍNIO": [
+"lang-pt.js"
+],
+"ABRE O APP DO EMPRESÁRIO": [
+"lang-pt.js"
+],
+"ENTRANDO EM CAMPO…": [
+"lang-pt.js"
+],
+"INDO AO CENTRO DE FISIOTERAPIA…": [
+"lang-pt.js"
+],
+"INDO AO ESCRITÓRIO DO SEU EMPRESÁRIO…": [
+"lang-pt.js"
+],
+"PASSAGEM": [
+"lang-pt.js"
+],
+"VOCÊ ESTÁ AQUI": [
+"lang-pt.js"
+],
+"1 AÇÃO": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -557766,9 +560226,6 @@
 "CARRO ESPORTIVO": [
 "lang-pt.js"
 ],
-"MASSAGEM ESPORTIVA": [
-"lang-pt.js"
-],
 "MENSALIDADE DA ACADEMIA": [
 "lang-pt.js"
 ],
@@ -558426,13 +560883,7 @@
 "· PODE JOGAR PELAS DUAS SELEÇÕES": [
 "lang-pt.js"
 ],
-"TREINO DE DRIBLE": [
-"lang-pt.js"
-],
 "CHUTEIRAS PARA LAMA (TRAVAS LONGAS)": [
-"lang-pt.js"
-],
-"ESCADA DE AGILIDADE": [
 "lang-pt.js"
 ],
 "QUARTAS DE FINAL": [
@@ -581893,23 +584344,6 @@
 "[data-phone-open], #tabs [data-phone]": [
 "phone.js"
 ],
-"Fizyoterapi merkezi": [
-"phonemap.js",
-"places.js"
-],
-"Menajer ofisi": [
-"phonemap.js",
-"places.js"
-],
-"Bilet": [
-"phonemap.js"
-],
-"Buradasın": [
-"phonemap.js"
-],
-"İçeri gir": [
-"phonemap.js"
-],
 "· {} km · {} ·": [
 "phonemap.js"
 ],
@@ -582720,103 +585154,34 @@
 "plantD": [
 "places.js"
 ],
-"Hız ve kondisyon": [
+"Reklam hakkı": [
 "places.js"
 ],
-"Antrenman günü": [
+"Premium ek hakkı": [
 "places.js"
 ],
-"Şut antrenmanı": [
+"Bu hafta ek hakların da bitti": [
 "places.js"
 ],
-"Serbest vuruş çalış": [
+"Bu hafta reklam hakların da bitti": [
 "places.js"
 ],
-"Teknik antrenmanı": [
+"Aksiyon hakkın bitti": [
 "places.js"
 ],
-"Koni slalomu": [
+"Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.": [
 "places.js"
 ],
-"Top sürme antrenmanı": [
+"Bu hafta kalan reklam hakkı": [
 "places.js"
 ],
-"Çeviklik merdiveni": [
+"Reklam şu an hazır değil": [
 "places.js"
 ],
-"Hız antrenmanı": [
+"Reklam tamamlanmadı": [
 "places.js"
 ],
-"Kuvvet kızağı": [
-"places.js"
-],
-"Fizik antrenmanı": [
-"places.js"
-],
-"Hocayla görüş": [
-"places.js"
-],
-"Hocanla ilişki +3": [
-"places.js"
-],
-"Toparlanma ve tedavi": [
-"places.js"
-],
-"Spor masajı": [
-"places.js"
-],
-"Enerji +8": [
-"places.js"
-],
-"Enerji +6": [
-"places.js"
-],
-"Kriyoterapi": [
-"places.js"
-],
-"Rehabilitasyon bisikleti": [
-"places.js"
-],
-"Dayanıklılık antrenmanı": [
-"places.js"
-],
-"Sakatlık tedavisi": [
-"places.js"
-],
-"Sakatlık süresi -1 hafta": [
-"places.js"
-],
-"Kariyerini konuş": [
-"places.js"
-],
-"Menajerinle görüş": [
-"places.js"
-],
-"Moral +3 · Ün +0.2": [
-"places.js"
-],
-"Para · Ün +0.4 · Enerji -6": [
-"places.js"
-],
-"Sözleşmeni incele": [
-"places.js"
-],
-"Sözleşmem ekranını açar": [
-"places.js"
-],
-"Sponsor tekliflerine bak": [
-"places.js"
-],
-"Menajer uygulamasını açar": [
-"places.js"
-],
-"Sahaya çıkıyorsun…": [
-"places.js"
-],
-"Fizyoterapi merkezine gidiyorsun…": [
-"places.js"
-],
-"Menajerinin ofisine gidiyorsun…": [
+"Hak kalmadı": [
 "places.js"
 ],
 "[data-p3],[data-p3act]": [

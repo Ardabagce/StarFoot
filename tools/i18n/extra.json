@@ -6618,5 +6618,16 @@
  "Buradasın": "You are here",
  "İçeri gir": "Go inside",
  "1 aksiyon": "1 action",
- "hafta": "week"
+ "hafta": "week",
+ "Reklam hakkı": "Ad action",
+ "Premium ek hakkı": "Premium bonus action",
+ "Aksiyon hakkın bitti": "You're out of actions",
+ "Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.": "Watch a short ad to do this activity.",
+ "Bu hafta kalan reklam hakkı": "Ads left this week",
+ "Reklam izle": "Watch ad",
+ "Hak kalmadı": "None left",
+ "Bu hafta ek hakların da bitti": "Your bonus actions are used up this week too",
+ "Bu hafta reklam hakların da bitti": "Your ad actions are used up this week too",
+ "Reklam tamamlanmadı": "Ad not completed",
+ "Reklam şu an hazır değil": "Ad isn't ready right now"
 }

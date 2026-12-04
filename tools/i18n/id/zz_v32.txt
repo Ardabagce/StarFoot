@@ -206,3 +206,14 @@
 11790|Masuk
 11791|1 aksi
 11792|minggu
+11793|Aksi iklan
+11794|Aksi bonus Premium
+11795|Aksimu habis
+11796|Tonton iklan singkat untuk melakukan aktivitas ini.
+11797|Sisa iklan minggu ini
+11798|Tonton iklan
+11799|Sudah habis
+11800|Aksi bonusmu juga habis minggu ini
+11801|Aksi iklanmu juga habis minggu ini
+11802|Iklan tidak selesai
+11803|Iklan belum siap

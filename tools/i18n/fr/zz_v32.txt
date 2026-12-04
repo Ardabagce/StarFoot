@@ -206,3 +206,14 @@
 11790|Entrer
 11791|1 action
 11792|semaine
+11793|Action pub
+11794|Action bonus Premium
+11795|Tu n'as plus d'actions
+11796|Regarde une courte pub pour faire cette activité.
+11797|Pubs restantes cette semaine
+11798|Regarder une pub
+11799|Plus rien
+11800|Tes actions bonus sont aussi épuisées cette semaine
+11801|Tes actions pub sont aussi épuisées cette semaine
+11802|Pub non terminée
+11803|Pub indisponible pour le moment

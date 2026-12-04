@@ -206,3 +206,14 @@
 11790|Reingehen
 11791|1 Aktion
 11792|Woche
+11793|Werbe-Aktion
+11794|Premium-Bonusaktion
+11795|Keine Aktionen mehr
+11796|Sieh dir eine kurze Werbung an, um diese Aktivität zu machen.
+11797|Verbleibende Werbungen diese Woche
+11798|Werbung ansehen
+11799|Nichts mehr übrig
+11800|Auch deine Bonusaktionen sind diese Woche aufgebraucht
+11801|Auch deine Werbe-Aktionen sind diese Woche aufgebraucht
+11802|Werbung nicht abgeschlossen
+11803|Werbung gerade nicht verfügbar
