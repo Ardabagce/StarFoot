@@ -6099,6 +6099,7 @@
 "Enerji": [
 "coach3.js",
 "game.js",
+"home3d.js",
 "hub.js",
 "lang-ar.js",
 "lang-de.js",
@@ -8017,6 +8018,7 @@
 ],
 "Kupa dolabı": [
 "coach5.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -8097,6 +8099,7 @@
 ],
 "Bitti": [
 "coach5.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -11515,6 +11518,7 @@
 "Moral": [
 "coachui.js",
 "game.js",
+"home3d.js",
 "hub.js",
 "lang-ar.js",
 "lang-de.js",
@@ -35313,6 +35317,7 @@
 ],
 "Bisiklet": [
 "data.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -35327,6 +35332,7 @@
 ],
 "Gitar": [
 "data.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -38573,11 +38579,13 @@
 ],
 "STAR": [
 "diamond2.js",
+"home3d.js",
 "legacy.js",
 "oyna-r8k4tq.html"
 ],
 "FOOT": [
 "diamond2.js",
+"home3d.js",
 "lang-en.js",
 "legacy.js",
 "oyna-r8k4tq.html"
@@ -48538,6 +48546,7 @@
 ],
 "Bakiye": [
 "game.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -48551,6 +48560,7 @@
 ],
 "Hoca": [
 "game.js",
+"home3d.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -49674,6 +49684,7 @@
 ],
 "Dinlen": [
 "game.js",
+"home3d.js",
 "hub.js",
 "lang-ar.js",
 "lang-de.js",
@@ -54191,6 +54202,450 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"js/vendor/three.min.js": [
+"home3d.js"
+],
+"js/home3d-models.js": [
+"home3d.js"
+],
+"yüklenemedi:": [
+"home3d.js"
+],
+"Saksı bitkisi": [
+"home3d.js"
+],
+"Halı": [
+"home3d.js"
+],
+"Berjer": [
+"home3d.js"
+],
+"Armut koltuk": [
+"home3d.js"
+],
+"Kitaplık": [
+"home3d.js"
+],
+"Çalışma masası": [
+"home3d.js"
+],
+"Yemek masası": [
+"home3d.js"
+],
+"Çerçeveli forma": [
+"home3d.js"
+],
+"Mini kale": [
+"home3d.js"
+],
+"Koşu bandı": [
+"home3d.js"
+],
+"Ağırlık sehpası": [
+"home3d.js"
+],
+"Buz banyosu": [
+"home3d.js"
+],
+"Akvaryum": [
+"home3d.js"
+],
+"Şömine": [
+"home3d.js"
+],
+"Piyano": [
+"home3d.js"
+],
+"Ev barı": [
+"home3d.js"
+],
+"Bilardo masası": [
+"home3d.js"
+],
+"Yatak": [
+"home3d.js"
+],
+"bedKid": [
+"home3d.js"
+],
+"Buzdolabı": [
+"home3d.js"
+],
+"Mutfak": [
+"home3d.js"
+],
+"Gardırop": [
+"home3d.js"
+],
+"Koltuk": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Tablo": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Abajur": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Kahve makinesi": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Oyuncu koltuğu": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Televizyon": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Oyun konsolu": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Hoparlör": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Satranç takımı": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"mall.js"
+],
+"Uyu": [
+"home3d.js"
+],
+"Enerji toplar; evin konforu arttıkça daha çok": [
+"home3d.js"
+],
+"Enerji +6 · Moral +2": [
+"home3d.js"
+],
+"Maç izle": [
+"home3d.js"
+],
+"Rakipleri izle · Moral +3": [
+"home3d.js"
+],
+"Oyun oyna": [
+"home3d.js"
+],
+"Moral +4": [
+"home3d.js"
+],
+"Atıştır": [
+"home3d.js"
+],
+"Enerji +5": [
+"home3d.js"
+],
+"Yemek yap": [
+"home3d.js"
+],
+"Sağlıklı beslen · Enerji +8": [
+"home3d.js"
+],
+"Kahve iç": [
+"home3d.js"
+],
+"1 aksiyon · Hız antrenmanı": [
+"home3d.js"
+],
+"Bisiklet sür": [
+"home3d.js"
+],
+"1 aksiyon · Hız ve kondisyon": [
+"home3d.js"
+],
+"Ağırlık çalış": [
+"home3d.js"
+],
+"1 aksiyon · Fizik antrenmanı": [
+"home3d.js"
+],
+"Şut çalış": [
+"home3d.js"
+],
+"1 aksiyon · Şut antrenmanı": [
+"home3d.js"
+],
+"Toparlan · Enerji +10": [
+"home3d.js"
+],
+"Kupalarına bak": [
+"home3d.js"
+],
+"Moral +3": [
+"home3d.js"
+],
+"Formana bak": [
+"home3d.js"
+],
+"Moral +2": [
+"home3d.js"
+],
+"Gitar çal": [
+"home3d.js"
+],
+"Piyano çal": [
+"home3d.js"
+],
+"Satranç oyna": [
+"home3d.js"
+],
+"Kitap oku": [
+"home3d.js"
+],
+"Maç videosu izle": [
+"home3d.js"
+],
+"Hocanla ilişki +2": [
+"home3d.js"
+],
+"Şık giyin": [
+"home3d.js"
+],
+"Moral +1": [
+"home3d.js"
+],
+"Balıkları izle": [
+"home3d.js"
+],
+"Enerji +3 · Moral +2": [
+"home3d.js"
+],
+"Şöminede ısın": [
+"home3d.js"
+],
+"Bilardo oyna": [
+"home3d.js"
+],
+"Meyve kokteyli": [
+"home3d.js"
+],
+"Müzik aç": [
+"home3d.js"
+],
+"Çocukluk odan": [
+"home3d.js"
+],
+"Kiralık daire": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"700 {}px Barlow, sans-serif": [
+"home3d.js"
+],
+"GOL!": [
+"home3d.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"match.js",
+"minigame.js",
+"phone.js",
+"shootout.js",
+"wc.js"
+],
+"decoRing": [
+"home3d.js"
+],
+"Oraya yol yok": [
+"home3d.js"
+],
+"Bunu bu hafta zaten yaptın": [
+"home3d.js"
+],
+"Bu hafta aksiyon hakkın kalmadı": [
+"home3d.js"
+],
+"Sakatken antrenman yapamazsın": [
+"home3d.js"
+],
+"Enerjin yetersiz": [
+"home3d.js"
+],
+"Konfor": [
+"home3d.js"
+],
+"Taşımak için boş zemine dokun.": [
+"home3d.js"
+],
+"Taşımak istediğin eşyaya dokun, sonra boş zemine dokun.": [
+"home3d.js"
+],
+"Depo": [
+"home3d.js"
+],
+"Depoya kaldır": [
+"home3d.js"
+],
+"Döndür": [
+"home3d.js"
+],
+"Bu hafta yapıldı": [
+"home3d.js"
+],
+"Evi düzenle": [
+"home3d.js"
+],
+"Mobilya mağazası": [
+"home3d.js"
+],
+"Aldığın mobilyalar evine yerleşir; yer yoksa depoya gelir. Konfor arttıkça uyku daha çok enerji verir.": [
+"home3d.js"
+],
+"Yeterli paran yok": [
+"home3d.js"
+],
+"Mobilya": [
+"home3d.js"
+],
+"{} evine yerleşti": [
+"home3d.js"
+],
+"{} depoya geldi": [
+"home3d.js"
+],
+"Buraya sığmıyor ya da yolu kapatıyor": [
+"home3d.js"
+],
+"[data-h3],[data-h3use],[data-h3pl],[data-h3buy]": [
+"home3d.js"
+],
+"Yer kalmadı, başka bir eşyayı depoya kaldır": [
+"home3d.js"
+],
+"Döndürmek için yer yok": [
+"home3d.js"
+],
+"Evim": [
+"home3d.js",
+"hub.js"
+],
+"Evin hazırlanıyor…": [
+"home3d.js"
+],
+"Bu cihazda 3D ev açılamadı.": [
+"home3d.js"
+],
+"{} eşya depoda bekliyor · Evi düzenle": [
+"home3d.js"
+],
+"linear-gradient(135deg,#ffb347,#e0663a)": [
+"home3d.js"
+],
+"Evin açılıyor…": [
+"home3d.js"
+],
 "DIV": [
 "hub.js"
 ],
@@ -54266,6 +54721,9 @@
 "hub.js"
 ],
 "@contract": [
+"hub.js"
+],
+"@home3d": [
 "hub.js"
 ],
 "Takımla takıl": [
@@ -76518,23 +76976,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "minigame.js"
-],
-"GOL!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"match.js",
-"minigame.js",
-"phone.js",
-"shootout.js",
-"wc.js"
 ],
 "UÇAMADIN": [
 "lang-ar.js",
@@ -100733,19 +101174,6 @@
 "lang-zh.js",
 "phone.js"
 ],
-"Kiralık daire": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"phone.js"
-],
 "Şehir merkezi": [
 "lang-ar.js",
 "lang-de.js",
@@ -111223,32 +111651,6 @@
 "lang-zh.js",
 "mall.js"
 ],
-"Televizyon": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Oyun konsolu": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
 "Fotoğraf makinesi": [
 "lang-ar.js",
 "lang-de.js",
@@ -111289,97 +111691,6 @@
 "mall.js"
 ],
 "Akıllı saat": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Hoparlör": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Satranç takımı": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Koltuk": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Tablo": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Abajur": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Kahve makinesi": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js",
-"mall.js"
-],
-"Oyuncu koltuğu": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -134921,6 +135232,110 @@
 "lang-pt.js",
 "lang-zh.js",
 "msgx.js"
+],
+"Yüzlerce yeni mesaj": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Ailen, sevgilin, arkadaşların, hocan ve menajerin gündelik hayattan yazıyor; her cevabın kendi sonucu var.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Maaşın, kalan süren, forma payın ve tüm maddeler Profil’de tek ekranda.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Uzatmada kaleci": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Kupa maçı uzatmaya giderse kaleci olarak rakibin şutlarını artık sen karşılıyorsun.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Hızlı ilerleme milli maçta durur": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Hazırlık maçları dahil her milli maç artık sana bırakılıyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"Altyapıdan sonra takılan kariyerler kurtarıldı, kaleye giden şutu arkadaşın artık kesmiyor, forma numaraları çakışmıyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -219046,6 +219461,42 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"YÜZLERCE YENİ MESAJ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"UZATMADA KALECİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HIZLI İLERLEME MİLLİ MAÇTA DURUR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -284691,6 +285142,30 @@
 "Freundschaft": [
 "lang-de.js"
 ],
+"Hunderte neue Nachrichten": [
+"lang-de.js"
+],
+"Familie, Partnerin, Freunde, Trainer und Berater schreiben dir aus dem Alltag; jede Antwort hat ihre eigene Folge.": [
+"lang-de.js"
+],
+"Gehalt, Restlaufzeit, Trikotanteil und alle Klauseln auf einem Bildschirm im Profil.": [
+"lang-de.js"
+],
+"Torwart in der Verlängerung": [
+"lang-de.js"
+],
+"Geht ein Pokalspiel in die Verlängerung, hältst du als Torwart die Schüsse des Gegners jetzt selbst.": [
+"lang-de.js"
+],
+"Schnellvorlauf stoppt bei Länderspielen": [
+"lang-de.js"
+],
+"Jedes Länderspiel, auch Freundschaftsspiele, spielst du jetzt selbst.": [
+"lang-de.js"
+],
+"Nach der Jugend festhängende Karrieren werden gerettet, Mitspieler blocken deine Torschüsse nicht mehr und Rückennummern doppeln sich nicht mehr.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -302074,6 +302549,15 @@
 "lang-de.js"
 ],
 "FREUNDSCHAFT": [
+"lang-de.js"
+],
+"HUNDERTE NEUE NACHRICHTEN": [
+"lang-de.js"
+],
+"TORWART IN DER VERLÄNGERUNG": [
+"lang-de.js"
+],
+"SCHNELLVORLAUF STOPPT BEI LÄNDERSPIELEN": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -326609,6 +327093,30 @@
 "Friendship": [
 "lang-en.js"
 ],
+"Hundreds of new messages": [
+"lang-en.js"
+],
+"Your family, partner, friends, coach and agent text you about everyday life; every reply has its own outcome.": [
+"lang-en.js"
+],
+"Your wage, time left, shirt sales share and every clause on one screen in Profile.": [
+"lang-en.js"
+],
+"Keeper in extra time": [
+"lang-en.js"
+],
+"If a cup match goes to extra time, as a keeper you now face the opponent's shots yourself.": [
+"lang-en.js"
+],
+"Fast forward stops for national matches": [
+"lang-en.js"
+],
+"Every national team match, friendlies included, is now left for you to play.": [
+"lang-en.js"
+],
+"Careers stuck after the academy are rescued, teammates no longer block your shots on goal, and shirt numbers no longer clash.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -343205,6 +343713,15 @@
 "lang-en.js"
 ],
 "FRIENDSHIP": [
+"lang-en.js"
+],
+"HUNDREDS OF NEW MESSAGES": [
+"lang-en.js"
+],
+"KEEPER IN EXTRA TIME": [
+"lang-en.js"
+],
+"FAST FORWARD STOPS FOR NATIONAL MATCHES": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -367884,6 +368401,30 @@
 "Amistad": [
 "lang-es.js"
 ],
+"Cientos de mensajes nuevos": [
+"lang-es.js"
+],
+"Tu familia, tu pareja, tus amigos, tu entrenador y tu agente te escriben sobre el día a día; cada respuesta tiene su propia consecuencia.": [
+"lang-es.js"
+],
+"Tu sueldo, el tiempo restante, tu parte de camisetas y todas las cláusulas en una sola pantalla en Perfil.": [
+"lang-es.js"
+],
+"Portero en la prórroga": [
+"lang-es.js"
+],
+"Si un partido de copa llega a la prórroga, como portero ahora detienes tú mismo los tiros rivales.": [
+"lang-es.js"
+],
+"El avance rápido se detiene en partidos de selección": [
+"lang-es.js"
+],
+"Cada partido de la selección, amistosos incluidos, ahora lo juegas tú.": [
+"lang-es.js"
+],
+"Se rescatan las carreras atascadas tras la cantera, los compañeros ya no bloquean tus tiros a puerta y los dorsales ya no se repiten.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -384603,6 +385144,15 @@
 "lang-es.js"
 ],
 "AMISTAD": [
+"lang-es.js"
+],
+"CIENTOS DE MENSAJES NUEVOS": [
+"lang-es.js"
+],
+"PORTERO EN LA PRÓRROGA": [
+"lang-es.js"
+],
+"EL AVANCE RÁPIDO SE DETIENE EN PARTIDOS DE SELECCIÓN": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -408902,6 +409452,30 @@
 "Amitié": [
 "lang-fr.js"
 ],
+"Des centaines de nouveaux messages": [
+"lang-fr.js"
+],
+"Ta famille, ta compagne, tes amis, ton entraîneur et ton agent t'écrivent sur le quotidien ; chaque réponse a sa propre conséquence.": [
+"lang-fr.js"
+],
+"Ton salaire, la durée restante, ta part sur les maillots et toutes les clauses sur un seul écran dans Profil.": [
+"lang-fr.js"
+],
+"Gardien en prolongation": [
+"lang-fr.js"
+],
+"Si un match de coupe va en prolongation, en tant que gardien tu affrontes désormais toi-même les tirs adverses.": [
+"lang-fr.js"
+],
+"L'avance rapide s'arrête aux matchs de sélection": [
+"lang-fr.js"
+],
+"Chaque match de sélection, amicaux compris, est désormais à jouer par toi.": [
+"lang-fr.js"
+],
+"Les carrières bloquées après le centre de formation sont débloquées, tes coéquipiers ne bloquent plus tes tirs cadrés et les numéros de maillot ne se répètent plus.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -425124,6 +425698,15 @@
 "lang-fr.js"
 ],
 "AMITIÉ": [
+"lang-fr.js"
+],
+"DES CENTAINES DE NOUVEAUX MESSAGES": [
+"lang-fr.js"
+],
+"GARDIEN EN PROLONGATION": [
+"lang-fr.js"
+],
+"L'AVANCE RAPIDE S'ARRÊTE AUX MATCHS DE SÉLECTION": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -448940,6 +449523,30 @@
 "Persahabatan": [
 "lang-id.js"
 ],
+"Ratusan pesan baru": [
+"lang-id.js"
+],
+"Keluarga, pasangan, teman, pelatih, dan agenmu mengirim pesan tentang kehidupan sehari-hari; setiap jawaban punya akibatnya sendiri.": [
+"lang-id.js"
+],
+"Gaji, sisa masa kontrak, bagian penjualan jersey, dan semua klausul dalam satu layar di Profil.": [
+"lang-id.js"
+],
+"Kiper di babak tambahan": [
+"lang-id.js"
+],
+"Jika laga piala berlanjut ke babak tambahan, sebagai kiper kini kamu sendiri yang menghadapi tendangan lawan.": [
+"lang-id.js"
+],
+"Maju cepat berhenti di laga tim nasional": [
+"lang-id.js"
+],
+"Setiap laga tim nasional, termasuk uji coba, kini kamu mainkan sendiri.": [
+"lang-id.js"
+],
+"Karier yang macet setelah akademi kini pulih, rekan setim tidak lagi menghalangi tembakanmu ke gawang, dan nomor punggung tidak lagi bentrok.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -464911,6 +465518,15 @@
 "lang-id.js"
 ],
 "PERSAHABATAN": [
+"lang-id.js"
+],
+"RATUSAN PESAN BARU": [
+"lang-id.js"
+],
+"KIPER DI BABAK TAMBAHAN": [
+"lang-id.js"
+],
+"MAJU CEPAT BERHENTI DI LAGA TIM NASIONAL": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -488718,6 +489334,30 @@
 "Amicizia": [
 "lang-it.js"
 ],
+"Centinaia di nuovi messaggi": [
+"lang-it.js"
+],
+"Famiglia, partner, amici, allenatore e agente ti scrivono della vita di tutti i giorni; ogni risposta ha la sua conseguenza.": [
+"lang-it.js"
+],
+"Stipendio, durata residua, quota sulle maglie e tutte le clausole in un'unica schermata nel Profilo.": [
+"lang-it.js"
+],
+"Portiere ai supplementari": [
+"lang-it.js"
+],
+"Se una partita di coppa va ai supplementari, da portiere ora affronti tu i tiri avversari.": [
+"lang-it.js"
+],
+"L'avanzamento rapido si ferma alle partite della nazionale": [
+"lang-it.js"
+],
+"Ogni partita della nazionale, amichevoli comprese, ora la giochi tu.": [
+"lang-it.js"
+],
+"Le carriere bloccate dopo il settore giovanile sono state sbloccate, i compagni non bloccano più i tuoi tiri in porta e i numeri di maglia non si ripetono più.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -504700,6 +505340,15 @@
 "lang-it.js"
 ],
 "AMICIZIA": [
+"lang-it.js"
+],
+"CENTINAIA DI NUOVI MESSAGGI": [
+"lang-it.js"
+],
+"PORTIERE AI SUPPLEMENTARI": [
+"lang-it.js"
+],
+"L'AVANZAMENTO RAPIDO SI FERMA ALLE PARTITE DELLA NAZIONALE": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -529412,6 +530061,30 @@
 "Amizade": [
 "lang-pt.js"
 ],
+"Centenas de mensagens novas": [
+"lang-pt.js"
+],
+"Sua família, namorada, amigos, técnico e empresário mandam mensagens sobre o dia a dia; cada resposta tem sua própria consequência.": [
+"lang-pt.js"
+],
+"Seu salário, tempo restante, sua parte nas camisas e todas as cláusulas numa só tela no Perfil.": [
+"lang-pt.js"
+],
+"Goleiro na prorrogação": [
+"lang-pt.js"
+],
+"Se um jogo de copa for para a prorrogação, como goleiro agora você mesmo enfrenta os chutes do adversário.": [
+"lang-pt.js"
+],
+"O avanço rápido para em jogos da seleção": [
+"lang-pt.js"
+],
+"Todo jogo da seleção, amistosos inclusive, agora fica para você jogar.": [
+"lang-pt.js"
+],
+"Carreiras travadas depois da base foram recuperadas, companheiros não bloqueiam mais seus chutes a gol e os números de camisa não se repetem.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -545082,6 +545755,15 @@
 "lang-pt.js"
 ],
 "AMIZADE": [
+"lang-pt.js"
+],
+"CENTENAS DE MENSAGENS NOVAS": [
+"lang-pt.js"
+],
+"GOLEIRO NA PRORROGAÇÃO": [
+"lang-pt.js"
+],
+"O AVANÇO RÁPIDO PARA EM JOGOS DA SELEÇÃO": [
 "lang-pt.js"
 ],
 "— NOS CLASSIFICAMOS!": [
@@ -571210,30 +571892,6 @@
 "star.js"
 ],
 "{} Lüks Yaşam Vitrini": [
-"star.js"
-],
-"Yüzlerce yeni mesaj": [
-"star.js"
-],
-"Ailen, sevgilin, arkadaşların, hocan ve menajerin gündelik hayattan yazıyor; her cevabın kendi sonucu var.": [
-"star.js"
-],
-"Maaşın, kalan süren, forma payın ve tüm maddeler Profil’de tek ekranda.": [
-"star.js"
-],
-"Uzatmada kaleci": [
-"star.js"
-],
-"Kupa maçı uzatmaya giderse kaleci olarak rakibin şutlarını artık sen karşılıyorsun.": [
-"star.js"
-],
-"Hızlı ilerleme milli maçta durur": [
-"star.js"
-],
-"Hazırlık maçları dahil her milli maç artık sana bırakılıyor.": [
-"star.js"
-],
-"Altyapıdan sonra takılan kariyerler kurtarıldı, kaleye giden şutu arkadaşın artık kesmiyor, forma numaraları çakışmıyor.": [
 "star.js"
 ],
 "Attığın golü ağır çekimde yeniden izle. \"Geç\" ile atla ya da Ayarlar’dan kapat.": [
