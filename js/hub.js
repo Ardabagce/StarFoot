@@ -117,16 +117,19 @@ const Hub = {
     for (let i = 0; i < n; i++) {
       const k = log[i];
       if (k) {
-        const a = Hub.ACTS[k] || ['star', k];
+        // '~Etiket': 3D ev ya da haritadaki mekânlarda yapılan aktivite
+        const a = String(k).charAt(0) === '~' ? ['star', String(k).slice(1)] : Hub.ACTS[k] || ['star', k];
         slots.push(`<button type="button" class="hw-slot done" data-hubopen="home" data-hubkey="@plan"><span class="hw-ic">${Icon(a[0])}</span><b>${U.esc(a[1])}</b><small>Yapıldı</small></button>`);
       } else slots.push(`<button type="button" class="hw-slot empty" data-hubopen="home" data-hubkey="@plan"><span class="hw-plus">+</span><b>Aksiyon seç</b></button>`);
     }
+    // hak başka yerde (ev, mekân, telefon) bitse de Haftalık Plan'a ve çantaya (enerji içeceği) her zaman ulaşılabilsin
+    if (!n) slots.push(`<button type="button" class="hw-slot done" data-hubopen="home" data-hubkey="@plan"><span class="hw-ic">${Icon('train')}</span><b>Haftalık Plan</b><small>Çantan</small></button>`);
     const r = Hub.rec();
     // enerji reklamı hak durumundan bağımsız (maç sonrası enerji düşükken); +1 hak reklamı adAp içinde yalnız haklar bitince
     const ad = UI.adAp() + UI.adEnergy();
     return `<section class="hub-week">
       <div class="hw-h"><b>Bu Hafta</b><span>${s.ap > 0 ? `${s.ap} aksiyon hakkın var` : 'Haklar bitti · maça hazırsın'}</span></div>
-      ${n ? `<div class="hw-slots" style="--n:${n}">${slots.join('')}</div>` : ''}
+      ${slots.length ? `<div class="hw-slots" style="--n:${slots.length}">${slots.join('')}</div>` : ''}
       ${r ? `<div class="hw-rec"><span class="hw-av">${Icon('whistle')}</span><span class="hw-tx"><small>Hocanın önerisi</small><b>${U.esc(r[1])}</b></span><button type="button" class="hw-go" data-act="${r[0]}">${U.esc((Hub.ACTS[r[0]] || ['', 'Uygula'])[1])}</button></div>` : ''}
       ${ad ? `<div class="hw-ad">${ad}</div>` : ''}
     </section>`;
@@ -316,6 +319,8 @@ const Hub = {
       try { df.apply(this, arguments); } finally { keep.forEach((x) => x.classList.add('pc-fig')); }
     });
   };
+  // 3D ev ve mekân aktiviteleri de hafta kutularına yazılır (aksiyon hakkı harcadıklarında)
+  Hub.note = function (label) { try { const s = Game.state; if (!s || !s.week) return; s.week.hub = (s.week.hub || []).concat(['~' + label]); } catch (e) { /* yok */ } };
   // yapılan aksiyonlar hafta kutularına yazılır
   const act0 = Game.act;
   Game.act = function (kind) {

@@ -716,6 +716,7 @@ const Home3D = (() => {
       }
     }
     if (!a.ap) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); } // antrenmanlar hakkı kendi düşer
+    if (typeof Hub !== 'undefined' && Hub.note) Hub.note(a.t); // ana ekrandaki 'Bu Hafta' kutusuna
     used[a.k] = 1;
     R.pl.pose = a.ap || a.k === 'music' || a.k === 'game' || a.k === 'cook' ? 'busy' : a.k === 'trophy' || a.k === 'jersey' ? 'cheer' : null;
     R.pl.poseT = 2.2;

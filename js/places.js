@@ -650,7 +650,7 @@ const Places = (() => {
     // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz)
     if (!canDo()) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
-    spend(res);
+    P.curAct = a.id; spend(res);
     if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
     res.en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} +${v}`); };
     res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
@@ -726,7 +726,7 @@ const Places = (() => {
   // önce normal hak, sonra reklamla kazanılmış hak, sonra Premium ek hakkı
   function spend(res) {
     const st = Game.state, x = extra();
-    if (st.ap > 0) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); return true; }
+    if (st.ap > 0) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); if (typeof Hub !== 'undefined' && Hub.note && P) { const a0 = P.def.acts.find((z) => z.id === P.curAct); Hub.note(a0 ? a0.t : P.def.n); } return true; }
     if (x.pend > 0) { x.pend -= 1; res.unshift(`📺 ${T2('Reklam hakkı')}`); return true; }
     if (prem() && x.prem < PREM_MAX) { x.prem += 1; res.unshift(`⭐ ${T2('Premium ek hakkı')}`); return true; }
     return false;
