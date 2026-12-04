@@ -607,6 +607,8 @@ const Places = (() => {
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
+    if (K.fitTabs) { K.fitTabs(el); K.lockPage(true); }
+    window.addEventListener('resize', onWinResize);
     P = { def, el, cv: el.querySelector('canvas'), alive: true, last: performance.now(), objs: {}, npcs: [], comp: [], pops: [], pl: { x: def.spawn[0], y: def.spawn[1], face: Math.PI, path: [], cb: null, anchor: null, speed: 2.6, runPose: null }, zoom: def.zoom || 1, lite: K.lite() };
     prog(15, LOADT[k]);
     if (typeof Premium !== 'undefined' && Premium.track) Premium.track('place_open', { k });
@@ -977,6 +979,7 @@ const Places = (() => {
     if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }
     if (k === 'zin' || k === 'zout') P.zoom = Math.max(K.ZMIN, Math.min(K.ZMAX, (P.zoom || 1) + (k === 'zin' ? -0.15 : 0.15)));
   }
+  function onWinResize() { if (P && K.fitTabs) K.fitTabs(P.el); }
   function close() {
     if (!P) return;
     P.alive = false;
@@ -990,8 +993,10 @@ const Places = (() => {
       if (P.ren) { P.ren.dispose(); if (P.ren.forceContextLoss) P.ren.forceContextLoss(); }
       if (K.releaseShared) K.releaseShared(P.scene);
     } catch (e) { /* yok */ }
+    window.removeEventListener('resize', onWinResize);
     P.el.remove();
     P = null;
+    if (K.lockPage && !document.querySelector('.h3')) K.lockPage(false);
     Game.save();
     Game.render();
   }

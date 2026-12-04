@@ -494,6 +494,18 @@ const Home3D = (() => {
     return LITE;
   }
   // çözünürlük: hafifte 1; Android'de en fazla 1.5, diğerlerinde 2
+  // 3D ekranın altı sekme çubuğuna tam otursun (arada alttaki sayfa görünmesin) ve arkadaki sayfa kaymasın
+  function fitTabs(el) {
+    try {
+      if (!el) return;
+      const t = document.getElementById('tabs'), cs = t && getComputedStyle(t);
+      if (!t || cs.position !== 'fixed' || cs.display === 'none') { el.style.bottom = ''; return; }
+      const r = t.getBoundingClientRect();
+      if (!r.height) { el.style.bottom = ''; return; }
+      el.style.bottom = Math.max(0, Math.round(window.innerHeight - r.top)) + 'px';
+    } catch (e) { /* yok */ }
+  }
+  function lockPage(on) { try { document.documentElement.classList.toggle('h3-lock', !!on); } catch (e) { /* yok */ } }
   function pixelRatio(lt) { const dpr = window.devicePixelRatio || 1; if (lt) return 1; return Math.min(/Android/i.test(navigator.userAgent || '') ? 1.5 : 2, dpr); }
   function buildModel(o) {
     const s = R.src[o.id], g = new T.Group();
@@ -912,6 +924,7 @@ const Home3D = (() => {
 .sf-ball{width:30px;height:30px;animation:sfball .55s cubic-bezier(.5,0,.5,1) infinite alternate;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
 @keyframes sfball{from{transform:translateY(-16px) rotate(0)}to{transform:translateY(4px) rotate(140deg)}}
 @media (max-width:900px){.h3{bottom:calc(var(--tabbar,64px) + env(safe-area-inset-bottom,0px))}.h3 .h3-bar{padding-bottom:10px}}
+html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:none}.h3{overscroll-behavior:contain}.h3 .h3-bar,.h3 .h3-shop{overscroll-behavior:contain}
 .h3-house{width:72px;height:72px;fill:none;stroke:#ffcf3f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;animation:h3draw 1.6s ease-in-out infinite alternate}
 .h3-door{fill:rgba(255,207,63,.25)}@keyframes h3draw{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
 .h3-lt{font-size:14px;opacity:.9}.h3-pb{width:160px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.h3-pb i{display:block;height:100%;width:0;background:#ffcf3f;border-radius:3px;transition:width .3s}
@@ -953,6 +966,8 @@ const Home3D = (() => {
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
+    fitTabs(el); lockPage(true);
+    window.addEventListener('resize', onWinResize);
     R = { from: (o && o.from) || null, el, cv: el.querySelector('canvas'), deco: { on: false, sel: null }, pl: { x: 0, y: 0, face: 0, path: [], phase: 0, cb: null, pose: null, poseT: 0 }, alive: true, last: performance.now() };
     if (typeof Premium !== 'undefined' && Premium.track) Premium.track('home3d_open', {});
     prog(18, 'Evin hazırlanıyor…');
@@ -1006,6 +1021,7 @@ const Home3D = (() => {
     const newOnes = R.lay.filter((o) => !o.placed).length;
     if (newOnes) toast(`${newOnes} eşya depoda bekliyor · Evi düzenle`, '');
   }
+  function onWinResize() { if (R) fitTabs(R.el); }
   function close() {
     if (!R) return;
     R.alive = false;
@@ -1017,8 +1033,10 @@ const Home3D = (() => {
       if (R.ren) { R.ren.dispose(); if (R.ren.forceContextLoss) R.ren.forceContextLoss(); }
       releaseShared(R.scene);
     } catch (e) { /* yok */ }
+    window.removeEventListener('resize', onWinResize);
     R.el.remove();
     R = null;
+    if (!document.querySelector('.h3')) lockPage(false);
     Game.save();
     Game.render();
   }
@@ -1031,7 +1049,7 @@ const Home3D = (() => {
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone, pixelRatio };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
   return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
