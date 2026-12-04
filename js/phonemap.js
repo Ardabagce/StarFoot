@@ -3,7 +3,7 @@
 (function () {
   if (typeof Phone === 'undefined') return;
   const W = 400, H = 720;
-  const st = { sel: null, pan: [0, 0], going: false };
+  const st = { sel: null, pan: [0, 0], going: false, mode: null };
   const esc = (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t));
   const tr = (t) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(t) : t);
 
@@ -104,34 +104,50 @@
     return CITY;
   }
 
-  // ---------- rota: önce yatay sonra dikey, yollar boyunca ----------
+  // ---------- konum: en son gidilen yer (ev ya da bir mekân) ----------
+  function loc() { try { const l = Game.state.places && Game.state.places.loc; return l || 'home'; } catch (e) { return 'home'; } }
+  // bir yerin iğnesi ve ona en yakın kavşak (hedefe göre köşe seçilir)
+  function node(c, key, toward) {
+    if (key === 'home') return { pin: null, n: c.home.slice(), xy: [c.xs[c.home[0]], c.ys[c.home[1]]] };
+    const sp = c.spots.find((x) => x.k === key);
+    if (!sp) return { pin: null, n: c.home.slice(), xy: [c.xs[c.home[0]], c.ys[c.home[1]]] };
+    const cs = [[sp.b.i, sp.b.j], [sp.b.i + 1, sp.b.j], [sp.b.i, sp.b.j + 1], [sp.b.i + 1, sp.b.j + 1]], t = toward || c.home;
+    cs.sort((u, v) => (Math.abs(u[0] - t[0]) + Math.abs(u[1] - t[1])) - (Math.abs(v[0] - t[0]) + Math.abs(v[1] - t[1])));
+    return { pin: [sp.x, sp.y], n: cs[0], xy: [sp.x, sp.y] };
+  }
+  // ---------- rota: bulunduğun yerden hedefe, önce yatay sonra dikey, yollar boyunca ----------
   function route(c, sel) {
-    const [ai, aj] = c.me;
-    const sp = sel && sel !== 'home' ? c.spots.find((x) => x.k === sel) : null;
-    let bi = c.home[0], bj = c.home[1];
-    if (sp) {
-      // yerin bloğunun bana en yakın köşesi, oradan iğneye kısa yürüyüş
-      const cs = [[sp.b.i, sp.b.j], [sp.b.i + 1, sp.b.j], [sp.b.i, sp.b.j + 1], [sp.b.i + 1, sp.b.j + 1]];
-      cs.sort((u, v) => (Math.abs(u[0] - ai) + Math.abs(u[1] - aj)) - (Math.abs(v[0] - ai) + Math.abs(v[1] - aj)));
-      bi = cs[0][0]; bj = cs[0][1];
-    }
-    const pts = [[c.xs[ai], c.ys[aj]], [c.xs[bi], c.ys[aj]], [c.xs[bi], c.ys[bj]]];
-    if (sp) pts.push([sp.x, sp.y]);
+    const from0 = node(c, loc()), to = node(c, sel || 'home', from0.n), from = node(c, loc(), to.n);
+    const [ai, aj] = from.n, [bi, bj] = to.n;
+    const pts = [];
+    if (from.pin) pts.push(from.pin);
+    pts.push([c.xs[ai], c.ys[aj]], [c.xs[bi], c.ys[aj]], [c.xs[bi], c.ys[bj]]);
+    if (to.pin) pts.push(to.pin);
     let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
     return { pts, len };
   }
+  // ulaşım: araba (varsa) en hızlısı; toplu taşıma bilet parası; yürümek enerji harcatır
   function eta(len) {
     const km = Math.max(0.6, len * 0.012);
     const out = [];
     if (hasCar()) out.push({ k: 'car', n: 'Araba', m: Math.max(3, Math.round(km / 28 * 60 + 2)) });
     out.push({ k: 'bus', n: 'Toplu taşıma', m: Math.max(5, Math.round(km / 16 * 60 + 6)) });
-    out.push({ k: 'walk', n: 'Yürüyüş', m: Math.max(6, Math.round(km / 5 * 60)) });
+    const wm = Math.max(6, Math.round(km / 5 * 60));
+    out.push({ k: 'walk', n: 'Yürüyüş', m: wm, en: Math.max(2, Math.min(8, Math.round(wm / 8))) });
     return { km: Math.round(km * 10) / 10, modes: out };
+  }
+  function fare() { try { return Home3D.priceOf(3); } catch (e) { return 3; } }
+  function modeOf(e) { const m = e.modes.find((x) => x.k === st.mode); return m || e.modes[0]; }
+  function costTxt(m) {
+    const money = (v) => (typeof U !== 'undefined' && U.money ? U.money(v) : String(v));
+    if (m.k === 'bus') return `${tr('Bilet')} ${money(fare())}`;
+    if (m.k === 'walk') return `${tr('Enerji')} -${m.en}`;
+    return tr('Ücretsiz');
   }
 
   // ---------- çizim ----------
   function mapSvg(c) {
-    const sp0 = c.spots.find((x) => x.k === st.sel), r = st.sel === 'home' || isOpen(sp0) ? route(c, st.sel) : null;
+    const sp0 = c.spots.find((x) => x.k === st.sel), r = st.sel && st.sel !== loc() && (st.sel === 'home' || isOpen(sp0)) ? route(c, st.sel) : null;
     let s = `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="#1b2230"/>`;
     // nehir
     let rp = ''; for (let x = -60; x <= W + 60; x += 10) rp += `${x === -60 ? 'M' : 'L'}${x},${c.riverY(x).toFixed(1)} `;
@@ -160,7 +176,7 @@
     const hx = c.xs[c.home[0]], hy = c.ys[c.home[1]], on = st.sel === 'home';
     s += `<g class="pm-pin home${on ? ' on' : ''}" data-pm="home" transform="translate(${hx},${hy})"><path d="M0 4 C -12 -8 -14 -14 -14 -20 a14 14 0 0 1 28 0 c0 6 -2 12 -14 24z" transform="translate(0,-6)" fill="#ff8a3d" stroke="#fff" stroke-width="2.2"/><g transform="translate(0,-26)" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO.home}</g></g>`;
     // konumun
-    const mx = c.xs[c.me[0]], my = c.ys[c.me[1]];
+    const lp = node(c, loc()).xy, mx = lp[0], my = lp[1] + (loc() === 'home' ? 6 : 0);
     s += `<g class="pm-me" transform="translate(${mx},${my})"><circle class="pm-pulse" r="10" fill="#4a9bff" opacity=".35"/><circle r="8" fill="#fff"/><circle r="5.5" fill="#2f7dff"/></g>`;
     s += `<g class="pm-car" style="display:none"><circle r="8" fill="#fff"/><circle r="5.5" fill="#2f7dff"/></g>`;
     return `<svg class="pm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><g class="pm-pan" transform="translate(${st.pan[0]},${st.pan[1]})">${s}</g></svg>`;
@@ -176,35 +192,38 @@
   };
   const svgI = (k, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
 
+  // yol tarifi kartı: ulaşım seçenekleri dokunarak seçilir; bulunduğun yerse "Buradasın"
+  function travel(c, key, destHtml, goLbl) {
+    if (key === loc()) {
+      return `<div class="pm-sheet"><i class="pm-grab"></i>${destHtml}
+        <p class="pm-meta"><b class="pm-here">${esc(tr('Buradasın'))}</b></p>
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('İçeri gir'))}</span></button></div>`;
+    }
+    const r = route(c, key), e = eta(r.len), m = modeOf(e);
+    return `<div class="pm-sheet"><i class="pm-grab"></i>${destHtml}
+        <div class="pm-modes">${e.modes.map((x) => `<button type="button" class="pm-mode${x.k === m.k ? ' on' : ''}" data-pm="mode:${x.k}">${svgI(x.k)}<b>${x.m} ${esc(tr('dk'))}</b></button>`).join('')}</div>
+        <p class="pm-meta"><b>${m.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(m.n))} · <span class="pm-cost">${esc(costTxt(m))}</span></p>
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr(goLbl))}</span></button></div>`;
+  }
   function sheet(c) {
     const hn = homeName();
     if (st.sel === 'home') {
-      const r = route(c), e = eta(r.len), best = e.modes[0];
-      return `<div class="pm-sheet"><i class="pm-grab"></i>
-        <div class="pm-dest"><span class="pm-dic home">${svgI('pin', '#fff')}</span><div><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}${hn.m2 ? ` · ${hn.m2} m²` : ''}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
-        <div class="pm-modes">${e.modes.map((m, i) => `<span class="pm-mode${i ? '' : ' on'}">${svgI(m.k)}<b>${m.m} ${esc(tr('dk'))}</b></span>`).join('')}</div>
-        <p class="pm-meta"><b>${best.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(best.n))}</p>
-        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('Eve git'))}</span></button></div>`;
+      return travel(c, 'home', `<div class="pm-dest"><span class="pm-dic home">${svgI('pin', '#fff')}</span><div><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}${hn.m2 ? ` · ${hn.m2} m²` : ''}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>`, 'Eve git');
     }
     const sp = c.spots.find((x) => x.k === st.sel);
     const dic = (p) => `<span class="pm-dic" style="background:${p.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</svg></span>`;
     if (sp && isOpen(sp)) {
-      const r = route(c, sp.k), e = eta(r.len), best = e.modes[0];
-      return `<div class="pm-sheet"><i class="pm-grab"></i>
-        <div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
-        <div class="pm-modes">${e.modes.map((m, i) => `<span class="pm-mode${i ? '' : ' on'}">${svgI(m.k)}<b>${m.m} ${esc(tr('dk'))}</b></span>`).join('')}</div>
-        <p class="pm-meta"><b>${best.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(best.n))}</p>
-        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('Yola çık'))}</span></button></div>`;
+      return travel(c, sp.k, `<div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>`, 'Yola çık');
     }
     if (sp) {
       return `<div class="pm-sheet"><i class="pm-grab"></i>
         <div class="pm-dest"><span class="pm-dic" style="background:${sp.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[sp.k]}</svg></span><div><b>${esc(tr(sp.n))}</b><small>${esc(tr('Yakında açılacak'))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
         <p class="pm-soon">${esc(tr('Bu mekân yakında haritaya eklenecek.'))}</p></div>`;
     }
-    const r = route(c), e = eta(r.len);
+    const r = route(c, 'home'), e = eta(r.len);
     return `<div class="pm-sheet"><i class="pm-grab"></i><div class="pm-h">${esc(tr('Kayıtlı yerler'))}</div>
-      <button type="button" class="pm-row" data-pm="home"><span class="pm-dic home">${svgI('pin', '#fff')}</span><span><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}</small></span><em>${e.modes[0].m} ${esc(tr('dk'))}</em></button>
-      ${c.spots.filter(isOpen).map((p) => `<button type="button" class="pm-row" data-pm="${p.k}">${dic(p)}<span><b>${esc(tr(p.n))}</b><small>${esc(tr(placeSub(p)))}</small></span><em>${eta(route(c, p.k).len).modes[0].m} ${esc(tr('dk'))}</em></button>`).join('')}
+      <button type="button" class="pm-row" data-pm="home"><span class="pm-dic home">${svgI('pin', '#fff')}</span><span><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}</small></span><em>${loc() === 'home' ? esc(tr('Buradasın')) : `${modeOf(e).m} ${esc(tr('dk'))}`}</em></button>
+      ${c.spots.filter(isOpen).map((p) => `<button type="button" class="pm-row" data-pm="${p.k}">${dic(p)}<span><b>${esc(tr(p.n))}</b><small>${esc(tr(placeSub(p)))}</small></span><em>${loc() === p.k ? esc(tr('Buradasın')) : `${modeOf(eta(route(c, p.k).len)).m} ${esc(tr('dk'))}`}</em></button>`).join('')}
       <div class="pm-h">${esc(tr('Yakında'))}</div>
       <div class="pm-soonl">${c.spots.filter((p) => !isOpen(p)).map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div></div>`;
   }
@@ -221,8 +240,19 @@
   // ---------- eve git: mavi nokta rota boyunca kayar, sonra 3D ev açılır ----------
   function go() {
     if (st.going) return;
-    const c = city(), sel = st.sel, sp = c.spots.find((x) => x.k === sel), r = route(c, sel), el = Phone.el && Phone.el.querySelector('.pm');
+    const c = city(), sel = st.sel, sp = c.spots.find((x) => x.k === sel), el = Phone.el && Phone.el.querySelector('.pm');
     if (!el || (sel !== 'home' && !isOpen(sp))) return;
+    const arrive = () => {
+      st.going = false; st.sel = null;
+      try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e2) { /* yok */ }
+      if (sp) { if (typeof Places !== 'undefined') Places.open(sp.go); } else if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' });
+    };
+    if (sel === loc()) { st.going = true; return arrive(); } // zaten buradasın: doğrudan gir
+    const r = route(c, sel), m = modeOf(eta(r.len)), p = Game.p;
+    // yol masrafı: toplu taşıma bilet, yürüyüş enerji
+    if (m.k === 'bus') { const f = fare(); if (p.money < f) { if (Game.toast) Game.toast(tr('Yeterli paran yok'), 'bad'); return; } p.money -= f; }
+    if (m.k === 'walk') { if (p.energy < m.en + 5) { if (Game.toast) Game.toast(tr('Enerjin yetersiz'), 'bad'); return; } Player.addEnergy(p, -m.en); }
+    try { Game.save(); } catch (e3) { /* yok */ }
     st.going = true;
     const car = el.querySelector('.pm-car'), me = el.querySelector('.pm-me'), btn = el.querySelector('.pm-go');
     if (btn) { btn.disabled = true; btn.classList.add('busy'); }
@@ -230,7 +260,7 @@
     if (car) car.style.display = '';
     const seg = []; let tot = 0;
     for (let k = 1; k < r.pts.length; k++) { const l = Math.hypot(r.pts[k][0] - r.pts[k - 1][0], r.pts[k][1] - r.pts[k - 1][1]); seg.push(l); tot += l; }
-    const dur = 1300, t0 = performance.now();
+    const dur = m.k === 'car' ? 1000 : m.k === 'walk' ? 1900 : 1400, t0 = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       let d = e * tot, k = 0;
@@ -238,11 +268,7 @@
       const a = r.pts[k], b = r.pts[k + 1], f = seg[k] ? Math.min(1, d / seg[k]) : 1;
       if (car) car.setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * f).toFixed(1)},${(a[1] + (b[1] - a[1]) * f).toFixed(1)})`);
       if (t < 1) requestAnimationFrame(step);
-      else setTimeout(() => {
-        st.going = false; st.sel = null;
-        try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e2) { /* yok */ }
-        if (sp) { if (typeof Places !== 'undefined') Places.open(sp.go); } else if (typeof Home3D !== 'undefined') Home3D.open();
-      }, 180);
+      else setTimeout(arrive, 180);
     };
     requestAnimationFrame(step);
   }
@@ -277,8 +303,9 @@
     const k = b.getAttribute('data-pm');
     if (k === 'go') return go();
     const c = city();
+    if (k.indexOf('mode:') === 0) { st.mode = k.slice(5); Phone.render(); return; }
     if (k === 'x') st.sel = null;
-    else if (k === 'loc') st.pan = focus(c.xs[c.me[0]], c.ys[c.me[1]]);
+    else if (k === 'loc') { const lp = node(c, loc()).xy; st.pan = focus(lp[0], lp[1]); }
     else {
       st.sel = st.sel === k ? null : k;
       // seçilen yeri (ev için rotanın tamamını) haritanın görünen ortasına getir
@@ -334,9 +361,9 @@
 .pm-dest>div{flex:1;display:flex;flex-direction:column}
 .pm-x{width:32px;height:32px;border-radius:50%;border:0;background:#232c3e;color:#c5cddc;font-size:20px;line-height:1}
 .pm-modes{display:flex;gap:6px;margin:14px 0 8px}
-.pm-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:12px;background:#1d2534;color:#9aa6bd;font-size:12.5px}
+.pm-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:12px;border:1px solid transparent;background:#1d2534;color:#9aa6bd;font-size:12.5px;font-family:inherit}
 .pm-mode svg{width:18px;height:18px}
-.pm-mode.on{background:#16335e;color:#8cc0ff}
+.pm-mode.on{background:#16335e;color:#8cc0ff;border-color:#4a9bff}.pm-cost{color:#ffcf3f}.pm-here{color:#4a9bff!important}
 .pm-meta{margin:6px 2px 12px;color:#9aa6bd;font-size:13px}.pm-meta b{color:#2fd17a;font-size:16px}
 .pm-go{width:100%;height:48px;border:0;border-radius:24px;background:#2f7dff;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(47,125,255,.4)}
 .pm-go svg{width:20px;height:20px}

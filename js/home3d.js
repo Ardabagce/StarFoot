@@ -605,9 +605,10 @@ const Home3D = (() => {
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
     const fit = Math.max((W * 1.5 + 0.8) / 2 / Math.tan(hf / 2), (W * 0.95 + 1.6) / 2 / Math.tan(vf / 2));
     const zoom = R.zoom || 1, follow = fr ? 0.1 : zoom < 0.95 ? 0.7 : 0.06;
-    R.dist = R.dist == null ? fit * zoom : R.dist + (Math.max(5, fit * zoom) - R.dist) * t;
-    const tx = cx + ((R.pl.x + 0.5) - cx) * follow, tz = cz + ((R.pl.y + 0.5) - cz) * follow;
-    R.camAt.x += (tx - R.camAt.x) * t; R.camAt.z += (tz - R.camAt.z) * t;
+    R.dist = R.dist == null ? fit * zoom : R.dist + (Math.max(4, fit * zoom) - R.dist) * (R.gest ? 1 : t);
+    const pan = R.pan || { x: 0, z: 0 }, tx = cx + ((R.pl.x + 0.5) - cx) * follow + pan.x, tz = cz + ((R.pl.y + 0.5) - cz) * follow + pan.z;
+    const tt = R.gest ? 1 : t; // parmakla sürüklerken gecikmesiz
+    R.camAt.x += (tx - R.camAt.x) * tt; R.camAt.z += (tz - R.camAt.z) * tt;
     const k = R.dist / 17.62;
     cam.position.set(R.camAt.x + 10 * k, 10.6 * k + 0.4, R.camAt.z + 10 * k); cam.lookAt(R.camAt);
   }
@@ -669,7 +670,7 @@ const Home3D = (() => {
     if (!a) return;
     const used = usedNow(), p = Game.p, st = Game.state;
     if (used[a.k]) return toast('Bunu bu hafta zaten yaptın', 'bad');
-    if (a.ap && st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); // her aktivite 1 aksiyon hakkı harcar
     if (a.ap && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.ap && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const res = [];
@@ -703,6 +704,7 @@ const Home3D = (() => {
         res.push(`${T2(lbl)} +${g.toFixed(2)}`);
       }
     }
+    if (!a.ap) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); } // antrenmanlar hakkı kendi düşer
     used[a.k] = 1;
     R.pl.pose = a.ap || a.k === 'music' || a.k === 'game' || a.k === 'cook' ? 'busy' : a.k === 'trophy' || a.k === 'jersey' ? 'cheer' : null;
     R.pl.poseT = 2.2;
@@ -767,7 +769,7 @@ const Home3D = (() => {
     const seen = new Set();
     const acts = objsOf().filter((o) => { const a = ACTS[R.src[o.id].m]; if (!a || seen.has(a.k)) return false; seen.add(a.k); return true; });
     const inv = R.lay.filter((o) => !o.placed).length;
-    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b><small>${used[a.k] ? 'Bu hafta yapıldı' : esc(a.d)}</small></button>`; }).join('')}</div>
+    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b><small>${used[a.k] ? 'Bu hafta yapıldı' : a.ap ? esc(a.d) : `<span>1 aksiyon</span> · <span>${esc(a.d)}</span>`}</small></button>`; }).join('')}</div>
       <div class="h3-tools"><button type="button" class="h3-btn ghost" data-h3="deco"><span>Evi düzenle</span>${inv ? ` <i class="h3-n">${inv}</i>` : ''}</button><button type="button" class="h3-btn ghost" data-h3="shop">Mobilya mağazası</button></div>`;
   }
   function shopView() {
@@ -797,6 +799,40 @@ const Home3D = (() => {
     const s = R.src[o.id], sw = o.r % 2 === 1, w = sw ? s.d : s.w, d = sw ? s.w : s.d;
     const gx = Math.floor(hit.point.x - w / 2 + 0.5), gy = Math.floor(hit.point.z - d / 2 + 0.5);
     if (fits(o, gx, gy, o.r)) { o.gx = gx; o.gy = gy; Game.save(); buildRoom(); renderBar(); } else toast('Buraya sığmıyor ya da yolu kapatıyor', 'bad');
+  }
+  // ---------- dokunma: tek parmak sürükle = gezin, iki parmak = yakınlaştır, dokun = seç/yürü ----------
+  const ZMIN = 0.2, ZMAX = 1.25;
+  function gesture(cv, st, size, tap) {
+    const pts = new Map(); let g = null;
+    const clampPan = () => { const n = size() * 0.55; st.pan.x = Math.max(-n, Math.min(n, st.pan.x)); st.pan.z = Math.max(-n, Math.min(n, st.pan.z)); };
+    const down = (e) => {
+      try { cv.setPointerCapture(e.pointerId); } catch (x) { /* yok */ }
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) g = { x: e.clientX, y: e.clientY, moved: false, multi: false, px: st.pan.x, pz: st.pan.z };
+      else if (pts.size === 2 && g) { const v = [...pts.values()]; g.multi = true; g.moved = true; g.d0 = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y); g.z0 = st.zoom || 1; }
+    };
+    const move = (e) => {
+      if (!g || !pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size >= 2) { const v = [...pts.values()], d = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y); if (g.d0 > 10) { st.zoom = Math.max(ZMIN, Math.min(ZMAX, g.z0 * g.d0 / Math.max(10, d))); st.gest = true; } return; }
+      if (g.multi) return;
+      const dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.moved && Math.hypot(dx, dy) < 9) return;
+      g.moved = true; st.gest = true;
+      // ekran sağı = dünya (1,0,-1)/√2, ekran yukarısı ≈ dünya (-1,0,-1)/√2 (eğik bakış payıyla)
+      const h = cv.clientHeight || 1, wpp = 2 * (st.dist || 10) * Math.tan(st.cam.fov * Math.PI / 360) / h, s = wpp / Math.SQRT2, s2 = s * 1.6;
+      st.pan.x = g.px - dx * s - dy * s2; st.pan.z = g.pz + dx * s - dy * s2;
+      clampPan();
+    };
+    const up = (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size === 0) { const gg = g; g = null; st.gest = false; if (gg && !gg.moved && !gg.multi) tap(e); }
+    };
+    const wheel = (e) => { e.preventDefault(); st.zoom = Math.max(ZMIN, Math.min(ZMAX, (st.zoom || 1) * (1 + Math.sign(e.deltaY) * 0.08))); };
+    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', wheel, { passive: false });
+    return () => { cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); cv.removeEventListener('wheel', wheel); };
   }
   function onTap(e) {
     if (!R || R.el.querySelector('.h3-shop').hidden === false) return;
@@ -828,8 +864,8 @@ const Home3D = (() => {
     }
     const k = t.dataset.h3;
     const sel = R.lay.find((x) => x.id === R.deco.sel);
-    if (k === 'close') return close();
-    if (k === 'zin' || k === 'zout') { R.zoom = U.clamp((R.zoom || 1) + (k === 'zin' ? -0.15 : 0.15), 0.5, 1); return; }
+    if (k === 'close') { const fr = R.from; close(); backToPhone(fr); return; }
+    if (k === 'zin' || k === 'zout') { R.zoom = U.clamp((R.zoom || 1) + (k === 'zin' ? -0.15 : 0.15), ZMIN, ZMAX); return; }
     if (k === 'deco') { R.deco.on = true; R.deco.sel = null; R.pl.path = []; renderBar(); return; }
     if (k === 'done') { R.deco.on = false; R.deco.sel = null; decoMark(); renderBar(); return; }
     if (k === 'shop') return shopView();
@@ -842,7 +878,7 @@ const Home3D = (() => {
 .h3-top .h3-tt{flex:1;min-width:0}.h3-top b{display:block;font-size:17px}.h3-sub{display:block;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h3-x{background:rgba(255,255,255,.1);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;flex:none}
 .h3-apb{font-size:12px;background:rgba(255,207,63,.15);color:#ffcf3f;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.h3-view{position:relative;flex:1;min-height:0}.h3 canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+.h3-view{position:relative;flex:1;min-height:0}.h3 canvas{display:block;width:100%;height:100%;touch-action:none}
 .h3-zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}.h3-zm button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,14,30,.75);color:#fff;font-size:20px;font-weight:700}
 .h3-load{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c2550,#0d1020 70%);z-index:3;transition:opacity .35s}
 .h3-load.out{opacity:0;pointer-events:none}.h3-ld{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -875,8 +911,10 @@ const Home3D = (() => {
 .h3-it .h3-btn{flex:none;min-width:96px}`;
 
   // ---------- aç / kapat ----------
-  function open() {
+  // from: 'map' | 'phone' → geri tuşu telefona döner; yoksa oyunun ana ekranına
+  function open(o) {
     if (R || !Game.state || !Game.state.player) return;
+    try { const ps = Game.state.places || (Game.state.places = { used: { w: '', k: {} }, visits: 0 }); ps.loc = 'home'; } catch (x) { /* yok */ }
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     const el = document.createElement('div');
     el.className = 'h3';
@@ -885,7 +923,7 @@ const Home3D = (() => {
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
-    R = { el, cv: el.querySelector('canvas'), deco: { on: false, sel: null }, pl: { x: 0, y: 0, face: 0, path: [], phase: 0, cb: null, pose: null, poseT: 0 }, alive: true, last: performance.now() };
+    R = { from: (o && o.from) || null, el, cv: el.querySelector('canvas'), deco: { on: false, sel: null }, pl: { x: 0, y: 0, face: 0, path: [], phase: 0, cb: null, pose: null, poseT: 0 }, alive: true, last: performance.now() };
     if (typeof Premium !== 'undefined' && Premium.track) Premium.track('home3d_open', {});
     prog(18, 'Evin hazırlanıyor…');
     load().then(() => {
@@ -927,7 +965,8 @@ const Home3D = (() => {
     R.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (R.ro) R.ro.observe(R.cv); else window.addEventListener('resize', resize);
     resize(); placeCam(1);
-    R.cv.addEventListener('pointerup', onTap);
+    R.pan = { x: 0, z: 0 };
+    R.ungest = gesture(R.cv, R, () => R.N, onTap);
     prog(100);
     const l = R.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
     renderBar();
@@ -950,11 +989,16 @@ const Home3D = (() => {
     Game.save();
     Game.render();
   }
+  // telefondan gelindiyse kapatınca telefona (haritaya ya da ana ekranına) dön
+  function backToPhone(fr) {
+    if (!fr || typeof Phone === 'undefined') return;
+    setTimeout(() => { try { if (Phone.show) Phone.show(fr === 'map' ? 'map' : null); } catch (x) { /* yok */ } }, 40);
+  }
   // diğer 3D mekânlar (js/places.js) için ortak araçlar; evin kendi durumuna (R) dokunmaz
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, lite, lerpAng, usedNow, weekKey, priceOf };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone };
   }
   return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
@@ -967,7 +1011,7 @@ const Home3D = (() => {
   const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
   Phone.ext.unshift({ k: 'home3d', n: 'Evim', bg: 'linear-gradient(135deg,#ffb347,#e0663a)', ic, on: () => !!(Game.state && Game.state.player) });
   Phone.views.home3d = () => {
-    setTimeout(() => { try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e) { /* yok */ } Home3D.open(); }, 30);
+    setTimeout(() => { try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e) { /* yok */ } Home3D.open({ from: 'phone' }); }, 30);
     return '<div class="ph-appv"><div class="ph-body"><p class="ph-note">Evin açılıyor…</p></div></div>';
   };
 })();

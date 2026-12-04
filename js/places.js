@@ -89,7 +89,7 @@ const Places = (() => {
   // act: { id, t, d, ic, at:'itemId'|'npc:id'|[x,y], seat, pose, face, with:[kinds], cost, ok(), run(res) }
   const DEFS = {
     rest: {
-      k: 'rest', n: 'Restoran', sub: 'Akşam yemeği zamanı', W: 10, D: 8, night: true,
+      k: 'rest', mk: 'food', n: 'Restoran', sub: 'Akşam yemeği zamanı', W: 10, D: 8, night: true,
       floor: ['wood', '#6b4630'], wall: '#e7d6bf', wain: '#5a3a28', spawn: [8, 7],
       win: [['x', 3.1, 1.6], ['x', 6.1, 1.6], ['z', 4.4, 1.2]],
       items: [
@@ -121,34 +121,42 @@ const Places = (() => {
       ],
     },
     beach: {
-      k: 'beach', n: 'Sahil', sub: 'Güneşli bir gün', W: 12, D: 10, outdoor: true, water: 2, spawn: [8, 9],
+      // geniş sahil: 24×20 kare, deniz arkada (ilk 3 sıra), kıyı boyu koşu yolu, aralarda geniş yürüme alanları
+      k: 'beach', mk: 'beach', n: 'Sahil', sub: 'Güneşli bir gün', W: 24, D: 20, outdoor: true, water: 3, spawn: [12, 19], zoom: 0.4,
       floor: ['sand', '#e9d3a0'],
       items: [
-        { id: 'palm1', m: 'palm', x: 0, y: 4, wide: true }, { id: 'palm2', m: 'palm', x: 11, y: 3, wide: true }, { id: 'palm3', m: 'palm', x: 11, y: 9, wide: true }, { id: 'palm4', m: 'palm', x: 0, y: 9, wide: true },
-        { id: 'umb1', m: 'umbrella', x: 2, y: 4, col: '#e0663a' }, { id: 'umb2', m: 'umbrella', x: 5, y: 4, col: '#2e9bd6' }, { id: 'umb3', m: 'umbrella', x: 8, y: 5, col: '#f2d24b' },
-        { id: 'kiosk', m: 'kiosk', x: 9, y: 7 }, { id: 'goal', m: 'bgoal', x: 1, y: 6, r: 1 }, { id: 'net', m: 'volley', x: 5, y: 8 },
-        { id: 'guard', m: 'lifeguard', x: 10, y: 4 }, { id: 'towel', m: 'towel', x: 3, y: 7 }, { id: 'castle', m: 'sandcastle', x: 4, y: 2 },
-        { id: 'rocks', m: 'rocks', x: 0, y: 2 }, { id: 'kayak', m: 'kayak', x: 6, y: 2, r: 1 },
+        { id: 'palm1', m: 'palm', x: 1, y: 6, wide: true }, { id: 'palm2', m: 'palm', x: 12, y: 6, wide: true }, { id: 'palm3', m: 'palm', x: 22, y: 8, wide: true },
+        { id: 'palm4', m: 'palm', x: 2, y: 17, wide: true }, { id: 'palm5', m: 'palm', x: 21, y: 18, wide: true }, { id: 'palm6', m: 'palm', x: 9, y: 15, wide: true }, { id: 'palm7', m: 'palm', x: 16, y: 12, wide: true },
+        { id: 'umb1', m: 'umbrella', x: 3, y: 6, col: '#e0663a' }, { id: 'umb2', m: 'umbrella', x: 7, y: 6, col: '#2e9bd6' },
+        { id: 'umb3', m: 'umbrella', x: 14, y: 6, col: '#f2d24b' }, { id: 'umb4', m: 'umbrella', x: 18, y: 6, col: '#2fae6b' },
+        { id: 'kiosk', m: 'kiosk', x: 19, y: 14 },
+        { id: 'goal', m: 'bgoal', x: 2, y: 10, r: 1 }, { id: 'goal2', m: 'bgoal', x: 11, y: 10, r: 3 },
+        { id: 'net', m: 'volley', x: 14, y: 16 },
+        { id: 'guard', m: 'lifeguard', x: 22, y: 4 }, { id: 'towel', m: 'towel', x: 10, y: 6 }, { id: 'towel2', m: 'towel', x: 16, y: 9 },
+        { id: 'castle', m: 'sandcastle', x: 6, y: 4 }, { id: 'rocks', m: 'rocks', x: 0, y: 3 }, { id: 'kayak', m: 'kayak', x: 15, y: 3, r: 1 },
       ],
       npcs: [
         { id: 's1', seed: 41, female: true, opts: { outfit: 'swim' }, on: 'umb2', seat: 0, pose: 'sunbathe', lie: true },
         { id: 's2', seed: 42, opts: { outfit: 'swim' }, on: 'umb2', seat: 1, pose: 'sitlook', sitLounger: true },
-        { id: 'v1', seed: 51, opts: { outfit: 'swim' }, x: 6, y: 7, face: 0, pose: 'cheer' },
-        { id: 'v2', seed: 52, female: true, opts: { outfit: 'swim' }, x: 6, y: 9, face: Math.PI, pose: 'idle' },
-        { id: 'lg', seed: 61, opts: { outfit: 'swim', shirt: '#d63a2f' }, x: 9, y: 4, face: -0.6, pose: 'idle' },
-        { id: 'k1', seed: 71, female: true, opts: { outfit: 'casual' }, x: 10, y: 9, face: Math.PI, pose: 'drink' },
+        { id: 's3', seed: 43, female: true, opts: { outfit: 'swim', shirt: '#9b6bff' }, on: 'umb4', seat: 1, pose: 'sunbathe', lie: true },
+        { id: 'v1', seed: 51, opts: { outfit: 'swim' }, x: 15, y: 15, face: 0, pose: 'cheer' },
+        { id: 'v2', seed: 52, female: true, opts: { outfit: 'swim' }, x: 15, y: 17, face: Math.PI, pose: 'idle' },
+        { id: 'f1', seed: 81, opts: { outfit: 'swim', shirt: '#e0663a' }, x: 7, y: 11, face: -1.6, pose: 'kick' },
+        { id: 'f2', seed: 82, opts: { outfit: 'swim', shirt: '#2e6fd0' }, x: 9, y: 10, face: 1.6, pose: 'idle' },
+        { id: 'lg', seed: 61, opts: { outfit: 'swim', shirt: '#d63a2f' }, x: 21, y: 5, face: -0.6, pose: 'idle' },
+        { id: 'k1', seed: 71, female: true, opts: { outfit: 'casual' }, x: 20, y: 16, face: Math.PI, pose: 'drink' },
       ],
       acts: [
-        { id: 'run', t: 'Sahilde koş', ic: '🏃', at: 'shore', ap: 1, d: () => '1 aksiyon · Hız ve kondisyon', run: (r) => { r.train('pace'); } },
-        { id: 'sun', t: 'Güneşlen', ic: '😎', at: 'umb1', seat: 0, pose: 'sunbathe', lie: true, d: () => 'Enerji +5 · Moral +2', with: [['gf', 1]], withOpt: true, run: (r) => { r.en(5); r.mo(2); const g = gf(); if (g) { g.rel = Math.min(100, (g.rel || 0) + 3); r.push(`${T2('İlişki')} +3`); } } },
+        { id: 'run', t: 'Sahilde koş', ic: '🏃', at: 'shore', train: 'pace', d: () => 'Hız ve kondisyon', run: (r) => { r.train('pace'); } },
+        { id: 'sun', t: 'Güneşlen', ic: '😎', at: 'umb1', seat: 0, pose: 'sunbathe', lie: true, d: () => 'Enerji +5 · Moral +2', with: [['gf', 1]], run: (r) => { r.en(5); r.mo(2); const g = gf(); if (g) { g.rel = Math.min(100, (g.rel || 0) + 3); r.push(`${T2('İlişki')} +3`); } } },
         { id: 'ball', t: 'Plaj futbolu', ic: '⚽', at: 'goal', pose: 'kick', d: () => 'Moral +3', run: (r) => { r.mo(3); if (pro()) { Player.addRel(Game.p, 'team', 1); r.push(`${T2('Takım')} +1`); } } },
-        { id: 'selfie', t: 'Fotoğraf çek ve paylaş', ic: '📸', at: [6, 3], face: Math.PI * 0.25, pose: 'selfie', d: () => 'Ün +0.3 · Moral +1',
+        { id: 'selfie', t: 'Fotoğraf çek ve paylaş', ic: '📸', at: [12, 4], face: Math.PI * 0.25, pose: 'selfie', d: () => 'Ün +0.3 · Moral +1',
           run: (r) => { try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); r.mo(1); if (typeof Social !== 'undefined') Social.post('daily', U.pick(['Sahilde güzel bir gün.', 'Biraz deniz, biraz güneş.', 'Dinlenme günü.']), 1.2); } },
         { id: 'juice', t: 'Meyve suyu iç', ic: '🥤', at: 'kiosk', pose: 'drink', usd: 6, d: () => 'Enerji +3', run: (r) => { r.en(3); } },
       ],
     },
     family: {
-      k: 'family', n: 'Ailenin evi', sub: 'Annenle babanın evi', W: 9, D: 8, spawn: [7, 7],
+      k: 'family', mk: 'family', n: 'Ailenin evi', sub: 'Annenle babanın evi', W: 9, D: 8, spawn: [7, 7],
       floor: ['wood', '#a8754b'], wall: '#eadcbc', wain: '#8a6a45', win: [['x', 3.4, 1.6], ['z', 7.4, 1.0]],
       items: [
         { id: 'kitchen', m: 'kitchen', lib: 'H', x: 0, y: 0 }, { id: 'fridge', m: 'fridge', lib: 'H', x: 3, y: 0 }, { id: 'kidtr', m: 'kidtrophies', x: 4, y: 0 },
@@ -331,15 +339,16 @@ const Places = (() => {
     const def = DEFS[k];
     if (P || !def || !Game.state || !Game.state.player || typeof Home3D === 'undefined' || !Home3D.kit) return;
     if (Home3D.isOpen && Home3D.isOpen()) Home3D.close();
+    try { S().loc = def.mk || k; } catch (x) { /* yok */ }
     K = Home3D.kit(); T = K.T;
     const el = document.createElement('div');
     el.className = 'h3 pl3';
-    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="close" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">⚡ <span class="h3-ap">0</span> ${esc(T2('aksiyon'))}</span></div>
+    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">⚡ <span class="h3-ap">0</span> ${esc(T2('aksiyon'))}</span></div>
       <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button></div><div class="h3-load"><div class="h3-ld"><svg viewBox="0 0 64 64" class="h3-house"><path d="M32 58s-16-15-16-30a16 16 0 0 1 32 0c0 15-16 30-16 30z"/><circle class="h3-door" cx="32" cy="28" r="6"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
-    P = { def, el, cv: el.querySelector('canvas'), alive: true, last: performance.now(), objs: {}, npcs: [], comp: [], pops: [], pl: { x: def.spawn[0], y: def.spawn[1], face: Math.PI, path: [], cb: null, anchor: null, speed: 2.6, runPose: null }, zoom: 1, lite: K.lite() };
+    P = { def, el, cv: el.querySelector('canvas'), alive: true, last: performance.now(), objs: {}, npcs: [], comp: [], pops: [], pl: { x: def.spawn[0], y: def.spawn[1], face: Math.PI, path: [], cb: null, anchor: null, speed: 2.6, runPose: null }, zoom: def.zoom || 1, lite: K.lite() };
     prog(15, LOADT[k]);
     if (typeof Premium !== 'undefined' && Premium.track) Premium.track('place_open', { k });
     load().then(() => {
@@ -406,7 +415,8 @@ const Places = (() => {
     P.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (P.ro) P.ro.observe(P.cv); else window.addEventListener('resize', resize);
     resize(); placeCam(1);
-    P.cv.addEventListener('pointerup', onTap);
+    P.pan = { x: 0, z: 0 };
+    K.gesture(P.cv, P, () => Math.max(P.def.W, P.def.D), onTap);
     prog(100);
     const l = P.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
     renderBar();
@@ -420,9 +430,10 @@ const Places = (() => {
     const wd = (d.W + d.D) * 0.72 + 0.8, ht = (d.W + d.D) / 2 * 0.95 + 1.6;
     const fit = Math.max(wd / 2 / Math.tan(hf / 2), ht / 2 / Math.tan(vf / 2));
     const z = P.zoom || 1, follow = z < 0.95 ? 0.7 : 0.08;
-    P.dist = P.dist == null ? fit * z : P.dist + (Math.max(5, fit * z) - P.dist) * t;
-    const cx = d.W / 2 - 0.2, cz = d.D / 2 - 0.2, tx = cx + ((P.pl.x + 0.5) - cx) * follow, tz = cz + ((P.pl.y + 0.5) - cz) * follow;
-    P.camAt.x += (tx - P.camAt.x) * t; P.camAt.z += (tz - P.camAt.z) * t;
+    const tt = P.gest ? 1 : t; // parmakla sürüklerken/yakınlaştırırken gecikmesiz
+    P.dist = P.dist == null ? fit * z : P.dist + (Math.max(4, fit * z) - P.dist) * tt;
+    const pan = P.pan || { x: 0, z: 0 }, cx = d.W / 2 - 0.2, cz = d.D / 2 - 0.2, tx = cx + ((P.pl.x + 0.5) - cx) * follow + pan.x, tz = cz + ((P.pl.y + 0.5) - cz) * follow + pan.z;
+    P.camAt.x += (tx - P.camAt.x) * tt; P.camAt.z += (tz - P.camAt.z) * tt;
     const k = P.dist / 17.62;
     cam.position.set(P.camAt.x + 10 * k, 10.6 * k + 0.4, P.camAt.z + 10 * k); cam.lookAt(P.camAt);
     if (P.scene.fog) { P.scene.fog.near = P.dist * 1.15; P.scene.fog.far = P.dist * 2.6; }
@@ -493,9 +504,10 @@ const Places = (() => {
   function useAct(a) {
     const u = used(), p = Game.p, st = Game.state;
     if (u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
-    if (a.ap && st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
-    if (a.ap && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
-    if (a.ap && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
+    // her aktivite 1 aksiyon hakkı harcar (enerji/moral sınırsız doldurulamasın)
+    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
+    if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
     if (a.at === 'shore') return shoreRun(a);
@@ -530,11 +542,13 @@ const Places = (() => {
     res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
     res.fam = (v) => { if (p.rel.family == null) p.rel.family = 72; p.rel.family = Math.min(100, p.rel.family + v); res.push(`${T2('Aile')} +${v}`); };
     res.train = (stat) => {
-      st.ap -= 1; Player.addEnergy(p, -10); res.push(`${T2('Enerji')} -10`);
+      Player.addEnergy(p, -10); res.push(`${T2('Enerji')} -10`);
       let g = 0; try { g = Player.train(p, stat, 0.9, Game.facility()) || 0; } catch (e) { g = 0; }
       const lbl = (typeof STATS !== 'undefined' && STATS.find((x) => x.k === stat)) || { l: '' };
       res.push(`${T2(lbl.l)} +${g.toFixed(2)}`);
     };
+    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`);
     try { a.run(res); } catch (e) { console.error(e); }
     used()[d.k + '.' + a.id] = 1;
     // poz
@@ -572,6 +586,8 @@ const Places = (() => {
     let x0 = 1, x1 = d.W - 2;
     while (x0 < x1 && !free(x0, y)) x0++;
     while (x1 > x0 && !free(x1, y)) x1--;
+    // oyuncuya yakın ~12 karelik bir parça koşulur
+    const px = Math.round(P.pl.x); if (x1 - x0 > 12) { x0 = Math.max(x0, Math.min(px - 6, x1 - 12)); while (x0 < x1 && !free(x0, y)) x0++; x1 = Math.min(x1, x0 + 12); while (x1 > x0 && !free(x1, y)) x1--; }
     // kıyı boyunca engellerin etrafından dolaşan gerçek yol (gidiş + dönüş)
     const go = x1 - x0 >= 3 ? findPath(x0, y, x1, y) : null;
     if (!go || !go.length) { toast('Oraya yol yok', 'bad'); return; }
@@ -596,10 +612,10 @@ const Places = (() => {
     const bar = P.el.querySelector('.h3-bar');
     const acts = actsNow().map((a) => {
       const done = !!u[P.def.k + '.' + a.id], c = actCost(a);
-      const sub = done ? T2('Bu hafta yapıldı') : (c ? money(c) + ' · ' : '') + T2(a.d());
-      return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${esc(sub)}</small></button>`;
+      const sub = done ? esc(T2('Bu hafta yapıldı')) : `${esc(T2('1 aksiyon'))} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
+      return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
     }).join('');
-    bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="close">${esc(T2('Mekândan çık'))}</button></div>`;
+    bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;
   }
   function onTap(e) {
     if (!P || !P.ren) return;
@@ -626,8 +642,9 @@ const Places = (() => {
     if (t.dataset.p3act) { const a = actsNow().find((x) => x.id === t.dataset.p3act); if (a && P.ren) useAct(a); return; }
     const k = t.dataset.p3;
     if (k === 'close') return close();
-    if (k === 'map') { close(); setTimeout(() => { try { if (Phone.show) Phone.show(); Phone.app = 'map'; Phone.sub = null; Phone.render(); } catch (x) { /* yok */ } }, 50); return; }
-    if (k === 'zin' || k === 'zout') P.zoom = Math.max(0.5, Math.min(1, (P.zoom || 1) + (k === 'zin' ? -0.15 : 0.15)));
+    if (k === 'map') { close(); K.backToPhone('map'); return; }
+    if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }
+    if (k === 'zin' || k === 'zout') P.zoom = Math.max(K.ZMIN, Math.min(K.ZMAX, (P.zoom || 1) + (k === 'zin' ? -0.15 : 0.15)));
   }
   function close() {
     if (!P) return;
@@ -667,5 +684,5 @@ const Places = (() => {
     });
     return out;
   }
-  return { open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check };
+  return { open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null) };
 })();
