@@ -1,0 +1,851 @@
+10731|Ta cousine se fiance, tu viens aussi samedi ?
+10732|Je viens, maman, le cadeau c'est moi qui l'achète
+10733|Ta tante va être ravie, c'est bien mon fils.
+10734|C'est une semaine de match, maman, je ne peux pas
+10735|D'accord, je les féliciterai de ta part.
+10736|Ta grand-mère ne se sent pas bien, elle serait ravie que tu l'appelles.
+10737|Je l'appelle tout de suite, maman
+10738|Son visage s'est illuminé en t'entendant, merci.
+10739|J'appelle ce soir, là je suis à l'entraînement
+10740|N'oublie pas, elle demande sans arrêt de tes nouvelles.
+10741|Le fils des voisins veut devenir footballeur comme toi, tu lui signes un maillot ?
+10742|Bien sûr, envoie-moi son prénom
+10743|Le petit va être aux anges !
+10744|Pas maintenant, maman, plus tard peut-être
+10745|D'accord, je me débrouille.
+10746|Le placard de la cuisine est cassé, j'appelle un artisan, tu peux aider un peu ?
+10747|C'est moi qui paie, maman
+10748|Qu'est-ce qu'on ferait sans toi, mon fils.
+10749|Je viens ce week-end le réparer moi-même
+10750|Tu sais tout faire de tes mains.
+10751|Tu as encore laissé ta chambre en désordre, tu ranges ce soir.
+10752|D'accord maman, promis je range
+10753|Bravo, regarde comme c'est beau maintenant.
+10754|Mais je rentre fatigué de l'entraînement
+10755|La fatigue n'est pas une excuse, je vérifie la semaine prochaine.
+10756|Je t'ai préparé des feuilles de vigne farcies, tu passes les chercher ce soir ?
+10757|Je passe, je sens l'odeur d'ici
+10758|Je t'attends, mange-les bien chaudes.
+10759|Je suis au régime, maman, le coach va se fâcher
+10760|D'accord, je les donne à ton père alors.
+10761|Ton cousin cherche du travail, tu peux arranger quelque chose au club ?
+10762|Je demanderai au club, mais sans promesse
+10763|Merci mon fils, essayer suffit déjà.
+10764|Je ne peux pas demander ça au club, maman
+10765|Tu as raison, j'expliquerai à ta tante.
+10766|C'est quand ton bilan médical, ne le rate surtout pas.
+10767|J'y vais cette semaine, maman
+10768|Bien, la santé avant tout.
+10769|Le médecin du club me suit déjà
+10770|Va quand même voir notre médecin aussi.
+10771|Ton professeur a appelé, tes notes ont un peu baissé.
+10772|Je vais travailler plus cette semaine, maman
+10773|Tu as promis, je vais vérifier.
+10774|Le foot est plus important, maman
+10775|Pas question d'arrêter l'école, on en parlera avec ton père.
+10776|Pour les fêtes, tout le monde se retrouve chez nous, tu dois venir.
+10777|Je viens, j'apporte les desserts
+10778|Je t'attendrai, mon fils.
+10779|Il y a un stage, maman, pas cette fois
+10780|Ça me peine, mais c'est ton métier, je comprends.
+10781|À la télé, ils ont dit du mal de toi, ça m'a mise en colère.
+10782|Laisse tomber, maman, je réponds sur le terrain
+10783|C'est ça, concentre-toi sur ton travail.
+10784|Pour être honnête, ça m'a fait de la peine aussi
+10785|Ne sois pas triste, ils ne te connaissent pas.
+10786|L'anniversaire de ton père approche, on lui offre quoi ?
+10787|Offrons-lui une belle montre, je paie
+10788|Il va être ravi, tu es unique.
+10789|Choisis, maman, je paie la moitié
+10790|D'accord, on s'en occupe ensemble.
+10791|Dans le quartier, ils ont mis une affiche de toi sur un mur, je l'ai prise en photo !
+10792|Trop beau, envoie-la-moi
+10793|Envoyée, tout le monde t'attend.
+10794|Pour être honnête, je suis un peu gêné
+10795|Ne le sois pas, ils sont fiers de toi.
+10796|On repeint la maison, tu peux venir aider quelques jours ?
+10797|Bien sûr, maman, je prends un pinceau moi aussi
+10798|La maison s'anime quand tu es là.
+10799|Prenons un peintre, je paie
+10800|Tu es tellement attentionné, mon fils.
+10801|Amène ta copine au déjeuner de dimanche, je veux la rencontrer.
+10802|Je l'amène, maman, elle en a très envie aussi
+10803|Je mets déjà la table !
+10804|C'est un peu tôt, maman, ne précipitons rien
+10805|D'accord, mais je suis tellement curieuse.
+10806|La fille des voisins est adorable, pourquoi vous ne prendriez pas un café ?
+10807|Maman, enfin, je trouverai quelqu'un tout seul
+10808|D'accord, d'accord, je ne m'en mêle pas.
+10809|D'accord, un café ne fait pas de mal
+10810|Je lui dis, elle va être ravie.
+10811|J'ai tellement peur que tu te blesses, joue prudemment mon fils.
+10812|Ne t'inquiète pas, maman, je fais attention
+10813|Ça me rassure un peu.
+10814|C'est ça le foot, maman, on ne peut pas jouer avec la peur
+10815|Tu as raison, mais je suis ta mère, je m'inquiète.
+10816|J'ai vu une annonce d'investissement dans le journal, je demande à ton père ?
+10817|Surtout pas, maman, demandez-moi d'abord
+10818|Heureusement que j'ai demandé, on abandonne.
+10819|Je regarde, je demanderai à mon agent
+10820|D'accord, c'est toi qui sais.
+10821|Ton ancien entraîneur du quartier a demandé de tes nouvelles et te salue.
+10822|Salue-le pour moi, j'irai le voir un jour
+10823|Il va être ravi, il parle toujours de toi.
+10824|Je ne me souviens plus de lui, mais salue-le
+10825|Honte à toi, c'était ton premier entraîneur.
+10826|On pense installer une nouvelle chaudière cet hiver.
+10827|C'est pour moi, maman, faites-la installer tout de suite
+10828|Que Dieu te bénisse, mon fils.
+10829|Je paie la moitié
+10830|Merci, c'est largement suffisant.
+10831|On a des invités ce soir, rentre directement après le match.
+10832|D'accord maman, je rentre directement
+10833|Bien, tout le monde veut te voir.
+10834|Mais je devais sortir avec des amis
+10835|Pas cette fois, ce serait impoli envers les invités.
+10836|J'ai rêvé que je te voyais soulever un trophée !
+10837|J'espère que ça se réalisera, maman
+10838|Ça se réalisera, je le sais.
+10839|Ne crois pas aux rêves, maman
+10840|J'y crois, et tu devrais y croire aussi.
+10841|On collecte des dons pour une association caritative, tu participes ?
+10842|Compte sur moi, maman
+10843|Tu as fait une bonne action, mon fils.
+10844|Pas ce mois-ci, maman
+10845|D'accord, la prochaine fois.
+10846|Je t'ai tricoté un nouveau gilet, je ne sais pas si la couleur te plaira.
+10847|Je le porterai quelle que soit la couleur, maman
+10848|Mon chéri, tu n'auras pas froid cet hiver.
+10849|Ça va, tant que ce n'est pas orange
+10850|Il est orange, mais il t'ira très bien.
+10851|J'ai parlé avec ma belle-fille, on vient vous voir ce week-end ?
+10852|Venez, maman, ça nous ferait très plaisir
+10853|Super, j'apporte des feuilletés !
+10854|C'est une semaine de match, organisons ça plus tard
+10855|D'accord, on regardera le calendrier.
+10856|Aujourd'hui j'ai regardé tes vieilles photos, comme tu as grandi.
+10857|Ces jours-là me manquent aussi, maman
+10858|La prochaine fois que tu viens, on les regarde ensemble.
+10859|Envoie-les-moi aussi, je les publie
+10860|Envoyées, tu étais trop mignon.
+10861|Je dois amener la voiture au garage, mais je ne peux pas quitter le travail.
+10862|Je l'amène, papa
+10863|Tu m'as sauvé, mon fils.
+10864|Je demande à quelqu'un du club de s'en charger
+10865|Merci, ça marche aussi.
+10866|Je pense ouvrir une boutique, tu veux être mon associé ?
+10867|D'accord papa, mais montre-moi d'abord le plan
+10868|Malin, je prépare le plan.
+10869|Je trouve ça risqué, papa, protège tes économies
+10870|Tu as peut-être raison, je vais y réfléchir encore.
+10871|Au café, tout le monde parle de ton match, passe un de ces jours.
+10872|Je passe ce week-end, papa
+9144|Je préviens tout le monde !
+10873|Il y aura du monde, papa, plus tard
+10874|D'accord, mais ils t'attendent.
+10875|Tu veux t'inscrire à l'auto-école ?
+10876|J'adorerais, papa
+10877|D'accord, je t'inscris, ne rate pas les cours.
+10878|Pour l'instant je me concentre sur le foot
+10879|C'est logique, rien ne presse.
+10880|Je me suis fâché avec ton oncle, tu pourrais l'appeler ?
+10881|J'appelle, papa, on va vous réconcilier
+10882|Quand tu t'en mêles, tout s'arrange.
+10883|Je ne devrais pas me mettre entre les aînés
+10884|Tu as raison, je m'en occupe.
+10885|Je vais à la pêche, tu veux venir ?
+10886|Je viens, papa, on va se vider la tête
+10887|J'ai déjà préparé ta canne.
+10888|J'ai entraînement, papa, une autre fois
+10889|D'accord, j'en attraperai un pour toi aussi.
+10890|Quelqu'un m'a appelé pour demander de l'argent en ton nom, c'est une arnaque ?
+10891|C'est sûrement une arnaque, ne donne rien
+10892|Heureusement que j'ai demandé, j'ai bloqué le numéro.
+10893|Envoie-moi le numéro, je préviens le club
+10894|Envoyé, occupe-t'en.
+10895|Les supporters adverses m'ont lancé des insultes, j'étais furieux.
+10896|Ignore-les, papa, on répond sur le terrain
+10897|Tu as raison, je suis resté calme.
+10898|La prochaine fois je te prends une place dans une autre tribune
+10899|D'accord, je passe en tribune couverte.
+10900|Ma retraite ne suffit pas, tu pourrais m'aider un peu ce mois-ci ?
+10901|Bien sûr papa, je t'envoie ça tout de suite
+10902|Merci mon fils, ça me gêne.
+10903|Je suis un peu juste ce mois-ci, papa, la semaine prochaine
+10904|Je comprends, ne t'en fais pas.
+10905|J'ai retrouvé tes premiers crampons, je les garde ?
+10906|Garde-les, papa, un jour on les mettra dans un musée
+10907|Je les encadre et je les accroche au mur.
+10908|Offrons-les à un enfant
+10909|Quelle belle idée, faisons ça.
+10910|Un journaliste m'a appelé et m'a posé des questions sur toi.
+10911|Ne dis rien, papa, mon agent s'en occupe
+10912|D'accord, j'ai raccroché.
+10913|Si tu as dit du bien, pas de problème
+10914|Je n'ai fait que te complimenter.
+10915|Le médecin m'a dit de surveiller ma tension.
+10916|Allons marcher ensemble le matin, papa
+10917|7 heures, surtout ne sois pas en retard.
+10918|N'oublie pas tes médicaments, papa
+10919|D'accord, ta mère surveille de toute façon.
+10920|On vend ta vieille voiture, quelqu'un du quartier la veut ?
+10921|Vendons-la, papa, garde l'argent
+10922|Merci mon fils, ça me rendra service.
+10923|Elle a des souvenirs, gardons-la
+10924|D'accord, elle reste au garage.
+10925|Pourquoi tu n'as pas passé le ballon sur cette action, ton coéquipier était libre.
+10926|Tu as raison, papa, je ne l'ai pas vu
+10927|Il faut le voir, lève la tête.
+10928|Le coach voulait ça, papa
+10929|Le coach sait ce qu'il fait, je dis juste ça.
+10930|On fait réparer la maison du village, on pourra y aller l'été ?
+10931|Faisons-le, c'est pour moi
+10932|Tu as grandi là-bas, ce sera bien.
+10933|Parlons-en à la fin de la saison
+10934|D'accord, rien ne presse.
+10935|Ce week-end, tu révises ou tu regardes le foot ?
+10936|Les deux, papa, promis
+10937|Si tu trouves l'équilibre, pas de problème.
+10938|Je regarde le foot, j'analyse l'adversaire
+10939|L'analyse c'est comme réviser, bravo.
+10940|Je t'ai acheté un livre sur la vie d'un grand sportif.
+10941|Je le lirai, papa, merci
+10942|Ça ouvre l'esprit, je te le recommande.
+10943|Je n'ai pas vraiment le temps de lire
+10944|Une page avant de dormir suffit.
+10945|Le terrain du quartier a besoin d'un nouveau gazon, tu soutiens le projet ?
+10946|Je prends les frais en charge, papa
+10947|Tout le monde va parler de toi, bravo.
+10948|Je signe la pétition et je la partage aussi
+10949|Ils seront entendus, merci.
+10950|Tu sais que quand j'étais jeune, je jouais bien moi aussi ?
+10951|Je sais, papa, je tiens ça de toi
+10952|C'est bien mon fils !
+10953|Je ne t'ai jamais vu jouer, papa
+10954|Maintenant non plus, mes genoux sont finis.
+10955|On pense prendre un crédit pour agrandir la maison.
+10956|Ne prenez pas de crédit, je vais vous aider
+10957|Tu nous fais rougir, mon fils.
+10958|Renseignez-vous bien sur les taux, papa
+10959|Tu as raison, on va regarder.
+10960|Je veux te donner la montre de ton grand-père.
+10961|Ce serait un honneur, papa
+10962|Tu es la bonne personne pour la porter.
+10963|Garde-la, papa, porte-la toi
+10964|D'accord, mais un jour elle sera à toi.
+10965|Au dernier match l'équipe était complètement désorganisée, qu'en pense le coach ?
+10966|On va se reprendre cette semaine, papa
+10967|J'espère, je suis attentif.
+10968|Je ne sais pas, papa, le moral est bas
+10969|Patience, ça aussi ça passera.
+10970|On fait une surprise de vacances à ta mère cette année ?
+10971|Faisons-le, l'hôtel c'est pour moi
+10972|Elle va être ravie, ça reste entre nous.
+10973|Organise, je participe
+10974|D'accord, la moitié pour toi.
+10975|J'ai installé une appli sur mon téléphone, je vais regarder tes matchs dessus.
+10976|Super papa, je te montre comment ça marche
+10977|Tu vois, je suis à la page.
+10978|Ça marche au moins ?
+10979|Pas de son, mais je regarde.
+10980|Mon amie fête son anniversaire, on y va ensemble samedi soir ?
+10981|Allons-y, mais on rentre tôt
+10982|Marché conclu, à minuit à la maison.
+10983|J'ai match, vas-y et amuse-toi
+10984|D'accord, ils vont demander de tes nouvelles.
+10985|Tu as commenté la photo d'une fille, c'est qui ?
+10986|Une fan, je ne la connais même pas
+10987|D'accord, mais je la surveille.
+10988|S'il te plaît, ne sois pas jalouse, il n'y a que toi pour moi
+10989|D'accord, je te crois.
+10990|On adopte un chien ?
+10991|Adoptons-le, tu choisis le nom
+10992|Il s'appellera Trophée !
+10993|On ne peut pas s'en occuper maintenant, je voyage trop
+10994|Tu as raison, peut-être plus tard.
+10995|Mes parents t'invitent à dîner.
+10996|Je viens, j'apporte les fleurs
+10997|Ma mère est déjà tout excitée.
+10998|C'est une semaine de match, allons-y plus tard
+10999|On m'a proposé un nouveau travail, mais dans une autre ville.
+11000|Fonce pour ta carrière, je te soutiens
+11001|Parler avec toi m'a fait beaucoup de bien.
+11002|Une relation à distance serait difficile
+11003|Je sais, je vais y réfléchir.
+11004|J'ai passé une très mauvaise journée, tu peux m'appeler ?
+11005|Je t'appelle tout de suite
+11006|Ça s'est envolé quand j'ai entendu ta voix.
+11007|Je suis à l'entraînement, parlons ce soir
+11008|D'accord, j'attends.
+11009|Vacances : la mer ou la montagne ?
+11010|La mer, j'ai besoin de soleil
+11011|Je regarde déjà les réservations !
+11012|La montagne, pour décompresser
+11013|Tu apprendras à skier aussi, mais ne te blesse pas.
+11014|On s'inscrit ensemble à un cours de cuisine ?
+11015|Inscrivons-nous, je te ferai des pâtes
+11016|Marché conclu, les tabliers c'est toi.
+11017|La cuisine, ce n'est pas pour moi
+11018|Alors c'est moi qui apprendrai.
+11019|Ton ex m'a envoyé un message, elle écrit des choses bizarres.
+11020|Bloque-la, ne réponds surtout pas
+11021|Bloquée, je me sens mieux.
+11022|Je vais lui parler, elle n'écrira plus
+11023|D'accord, mais pas de dispute.
+11024|Je peux publier notre photo ?
+11025|Publie-la, que tout le monde la voie
+11026|Pluie de cœurs, je suis tellement heureuse !
+11027|Gardons notre vie privée pour nous
+11028|Je comprends, tu as raison.
+11029|J'ai une surprise pour ton anniversaire, mais je ne donnerai aucun indice.
+11030|J'ai hâte
+11031|Ça vaudra la peine d'attendre.
+11032|Juste un indice, s'il te plaît
+11033|Non, mais c'est quelque chose de bleu.
+11034|Les jours de match on n'arrive jamais à se parler, je suis un peu blessée.
+11035|Tu as raison, après le match je t'appellerai toujours
+11036|Promis, d'accord.
+11037|C'est mon métier, sois compréhensive s'il te plaît
+11038|Je comprends, mais moi aussi je suis là.
+11039|On va à la salle de sport ensemble ?
+11040|Viens, je te fais faire un entraînement
+11041|Ne sois pas un coach trop dur !
+11042|L'entraînement me fatigue déjà assez
+11043|D'accord, on ira marcher.
+11044|Mes amies n'arrêtent pas de demander quand on se marie.
+11045|Quand le moment sera venu, rien ne presse
+11046|Je ne sais pas, je suis juste curieuse.
+11047|Peut-être plus tôt que tu ne le penses
+11048|Mon cœur s'est arrêté, tu es sérieux ?
+11049|Je regarde un nouveau canapé pour la maison, quel est notre budget ?
+11050|Choisis, le budget n'est pas un problème
+9409|Tu es unique !
+11051|Prenons quelque chose de raisonnable
+11052|D'accord, j'attendrai les soldes.
+11053|Quand est-ce qu'on parle d'avoir des enfants ?
+11054|Parlons-en ce soir
+11055|Ce soir je te prends dans mes bras et on en parle.
+11056|Pensons-y quand ma carrière sera finie
+11057|D'accord, on attendra un peu.
+11058|J'ai vu une robe magnifique, mais elle est très chère.
+11059|Prends-la, c'est mon cadeau
+11060|Sérieux, tu es génial !
+11061|Attends un peu, elle sera soldée
+11062|Tu as raison, je serai patiente.
+11063|Aujourd'hui quelqu'un dans la tribune t'a insulté, je me suis sentie très mal.
+11064|Ignore-le, je suis toujours avec toi
+11065|Avec toi à mes côtés, je n'ai pas peur.
+11066|Ne nous asseyons plus dans cette tribune
+11067|D'accord, je passe en tribune familles.
+11068|Tu peux choisir une chanson pour moi ?
+11069|Envoyée, écoute les paroles
+11070|Tu m'as fait pleurer.
+11071|Choisis, toi, j'écouterai
+11072|D'accord, tu n'es pas romantique du tout.
+11073|J'ai parlé avec ta mère au téléphone, on s'entend super bien.
+11074|Ça me fait très plaisir
+11075|Ta mère va me donner une recette.
+11076|Ne parlez pas de moi dans mon dos
+11077|On n'a rien dit, je plaisantais.
+11078|Ce soir j'ai envie d'aller danser, tu viens ?
+11079|Je viens, mais on part tôt
+11080|D'accord, deux heures suffiront.
+11081|Demain il y a match, vas-y avec tes amies
+11082|D'accord, j'aurais aimé que tu viennes.
+11083|On va skier ce week-end ?
+11084|Trop risqué, si je me blesse le coach sera furieux
+11085|Tu as raison, on se contentera de la luge.
+11086|Allons-y, je ferai attention
+11087|Génial, on va bien s'amuser !
+11088|J'ai trouvé un chat dans la rue, il peut rester chez nous ?
+11089|Qu'il reste, tu choisis le nom
+11090|Il s'appelle Penalty !
+11091|Je suis allergique, trouvons-lui un foyer
+11092|D'accord, je passe une annonce.
+11093|Aujourd'hui je me suis sentie très seule.
+11094|Ce soir je suis avec toi
+11095|Je laisse la porte ouverte.
+11096|Après le stage, je me rattraperai
+11097|Je sais, je t'attendrai.
+11098|Un magazine nous a invités pour une interview ensemble.
+11099|Allons-y ensemble, ce sera amusant
+11100|C'est moi qui choisis les tenues !
+11101|N'exposons pas notre vie privée
+11102|Tu as raison, j'ai refusé.
+11103|Tu aimes ma nouvelle coupe de cheveux ?
+11104|Elle te va super bien
+11105|Je savais qu'elle te plairait.
+11106|Je crois que l'ancienne était mieux
+11107|D'accord, je ne les couperai plus.
+11108|En venant à ton match, j'étais coincée dans les bouchons et j'ai raté la première mi-temps.
+11109|Ce n'est pas grave, tu es venue
+11110|Tu as vu mon visage dans la tribune ?
+11111|Moi aussi je te cherchais dans la foule
+11112|Tu es trop mignon.
+11113|Ma famille s'est disputée, je peux rester quelques jours chez toi ?
+11114|Bien sûr, ma porte est toujours ouverte
+11115|Qu'est-ce que je ferais sans toi.
+11116|Je pars en stage, mais je te laisse la clé
+11117|Merci, tu es adorable.
+11118|Demain à 7 h il y a un entraînement supplémentaire, tu viens ?
+9252|J'y serai, coach
+11119|J'aime cette attitude.
+11120|J'ai besoin de me reposer, coach
+11121|D'accord, mais ça se remarque.
+11122|On t'a vu dehors tard hier soir, c'est vrai ?
+11123|Vous avez raison, coach, ça ne se reproduira pas
+11124|Dernier avertissement, retiens-le.
+11125|Je suis rentré tôt, coach, c'est un malentendu
+11126|Je veux que tu sois un exemple pour les jeunes de l'équipe.
+11127|Je ferai de mon mieux, coach
+11128|C'est ce que je voulais entendre.
+11129|Je me concentre d'abord sur moi, coach
+11130|N'oublie pas le jeu collectif.
+11131|Surveille ton poids, va voir le nutritionniste.
+11132|Je le vois cette semaine, coach
+11133|Bien, tu verras la différence.
+11134|Mon poids est normal, coach
+11135|Les tests disent le contraire.
+11136|Surveille bien l'arrière gauche adverse, c'est son point faible.
+11137|Je vais regarder ses vidéos, coach
+11138|J'aime ce sérieux.
+11139|On verra sur le terrain, coach
+11140|Ne viens pas sans préparation.
+11141|Des infos du vestiaire fuitent dans la presse, tu sais quelque chose ?
+11142|Je ne sais pas, coach, je ne parle à personne
+11143|Je sais, je te fais confiance.
+11144|J'ai une idée, mais je ne donnerai pas de nom
+11145|Protéger un coéquipier c'est bien, mais fais attention.
+11146|Le capitaine est absent cette semaine, tu fais le discours dans le vestiaire ?
+11147|Bien sûr, coach, je prends mes responsabilités
+11148|C'est ça l'esprit de leader.
+11149|Je ne suis pas à l'aise dans ce rôle, coach
+11150|Tu apprendras avec le temps.
+11151|Que penses-tu du nouveau travail tactique, parle franchement.
+11152|Ça me convient, coach, j'y prends du plaisir
+11153|Bien, on continue.
+11154|Honnêtement, j'ai un peu de mal, coach
+11155|Merci pour ta franchise, travaillons en individuel.
+11156|J'ai appris que tu t'es disputé avec un coéquipier à l'entraînement, que s'est-il passé ?
+11157|C'était ma faute, coach, je vais m'excuser
+11158|Une attitude mature.
+11159|C'est lui qui a commencé, coach
+11160|Je vous convoque tous les deux dans mon bureau.
+11161|Quel est ton objectif cette saison, combien de minutes veux-tu jouer ?
+11162|Mériter chaque minute
+11163|C'est la bonne réponse.
+11164|Je veux être titulaire, coach
+11165|Tu es ambitieux, montre-le à l'entraînement.
+11166|Tu as critiqué l'arbitre sur les réseaux sociaux, le club n'est pas content.
+11167|Vous avez raison, coach, je l'ai supprimé
+11168|Malin, évitons une suspension.
+11169|J'ai écrit la vérité, coach
+11170|Même si c'est vrai, une sanction tombera, attention.
+11171|Pendant la trêve internationale, tu veux te reposer ou travailler ?
+11172|Travailler, coach
+11173|J'adore cette faim.
+11174|J'ai besoin d'un peu de repos, coach
+11175|D'accord, mais ne perds pas ta forme.
+11176|Tu veux bien t'occuper d'un jeune qui vient en stage, il te ressemble beaucoup ?
+11177|Je m'en occupe, coach, je serai un grand frère pour lui
+11178|Ce petit a de la chance.
+11179|Je suis très pris par mes propres affaires en ce moment, coach
+11180|Compris.
+11181|On va décider qui tire les penaltys, ça te tente ?
+11182|Ça me tente, coach, je prends mes responsabilités
+11183|C'est noté.
+11184|Que le meilleur tireur de l'équipe s'en charge
+11185|J'aime ton esprit d'équipe.
+11186|Il y a un événement du club pour une association caritative, tu participes ?
+11187|Je participe, coach
+11188|Le président sera ravi aussi.
+11189|Ce jour-là, j'ai promis à ma famille
+11190|Je comprends.
+11191|Tu as l'air fatigué, on fait des entraînements légers cette semaine ?
+11192|Pas besoin, coach, je vais bien
+11193|Ne force pas trop quand même.
+11194|D'accord, coach, ça me fera du bien
+11195|D'accord, la santé d'abord.
+11196|La musique forte dans le vestiaire avant le match est interdite, préviens tes coéquipiers.
+11197|D'accord, coach, je leur dis
+11198|Merci.
+11199|Mais la musique nous motive, coach
+11200|Les règles sont les règles.
+11201|J'ai filmé l'entraînement, tes mouvements étaient excellents.
+9257|Merci coach, le meilleur reste à venir
+11202|J'y compte bien.
+11203|Me regarder, c'est bizarre
+11204|Tu t'y habitueras, c'est comme ça qu'on progresse.
+11205|Tu fais visiter la ville à la nouvelle recrue ?
+11206|Oui coach, et le dîner est pour moi
+11207|C'est comme ça que se crée l'esprit d'équipe.
+11208|Que quelqu'un d'autre s'en charge, coach
+11209|D'accord, mais dis-lui au moins bonjour.
+11210|La direction m'a demandé mon avis sur ton contrat.
+11211|Je serais content que vous parliez en bien de moi, coach
+11212|Je leur dirai que tu le mérites.
+11213|Ce qui compte, c'est ce que je fais sur le terrain
+11214|J'aime cette réponse.
+11215|Frérot, ce soir il y a un tournoi de jeux vidéo, tu viens ?
+11216|Je viens, le trophée est pour moi
+11217|On t'attend, ne pleure pas quand tu perdras.
+11218|Je me couche tôt ce soir
+11219|Tu es ennuyeux, mais tu as raison.
+11220|Qui paie le petit-déjeuner demain, je crois que c'est ton tour ?
+11221|C'est pour moi, que tout le monde vienne
+11222|La classe !
+11223|C'est moi qui ai payé la semaine dernière
+11224|Menteur, personne ne s'en souvient.
+11225|On sort ce soir après le match, tu es partant ?
+11226|Je viens, mais je m'éclipse tôt
+11227|D'accord, une heure suffit.
+11228|Si le coach l'apprend, on est fichus, je ne viens pas
+11229|En fait tu as raison, moi non plus.
+11230|J'ai parié avec le gardien, qui marquera le plus de penaltys ?
+11231|Je suis partant, le perdant paie le dîner
+11232|Pari tenu, prépare-toi.
+11233|Risque de blessure, je m'abstiens
+11234|Poule mouillée !
+11235|Quelqu'un a mis de la colle dans mes crampons au vestiaire, c'est toi ?
+11236|Je te jure que ce n'est pas moi
+11237|Ton regard est suspect quand même.
+11238|Oui c'est moi, comment tu as deviné ?
+11239|Ma vengeance sera froide, frérot.
+11240|Frérot, j'ai besoin d'emprunter de l'argent en urgence, je te rembourse en fin de mois.
+11241|Envoyé, rien ne presse
+11242|Tu m'as sauvé la vie.
+11243|Désolé, je suis juste aussi
+11244|Je comprends, pas de problème.
+11245|Tu as compris la nouvelle tactique du coach, moi je n'ai rien compris.
+11246|Revoyons-la ensemble ce soir
+11247|T'es le meilleur, la pizza c'est pour moi.
+11248|Honnêtement, je n'ai pas compris non plus
+11249|On coule, frérot.
+11250|La nouvelle recrue a l'air très seule, on l'intègre au groupe ?
+11251|Je l'invite à dîner
+11252|Bonne idée, je viens aussi.
+11253|Qu'il fasse d'abord ses preuves sur le terrain
+11254|Tu es un peu froid, mais d'accord.
+11255|Une connaissance propose qu'on s'inscrive sur un site de paris, tu es partant ?
+11256|Jamais, un footballeur ne parie pas
+11257|Tu as raison, j'abandonne aussi.
+11258|Je vais devoir le dire au coach
+11259|Détends-toi, frérot, c'était une blague.
+11260|J'ai oublié mon maillot, tu en as un de rechange ?
+11261|Oui, prends-le dans mon sac
+11262|Tu me sauves la vie !
+11263|Non, frérot, demande à l'intendant
+11264|D'accord, je cours.
+11265|Une vidéo qui parle de nous est sortie, tu l'as vue ?
+11266|Laisse tomber, concentrons-nous sur le match
+11267|Tu as raison, j'ai supprimé l'appli.
+11268|Je l'ai vue et j'étais furieux
+11269|Calme-toi, frérot, ne réponds pas.
+11270|C'est l'anniversaire du capitaine, on fait une cagnotte pour un cadeau.
+11271|Je participe
+11272|Tous ensemble on lui a pris un super cadeau.
+11273|Je vais lui offrir quelque chose à part
+11274|D'accord, que ce soit une surprise.
+11275|Ça va mal avec le coach, on dirait qu'il va m'écarter du groupe.
+11276|Va lui parler, je te soutiendrai
+11277|Tu es un vrai ami.
+11278|Montre-le à l'entraînement, c'est la meilleure réponse
+11279|Tu as raison, je me tais et je bosse.
+11280|Cette fois, c'est toi le DJ dans le bus.
+11281|D'accord, je prépare la playlist
+11282|Ce sera un trajet légendaire !
+11283|Moi je vais dormir pendant le trajet
+11284|Encore dormir ?
+11285|Un ami a ouvert un restaurant, on y va avec toute l'équipe ?
+11286|Allons-y, on partagera l'addition
+11287|Dimanche soir, j'ai prévenu tout le monde.
+11288|Je suis au régime, frérot
+11289|Il y a aussi de la salade !
+11290|Quelqu'un d'un groupe de supporters veut assister à l'entraînement, tu fais l'intermédiaire ?
+11291|Je leur parle, qu'ils viennent
+11292|Ils vont t'adorer.
+11293|Le coach veut des entraînements à huis clos
+11294|C'est vrai, je leur dis.
+11295|Le derby approche, je n'arrive pas à dormir la nuit, et toi ?
+11296|Moi aussi je suis stressé, fais des exercices de respiration
+11297|J'ai essayé, ça marche.
+11298|Je dors comme un bébé
+11299|Cœur de pierre !
+11300|Depuis ma blessure je n'ai plus marqué, j'ai le moral à zéro.
+11301|À la prochaine occasion, je te fais la passe
+11302|Promis, j'attends.
+11303|Tout le monde passe par là, sois patient
+11304|Tu as raison, merci.
+11305|On fait un paintball entre coéquipiers ce week-end ?
+11306|Je suis partant, c'est moi qui fais les équipes
+11307|Prépare-toi à te faire tirer dessus !
+11308|Évitons les blessures, plutôt un bowling
+11309|Le bowling, ça marche aussi.
+11310|Tu aimes mes nouveaux crampons, ils étaient très chers.
+11311|Ils ont l'air légendaires
+11312|Si je ne marque pas, je les rends.
+11313|Ce sont les pieds qui comptent, pas les crampons
+11314|Monsieur je-sais-tout !
+11315|La musique du vestiaire est encore horrible, fais quelque chose.
+11316|Je m'en occupe
+11317|Notre sauveur !
+11318|C'est la playlist du capitaine, je ne m'en mêle pas
+11319|Trouillard.
+11320|Pourquoi tu ne m'as pas passé le ballon pendant le match, j'étais seul.
+11321|Tu as raison, frérot, je ne t'ai pas vu
+11322|J'avais un meilleur angle de tir
+11323|Ne sois pas égoïste quand même.
+11324|Frérot, je vais acheter une nouvelle voiture, quel modèle tu me conseilles ?
+11325|Allons voir ensemble
+11326|Rendez-vous chez le concessionnaire.
+11327|Prends quelque chose d'économique
+11328|Tu es tellement ennuyeux.
+11329|On va courir ensemble demain matin ?
+11330|Allons-y, à 7 h je suis devant chez toi
+11331|Si tu ne viens pas, je t'appelle.
+11332|Moi je cours le soir
+11333|Fainéant !
+11334|Le club nous a donné de nouveaux survêtements, la couleur est affreuse.
+11335|Moi je l'aime bien en fait
+11336|Les goûts et les couleurs.
+11337|Prenons une photo et moquons-nous
+11338|Publiée, les supporters sont morts de rire.
+11339|Le coach ne donne de congé à personne, on va lui parler ensemble ?
+11340|Allons-y avec le capitaine
+11341|C'est logique.
+11342|Les règles sont les règles, frérot
+11343|Le chouchou du coach.
+11344|On fait des tirs en plus après l'entraînement ?
+11345|Allons-y, appelle aussi le gardien
+11346|Rendez-vous devant le but.
+11347|Aujourd'hui mes jambes sont mortes
+11348|Demain alors.
+11349|Tu as entendu qu'un joueur de l'équipe a dit du mal de toi à la presse ?
+11350|Je vais d'abord lui parler en face
+11351|Ça, c'est de la maturité.
+11352|Je m'en fiche, je réponds sur le terrain
+11353|Garde cet état d'esprit.
+11354|Les supporters nous attendent après le match, on signe des autographes ?
+11355|Allons-y, on leur doit tout
+11356|Les enfants avaient le sourire jusqu'aux oreilles.
+11357|Je suis très fatigué, je vais juste faire un signe
+11358|Ils comprennent.
+11359|Pour info, demain le premier arrivé ramasse les ballons.
+11360|Je suis matinal, pas de problème
+11361|Héros !
+11362|Alors j'arriverai en retard
+11363|Petit malin !
+11364|Une marque de boisson énergétique cherche une égérie, le tournage dure une journée.
+11365|Accepte, c'est de l'argent facile
+11366|J'ai signé le contrat.
+11367|Pas pendant une semaine de match
+11368|Ils ne peuvent pas reporter, l'occasion est passée.
+8816|Une émission de télé veut t'inviter.
+11369|J'y vais, ce sera amusant
+11370|En direct lundi soir.
+11371|Restons loin des caméras pour l'instant
+11372|D'accord, se taire est aussi une stratégie.
+11373|Un investisseur te propose de devenir associé d'une boîte de nuit.
+11374|Ça ne colle pas à l'image d'un footballeur, refuse
+11375|Malin, j'ai refusé.
+11376|Ça rapportera bien, étudions ça
+11377|C'est risqué, mais j'ai conclu l'accord.
+11378|Un éditeur veut faire de ta vie un livre.
+11379|C'est tôt, mais on peut y réfléchir
+11380|J'ai reporté à la fin de la saison.
+11381|Commençons tout de suite
+11382|J'ai trouvé un auteur, vous parlerez une heure par semaine.
+11383|On organise une séance de dédicaces avec une association caritative ?
+11384|Je suis partant, je ne veux pas être payé
+11385|Tout le monde était très ému.
+11386|Mon agenda est plein ce mois-ci
+11387|La prochaine fois alors.
+11388|Un éditeur de jeux vidéo veut faire de toi son sportif de couverture.
+11389|Génial, envoie-moi les conditions
+11390|Affaire conclue !
+11391|Je serai fâché si ma note dans le jeu est basse
+11392|Haha, j'ai exigé une note élevée.
+11393|J'ai trouvé une nouvelle maison plus près du club.
+11394|Déménageons, le trajet sera moins fatigant
+11395|J'ai réservé les déménageurs.
+11396|J'adore mon quartier
+11397|D'accord, on reste.
+11398|La presse écrit que tu vas être transféré, on fait une déclaration ?
+11399|Dis que je reste dans mon club
+11400|Les supporters sont très contents.
+11401|Ne dis rien
+11402|Les rumeurs enflent pourtant.
+11403|Une marque de mode t'a invité à un défilé.
+11404|J'y vais, j'ai confiance en mon style
+11405|Les photos sont partout !
+11406|Ce n'est pas pour moi
+11407|D'accord, j'ai refusé.
+11408|Tu envisagerais d'engager un coach personnel ?
+11409|Engageons-en un, je veux progresser
+11410|J'ai trouvé le meilleur.
+11411|Les préparateurs du club suffisent
+11412|Économiser, c'est bien.
+11413|Une marque de montres veut faire une série spéciale à ton nom.
+11414|J'accepte, que mon nom soit sur la montre
+11415|Les ventes ont commencé !
+11416|Pas de contrats de marque pour l'instant
+11417|On confie tes réseaux sociaux à une agence ?
+11418|Oui, ce sera plus professionnel
+11419|Les abonnés augmentent.
+11420|Je les gère moi-même, pour rester authentique
+11421|Les supporters adorent l'authenticité.
+11422|Un homme politique veut se faire prendre en photo avec toi.
+11423|Restons hors de la politique, refuse
+11424|Bonne décision.
+11425|Une photo ne fera pas de mal
+11426|Les supporters sont divisés.
+11427|Le conseiller financier a préparé un nouveau plan, tu signes ?
+11428|Je dois d'abord le lire et le comprendre
+11429|Malin, j'ai organisé une réunion.
+11430|Je te fais confiance, je signe
+11431|Signé, tout va bien.
+11432|On ouvre un stage de foot gratuit pour les enfants ?
+11433|Ouvrons-le, rendre c'est important
+11434|Les enfants font la queue !
+11435|Je n'ai pas le temps en ce moment
+11436|Peut-être en fin de saison.
+11437|Une équipe de documentaire veut te suivre toute la saison.
+11438|J'accepte, racontons mon histoire
+11439|Le tournage a commencé.
+11440|Je ne veux pas de caméras partout
+11441|Un club rival veut te rencontrer en secret.
+11442|Ce serait manquer de respect à mon club, je refuse
+11443|D'accord, ça reste entre nous.
+11444|Un café ne fait pas de mal
+11445|On s'est vus, ils sont très intéressés.
+11446|Ils ont envoyé des questions pour un podcast.
+11447|Je réponds, ce sera amusant
+11448|L'épisode a été très écouté.
+11449|Les interviews, ce n'est pas pour moi
+11450|D'accord.
+11451|Frérot, je me marie, tu veux être mon témoin ?
+11452|Ce serait un honneur
+11453|Tu es mon frère.
+11454|Mon calendrier de matchs est très chargé, frérot
+11455|Je comprends, mais ça me fait de la peine.
+11456|Frérot, je lance une entreprise, j'ai besoin d'un peu de capital.
+11457|Envoie-moi ton plan, je regarde
+11458|Envoyé, je suis tellement excité !
+11459|L'argent et l'amitié ne font pas bon ménage
+11460|Tu as raison, ne gâchons pas notre amitié.
+11461|Notre ancienne équipe de l'école joue un match, viens aussi.
+11462|Je viens, comme au bon vieux temps
+11463|Tout le monde va devenir fou !
+11464|Je ne veux pas me blesser, je viens regarder
+11465|Crier depuis le bord du terrain suffit.
+11466|J'ai rompu avec ma copine, je me sens très mal.
+11467|Je passe ce soir, on parle
+11468|Ça passera, frérot, le temps guérit tout
+11469|Je sais, mais c'est tellement dur.
+11470|J'ai besoin de places pour le match, on est quatre.
+11471|Je m'en occupe, vous êtes mes invités
+11472|T'es le meilleur, tout le monde va adorer.
+11473|Le club ne donne que deux places
+11474|Deux, c'est bien aussi, merci.
+11475|Frérot, ce soir il y a une grosse fête, tu viens !
+11476|Pas cette semaine, j'ai match
+11477|D'accord, c'est toi qui vois.
+11478|Je viens, mais je pars à minuit
+11479|Tu as promis, frérot !
+11480|Ma mère demande tout le temps de tes nouvelles, passe à la maison.
+11481|Je passe cette semaine
+11482|Ma mère prépare des gâteaux !
+11483|Salue-la, je passerai pendant la trêve
+11484|Je lui dirai.
+11485|Un nouveau jeu est sorti, on joue ensemble en ligne ?
+11486|Je me connecte ce soir
+11487|Soyons dans la même équipe.
+11488|Je ne devrais pas rester trop longtemps devant un écran
+11489|Frérot, tu me prêtes ta voiture ce week-end ?
+11490|Prends-la, mais conduis prudemment
+11491|Pas une seule rayure.
+11492|Je ne prête ma voiture à personne
+11493|D'accord, je comprends.
+11494|Il y a une rumeur sur toi sur internet, ce n'est pas vrai, hein ?
+11495|Totalement faux, ignore ça
+11496|Je le savais.
+11497|Ne me pose pas ce genre de questions
+11498|D'accord, je ne m'en mêle pas.
+11499|J'ai publié notre photo d'enfance, tu n'es pas fâché, hein ?
+11500|Elle est géniale, j'ai commenté aussi
+11501|Tout le monde t'a reconnu !
+11502|Ne publie rien sans me demander
+11503|Supprimée, tu as raison.
+11504|Frérot, je peux venir te voir à l'entraînement ?
+11505|Viens, je te fais visiter le centre
+11506|Je vais prendre des photos partout !
+11507|L'entraînement est à huis clos, frérot, en fin de saison
+11508|Un ami joue dans une série, on va visiter le tournage ?
+11509|Allons-y, je suis très curieux
+11510|Sur le tournage, tout le monde a demandé de tes nouvelles.
+11511|Je dois rester loin des caméras
+11512|Ça marche.
+11513|On organise un tournoi pour les enfants du quartier, tu remets les prix ?
+11514|J'achète les trophées
+11515|Les enfants vont vivre le plus beau jour de leur vie.
+11516|J'enverrai un ballon dédicacé
+11517|Ils vont être ravis.
+11518|Tu te souviens, lors de notre premier match tu as tiré sur notre propre but.
+11519|J'en ai encore honte
+11520|Je ne l'oublierai jamais !
+11521|Toi aussi tu avais raté un penalty
+11522|Haha, on est quittes.
+11523|Frérot, on m'a emmené à l'hôpital, mais ce n'est rien de grave.
+11524|J'arrive tout de suite
+11525|Ça m'a fait du bien de te voir.
+11526|Bon rétablissement, je t'envoie des fleurs
+11527|Tu es vraiment gentil.
+11528|J'ai un examen demain, souhaite-moi bonne chance.
+11529|Bonne chance, tu vas réussir
+11530|J'ai réussi grâce à toi !
+11531|Si je marque, je te le dédie
+11532|Promis, je regarderai !
+11533|Je vais me faire tatouer ton numéro de maillot !
+11534|Tu es fou, mais ça me touche
+11535|Je t'ai envoyé une photo.
+11536|Ne fais pas ça, et si je suis transféré ?
+11537|Haha, tu as raison.
+11538|Frérot, j'ai trouvé un travail dans une autre ville, je déménage.
+11539|Ça me rend triste, mais je suis très content pour toi
+11540|Je viendrai à tous tes matchs.
+11541|Le dîner d'adieu est pour moi
+11542|C'était une soirée inoubliable.
+11543|Tu enregistres une vidéo pour une campagne solidaire ?
+11544|Je l'enregistre, envoie-moi le texte
+11545|Les dons ont doublé !
+11546|Pas maintenant, frérot
+11547|Je t'ai vu à la télé, tu as super bien parlé.
+11548|Je tremblais de stress
+11549|Ça ne s'est pas vu du tout.
+11550|Mon agent me l'a fait apprendre par cœur
+11551|Haha, ça se voyait.
+11552|Frérot, notre ancien professeur part à la retraite.
+11553|J'achète le cadeau
+11554|Il va être très ému.
+11555|J'enverrai un message
+11556|Il sera content.
+11557|Quelqu'un a créé un faux compte à ton nom, on fait quoi ?
+11558|Je le signale à l'avocat du club
+11559|Le compte a été fermé.
+11560|Laisse tomber, ce n'est pas grave
+11561|Mais ils arnaquent des gens.
+11562|Ce week-end on fait un feu de camp, viens aussi.
+11563|Je viens, j'apporte la guitare
+11564|C'est toi qui chantes !
+11565|Je serai très fatigué après le match
+11566|Viens plus tard alors.
+11567|J'ai composé un chant pour toi, écoute !
+11568|Il est légendaire
+11569|Je l'envoie à la tribune !
+11570|Ça me gêne un peu
+11571|Ne sois pas gêné, tout le monde va le chanter.
+11572|Frérot, je me marie, tu veux être mon témoin à la mairie ?
+11573|Avec plaisir
+11574|Je serai peut-être en stage cette semaine-là
+11575|Regardons la date ensemble.
+11576|Amitié

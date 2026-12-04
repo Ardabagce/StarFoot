@@ -1,0 +1,851 @@
+10731|Tu prima se compromete, ¿vienes tú también el sábado?
+10732|Voy, mamá, el regalo lo compro yo
+10733|Tu tía se va a alegrar mucho, bien hecho, hijo.
+10734|Es semana de partido, mamá, no puedo ir
+10735|Vale, los felicito de tu parte.
+10736|Tu abuela no se encuentra bien, le haría mucha ilusión que la llamaras.
+10737|La llamo ahora mismo, mamá
+10738|Se le iluminó la cara al oírte, gracias.
+10739|La llamo esta noche, ahora estoy entrenando
+10740|No te olvides, pregunta por ti todo el rato.
+10741|El hijo de los vecinos quiere ser futbolista como tú, ¿le firmas una camiseta?
+10742|Claro, mándame su nombre
+10743|¡El niño va a estar en las nubes!
+10744|Ahora no, mamá, quizá luego
+10745|Vale, ya me apaño.
+10746|Se rompió el armario de la cocina, voy a llamar a un técnico, ¿me echas una mano?
+10747|Lo pago yo, mamá
+10748|Qué haríamos sin ti, hijo.
+10749|Voy el fin de semana y lo arreglo yo mismo
+10750|Tú vales para todo.
+10751|Otra vez dejaste la habitación desordenada, esta noche la recoges.
+10752|Vale mamá, te prometo que la recojo
+10753|Muy bien, mira qué bonita ha quedado.
+10754|Pero llego cansado del entrenamiento
+10755|El cansancio no es excusa, la semana que viene lo reviso.
+10756|Te hice hojas de parra rellenas, ¿vienes a buscarlas esta noche?
+10757|Voy a por ellas, huelo el aroma desde aquí
+10758|Te espero, cómetelas calentitas.
+10759|Estoy a dieta, mamá, el míster se enfadará
+10760|Vale, se las doy a tu padre entonces.
+10761|Tu primo busca trabajo, ¿puedes conseguirle algo en el club?
+10762|Preguntaré en el club, pero no prometo nada
+10763|Gracias, hijo, con intentarlo basta.
+10764|No puedo pedirle esas cosas al club, mamá
+10765|Tienes razón, se lo explico a tu tía.
+10766|¿Cuándo es tu revisión médica?, no se te ocurra saltártela.
+10767|Voy esta semana, mamá
+10768|Muy bien, la salud es lo primero.
+10769|El médico del club ya me revisa
+10770|Aun así, ve también a nuestro médico.
+10771|Llamó tu profesor, tus notas han bajado un poco.
+10772|Esta semana estudiaré más, mamá
+10773|Lo prometiste, lo voy a vigilar.
+10774|El fútbol es más importante, mamá
+10775|Dejar el colegio ni hablar, lo hablaremos con tu padre.
+10776|En las fiestas nos reunimos todos en casa, tienes que venir sí o sí.
+10777|Voy, los dulces los llevo yo
+10778|Te estaré esperando, hijo.
+10779|Hay concentración, mamá, esta vez no puedo
+10780|Me da pena, pero es tu trabajo, lo entiendo.
+10781|En la tele hablaron mal de ti, me enfadé muchísimo.
+10782|No hagas caso, mamá, respondo en el campo
+10783|Eso, tú a lo tuyo.
+10784|La verdad es que a mí también me dolió
+10785|No estés triste, ellos no te conocen.
+10786|Se acerca el cumpleaños de tu padre, ¿qué le regalamos?
+10787|Regalémosle un buen reloj, lo pago yo
+10788|Se va a alegrar muchísimo, eres único.
+10789|Elige tú, mamá, yo pongo la mitad
+10790|Vale, lo hacemos juntos.
+10791|¡En el barrio pusieron un póster tuyo en una pared, le hice una foto!
+10792|Qué bonito, mándamela
+10793|Enviada, todos te están esperando.
+10794|La verdad es que me da un poco de vergüenza
+10795|No te avergüences, están orgullosos de ti.
+10796|Vamos a pintar la casa, ¿puedes venir a ayudar unos días?
+10797|Claro, mamá, yo también cojo una brocha
+10798|Cuando vienes, la casa se llena de vida.
+10799|Contratemos a un pintor, lo pago yo
+10800|Qué detallista eres, hijo.
+10801|Trae a tu novia a comer el domingo, quiero conocerla.
+10802|La traigo, mamá, ella también tiene muchas ganas
+10803|¡Ya estoy poniendo la mesa!
+10804|Es un poco pronto, mamá, no corramos
+10805|Vale, pero tengo mucha curiosidad.
+10806|La hija de los vecinos es un encanto, ¿por qué no tomáis un café?
+10807|Mamá, por favor, ya encontraré a alguien yo solo
+10808|Vale, vale, no me meto.
+10809|Vale, un café no hace daño
+10810|Se lo digo, se va a poner contentísima.
+10811|Me da mucho miedo que te lesiones, juega con cuidado, hijo.
+10812|Tranquila, mamá, tengo cuidado
+10813|Me quedo un poco más tranquila.
+10814|El fútbol es así, mamá, con miedo no se puede jugar
+10815|Tienes razón, pero soy tu madre, me preocupo.
+10816|Vi un anuncio de inversión en el periódico, ¿le pregunto a tu padre?
+10817|Ni se te ocurra, mamá, preguntadme a mí primero
+10818|Menos mal que pregunté, lo dejamos.
+10819|Déjame mirarlo, le preguntaré a mi agente
+10820|Vale, tú sabrás.
+10821|Tu antiguo entrenador del barrio preguntó por ti y te manda saludos.
+10822|Mándale saludos, algún día iré a verle
+10823|Se va a alegrar, siempre habla de ti.
+10824|No me acuerdo de quién es, pero salúdale
+10825|Qué vergüenza, hijo, fue tu primer entrenador.
+10826|Estamos pensando en poner una caldera nueva este invierno.
+10827|Corre de mi cuenta, mamá, que la instalen ya
+10828|Que Dios te bendiga, hijo.
+10829|Yo pago la mitad
+10830|Gracias, es más que suficiente.
+10831|Esta noche hay invitados, después del partido vente directo a casa.
+10832|Vale mamá, voy directo
+10833|Muy bien, todos quieren verte.
+10834|Pero iba a salir con los amigos
+10835|Esta vez no, sería de mala educación con los invitados.
+10836|¡Soñé que te veía levantando un trofeo!
+10837|Ojalá se cumpla, mamá
+10838|Se cumplirá, lo sé.
+10839|No creas en los sueños, mamá
+10840|Yo sí creo, y tú también deberías.
+10841|Estamos recaudando donativos para una ONG, ¿colaboras?
+10842|Cuenta conmigo, mamá
+10843|Has hecho una buena obra, hijo.
+10844|Este mes no, mamá
+10845|Vale, la próxima vez.
+10846|Te tejí una chaqueta nueva, no sé si te gustará el color.
+10847|Me la pongo sea del color que sea, mamá
+10848|Mi niño, este invierno no pasarás frío.
+10849|Mientras no sea naranja, vale
+10850|Es naranja, pero te va a quedar genial.
+10851|Hablé con mi nuera, ¿vamos a veros este fin de semana?
+10852|Venid, mamá, nos encantará
+10853|¡Bien, llevo empanadas!
+10854|Es semana de partido, lo organizamos más adelante
+10855|Vale, miramos el calendario.
+10856|Hoy miré tus fotos de pequeño, cuánto has crecido.
+10857|Yo también echo de menos esos días, mamá
+10858|La próxima vez que vengas las miramos juntos.
+10859|Mándamelas a mí también, las publico
+10860|Enviadas, eras monísimo.
+10861|Tengo que llevar el coche al taller, pero no puedo salir del trabajo.
+10862|Lo llevo yo, papá
+10863|Me has salvado, hijo.
+10864|Le pido a alguien del club que lo lleve
+10865|Gracias, así también vale.
+10866|Estoy pensando en abrir una tienda, ¿quieres ser mi socio?
+10867|Vale, papá, pero primero enséñame el plan
+10868|Muy listo, estoy preparando el plan.
+10869|Lo veo arriesgado, papá, protege tus ahorros
+10870|Puede que tengas razón, lo pensaré un poco más.
+10871|En el bar todos hablan de tu partido, pásate algún día.
+10872|Me paso el fin de semana, papá
+9144|¡Se lo digo a todos!
+10873|Habrá mucha gente, papá, más adelante
+10874|Vale, pero te están esperando.
+10875|¿Quieres apuntarte a la autoescuela?
+10876|Me encantaría, papá
+10877|Vale, te apunto, no faltes a clase.
+10878|De momento me centro en el fútbol
+10879|Tiene sentido, no hay prisa.
+10880|Me he peleado con tu tío, ¿le llamas tú?
+10881|Le llamo, papá, haremos las paces
+10882|Cuando tú intervienes, todo se arregla.
+10883|No debería meterme entre los mayores
+10884|Tienes razón, ya me encargo yo.
+10885|Me voy a pescar, ¿quieres venir?
+10886|Voy, papá, así desconectamos
+10887|Ya te he preparado la caña.
+10888|Tengo entrenamiento, papá, otra vez será
+10889|Vale, pescaré uno para ti también.
+10890|Alguien me llamó pidiendo dinero en tu nombre, ¿es una estafa?
+10891|Seguro que es una estafa, no des nada
+10892|Menos mal que pregunté, he bloqueado el número.
+10893|Pásame el número, lo denuncio al club
+10894|Ya te lo pasé, encárgate tú.
+10895|Los aficionados del equipo rival se metieron conmigo, me enfadé mucho.
+10896|No les hagas caso, papá, respondemos en el campo
+10897|Tienes razón, mantuve la calma.
+10898|La próxima vez te consigo entrada en otra grada
+10899|Vale, me cambio a la grada cubierta.
+10900|La pensión no me llega, ¿me puedes ayudar un poco este mes?
+10901|Claro, papá, te lo mando ahora mismo
+10902|Gracias, hijo, me da apuro.
+10903|Este mes voy justo, papá, la semana que viene
+10904|Lo entiendo, no te preocupes.
+10905|Encontré tus primeras botas de fútbol, ¿las guardo?
+10906|Guárdalas, papá, algún día irán a un museo
+10907|Las enmarco y las cuelgo en la pared.
+10908|Regalémoselas a un niño
+10909|Qué idea tan bonita, hagámoslo.
+10910|Un periodista me llamó y me hizo preguntas sobre ti.
+10911|No digas nada, papá, mi agente se encarga
+10912|Vale, le colgué.
+10913|Si dijiste cosas buenas, no pasa nada
+10914|Solo te elogié.
+10915|El médico me dijo que vigile la tensión.
+10916|Salgamos a caminar juntos por las mañanas, papá
+10917|A las 7, ni se te ocurra llegar tarde.
+10918|No te saltes las pastillas, papá
+10919|Vale, tu madre ya me vigila.
+10920|¿Vendemos tu coche viejo?, alguien del barrio lo quiere.
+10921|Vendámoslo, papá, el dinero para ti
+10922|Gracias, hijo, me vendrá bien.
+10923|Tiene recuerdos, que se quede
+10924|Vale, se queda en el garaje.
+10925|¿Por qué no pasaste en esa jugada?, tu compañero estaba solo.
+10926|Tienes razón, papá, no lo vi
+10927|Tienes que verlo, levanta la cabeza.
+10928|El míster lo quería así, papá
+10929|El míster sabrá, yo solo lo digo.
+10930|¿Arreglamos la casa del pueblo?, en verano podemos ir.
+10931|Arreglémosla, corre de mi cuenta
+10932|Allí pasaste tu infancia, estará bien.
+10933|Lo hablamos cuando acabe la temporada
+10934|Vale, no hay prisa.
+10935|¿El fin de semana estudias o ves fútbol?
+10936|Las dos cosas, papá, te lo prometo
+10937|Si encuentras el equilibrio, no hay problema.
+10938|Veo fútbol, analizo al rival
+10939|Analizar también es estudiar, bien hecho.
+10940|Te compré un libro sobre la vida de un gran deportista.
+10941|Lo leeré, papá, gracias
+10942|Te abrirá la mente, te lo recomiendo.
+10943|No tengo mucho tiempo para leer
+10944|Con una página antes de dormir basta.
+10945|El campo del barrio necesita césped nuevo, ¿lo apoyas?
+10946|Yo pago los gastos, papá
+10947|Todo el mundo hablará de ti, bien hecho.
+10948|Firmo la petición y la comparto
+10949|Así les harán caso, gracias.
+10950|¿Sabes que de joven yo también jugaba bien?
+10951|Lo sé, papá, los genes son tuyos
+10952|¡Ese es mi chico!
+10953|Nunca te vi jugar, papá
+10954|Ahora tampoco podrás, ya no tengo rodillas.
+10955|Estamos pensando en pedir un préstamo para ampliar la casa.
+10956|No pidáis préstamo, yo os ayudo
+10957|Nos dejas sin palabras, hijo.
+10958|Mirad bien los intereses, papá
+10959|Tienes razón, lo miraremos.
+10960|Quiero darte el reloj de tu abuelo.
+10961|Sería un honor, papá
+10962|Eres la persona adecuada para llevarlo.
+10963|Quédatelo tú, papá, llévalo tú
+10964|Vale, pero algún día será tuyo.
+10965|En el último partido el equipo estuvo muy desordenado, ¿qué piensa el míster?
+10966|Esta semana nos vamos a recomponer, papá
+10967|Ojalá, estaré atento.
+10968|No lo sé, papá, la moral está baja
+10969|Paciencia, esto también pasará.
+10970|¿Le damos a tu madre una sorpresa de vacaciones este año?
+10971|Hagámoslo, el hotel lo pago yo
+10972|Se va a alegrar mucho, que quede entre nosotros.
+10973|Organízalo tú, yo me sumo
+10974|Vale, la mitad la pones tú.
+10975|Me instalé una app en el móvil, veré tus partidos por ahí.
+10976|Genial, papá, te enseño cómo funciona
+10977|Ya ves, me pongo al día con la tecnología.
+10978|¿Pero funciona?
+10979|No tiene sonido, pero lo veo.
+10980|Una amiga celebra su cumpleaños, ¿vamos juntos el sábado por la noche?
+10981|Vamos, pero volvemos pronto
+10982|Trato hecho, a medianoche en casa.
+10983|Tengo partido, ve tú y diviértete
+10984|Vale, preguntarán por ti.
+10985|Comentaste en la foto de una chica, ¿quién es?
+10986|Una fan, ni la conozco
+10987|Vale, pero la tengo vigilada.
+10988|Por favor, no te pongas celosa, para mí solo estás tú
+10989|Vale, te creo.
+10990|¿Adoptamos un perro?
+10991|Adoptémoslo, tú eliges el nombre
+10992|¡Que se llame Copa!
+10993|Ahora no podemos cuidarlo, viajo demasiado
+10994|Tienes razón, quizá más adelante.
+10995|Mis padres te invitan a cenar.
+10996|Voy, las flores las llevo yo
+10997|Mi madre ya está emocionada.
+10998|Es semana de partido, vamos más adelante
+10999|Me han ofrecido un trabajo nuevo, pero en otra ciudad.
+11000|Ve por tu carrera, yo te apoyo
+11001|Hablar contigo me ha venido muy bien.
+11002|Una relación a distancia sería difícil
+11003|Lo sé, lo pensaré.
+11004|Hoy he tenido un día malísimo, ¿me puedes llamar?
+11005|Te llamo ahora mismo
+11006|Al oír tu voz se me pasó.
+11007|Estoy entrenando, hablamos esta noche
+11008|Vale, te espero.
+11009|Vacaciones: ¿playa o montaña?
+11010|Playa, necesito sol
+11011|¡Ya estoy mirando reservas!
+11012|Montaña, para desconectar
+11013|Aprenderás a esquiar, pero no te lesiones.
+11014|¿Nos apuntamos juntos a un curso de cocina?
+11015|Apuntémonos, te haré pasta
+11016|Trato hecho, los delantales los pones tú.
+11017|La cocina no es lo mío
+11018|Entonces aprendo yo.
+11019|Tu ex me escribió, pone cosas raras.
+11020|Bloquéala, no le hagas ni caso
+11021|Bloqueada, ya estoy más tranquila.
+11022|Hablo yo con ella, no volverá a escribir
+11023|Vale, pero sin peleas.
+11024|¿Puedo publicar nuestra foto?
+11025|Publícala, que la vea todo el mundo
+11026|¡Lluvia de corazones, qué feliz estoy!
+11027|Mantengamos nuestra vida privada en privado
+11028|Lo entiendo, tienes razón.
+11029|Tengo una sorpresa para tu cumpleaños, pero no te voy a dar pistas.
+11030|Me muero de ganas
+11031|Valdrá la pena esperar.
+11032|Dame una pista, por favor
+11033|No, pero es algo azul.
+11034|Los días de partido nunca podemos hablar, estoy un poco dolida.
+11035|Tienes razón, después del partido siempre te llamaré
+11036|¿Lo prometes?, vale.
+11037|Es mi trabajo, por favor, sé comprensiva
+11038|Lo entiendo, pero yo también estoy aquí.
+11039|¿Vamos juntos al gimnasio?
+11040|Ven, te pongo yo el entrenamiento
+11041|¡Pero no seas un entrenador duro!
+11042|Ya me canso bastante en los entrenamientos
+11043|Vale, salimos a caminar.
+11044|Mis amigas no paran de preguntar cuándo nos casamos.
+11045|Cuando llegue el momento, sin prisa
+11046|No sé, solo tengo curiosidad.
+11047|Quizá antes de lo que piensas
+11048|Se me ha parado el corazón, ¿lo dices en serio?
+11049|Estoy mirando un sofá nuevo para casa, ¿cuál es nuestro presupuesto?
+11050|Elige tú, el presupuesto no es problema
+9409|¡Eres único!
+11051|Cojamos algo razonable
+11052|Vale, esperaré a las rebajas.
+11053|¿Cuándo vamos a hablar de tener hijos?
+11054|Hablemos esta noche
+11055|Esta noche te abrazo y hablamos.
+11056|Pensémoslo cuando acabe mi carrera
+11057|Vale, esperaremos un poco.
+11058|Vi un vestido precioso, pero es carísimo.
+11059|Cómpratelo, es mi regalo
+11060|¿En serio?, ¡eres increíble!
+11061|Espera un poco, lo rebajarán
+11062|Tienes razón, tendré paciencia.
+11063|Hoy alguien en la grada te insultó, me sentó fatal.
+11064|No hagas caso, yo siempre estoy contigo
+11065|Contigo a mi lado no tengo miedo.
+11066|No nos volvamos a sentar en esa grada
+11067|Vale, me paso a la grada familiar.
+11068|¿Me eliges una canción?
+11069|Enviada, escucha la letra
+11070|Me has hecho llorar.
+11071|Elige tú, yo la escucho
+11072|Vale, no eres nada romántico.
+11073|Hablé por teléfono con tu madre, nos llevamos genial.
+11074|Me alegro muchísimo
+11075|Tu madre me va a pasar una receta.
+11076|No habléis de mí a mis espaldas
+11077|No hablamos, era broma.
+11078|Esta noche quiero salir a bailar, ¿vienes?
+11079|Voy, pero nos vamos pronto
+11080|Vale, con dos horas basta.
+11081|Mañana hay partido, ve con tus amigas
+11082|Vale, ojalá vinieras.
+11083|¿Vamos a esquiar el fin de semana?
+11084|Demasiado arriesgado, si me lesiono el míster se enfada
+11085|Tienes razón, nos conformamos con el trineo.
+11086|Vamos, tendré cuidado
+11087|¡Genial, nos lo vamos a pasar en grande!
+11088|Encontré un gato en la calle, ¿se puede quedar con nosotros?
+11089|Que se quede, tú le pones el nombre
+11090|¡Se llama Penalti!
+11091|Soy alérgico, busquémosle un hogar
+11092|Vale, pongo un anuncio.
+11093|Hoy me he sentido muy sola.
+11094|Esta noche estoy contigo
+11095|Dejo la puerta abierta.
+11096|Cuando acabe la concentración te lo compenso
+11097|Lo sé, te esperaré.
+11098|Una revista nos ha invitado a una entrevista juntos.
+11099|Vamos juntos, será divertido
+11100|¡La ropa la elijo yo!
+11101|No expongamos nuestra vida privada
+11102|Tienes razón, lo rechacé.
+11103|¿Te gusta mi nuevo corte de pelo?
+11104|Te queda genial
+11105|Sabía que te gustaría.
+11106|Creo que el de antes era mejor
+11107|Vale, no me lo vuelvo a cortar.
+11108|Viniendo a tu partido me quedé en un atasco y me perdí la primera parte.
+11109|No importa, viniste
+11110|¿Me viste la cara en la grada?
+11111|Yo también te buscaba entre la gente
+11112|Qué mono eres.
+11113|Mi familia ha discutido, ¿me puedo quedar unos días en tu casa?
+11114|Claro, mi puerta siempre está abierta
+11115|Qué haría yo sin ti.
+11116|Me voy de concentración, pero te dejo la llave
+11117|Gracias, eres un amor.
+11118|Mañana a las 7 hay entrenamiento extra, ¿vienes?
+9252|Allí estaré, míster
+11119|Me gusta esa actitud.
+11120|Necesito descansar, míster
+11121|Vale, pero se nota.
+11122|Te vieron fuera anoche muy tarde, ¿es verdad?
+11123|Tiene razón, míster, no volverá a pasar
+11124|Último aviso, tenlo presente.
+11125|Volví pronto, míster, es un malentendido
+11126|Quiero que seas un ejemplo para los jóvenes del equipo.
+11127|Haré lo que pueda, míster
+11128|Eso es lo que quería oír.
+11129|Primero me centro en mí, míster
+11130|No te olvides del juego en equipo.
+11131|Cuida tu peso, habla con el nutricionista.
+11132|Esta semana le veo, míster
+11133|Bien, notarás la diferencia.
+11134|Mi peso es normal, míster
+11135|Las pruebas dicen otra cosa.
+11136|Vigila bien al lateral izquierdo rival, ese es su punto débil.
+11137|Veré sus vídeos, míster
+11138|Me gusta esta seriedad.
+11139|Ya lo veremos en el campo, míster
+11140|No vengas sin preparar.
+11141|Se está filtrando información del vestuario a la prensa, ¿sabes algo?
+11142|No sé nada, míster, yo no hablo con nadie
+11143|Lo sé, confío en ti.
+11144|Tengo una sospecha, pero no daré nombres
+11145|Proteger a un compañero está bien, pero cuidado.
+11146|El capitán no está esta semana, ¿das tú la charla en el vestuario?
+11147|Claro, míster, asumo la responsabilidad
+11148|Ese es el espíritu de líder.
+11149|No me siento cómodo en ese papel, míster
+11150|Con el tiempo aprenderás.
+11151|¿Qué te parece el nuevo trabajo táctico?, habla con franqueza.
+11152|Me va bien, míster, lo disfruto
+11153|Bien, seguimos.
+11154|Sinceramente, me está costando un poco, míster
+11155|Gracias por tu sinceridad, trabajemos de forma individual.
+11156|Me han dicho que discutiste con un compañero en el entrenamiento, ¿qué pasó?
+11157|Fue culpa mía, míster, le pediré perdón
+11158|Una actitud madura.
+11159|Empezó él, míster
+11160|Os llamo a los dos a mi despacho.
+11161|¿Cuál es tu objetivo esta temporada, cuántos minutos quieres jugar?
+11162|Ganarme cada minuto
+11163|Esa es la respuesta correcta.
+11164|Quiero ser titular, míster
+11165|Eres ambicioso, demuéstralo en el entrenamiento.
+11166|Criticaste al árbitro en redes sociales, el club no está contento.
+11167|Tiene razón, míster, lo borré
+11168|Bien pensado, que no nos sancionen.
+11169|Escribí la verdad, míster
+11170|Aunque sea verdad, habrá sanción, cuidado.
+11171|En el parón de selecciones, ¿prefieres descansar o trabajar?
+11172|Trabajar, míster
+11173|Me encanta esa hambre.
+11174|Necesito descansar un poco, míster
+11175|Vale, pero no pierdas la forma.
+11176|¿Te ocupas de un chaval que viene a la concentración?, se parece mucho a ti.
+11177|Me ocupo, míster, seré como un hermano mayor para él
+11178|Ese chico tiene suerte.
+11179|Ahora estoy muy liado con lo mío, míster
+11180|Entendido.
+11181|Vamos a hablar de quién tira los penaltis, ¿te animas?
+11182|Me animo, míster, asumo la responsabilidad
+11183|Apuntado.
+11184|Que los tire el mejor lanzador del equipo
+11185|Me gusta tu mentalidad de equipo.
+11186|Hay un acto del club para una ONG, ¿participas?
+11187|Participo, míster
+11188|El presidente también se alegrará.
+11189|Ese día tengo un compromiso familiar
+11190|Lo entiendo.
+11191|Te veo cansado, ¿hacemos esta semana entrenamientos suaves?
+11192|No hace falta, míster, estoy bien
+11193|Pero no te pases.
+11194|Vale, míster, me vendrá bien
+11195|Vale, la salud es lo primero.
+11196|Está prohibido poner música alta en el vestuario antes del partido, avisa a tus compañeros.
+11197|Vale, míster, se lo digo
+11198|Gracias.
+11199|Pero la música nos motiva, míster
+11200|Las normas son las normas.
+11201|Grabé el entrenamiento, tus movimientos fueron excelentes.
+9257|Gracias, míster, vendrá algo mejor
+11202|Cuento con ello.
+11203|Verme a mí mismo me resulta raro
+11204|Te acostumbrarás, así se mejora.
+11205|¿Le enseñas la ciudad al nuevo fichaje?
+11206|Se la enseño, míster, y la cena corre de mi cuenta
+11207|Así se crea espíritu de equipo.
+11208|Que se la enseñe otro, míster
+11209|Vale, pero al menos salúdale.
+11210|La directiva me preguntó mi opinión sobre tu contrato.
+11211|Me alegraría que hablara bien de mí, míster
+11212|Les diré que te lo mereces.
+11213|Lo importante es lo que hago en el campo
+11214|Me gusta esa respuesta.
+11215|Tío, esta noche hay torneo de videojuegos, ¿te vienes?
+11216|Voy, el trofeo es mío
+11217|Te esperamos, no llores cuando pierdas.
+11218|Esta noche me acuesto pronto
+11219|Eres un aburrido, pero tienes razón.
+11220|¿Quién paga mañana el desayuno?, creo que te toca a ti.
+11221|Invito yo, que venga todo el mundo
+11222|¡Qué crack!
+11223|La semana pasada pagué yo
+11224|Mentiroso, nadie se acuerda.
+11225|Esta noche salimos después del partido, ¿te apuntas?
+11226|Voy, pero me escapo pronto
+11227|Vale, con una hora basta.
+11228|Si se entera el míster, estamos muertos, no voy
+11229|Pues tienes razón, yo tampoco voy.
+11230|He apostado con el portero, ¿quién mete más penaltis?
+11231|Me apunto, el que pierda paga la cena
+11232|Hecho, prepárate.
+11233|Hay riesgo de lesión, paso
+11234|¡Gallina!
+11235|Alguien me echó pegamento en las botas en el vestuario, ¿fuiste tú?
+11236|Te juro que no fui yo
+11237|Pues tu mirada es sospechosa.
+11238|Sí, fui yo, ¿cómo lo supiste?
+11239|Mi venganza será fría, tío.
+11240|Tío, necesito dinero prestado urgente, te lo devuelvo a final de mes.
+11241|Enviado, sin prisa
+11242|Me has salvado la vida.
+11243|Lo siento, yo también voy justo
+11244|Lo entiendo, no pasa nada.
+11245|¿Entendiste la nueva táctica del míster?, yo no entendí nada.
+11246|Repasémosla juntos esta noche
+11247|Eres un crack, la pizza la pago yo.
+11248|Sinceramente, yo tampoco la entendí
+11249|Nos hundimos, tío.
+11250|El nuevo fichaje se ve muy solo, ¿lo metemos en el grupo?
+11251|Yo lo invito a cenar
+11252|Buena idea, yo también voy.
+11253|Que primero se gane el sitio en el campo
+11254|Eres un poco frío, pero vale.
+11255|Un conocido dice que nos apuntemos a una web de apuestas, ¿te apuntas?
+11256|Nunca, los futbolistas no apuestan
+11257|Tienes razón, yo también lo dejo.
+11258|Esto se lo tengo que decir al míster
+11259|Relájate, tío, era broma.
+11260|Me olvidé la camiseta, ¿tienes una de repuesto?
+11261|Sí, cógela de mi bolsa
+11262|¡Me salvas la vida!
+11263|No, tío, pregúntale al utillero
+11264|Vale, voy corriendo.
+11265|Ha salido un vídeo debatiendo sobre nosotros, ¿lo viste?
+11266|Olvídalo, centrémonos en el partido
+11267|Tienes razón, borré la app.
+11268|Lo vi y me enfadé muchísimo
+11269|Tranquilo, tío, no contestes.
+11270|Es el cumpleaños del capitán, estamos juntando dinero para un regalo.
+11271|Cuenta conmigo
+11272|Entre todos le compramos algo bonito.
+11273|Yo le compraré algo aparte
+11274|Vale, que sea sorpresa.
+11275|Las cosas con el míster van mal, parece que me va a dejar fuera de la convocatoria.
+11276|Ve a hablar con él, yo te respaldo
+11277|Eres un amigo de verdad.
+11278|Demuéstralo en el entrenamiento, es la mejor respuesta
+11279|Tienes razón, me callo y trabajo.
+11280|Esta vez tú eres el DJ en el autobús.
+11281|Vale, preparo la lista
+11282|¡Va a ser un viaje legendario!
+11283|Yo voy a dormir en el camino
+11284|¿Otra vez a dormir?
+11285|Un amigo abrió un restaurante, ¿vamos todo el equipo?
+11286|Vamos, pagamos a medias
+11287|El domingo por la noche, ya avisé a todos.
+11288|Estoy a dieta, tío
+11289|¡También hay ensalada!
+11290|Alguien de una peña quiere ver el entrenamiento, ¿haces de intermediario?
+11291|Hablo con ellos, que vengan
+11292|Te van a adorar.
+11293|El míster quiere entrenamientos a puerta cerrada
+11294|Cierto, se lo digo.
+11295|Se acerca el derbi, no puedo dormir por la noche, ¿y tú?
+11296|Yo también estoy nervioso, haz ejercicios de respiración
+11297|Lo probé, funciona.
+11298|Yo duermo como un bebé
+11299|¡Corazón de piedra!
+11300|Desde mi lesión no he marcado ni un gol, estoy de bajón.
+11301|En la próxima ocasión te la paso a ti
+11302|¿Lo prometes?, te espero.
+11303|A todos nos pasa, ten paciencia
+11304|Tienes razón, gracias.
+11305|¿Jugamos al paintball con el equipo este fin de semana?
+11306|Me apunto, elijo yo el equipo
+11307|¡Prepárate para recibir!
+11308|No nos lesionemos, mejor bolos
+11309|Bolos también vale.
+11310|¿Te gustan mis botas nuevas?, me costaron un dineral.
+11311|Son una pasada
+11312|Si no marco, las devuelvo.
+11313|Lo importante son los pies, no las botas
+11314|¡Sabelotodo!
+11315|La música del vestuario vuelve a ser horrible, haz algo.
+11316|Yo me encargo
+11317|¡Nuestro salvador!
+11318|Es la lista del capitán, no me meto
+11319|Cobarde.
+11320|¿Por qué no me la pasaste en el partido?, estaba solo.
+11321|Tienes razón, tío, no te vi
+11322|Yo tenía mejor ángulo de tiro
+11323|Pero no seas egoísta.
+11324|Tío, me voy a comprar un coche nuevo, ¿qué modelo me recomiendas?
+11325|Vamos a mirar juntos
+11326|Quedamos en el concesionario.
+11327|Cómprate algo económico
+11328|Qué aburrido eres.
+11329|¿Salimos a correr juntos mañana por la mañana?
+11330|Vale, a las 7 estoy en tu puerta
+11331|Si no apareces, te llamo.
+11332|Yo corro por la tarde
+11333|¡Vago!
+11334|El club nos dio chándales nuevos, el color es horrible.
+11335|A mí me gusta, la verdad
+11336|Para gustos, los colores.
+11337|Hagamos una foto y riámonos
+11338|Publicada, la afición se muere de risa.
+11339|El míster no da días libres a nadie, ¿hablamos con él juntos?
+11340|Vamos junto con el capitán
+11341|Tiene sentido.
+11342|Las normas son las normas, tío
+11343|Pelota del míster.
+11344|¿Hacemos tiros extra después del entrenamiento?
+11345|Hagámoslo, llama también al portero
+11346|Nos vemos en la portería.
+11347|Hoy tengo las piernas muertas
+11348|Mañana entonces.
+11349|¿Te enteraste de que uno del equipo habló mal de ti a la prensa?
+11350|Primero hablaré con él cara a cara
+11351|Eso es madurez.
+11352|Me da igual, respondo en el campo
+11353|Sigue con esa mentalidad.
+11354|La afición nos espera después del partido, ¿firmamos autógrafos?
+11355|Firmemos, se lo debemos
+11356|Los niños sonreían de oreja a oreja.
+11357|Estoy muy cansado, solo saludaré
+11358|Lo entienden.
+11359|Que lo sepas, mañana el que llegue primero recoge los balones.
+11360|Soy madrugador, no hay problema
+11361|¡Héroe!
+11362|Entonces llegaré tarde
+11363|¡Qué listo!
+11364|Una marca de bebidas deportivas busca imagen publicitaria, el rodaje dura un día.
+11365|Acepta, es buen dinero
+11366|He firmado el acuerdo.
+11367|En semana de partido no
+11368|No pueden aplazarlo, se perdió la oportunidad.
+8816|Un programa de televisión quiere que vayas de invitado.
+11369|Voy, será divertido
+11370|Directo el lunes por la noche.
+11371|De momento no salgamos ante las cámaras
+11372|Bien, callar también es una estrategia.
+11373|Un inversor te ofrece ser socio de una discoteca.
+11374|No encaja con la imagen de un futbolista, recházalo
+11375|Bien pensado, lo rechacé.
+11376|Dará buen dinero, valorémoslo
+11377|Es arriesgado, pero cerré el trato.
+11378|Una editorial quiere convertir tu vida en un libro.
+11379|Es pronto, pero podemos pensarlo
+11380|Lo he aplazado a final de temporada.
+11381|Empecemos ya
+11382|Encontré un escritor, hablaréis una hora a la semana.
+11383|¿Organizamos una firma de autógrafos con una ONG?
+11384|Me apunto, no quiero cobrar
+11385|Todos se emocionaron mucho.
+11386|Este mes tengo la agenda llena
+11387|La próxima vez.
+11388|Una empresa de videojuegos te quiere como portada.
+11389|Genial, mándame las condiciones
+11390|¡Trato hecho!
+11391|Me enfadaré si mi media en el juego es baja
+11392|Jaja, puse una media alta como condición.
+11393|Encontré una casa nueva más cerca del club.
+11394|Mudémonos, así el trayecto no cansa
+11395|He contratado la mudanza.
+11396|Me encanta mi barrio
+11397|Vale, nos quedamos.
+11398|La prensa dice que te vas a ir traspasado, ¿hacemos un comunicado?
+11399|Di que me quedo en mi club
+11400|La afición está muy contenta.
+11401|No digas nada
+11402|Pero los rumores crecen.
+11403|Una marca de moda te invitó a un desfile.
+11404|Voy, confío en mi estilo
+11405|¡Las fotos están por todas partes!
+11406|No es lo mío
+11407|Vale, lo rechacé.
+11408|¿Te plantearías contratar un entrenador personal?
+11409|Contratémoslo, quiero mejorar
+11410|Encontré al mejor.
+11411|Con los preparadores del club basta
+11412|Ahorrar está bien.
+11413|Una marca de relojes quiere hacer una serie especial con tu nombre.
+11414|Acepto, que mi nombre esté en el reloj
+11415|¡Ya ha empezado la venta!
+11416|De momento no quiero contratos de marcas
+11417|¿Dejamos que una agencia lleve tus redes sociales?
+11418|Sí, será más profesional
+11419|Los seguidores aumentan.
+11420|Las llevo yo, que sea auténtico
+11421|A la afición le encanta la autenticidad.
+11422|Un político quiere hacerse una foto contigo.
+11423|No nos metamos en política, recházalo
+11424|Buena decisión.
+11425|Una foto no hace daño
+11426|La afición se ha dividido.
+11427|El asesor financiero preparó un plan nuevo, ¿lo firmas?
+11428|Primero tengo que leerlo y entenderlo
+11429|Bien pensado, he concertado una reunión.
+11430|Confío en ti, lo firmo
+11431|Firmado, todo en orden.
+11432|¿Abrimos un campus de fútbol gratuito para niños?
+11433|Abrámoslo, devolver es importante
+11434|¡Los niños hacen cola!
+11435|Ahora no tengo tiempo
+11436|Quizá a final de temporada.
+11437|Un equipo de documental quiere seguirte toda la temporada.
+11438|Acepto, contemos mi historia
+11439|Ha empezado el rodaje.
+11440|No quiero cámaras por todas partes
+11441|Un club rival quiere reunirse contigo en secreto.
+11442|Sería una falta de respeto a mi club, no me reúno
+11443|Bien, esto queda entre nosotros.
+11444|Un café no hace daño
+11445|Nos reunimos, están muy interesados.
+11446|Mandaron preguntas para un pódcast.
+11447|Contesto, será divertido
+11448|El episodio tuvo muchísimas escuchas.
+11449|Las entrevistas no son lo mío
+11450|Vale.
+11451|Tío, me caso, ¿quieres ser mi padrino?
+11452|Sería un honor
+11453|Eres mi hermano.
+11454|Tengo el calendario de partidos muy cargado, tío
+11455|Lo entiendo, pero me ha dolido.
+11456|Tío, voy a montar un negocio, necesito algo de capital.
+11457|Mándame tu plan, le echo un vistazo
+11458|¡Enviado, estoy muy ilusionado!
+11459|El dinero y la amistad no se mezclan
+11460|Tienes razón, que no se estropee nuestra amistad.
+11461|Nuestro antiguo equipo del colegio juega un partido, vente tú también.
+11462|Voy, como en los viejos tiempos
+11463|¡Todos se van a volver locos!
+11464|No quiero lesionarme, voy a mirar
+11465|Con animar desde la banda basta.
+11466|Lo he dejado con mi novia, estoy fatal.
+11467|Esta noche voy y hablamos
+11468|Se pasará, tío, el tiempo lo cura todo
+11469|Lo sé, pero es muy duro.
+11470|Necesito entradas para el partido, somos cuatro.
+11471|Yo lo arreglo, sois mis invitados
+11472|Eres el mejor, a todos les va a encantar.
+11473|El club solo da dos entradas
+11474|Con dos vale, gracias.
+11475|Tío, esta noche hay una fiesta enorme, ¡tú te vienes!
+11476|Esta semana no, tengo partido
+11477|Vale, tú decides.
+11478|Voy, pero a medianoche me piro
+11479|¡Lo prometiste, tío!
+11480|Mi madre pregunta mucho por ti, pásate algún día.
+11481|Me paso esta semana
+11482|¡Mi madre está haciendo empanadas!
+11483|Salúdala, iré en vacaciones
+11484|Se lo diré.
+11485|Salió un juego nuevo, ¿jugamos juntos online?
+11486|Me conecto esta noche
+11487|Seamos del mismo equipo.
+11488|No debería pasar tanto tiempo delante de la pantalla
+11489|Tío, ¿me dejas el coche este fin de semana?
+11490|Llévatelo, pero conduce con cuidado
+11491|Ni un rasguño.
+11492|No le dejo el coche a nadie
+11493|Vale, lo entiendo.
+11494|Ha salido un rumor sobre ti en internet, no es verdad, ¿no?
+11495|Totalmente falso, no hagas caso
+11496|Lo sabía.
+11497|No me preguntes esas cosas
+11498|Vale, no me meto.
+11499|Publiqué nuestra foto de pequeños, no te enfadas, ¿verdad?
+11500|Es preciosa, yo también comenté
+11501|¡Todo el mundo te reconoció!
+11502|No publiques nada sin preguntarme
+11503|La borré, tienes razón.
+11504|Tío, ¿puedo ir a verte al entrenamiento?
+11505|Ven, te enseño las instalaciones
+11506|¡Voy a hacer fotos de todo!
+11507|Los entrenamientos son a puerta cerrada, tío, a final de temporada
+11508|Un amigo actúa en una serie, ¿vamos a visitar el rodaje?
+11509|Vamos, tengo mucha curiosidad
+11510|En el rodaje todos preguntaron por ti.
+11511|Tengo que mantenerme lejos de las cámaras
+11512|Hecho.
+11513|Organizamos un torneo para los niños del barrio, ¿entregas tú los premios?
+11514|Los trofeos los compro yo
+11515|Los niños vivirán el mejor día de su vida.
+11516|Mandaré un balón firmado
+11517|Se van a poner contentísimos.
+11518|¿Te acuerdas de que en nuestro primer partido chutaste a nuestra propia portería?
+11519|Todavía me da vergüenza
+11520|¡Nunca lo olvidaré!
+11521|Tú también fallaste un penalti
+11522|Jaja, estamos en paz.
+11523|Tío, me llevaron al hospital, pero no es nada grave.
+11524|Voy ahora mismo
+11525|Al verte me puse mejor.
+11526|Que te mejores, te mando flores
+11527|Qué detalle.
+11528|Mañana tengo un examen, deséame suerte.
+11529|Mucha suerte, lo vas a bordar
+11530|¡Aprobé gracias a ti!
+11531|Si marco, te lo dedico
+11532|¿Lo prometes?, ¡lo veré!
+11533|¡Me voy a tatuar tu dorsal!
+11534|Estás loco, pero me has emocionado
+11535|Te mandé una foto.
+11536|Ni se te ocurra, ¿qué harás si me traspasan?
+11537|Jaja, tienes razón.
+11538|Tío, encontré trabajo en otra ciudad, me mudo.
+11539|Me da pena, pero me alegro mucho por ti
+11540|Iré a todos tus partidos.
+11541|La cena de despedida la pago yo
+11542|Fue una noche inolvidable.
+11543|¿Grabas un vídeo para una campaña solidaria?
+11544|Lo grabo, mándame el texto
+11545|¡Las donaciones se duplicaron!
+11546|Ahora no, tío
+11547|Te vi en la tele, hablaste con mucho estilo.
+11548|Estaba temblando de nervios
+11549|No se notó nada.
+11550|Mi agente me lo hizo memorizar
+11551|Jaja, se notaba.
+11552|Tío, nuestro antiguo profesor se jubila.
+11553|El regalo lo compro yo
+11554|Se va a emocionar mucho.
+11555|Le mandaré un mensaje
+11556|Se alegrará.
+11557|Alguien abrió una cuenta falsa con tu nombre, ¿qué hacemos?
+11558|Se lo comunico al abogado del club
+11559|La cuenta fue cerrada.
+11560|No hagas caso, no es para tanto
+11561|Pero están estafando a la gente.
+11562|El fin de semana hacemos una hoguera, vente tú también.
+11563|Voy, llevo la guitarra
+11564|¡Las canciones las cantas tú!
+11565|Después del partido estaré muy cansado
+11566|Pues ven más tarde.
+11567|¡Te compuse un cántico, escúchalo!
+11568|Es legendario
+11569|¡Lo mando a la grada!
+11570|Me da un poco de vergüenza
+11571|No te avergüences, lo cantarán todos.
+11572|Tío, me caso, ¿quieres ser mi testigo en la boda?
+11573|Encantado
+11574|Puede que esa semana esté concentrado
+11575|Miremos la fecha juntos.
+11576|Amistad

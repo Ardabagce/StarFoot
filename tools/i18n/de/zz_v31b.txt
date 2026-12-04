@@ -1,0 +1,851 @@
+10731|Deine Cousine verlobt sich, kommst du am Samstag auch?
+10732|Ich komme, Mama, das Geschenk kaufe ich
+10733|Deine Tante wird sich so freuen, gut gemacht, mein Sohn.
+10734|Es ist Spielwoche, Mama, ich kann nicht
+10735|Okay, ich gratuliere ihnen in deinem Namen.
+10736|Deine Oma fühlt sich nicht gut, sie würde sich über einen Anruf freuen.
+10737|Ich rufe sie sofort an, Mama
+10738|Sie hat gestrahlt, als sie dich hörte, danke.
+10739|Ich rufe heute Abend an, ich bin gerade im Training
+10740|Vergiss es nicht, sie fragt ständig nach dir.
+10741|Der Sohn der Nachbarn will Fußballer werden wie du, signierst du ein Trikot?
+10742|Klar, schick mir seinen Namen
+10743|Der Kleine wird überglücklich sein!
+10744|Jetzt nicht, Mama, vielleicht später
+10745|Okay, ich regle das.
+10746|Der Küchenschrank ist kaputt, ich rufe einen Handwerker, kannst du ein bisschen helfen?
+10747|Ich bezahle das, Mama
+10748|Was würden wir ohne dich machen, mein Sohn.
+10749|Ich komme am Wochenende und repariere es selbst
+10750|Du kannst wirklich alles.
+10751|Du hast dein Zimmer wieder unordentlich gelassen, heute Abend räumst du auf.
+10752|Okay Mama, versprochen
+10753|Gut so, schau, wie schön es jetzt ist.
+10754|Aber ich komme müde vom Training
+10755|Müdigkeit ist keine Ausrede, nächste Woche schaue ich nach.
+10756|Ich habe dir gefüllte Weinblätter gemacht, holst du sie heute Abend ab?
+10757|Ich komme, ich rieche sie bis hierher
+10758|Ich warte, iss sie warm.
+10759|Ich bin auf Diät, Mama, der Trainer wird sauer
+10760|Okay, dann gebe ich sie deinem Papa.
+10761|Dein Cousin sucht Arbeit, kannst du im Verein etwas arrangieren?
+10762|Ich frage im Verein, aber ohne Versprechen
+10763|Danke, mein Sohn, schon der Versuch reicht.
+10764|So etwas kann ich den Verein nicht fragen, Mama
+10765|Du hast recht, ich erkläre es deiner Tante.
+10766|Wann ist deine Untersuchung, lass sie bloß nicht ausfallen.
+10767|Ich gehe diese Woche, Mama
+10768|Gut, Gesundheit geht vor.
+10769|Der Vereinsarzt untersucht mich doch
+10770|Geh trotzdem auch zu unserem Arzt.
+10771|Dein Lehrer hat angerufen, deine Noten sind etwas schlechter geworden.
+10772|Ich lerne diese Woche extra, Mama
+10773|Du hast es versprochen, ich kontrolliere das.
+10774|Fußball ist wichtiger, Mama
+10775|Die Schule wird nicht abgebrochen, wir reden mit deinem Papa.
+10776|Über die Feiertage kommen alle zu uns, du musst kommen.
+10777|Ich komme, die Süßigkeiten bringe ich mit
+10778|Ich warte auf dich, mein Sohn.
+10779|Es gibt ein Trainingslager, Mama, diesmal nicht
+10780|Ich bin traurig, aber das ist dein Job, ich verstehe.
+10781|Im Fernsehen haben sie schlecht über dich geredet, ich habe mich so aufgeregt.
+10782|Egal, Mama, ich antworte auf dem Platz
+10783|Richtig, konzentrier dich auf deine Arbeit.
+10784|Ehrlich gesagt hat es mich auch getroffen
+10785|Sei nicht traurig, sie kennen dich nicht.
+10786|Papas Geburtstag kommt bald, was schenken wir ihm?
+10787|Schenken wir ihm eine schöne Uhr, ich bezahle
+10788|Er wird sich so freuen, du bist einzigartig.
+10789|Such du aus, Mama, ich zahle die Hälfte
+10790|Okay, wir machen das zusammen.
+10791|In der Nachbarschaft hängt ein Plakat von dir an der Wand, ich habe es fotografiert!
+10792|Wie schön, schick es mir
+10793|Geschickt, alle warten auf dich.
+10794|Ehrlich gesagt ist mir das etwas peinlich
+10795|Muss es nicht, sie sind stolz auf dich.
+10796|Wir streichen das Haus, kannst du ein paar Tage helfen kommen?
+10797|Klar, Mama, ich nehme auch einen Pinsel
+10798|Wenn du da bist, lebt das Haus auf.
+10799|Holen wir einen Maler, ich bezahle
+10800|Du bist so aufmerksam, mein Sohn.
+10801|Bring deine Freundin zum Sonntagsessen mit, ich will sie kennenlernen.
+10802|Ich bringe sie mit, Mama, sie will auch unbedingt
+10803|Ich decke schon den Tisch!
+10804|Etwas zu früh, Mama, lass uns nichts überstürzen
+10805|Okay, aber ich bin so neugierig.
+10806|Die Tochter der Nachbarn ist so lieb, trinkt doch mal einen Kaffee zusammen.
+10807|Mama, bitte, ich finde selbst jemanden
+10808|Schon gut, ich halte mich raus.
+10809|Okay, ein Kaffee schadet nicht
+10810|Ich sage es ihr, sie wird sich freuen.
+10811|Ich habe solche Angst, dass du dich verletzt, spiel vorsichtig, mein Sohn.
+10812|Keine Sorge, Mama, ich passe auf
+10813|Das beruhigt mich ein bisschen.
+10814|So ist Fußball, Mama, mit Angst kann man nicht spielen
+10815|Du hast recht, aber ich bin deine Mutter, ich habe Angst.
+10816|Ich habe eine Anlageanzeige in der Zeitung gesehen, soll ich Papa fragen?
+10817|Bloß nicht, Mama, fragt zuerst mich
+10818|Gut, dass ich gefragt habe, wir lassen es.
+10819|Ich schaue es mir an und frage meinen Berater
+10820|Okay, du weißt es am besten.
+10821|Dein alter Trainer aus dem Viertel hat nach dir gefragt und lässt grüßen.
+10822|Grüß ihn, ich besuche ihn mal
+10823|Er wird sich freuen, er erzählt immer von dir.
+10824|Ich weiß nicht mehr, wer das ist, aber grüß ihn
+10825|Schäm dich, er war dein erster Trainer.
+10826|Wir überlegen, diesen Winter eine neue Heizung einzubauen.
+10827|Das übernehme ich, Mama, lasst sie gleich einbauen
+10828|Gott segne dich, mein Sohn.
+10829|Ich zahle die Hälfte
+10830|Danke, das ist mehr als genug.
+10831|Heute Abend kommt Besuch, komm nach dem Spiel direkt nach Hause.
+10832|Okay Mama, ich komme direkt
+10833|Gut, alle wollen dich sehen.
+10834|Aber ich wollte mit Freunden ausgehen
+10835|Diesmal nicht, das wäre unhöflich den Gästen gegenüber.
+10836|Ich habe geträumt, dass du einen Pokal hochhebst!
+10837|Hoffentlich wird es wahr, Mama
+10838|Das wird es, ich weiß es.
+10839|Glaub nicht an Träume, Mama
+10840|Ich glaube daran, und du solltest es auch.
+10841|Wir sammeln Spenden für eine Hilfsorganisation, machst du mit?
+10842|Ich bin dabei, Mama
+10843|Du hast etwas Gutes getan, mein Sohn.
+10844|Diesen Monat nicht, Mama
+10845|Okay, nächstes Mal.
+10846|Ich habe dir eine neue Strickjacke gestrickt, ich weiß nicht, ob dir die Farbe gefällt.
+10847|Ich trage sie in jeder Farbe, Mama
+10848|Mein Schatz, im Winter frierst du nicht.
+10849|Hauptsache nicht orange
+10850|Sie ist orange, aber sie steht dir bestimmt.
+10851|Ich habe mit meiner Schwiegertochter gesprochen, sollen wir euch am Wochenende besuchen?
+10852|Kommt, Mama, wir freuen uns sehr
+10853|Juhu, ich bringe Gebäck mit!
+10854|Es ist Spielwoche, lass uns das später planen
+10855|Okay, wir schauen in den Kalender.
+10856|Ich habe mir heute deine alten Fotos angesehen, du bist so groß geworden.
+10857|Ich vermisse diese Zeit auch, Mama
+10858|Beim nächsten Besuch schauen wir sie zusammen an.
+10859|Schick sie mir auch, ich poste sie
+10860|Geschickt, du warst so süß.
+10861|Ich muss das Auto in die Werkstatt bringen, aber ich komme von der Arbeit nicht weg.
+10862|Ich bringe es hin, Papa
+10863|Du hast mich gerettet, mein Sohn.
+10864|Ich organisiere jemanden vom Verein
+10865|Danke, so geht es auch.
+10866|Ich überlege, einen Laden zu eröffnen, wirst du mein Partner?
+10867|Gern, Papa, aber zeig mir zuerst den Plan
+10868|Klug, ich bereite den Plan vor.
+10869|Ich finde das riskant, Papa, schütz deine Ersparnisse
+10870|Vielleicht hast du recht, ich denke noch mal nach.
+10871|Im Café reden alle über dein Spiel, komm mal vorbei.
+10872|Ich komme am Wochenende, Papa
+9144|Ich sage es allen!
+10873|Da wird es voll, Papa, später
+10874|Okay, aber sie warten auf dich.
+10875|Willst du dich in der Fahrschule anmelden?
+10876|Sehr gern, Papa
+10877|Okay, ich melde dich an, schwänz keine Stunden.
+10878|Ich konzentriere mich erst mal auf Fußball
+10879|Vernünftig, keine Eile.
+10880|Ich habe mich mit deinem Onkel zerstritten, rufst du ihn mal an?
+10881|Ich rufe an, Papa, wir versöhnen euch
+10882|Wenn du dich einschaltest, löst sich alles.
+10883|Ich sollte mich nicht zwischen die Älteren stellen
+10884|Du hast recht, ich regle das.
+10885|Ich gehe angeln, willst du mitkommen?
+10886|Ich komme, Papa, wir schalten ab
+10887|Deine Angel habe ich schon vorbereitet.
+10888|Ich habe Training, Papa, ein anderes Mal
+10889|Okay, ich fange dir auch einen.
+10890|Jemand hat mich angerufen und in deinem Namen Geld verlangt, ist das Betrug?
+10891|Ganz sicher Betrug, gib bloß nichts
+10892|Gut, dass ich gefragt habe, ich habe die Nummer blockiert.
+10893|Schick mir die Nummer, ich melde es dem Verein
+10894|Geschickt, kümmere du dich darum.
+10895|Die Fans der gegnerischen Mannschaft haben mich angepöbelt, ich war richtig wütend.
+10896|Ignorier sie, Papa, wir antworten auf dem Platz
+10897|Du hast recht, ich bin ruhig geblieben.
+10898|Nächstes Mal besorge ich dir ein Ticket für eine andere Tribüne
+10899|Okay, ich gehe auf die überdachte Tribüne.
+10900|Meine Rente reicht nicht, kannst du mich diesen Monat etwas unterstützen?
+10901|Natürlich, Papa, ich schicke es sofort
+10902|Danke, mein Sohn, es ist mir unangenehm.
+10903|Diesen Monat bin ich knapp, Papa, nächste Woche
+10904|Ich verstehe, mach dir keine Sorgen.
+10905|Ich habe deine ersten Fußballschuhe gefunden, soll ich sie aufbewahren?
+10906|Heb sie auf, Papa, eines Tages kommen sie ins Museum
+10907|Ich rahme sie ein und hänge sie an die Wand.
+10908|Lass sie uns einem Kind schenken
+10909|Was für eine schöne Idee, machen wir das.
+10910|Ein Journalist hat mich angerufen und Fragen über dich gestellt.
+10911|Sag nichts, Papa, das regelt mein Berater
+10912|Okay, ich habe aufgelegt.
+10913|Wenn du Gutes erzählt hast, kein Problem
+10914|Ich habe dich nur gelobt.
+10915|Der Arzt sagt, ich soll auf meinen Blutdruck achten.
+10916|Lass uns morgens zusammen spazieren gehen, Papa
+10917|Um 7 Uhr, sei bloß nicht zu spät.
+10918|Vergiss deine Tabletten nicht, Papa
+10919|Okay, deine Mama passt sowieso auf.
+10920|Sollen wir dein altes Auto verkaufen, jemand aus dem Viertel will es?
+10921|Verkaufen wir es, Papa, das Geld gehört dir
+10922|Danke, mein Sohn, das kann ich gut gebrauchen.
+10923|Es hat Erinnerungen, behalten wir es
+10924|Okay, es bleibt in der Garage.
+10925|Warum hast du in der Situation nicht abgespielt, dein Mitspieler war frei.
+10926|Du hast recht, Papa, ich habe ihn nicht gesehen
+10927|Du musst ihn sehen, Kopf hoch.
+10928|Der Trainer wollte es so, Papa
+10929|Der Trainer weiß es besser, ich sage es ja nur.
+10930|Sollen wir das Haus im Dorf renovieren, im Sommer fahren wir hin.
+10931|Machen wir, die Kosten übernehme ich
+10932|Du bist dort aufgewachsen, das wird schön.
+10933|Lass uns nach der Saison darüber reden
+10934|Okay, keine Eile.
+10935|Lernst du am Wochenende oder schaust du Fußball?
+10936|Beides, Papa, versprochen
+10937|Wenn du die Balance findest, kein Problem.
+10938|Ich schaue Fußball und analysiere den Gegner
+10939|Analyse ist ja auch wie Lernen, gut gemacht.
+10940|Ich habe dir ein Buch gekauft, über das Leben eines großen Sportlers.
+10941|Ich lese es, Papa, danke
+10942|Das öffnet den Horizont, ich empfehle es.
+10943|Ich habe kaum Zeit zum Lesen
+10944|Eine Seite vor dem Schlafen reicht.
+10945|Der Bolzplatz im Viertel braucht neuen Rasen, unterstützt du das?
+10946|Die Kosten übernehme ich, Papa
+10947|Alle werden über dich reden, gut gemacht.
+10948|Ich unterschreibe und teile es auch
+10949|Damit finden sie Gehör, danke.
+10950|Weißt du, in meiner Jugend habe ich auch gut gespielt?
+10951|Ich weiß, Papa, die Gene habe ich von dir
+10952|Das ist mein Junge!
+10953|Ich habe dich nie spielen sehen, Papa
+10954|Jetzt auch nicht mehr, meine Knie sind hin.
+10955|Wir überlegen, einen Kredit aufzunehmen, um das Haus zu vergrößern.
+10956|Nehmt keinen Kredit, ich helfe euch
+10957|Du beschämst uns, mein Sohn.
+10958|Vergleicht die Zinsen, Papa
+10959|Du hast recht, wir schauen nach.
+10960|Ich möchte dir die Uhr deines Großvaters geben.
+10961|Das wäre mir eine Ehre, Papa
+10962|Du bist der Richtige, um sie zu tragen.
+10963|Behalte sie, Papa, trag du sie
+10964|Okay, aber eines Tages gehört sie dir.
+10965|Im letzten Spiel war die Mannschaft völlig durcheinander, was sagt der Trainer?
+10966|Diese Woche fangen wir uns wieder, Papa
+10967|Hoffentlich, ich schaue zu.
+10968|Ich weiß nicht, Papa, die Stimmung ist schlecht
+10969|Geduld, auch das geht vorbei.
+10970|Sollen wir deine Mama dieses Jahr mit einem Urlaub überraschen?
+10971|Machen wir, das Hotel übernehme ich
+10972|Sie wird sich so freuen, das bleibt unter uns.
+10973|Organisier du es, ich beteilige mich
+10974|Okay, die Hälfte zahlst du.
+10975|Ich habe eine App auf meinem Handy installiert, damit schaue ich deine Spiele.
+10976|Super, Papa, ich zeige dir, wie es geht
+10977|Siehst du, ich gehe mit der Zeit.
+10978|Funktioniert sie überhaupt?
+10979|Kein Ton, aber ich schaue.
+10980|Meine Freundin feiert Geburtstag, gehen wir Samstagabend zusammen hin?
+10981|Gehen wir, aber wir gehen früh
+10982|Abgemacht, um Mitternacht sind wir zu Hause.
+10983|Ich habe ein Spiel, geh du und hab Spaß
+10984|Okay, sie werden nach dir fragen.
+10985|Du hast unter dem Foto einer Frau kommentiert, wer ist das?
+10986|Ein Fan, ich kenne sie nicht mal
+10987|Okay, aber ich behalte sie im Auge.
+10988|Bitte sei nicht eifersüchtig, für mich gibt es nur dich
+10989|Okay, ich glaube dir.
+10990|Sollen wir einen Hund adoptieren?
+10991|Machen wir, du suchst den Namen aus
+10992|Er heißt Pokal!
+10993|Wir können uns gerade nicht kümmern, ich reise zu viel
+10994|Du hast recht, vielleicht später.
+10995|Meine Eltern laden dich zum Essen ein.
+10996|Ich komme, die Blumen bringe ich mit
+10997|Meine Mama ist schon ganz aufgeregt.
+10998|Es ist Spielwoche, lass uns später gehen
+10999|Ich habe ein neues Jobangebot bekommen, aber in einer anderen Stadt.
+11000|Geh für deine Karriere, ich unterstütze dich
+11001|Mit dir zu reden hat mir sehr geholfen.
+11002|Eine Fernbeziehung wäre schwer
+11003|Ich weiß, ich denke darüber nach.
+11004|Ich hatte heute einen ganz schlimmen Tag, kannst du mich anrufen?
+11005|Ich rufe sofort an
+11006|Als ich deine Stimme hörte, war es vorbei.
+11007|Ich bin im Training, lass uns heute Abend reden
+11008|Okay, ich warte.
+11009|Urlaub: Meer oder Berge?
+11010|Meer, ich brauche Sonne
+11011|Ich schaue schon nach Buchungen!
+11012|Berge, wir entspannen uns
+11013|Du lernst auch Ski fahren, aber verletz dich nicht.
+11014|Sollen wir zusammen einen Kochkurs machen?
+11015|Machen wir, ich koche dir Pasta
+11016|Abgemacht, die Schürzen bringst du.
+11017|Die Küche ist nichts für mich
+11018|Dann lerne ich es eben.
+11019|Deine Ex hat mir geschrieben, sie schreibt seltsame Sachen.
+11020|Blockier sie, reagier gar nicht
+11021|Blockiert, mir geht es besser.
+11022|Ich rede mit ihr, sie schreibt nicht mehr
+11023|Okay, aber kein Streit.
+11024|Darf ich unser Foto posten?
+11025|Poste es, alle sollen es sehen
+11026|Überall Herzen, ich bin so glücklich!
+11027|Lass uns unser Privatleben privat halten
+11028|Verstehe, du hast recht.
+11029|Ich habe eine Überraschung zu deinem Geburtstag, aber ich verrate nichts.
+11030|Ich kann es kaum erwarten
+11031|Das Warten lohnt sich.
+11032|Gib mir bitte einen Hinweis
+11033|Nein, aber es ist etwas Blaues.
+11034|An Spieltagen können wir nie reden, ich bin etwas gekränkt.
+11035|Du hast recht, nach dem Spiel rufe ich dich immer an
+11036|Versprochen, okay.
+11037|Das ist mein Job, bitte hab Verständnis
+11038|Ich verstehe, aber ich bin auch da.
+11039|Sollen wir zusammen ins Fitnessstudio gehen?
+11040|Komm, ich trainiere dich
+11041|Sei aber kein strenger Trainer!
+11042|Das Training macht mich schon müde genug
+11043|Okay, dann gehen wir spazieren.
+11044|Meine Freunde fragen ständig, wann wir heiraten.
+11045|Wenn die Zeit reif ist, keine Eile
+11046|Ich weiß nicht, ich bin nur neugierig.
+11047|Vielleicht früher, als du denkst
+11048|Mein Herz bleibt stehen, meinst du das ernst?
+11049|Ich suche ein neues Sofa für die Wohnung, wie hoch ist unser Budget?
+11050|Such du aus, das Budget ist kein Problem
+9409|Du bist einzigartig!
+11051|Lass uns etwas Vernünftiges nehmen
+11052|Okay, ich warte auf ein Angebot.
+11053|Wann reden wir über Kinder?
+11054|Lass uns heute Abend reden
+11055|Heute Abend nehme ich dich in den Arm und wir reden.
+11056|Lass uns darüber nachdenken, wenn meine Karriere vorbei ist
+11057|Okay, wir warten noch etwas.
+11058|Ich habe ein wunderschönes Kleid gesehen, aber es ist sehr teuer.
+11059|Kauf es, es ist mein Geschenk
+11060|Im Ernst, du bist großartig!
+11061|Warte etwas, es wird reduziert
+11062|Du hast recht, ich bin geduldig.
+11063|Heute hat dich jemand auf der Tribüne beleidigt, mir ging es furchtbar.
+11064|Hör nicht hin, ich bin immer bei dir
+11065|Wenn du bei mir bist, habe ich keine Angst.
+11066|Lass uns nicht mehr auf dieser Tribüne sitzen
+11067|Okay, ich wechsle auf die Familientribüne.
+11068|Suchst du ein Lied für mich aus?
+11069|Geschickt, hör auf den Text
+11070|Du hast mich zum Weinen gebracht.
+11071|Such du aus, ich höre zu
+11072|Okay, du bist gar nicht romantisch.
+11073|Ich habe mit deiner Mama telefoniert, wir verstehen uns super.
+11074|Das freut mich sehr
+11075|Deine Mama gibt mir ein Rezept.
+11076|Redet nicht hinter meinem Rücken über mich
+11077|Haben wir nicht, das war ein Scherz.
+11078|Ich will heute Abend tanzen gehen, kommst du mit?
+11079|Ich komme, aber wir gehen früh
+11080|Okay, zwei Stunden reichen.
+11081|Morgen ist Spiel, geh mit deinen Freundinnen
+11082|Okay, ich wünschte, du kämst.
+11083|Sollen wir am Wochenende Ski fahren?
+11084|Zu riskant, wenn ich mich verletze, wird der Trainer sauer
+11085|Du hast recht, wir rodeln einfach.
+11086|Lass uns fahren, ich passe auf
+11087|Super, das wird ein Riesenspaß!
+11088|Ich habe auf der Straße eine Katze gefunden, kann sie bei uns bleiben?
+11089|Sie bleibt, du suchst den Namen aus
+11090|Sie heißt Elfmeter!
+11091|Ich bin allergisch, wir suchen ihr ein Zuhause
+11092|Okay, ich gebe eine Anzeige auf.
+11093|Ich habe mich heute sehr einsam gefühlt.
+11094|Heute Abend bin ich bei dir
+11095|Ich lasse die Tür offen.
+11096|Nach dem Trainingslager mache ich es wieder gut
+11097|Ich weiß, ich warte.
+11098|Eine Zeitschrift hat uns zu einem gemeinsamen Interview eingeladen.
+11099|Gehen wir zusammen hin, das wird lustig
+11100|Die Outfits suche ich aus!
+11101|Lass uns unser Privatleben nicht ausbreiten
+11102|Du hast recht, ich habe abgesagt.
+11103|Gefällt dir meine neue Frisur?
+11104|Sie steht dir super
+11105|Ich wusste, dass sie dir gefällt.
+11106|Die alte war irgendwie besser
+11107|Okay, ich lasse sie nicht mehr schneiden.
+11108|Auf dem Weg zu deinem Spiel stand ich im Stau und habe die erste Halbzeit verpasst.
+11109|Macht nichts, du bist ja gekommen
+11110|Hast du mein Gesicht auf der Tribüne gesehen?
+11111|Ich habe dich auch in der Menge gesucht
+11112|Du bist so süß.
+11113|Meine Familie hat gestritten, kann ich ein paar Tage bei dir bleiben?
+11114|Natürlich, meine Tür steht dir immer offen
+11115|Was würde ich ohne dich machen.
+11116|Ich fahre ins Trainingslager, aber ich lasse dir den Schlüssel da
+11117|Danke, du bist so lieb.
+11118|Morgen um 7 Uhr gibt es Extratraining, kommst du?
+9252|Ich werde da sein, Trainer
+11119|Diese Einstellung gefällt mir.
+11120|Ich muss mich ausruhen, Trainer
+11121|Okay, aber das fällt auf.
+11122|Du wurdest gestern spätabends draußen gesehen, stimmt das?
+11123|Sie haben recht, Trainer, das passiert nicht wieder
+11124|Letzte Warnung, merk dir das.
+11125|Ich war früh zu Hause, Trainer, ein Missverständnis
+11126|Ich möchte, dass du den jungen Spielern im Team ein Vorbild bist.
+11127|Ich gebe mein Bestes, Trainer
+11128|Das wollte ich hören.
+11129|Ich konzentriere mich erst auf mich, Trainer
+11130|Vergiss das Mannschaftsspiel nicht.
+11131|Achte auf dein Gewicht, sprich mit dem Ernährungsberater.
+11132|Ich treffe ihn diese Woche, Trainer
+11133|Gut, du wirst den Unterschied merken.
+11134|Mein Gewicht ist normal, Trainer
+11135|Die Tests sagen etwas anderes.
+11136|Beobachte den linken Verteidiger des Gegners genau, da ist seine Schwachstelle.
+11137|Ich schaue mir seine Videos an, Trainer
+11138|Diese Ernsthaftigkeit gefällt mir.
+11139|Wir sehen es auf dem Platz, Trainer
+11140|Komm nicht unvorbereitet.
+11141|Aus der Mannschaft sickern Informationen an die Presse, weißt du etwas?
+11142|Ich weiß nichts, Trainer, ich rede mit niemandem
+11143|Ich weiß, ich vertraue dir.
+11144|Ich habe eine Vermutung, aber ich nenne keinen Namen
+11145|Einen Mitspieler zu schützen ist gut, aber pass auf.
+11146|Der Kapitän fehlt diese Woche, hältst du die Ansprache in der Kabine?
+11147|Natürlich, Trainer, ich übernehme Verantwortung
+11148|Das ist Führungsgeist.
+11149|In dieser Rolle fühle ich mich nicht wohl, Trainer
+11150|Mit der Zeit lernst du das.
+11151|Was hältst du von der neuen Taktikarbeit, sprich offen.
+11152|Sie passt zu mir, Trainer, es macht Spaß
+11153|Gut, wir machen weiter.
+11154|Ehrlich gesagt tue ich mich etwas schwer, Trainer
+11155|Danke für deine Ehrlichkeit, wir arbeiten individuell.
+11156|Ich habe gehört, dass du dich im Training mit einem Mitspieler gestritten hast, was war los?
+11157|Es war mein Fehler, Trainer, ich entschuldige mich
+11158|Eine reife Haltung.
+11159|Er hat angefangen, Trainer
+11160|Ich bestelle euch beide in mein Büro.
+11161|Was ist dein Ziel in dieser Saison, wie viele Minuten willst du spielen?
+11162|Jede Minute zu verdienen
+11163|Das ist die richtige Antwort.
+11164|Ich will in der Startelf stehen, Trainer
+11165|Du bist ehrgeizig, zeig es im Training.
+11166|Du hast den Schiedsrichter in den sozialen Medien kritisiert, der Verein ist nicht erfreut.
+11167|Sie haben recht, Trainer, ich habe es gelöscht
+11168|Klug, wir wollen keine Sperre.
+11169|Ich habe die Wahrheit geschrieben, Trainer
+11170|Auch wenn es stimmt, kommt eine Strafe, pass auf.
+11171|Willst du dich in der Länderspielpause ausruhen oder arbeiten?
+11172|Arbeiten, Trainer
+11173|Diesen Hunger liebe ich.
+11174|Ich brauche etwas Ruhe, Trainer
+11175|Okay, aber verlier deine Form nicht.
+11176|Kümmerst du dich um einen Jungen, der ins Trainingslager kommt, er ist dir sehr ähnlich?
+11177|Mache ich, Trainer, ich bin wie ein großer Bruder für ihn
+11178|Der Junge hat Glück.
+11179|Ich habe gerade selbst viel zu tun, Trainer
+11180|Verstanden.
+11181|Wir besprechen, wer die Elfmeter schießt, hast du Lust?
+11182|Ich will, Trainer, ich übernehme Verantwortung
+11183|Notiert.
+11184|Der beste Schütze des Teams soll schießen
+11185|Dein Teamgedanke gefällt mir.
+11186|Es gibt eine Vereinsveranstaltung für eine Hilfsorganisation, machst du mit?
+11187|Ich mache mit, Trainer
+11188|Der Präsident wird sich auch freuen.
+11189|An dem Tag habe ich meiner Familie etwas versprochen
+11190|Ich verstehe.
+11191|Du siehst müde aus, sollen wir das Training diese Woche leicht halten?
+11192|Nicht nötig, Trainer, mir geht es gut
+11193|Übertreib es aber nicht.
+11194|Gerne, Trainer, das tut gut
+11195|Okay, Gesundheit geht vor.
+11196|Laute Musik in der Kabine vor dem Spiel ist verboten, warn deine Mitspieler.
+11197|Okay Trainer, ich sage es ihnen
+11198|Danke.
+11199|Aber Musik motiviert uns, Trainer
+11200|Regeln sind Regeln.
+11201|Ich habe das Training gefilmt, deine Bewegungen waren hervorragend.
+9257|Danke, Trainer, es kommt noch Besseres
+11202|Darauf zähle ich.
+11203|Mich selbst anzuschauen ist seltsam
+11204|Du gewöhnst dich daran, so wirst du besser.
+11205|Zeigst du dem Neuzugang die Stadt?
+11206|Mache ich, Trainer, das Essen geht auf mich
+11207|So entsteht Teamgeist.
+11208|Soll das jemand anders machen, Trainer
+11209|Okay, aber sag wenigstens Hallo.
+11210|Der Vorstand hat mich nach deinem Vertrag gefragt.
+11211|Ich würde mich freuen, wenn Sie positiv sprechen, Trainer
+11212|Ich sage ihnen, dass du es verdienst.
+11213|Wichtig ist, was ich auf dem Platz mache
+11214|Diese Antwort gefällt mir.
+11215|Kumpel, heute Abend gibt es ein Gaming-Turnier, kommst du?
+11216|Ich komme, den Pokal hole ich
+11217|Wir warten, heul nicht, wenn du verlierst.
+11218|Ich gehe heute früh ins Bett
+11219|Du bist langweilig, aber du hast recht.
+11220|Wer zahlt morgen das Frühstück, ich glaube, du bist dran?
+11221|Geht auf mich, alle sollen kommen
+11222|Ganz starke Aktion!
+11223|Letzte Woche habe ich bezahlt
+11224|Lügner, daran erinnert sich keiner.
+11225|Nach dem Spiel gehen wir heute Abend aus, bist du dabei?
+11226|Ich komme, aber ich verschwinde früh
+11227|Okay, eine Stunde reicht schon.
+11228|Wenn der Trainer das hört, sind wir dran, ich komme nicht
+11229|Eigentlich hast du recht, ich lasse es auch.
+11230|Ich habe mit dem Torwart gewettet, wer trifft mehr Elfmeter?
+11231|Ich bin dabei, der Verlierer zahlt das Essen
+11232|Abgemacht, mach dich bereit.
+11233|Verletzungsrisiko, ich halte mich raus
+11234|Angsthase!
+11235|Jemand hat mir in der Kabine Kleber in die Schuhe geschmiert, warst du das?
+11236|Ich schwöre, ich war es nicht
+11237|Dein Blick ist aber verdächtig.
+11238|Ja, ich war es, wie hast du das gemerkt?
+11239|Meine Rache wird kalt serviert, Kumpel.
+11240|Kumpel, ich brauche dringend etwas Geld, ich zahle es Ende des Monats zurück.
+11241|Geschickt, keine Eile
+11242|Du hast mein Leben gerettet.
+11243|Tut mir leid, ich bin auch knapp
+11244|Verstehe, kein Problem.
+11245|Hast du die neue Taktik des Trainers verstanden, ich habe nichts kapiert.
+11246|Lass uns das heute Abend zusammen durchgehen
+11247|Du bist der Beste, die Pizza geht auf mich.
+11248|Ehrlich gesagt habe ich es auch nicht verstanden
+11249|Wir gehen unter, Kumpel.
+11250|Der Neuzugang wirkt sehr einsam, sollen wir ihn in die Gruppe holen?
+11251|Ich lade ihn zum Essen ein
+11252|Gute Idee, ich komme auch.
+11253|Soll er sich erst auf dem Platz beweisen
+11254|Du bist etwas kühl, aber okay.
+11255|Ein Bekannter meint, wir sollen uns bei einer Wettseite anmelden, bist du dabei?
+11256|Niemals, Fußballer wetten nicht
+11257|Du hast recht, ich lasse es auch.
+11258|Das muss ich dem Trainer sagen
+11259|Entspann dich, Kumpel, das war ein Scherz.
+11260|Ich habe mein Trikot vergessen, hast du ein Ersatztrikot?
+11261|Ja, nimm es aus meiner Tasche
+11262|Lebensretter!
+11263|Nein, Kumpel, frag den Zeugwart
+11264|Okay, ich renne.
+11265|Es ist ein Video aufgetaucht, in dem über uns diskutiert wird, hast du es gesehen?
+11266|Egal, konzentrieren wir uns aufs Spiel
+11267|Du hast recht, ich habe die App gelöscht.
+11268|Ich habe es gesehen und mich richtig aufgeregt
+11269|Ruhig, Kumpel, antworte nicht.
+11270|Der Kapitän hat Geburtstag, wir sammeln Geld für ein Geschenk.
+11271|Ich bin dabei
+11272|Wir haben gemeinsam etwas Schönes gekauft.
+11273|Ich kaufe ihm etwas Eigenes
+11274|Okay, soll eine Überraschung sein.
+11275|Zwischen mir und dem Trainer läuft es schlecht, sieht aus, als würde er mich aus dem Kader werfen.
+11276|Geh und rede mit ihm, ich stehe hinter dir
+11277|Du bist ein echter Freund.
+11278|Zeig es im Training, das ist die beste Antwort
+11279|Du hast recht, ich halte den Mund und arbeite.
+11280|Diesmal bist du der DJ im Auswärtsbus.
+11281|Okay, ich bereite die Playlist vor
+11282|Das wird eine legendäre Fahrt!
+11283|Ich schlafe unterwegs
+11284|Schon wieder schlafen?
+11285|Ein Freund hat ein Restaurant eröffnet, gehen wir als Team hin?
+11286|Gehen wir, wir teilen die Rechnung
+11287|Sonntagabend, ich habe allen geschrieben.
+11288|Ich bin auf Diät, Kumpel
+11289|Es gibt auch Salat!
+11290|Jemand aus einer Fangruppe will beim Training zuschauen, vermittelst du?
+11291|Ich rede mit ihnen, sie sollen kommen
+11292|Sie werden dich lieben.
+11293|Der Trainer will geschlossene Trainingseinheiten
+11294|Stimmt, ich sage es ihnen.
+11295|Das Derby kommt, ich kann nachts nicht schlafen, und du?
+11296|Ich bin auch nervös, mach Atemübungen
+11297|Habe ich probiert, es hilft.
+11298|Ich schlafe wie ein Baby
+11299|Herz aus Stein!
+11300|Seit meiner Verletzung habe ich kein Tor geschossen, ich bin niedergeschlagen.
+11301|Bei der nächsten Chance spiele ich dir den Ball zu
+11302|Versprochen, ich warte.
+11303|Das macht jeder durch, hab Geduld
+11304|Du hast recht, danke.
+11305|Sollen wir am Wochenende als Team Paintball spielen?
+11306|Ich bin dabei, ich wähle das Team
+11307|Mach dich bereit, getroffen zu werden!
+11308|Lass uns nicht verletzen, lieber Bowling
+11309|Bowling geht auch.
+11310|Gefallen dir meine neuen Schuhe, sie waren richtig teuer.
+11311|Sie sehen legendär aus
+11312|Wenn ich nicht treffe, gebe ich sie zurück.
+11313|Auf die Füße kommt es an, nicht auf die Schuhe
+11314|Besserwisser!
+11315|Die Musik in der Kabine ist schon wieder furchtbar, tu was.
+11316|Ich kümmere mich darum
+11317|Unser Retter!
+11318|Das ist die Playlist des Kapitäns, ich halte mich raus
+11319|Feigling.
+11320|Warum hast du mir im Spiel nicht den Ball gegeben, ich war frei.
+11321|Du hast recht, Kumpel, ich habe dich nicht gesehen
+11322|Ich hatte den besseren Schusswinkel
+11323|Sei aber nicht egoistisch.
+11324|Kumpel, ich kaufe ein neues Auto, welches Modell empfiehlst du?
+11325|Lass uns zusammen schauen gehen
+11326|Wir treffen uns im Autohaus.
+11327|Nimm etwas Sparsames
+11328|Du bist so langweilig.
+11329|Gehen wir morgen früh zusammen laufen?
+11330|Machen wir, um 7 stehe ich vor deiner Tür
+11331|Wenn du nicht kommst, rufe ich an.
+11332|Ich laufe abends
+11333|Faulpelz!
+11334|Der Verein hat uns neue Trainingsanzüge gegeben, die Farbe ist furchtbar.
+11335|Mir gefällt sie eigentlich
+11336|Über Geschmack lässt sich streiten.
+11337|Lass uns ein Foto machen und uns lustig machen
+11338|Gepostet, die Fans lachen sich tot.
+11339|Der Trainer gibt niemandem frei, reden wir zusammen mit ihm?
+11340|Gehen wir zusammen mit dem Kapitän hin
+11341|Macht Sinn.
+11342|Regeln sind Regeln, Kumpel
+11343|Liebling des Trainers.
+11344|Sollen wir nach dem Training noch Torschüsse üben?
+11345|Machen wir, ruf auch den Torwart
+11346|Wir treffen uns am Tor.
+11347|Meine Beine sind heute fertig
+11348|Dann morgen.
+11349|Hast du gehört, dass jemand aus dem Team bei der Presse schlecht über dich geredet hat?
+11350|Ich rede erst mal unter vier Augen mit ihm
+11351|Das ist Reife.
+11352|Ist mir egal, ich antworte auf dem Platz
+11353|Bleib bei dieser Einstellung.
+11354|Die Fans warten nach dem Spiel auf uns, sollen wir Autogramme geben?
+11355|Machen wir, wir haben ihnen viel zu verdanken
+11356|Die Kinder haben gestrahlt.
+11357|Ich bin sehr müde, ich winke nur
+11358|Sie verstehen das.
+11359|Zur Info, wer morgen zuerst kommt, sammelt die Bälle ein.
+11360|Ich bin Frühaufsteher, kein Problem
+11361|Held!
+11362|Dann komme ich eben spät
+11363|Schlitzohr!
+11364|Eine Sportgetränkemarke sucht ein Werbegesicht, der Dreh dauert einen Tag.
+11365|Nimm an, das ist gutes Geld
+11366|Ich habe den Vertrag unterschrieben.
+11367|Nicht in einer Spielwoche
+11368|Sie können nicht verschieben, die Chance ist weg.
+8816|Eine TV-Sendung möchte dich als Gast.
+11369|Ich gehe hin, das wird lustig
+11370|Live-Sendung am Montagabend.
+11371|Bleiben wir vorerst weg von der Kamera
+11372|Richtig, Schweigen ist auch eine Strategie.
+11373|Ein Investor bietet dir eine Beteiligung an einem Nachtclub an.
+11374|Das passt nicht zum Image eines Fußballers, lehn ab
+11375|Klug, ich habe abgelehnt.
+11376|Das bringt gutes Geld, überlegen wir es
+11377|Riskant, aber ich habe den Deal gemacht.
+11378|Ein Verlag will dein Leben zum Buch machen.
+11379|Früh, aber wir können darüber nachdenken
+11380|Ich habe es aufs Saisonende verschoben.
+11381|Fangen wir sofort an
+11382|Ich habe einen Autor gefunden, ihr redet eine Stunde pro Woche.
+11383|Sollen wir mit einer Hilfsorganisation einen Autogrammtag machen?
+11384|Ich bin dabei, ich will kein Honorar
+11385|Alle waren sehr gerührt.
+11386|Mein Kalender ist diesen Monat voll
+11387|Dann nächstes Mal.
+11388|Eine Spielefirma will dich als Coversportler.
+11389|Super, schick mir die Bedingungen
+11390|Der Deal steht!
+11391|Ich werde sauer, wenn meine Wertung im Spiel niedrig ist
+11392|Haha, ich habe eine hohe Wertung zur Bedingung gemacht.
+11393|Ich habe ein neues Haus näher am Verein gefunden.
+11394|Ziehen wir um, damit der Weg nicht so anstrengt
+11395|Ich habe die Umzugsfirma gebucht.
+11396|Ich liebe mein Viertel
+11397|Okay, wir bleiben.
+11398|Die Presse schreibt, dass du wechselst, sollen wir eine Erklärung abgeben?
+11399|Sag, dass ich bei meinem Verein bleibe
+11400|Die Fans sind sehr glücklich.
+11401|Sag gar nichts
+11402|Die Gerüchte werden aber größer.
+11403|Eine Modemarke hat dich zu einer Modenschau eingeladen.
+11404|Ich gehe hin, ich vertraue meinem Stil
+11405|Die Fotos sind überall!
+11406|Das ist nichts für mich
+11407|Okay, ich habe abgelehnt.
+11408|Würdest du einen Personal Trainer engagieren?
+11409|Machen wir, ich will mich verbessern
+11410|Ich habe den besten gefunden.
+11411|Die Trainer im Verein reichen
+11412|Sparen ist gut.
+11413|Eine Uhrenmarke will eine Sonderserie mit deinem Namen machen.
+11414|Angenommen, mein Name soll auf der Uhr stehen
+11415|Der Verkauf hat begonnen!
+11416|Ich will vorerst keine Werbedeals
+11417|Sollen wir deine Social-Media-Konten von einer Agentur betreuen lassen?
+11418|Ja, das wird professioneller
+11419|Die Follower wachsen.
+11420|Ich betreue sie selbst, das bleibt authentisch
+11421|Fans lieben Authentizität.
+11422|Ein Politiker möchte ein Foto mit dir machen.
+11423|Halten wir uns aus der Politik raus, lehn ab
+11424|Richtige Entscheidung.
+11425|Ein Foto schadet nicht
+11426|Die Fans sind gespalten.
+11427|Der Finanzberater hat einen neuen Plan erstellt, unterschreibst du?
+11428|Ich muss ihn erst lesen und verstehen
+11429|Klug, ich habe ein Treffen vereinbart.
+11430|Ich vertraue dir, ich unterschreibe
+11431|Unterschrieben, alles in Ordnung.
+11432|Sollen wir ein kostenloses Fußballcamp für Kinder eröffnen?
+11433|Machen wir, etwas zurückzugeben ist wichtig
+11434|Die Kinder stehen Schlange!
+11435|Ich habe gerade keine Zeit
+11436|Vielleicht am Saisonende.
+11437|Ein Dokumentarfilmteam will dich die ganze Saison begleiten.
+11438|Angenommen, erzählen wir meine Geschichte
+11439|Die Dreharbeiten haben begonnen.
+11440|Ich will nicht überall Kameras
+11441|Ein rivalisierender Verein will sich heimlich mit dir treffen.
+11442|Das wäre respektlos gegenüber meinem Verein, ich treffe sie nicht
+11443|Richtig, das bleibt unter uns.
+11444|Ein Kaffee schadet nicht
+11445|Wir haben uns getroffen, sie sind sehr interessiert.
+11446|Sie haben Fragen für einen Podcast geschickt.
+11447|Ich antworte, das wird lustig
+11448|Die Folge wurde oft gehört.
+11449|Interviews sind nichts für mich
+11450|Okay.
+11451|Kumpel, ich heirate, wirst du mein Trauzeuge?
+11452|Es wäre mir eine Ehre
+11453|Du bist mein Bruder.
+11454|Mein Spielplan ist sehr voll, Kumpel
+11455|Ich verstehe, aber ich bin gekränkt.
+11456|Kumpel, ich gründe ein Unternehmen, ich brauche etwas Startkapital.
+11457|Schick mir deinen Plan, ich schaue ihn mir an
+11458|Geschickt, ich bin so aufgeregt!
+11459|Geld und Freundschaft vertragen sich nicht
+11460|Du hast recht, lass uns unsere Freundschaft nicht kaputt machen.
+11461|Unsere alte Schulmannschaft spielt ein Spiel, komm du auch.
+11462|Ich komme, wie in alten Zeiten
+11463|Alle werden ausrasten!
+11464|Ich will mich nicht verletzen, ich komme zum Zuschauen
+11465|Vom Rand anfeuern reicht.
+11466|Ich habe mich von meiner Freundin getrennt, mir geht es furchtbar.
+11467|Ich komme heute Abend vorbei, wir reden
+11468|Das geht vorbei, Kumpel, die Zeit heilt alles
+11469|Ich weiß, aber es ist so schwer.
+11470|Ich brauche Tickets fürs Spiel, wir sind zu viert.
+11471|Ich organisiere das, ihr seid meine Gäste
+11472|Du bist der Beste, alle werden begeistert sein.
+11473|Der Verein gibt nur zwei Tickets
+11474|Zwei reichen auch, danke.
+11475|Kumpel, heute Abend steigt eine große Party, du kommst!
+11476|Diese Woche nicht, ich habe ein Spiel
+11477|Okay, deine Entscheidung.
+11478|Ich komme, aber um Mitternacht gehe ich
+11479|Du hast es versprochen, Kumpel!
+11480|Meine Mama fragt ständig nach dir, komm mal vorbei.
+11481|Ich schaue diese Woche vorbei
+11482|Mama backt schon!
+11483|Grüß sie, ich komme in der Sommerpause
+11484|Mache ich.
+11485|Ein neues Spiel ist rausgekommen, zocken wir zusammen online?
+11486|Ich logge mich heute Abend ein
+11487|Lass uns im selben Team sein.
+11488|Ich sollte nicht so lange vor dem Bildschirm sitzen
+11489|Kumpel, leihst du mir am Wochenende dein Auto?
+11490|Nimm es, aber fahr vorsichtig
+11491|Nicht ein Kratzer.
+11492|Mein Auto verleihe ich an niemanden
+11493|Okay, verstehe.
+11494|Im Internet gibt es ein Gerücht über dich, das stimmt doch nicht, oder?
+11495|Völlig falsch, ignorier es
+11496|Wusste ich es doch.
+11497|Frag mich so etwas nicht
+11498|Okay, ich halte mich raus.
+11499|Ich habe unser Kinderfoto gepostet, du bist nicht sauer, oder?
+11500|Es ist toll, ich habe auch kommentiert
+11501|Alle haben dich erkannt!
+11502|Poste nichts, ohne mich zu fragen
+11503|Gelöscht, du hast recht.
+11504|Kumpel, darf ich dich beim Training besuchen?
+11505|Komm, ich zeige dir das Gelände
+11506|Ich mache überall Fotos!
+11507|Das Training ist nicht öffentlich, Kumpel, zum Saisonende
+11508|Ein Freund spielt in einer Serie mit, besuchen wir das Set?
+11509|Gehen wir, ich bin sehr neugierig
+11510|Am Set haben alle nach dir gefragt.
+11511|Ich muss mich von Kameras fernhalten
+11512|Abgemacht.
+11513|Wir veranstalten ein Turnier für die Kinder im Viertel, überreichst du die Preise?
+11514|Die Pokale kaufe ich
+11515|Die Kinder werden den Tag ihres Lebens haben.
+11516|Ich schicke einen signierten Ball
+11517|Sie werden sich riesig freuen.
+11518|Weißt du noch, in unserem ersten Spiel hast du aufs eigene Tor geschossen.
+11519|Das ist mir immer noch peinlich
+11520|Das vergesse ich nie!
+11521|Du hast auch einen Elfmeter verschossen
+11522|Haha, wir sind quitt.
+11523|Kumpel, ich wurde ins Krankenhaus gebracht, ist aber nichts Ernstes.
+11524|Ich komme sofort
+11525|Als ich dich sah, ging es mir besser.
+11526|Gute Besserung, ich schicke Blumen
+11527|Du bist so lieb.
+11528|Ich habe morgen eine Prüfung, wünsch mir Glück.
+11529|Viel Glück, du schaffst das
+11530|Dank dir habe ich bestanden!
+11531|Wenn ich treffe, widme ich das Tor dir
+11532|Versprochen, ich schaue zu!
+11533|Ich lasse mir deine Rückennummer tätowieren!
+11534|Du bist verrückt, aber ich bin gerührt
+11535|Ich habe dir ein Foto geschickt.
+11536|Lass es, was machst du, wenn ich wechsle?
+11537|Haha, du hast recht.
+11538|Kumpel, ich habe einen Job in einer anderen Stadt gefunden, ich ziehe um.
+11539|Ich bin traurig, aber ich freue mich sehr für dich
+11540|Ich komme zu jedem deiner Spiele.
+11541|Das Abschiedsessen geht auf mich
+11542|Das war ein unvergesslicher Abend.
+11543|Nimmst du ein Video für eine Spendenkampagne auf?
+11544|Mache ich, schick mir den Text
+11545|Die Spenden haben sich verdoppelt!
+11546|Jetzt nicht, Kumpel
+11547|Ich habe dich im Fernsehen gesehen, du hast echt cool geredet.
+11548|Ich habe vor Aufregung gezittert
+11549|Das hat man gar nicht gemerkt.
+11550|Mein Berater hat es mich auswendig lernen lassen
+11551|Haha, das hat man gemerkt.
+11552|Kumpel, unser alter Lehrer geht in Rente.
+11553|Das Geschenk kaufe ich
+11554|Er wird sehr gerührt sein.
+11555|Ich schicke eine Nachricht
+11556|Er wird sich freuen.
+11557|Jemand hat ein Fake-Konto unter deinem Namen eröffnet, was machen wir?
+11558|Ich melde es dem Anwalt des Vereins
+11559|Das Konto wurde gelöscht.
+11560|Ignorier es, das ist nicht so wichtig
+11561|Aber sie betrügen damit Leute.
+11562|Am Wochenende machen wir ein Lagerfeuer, komm du auch.
+11563|Ich komme und bringe die Gitarre mit
+11564|Du singst die Lieder!
+11565|Nach dem Spiel bin ich sehr müde
+11566|Dann komm später.
+11567|Ich habe einen Fangesang für dich komponiert, hör mal!
+11568|Der ist legendär
+11569|Ich schicke ihn an die Kurve!
+11570|Mir ist das etwas peinlich
+11571|Muss es nicht, alle werden ihn singen.
+11572|Kumpel, ich heirate, wirst du mein Trauzeuge auf dem Standesamt?
+11573|Sehr gern
+11574|In der Woche könnte ich im Trainingslager sein
+11575|Lass uns zusammen auf das Datum schauen.
+11576|Freundschaft

@@ -1,0 +1,851 @@
+10731|Sepupumu mau tunangan, kamu juga datang hari Sabtu?
+10732|Aku datang, Bu, kadonya aku yang beli
+10733|Tantemu pasti senang sekali, bagus, Nak.
+10734|Ini minggu pertandingan, Bu, aku tidak bisa datang
+10735|Baiklah, Ibu yang sampaikan selamat untukmu.
+10736|Nenekmu agak kurang sehat, dia pasti senang kalau kamu menelepon.
+10737|Aku telepon sekarang, Bu
+10738|Wajahnya langsung cerah dengar suaramu, terima kasih.
+10739|Nanti malam aku telepon, sekarang lagi latihan
+10740|Jangan lupa, dia terus menanyakanmu.
+10741|Anak tetangga ingin jadi pesepak bola sepertimu, bisa tanda tangani jersey?
+10742|Tentu, kirim namanya ke aku
+10743|Anak itu pasti senang bukan main!
+10744|Jangan sekarang, Bu, nanti saja
+10745|Baiklah, Ibu yang atur.
+10746|Lemari dapur rusak, Ibu mau panggil tukang, bisa bantu sedikit?
+10747|Aku yang bayar, Bu
+10748|Apa jadinya kami tanpamu, Nak.
+10749|Akhir pekan aku datang dan memperbaikinya sendiri
+10750|Kamu memang serba bisa.
+10751|Kamarmu berantakan lagi, malam ini kamu rapikan.
+10752|Iya Bu, janji aku rapikan
+10753|Bagus, lihat jadi rapi sekali.
+10754|Tapi aku pulang capek dari latihan
+10755|Capek bukan alasan, minggu depan Ibu periksa.
+10756|Ibu buatkan dolma daun anggur, bisa ambil nanti malam?
+10757|Aku ambil, wanginya sampai ke sini
+10758|Ibu tunggu, makan selagi hangat.
+10759|Aku lagi diet, Bu, pelatih bisa marah
+10760|Ya sudah, Ibu kasih ke ayahmu.
+10761|Sepupumu sedang cari kerja, bisa bantu carikan di klub?
+10762|Aku tanya di klub, tapi tidak janji
+10763|Terima kasih, Nak, mencoba saja sudah cukup.
+10764|Aku tidak bisa minta hal seperti itu ke klub, Bu
+10765|Kamu benar, Ibu jelaskan ke tantemu.
+10766|Kapan jadwal cek kesehatanmu?, jangan sampai terlewat.
+10767|Minggu ini aku pergi, Bu
+10768|Bagus, kesehatan nomor satu.
+10769|Dokter klub sudah memeriksaku
+10770|Tetap saja periksa juga ke dokter kita.
+10771|Gurumu menelepon, nilaimu agak turun.
+10772|Minggu ini aku belajar ekstra, Bu
+10773|Kamu sudah janji, Ibu akan awasi.
+10774|Sepak bola lebih penting, Bu
+10775|Tidak boleh berhenti sekolah, nanti kita bicara dengan ayahmu.
+10776|Saat hari raya semua kumpul di rumah kita, kamu harus datang.
+10777|Aku datang, kuenya aku yang bawa
+10778|Ibu menunggumu, Nak.
+10779|Ada pemusatan latihan, Bu, kali ini tidak bisa
+10780|Ibu sedih, tapi ini pekerjaanmu, Ibu mengerti.
+10781|Di TV mereka bicara buruk tentangmu, Ibu kesal sekali.
+10782|Biarkan saja, Bu, aku jawab di lapangan
+10783|Betul, fokus saja pada pekerjaanmu.
+10784|Jujur, aku juga sedih
+10785|Jangan sedih, mereka tidak mengenalmu.
+10786|Ulang tahun ayahmu sebentar lagi, kita belikan apa?
+10787|Belikan jam tangan bagus, aku yang bayar
+10788|Dia pasti senang sekali, kamu memang luar biasa.
+10789|Ibu yang pilih, aku bayar setengah
+10790|Baik, kita urus bersama.
+10791|Di kampung ada yang menempel poster dirimu di tembok, Ibu sudah foto!
+10792|Bagus sekali, kirim ke aku
+10793|Sudah dikirim, semua menunggumu.
+10794|Jujur, aku agak malu
+10795|Jangan malu, mereka bangga padamu.
+10796|Kami mau mengecat rumah, bisa datang bantu beberapa hari?
+10797|Tentu, Bu, aku juga pegang kuas
+10798|Rumah jadi ramai kalau kamu datang.
+10799|Panggil tukang cat saja, aku yang bayar
+10800|Kamu perhatian sekali, Nak.
+10801|Ajak pacarmu makan siang hari Minggu, Ibu ingin kenalan.
+10802|Aku ajak, Bu, dia juga ingin sekali
+10803|Ibu sudah siapkan meja!
+10804|Masih terlalu cepat, Bu, jangan terburu-buru
+10805|Baiklah, tapi Ibu penasaran sekali.
+10806|Anak gadis tetangga manis sekali, kenapa kalian tidak ngopi bareng?
+10807|Bu, aku cari sendiri saja
+10808|Ya sudah, Ibu tidak ikut campur.
+10809|Boleh, secangkir kopi tidak ada salahnya
+10810|Ibu kabari dia, dia pasti senang.
+10811|Ibu takut sekali kamu cedera, main hati-hati ya, Nak.
+10812|Tenang, Bu, aku hati-hati
+10813|Hati Ibu jadi sedikit tenang.
+10814|Sepak bola memang begitu, Bu, tidak bisa main sambil takut
+10815|Kamu benar, tapi Ibu tetap khawatir.
+10816|Ibu lihat iklan investasi di koran, perlu tanya ayahmu?
+10817|Jangan, Bu, tanya aku dulu
+10818|Untung Ibu tanya, kami batalkan.
+10819|Biar aku lihat, nanti aku tanya agenku
+10820|Baik, kamu yang lebih tahu.
+10821|Pelatih lamamu di kampung menanyakanmu dan titip salam.
+10822|Sampaikan salamku, suatu hari aku berkunjung
+10823|Dia pasti senang, dia selalu menceritakanmu.
+10824|Aku lupa dia siapa, tapi sampaikan salam
+10825|Kok begitu, Nak, dia pelatih pertamamu.
+10826|Musim dingin ini kami mau pasang pemanas baru.
+10827|Biar aku yang tanggung, Bu, langsung pasang saja
+10828|Semoga Tuhan memberkatimu, Nak.
+10829|Aku bayar setengahnya
+10830|Terima kasih, itu sudah lebih dari cukup.
+10831|Malam ini ada tamu, setelah pertandingan langsung pulang ya.
+10832|Iya Bu, aku langsung pulang
+10833|Bagus, semua ingin bertemu kamu.
+10834|Tapi aku mau keluar dengan teman-teman
+10835|Kali ini jangan, tidak sopan pada tamu.
+10836|Ibu mimpi melihatmu mengangkat trofi!
+10837|Semoga jadi kenyataan, Bu
+10838|Pasti, Ibu yakin.
+10839|Jangan percaya mimpi, Bu
+10840|Ibu percaya, kamu juga harus percaya.
+10841|Kami sedang mengumpulkan donasi untuk lembaga amal, kamu mau ikut?
+10842|Aku ikut menyumbang, Bu
+10843|Kamu sudah berbuat baik, Nak.
+10844|Bulan ini belum bisa, Bu
+10845|Baik, lain kali saja.
+10846|Ibu rajutkan kardigan baru, tidak tahu kamu suka warnanya atau tidak.
+10847|Warna apa pun aku pakai, Bu
+10848|Anakku sayang, musim dingin ini kamu tidak kedinginan.
+10849|Asal jangan oranye
+10850|Oranye, tapi pasti cocok untukmu.
+10851|Ibu sudah bicara dengan menantu, akhir pekan ini kami berkunjung ya?
+10852|Datang saja, Bu, kami senang sekali
+10853|Asyik, Ibu bawakan kue!
+10854|Ini minggu pertandingan, kita atur nanti saja
+10855|Baik, kita lihat jadwalnya.
+10856|Hari ini Ibu melihat foto-foto lamamu, kamu sudah besar sekali.
+10857|Aku juga rindu masa itu, Bu
+10858|Kalau kamu datang lagi, kita lihat bersama.
+10859|Kirim juga ke aku, nanti aku unggah
+10860|Sudah dikirim, kamu lucu sekali dulu.
+10861|Ayah harus bawa mobil ke bengkel, tapi tidak bisa keluar kantor.
+10862|Aku yang bawa, Yah
+10863|Kamu menyelamatkan Ayah, Nak.
+10864|Aku minta orang klub yang bawa
+10865|Terima kasih, begitu juga bisa.
+10866|Ayah berpikir mau buka toko, mau jadi rekan Ayah?
+10867|Boleh, Yah, tapi tunjukkan rencananya dulu
+10868|Pintar, Ayah siapkan rencananya.
+10869|Menurutku berisiko, Yah, jaga tabunganmu
+10870|Mungkin kamu benar, Ayah pikirkan lagi.
+10871|Di warung kopi semua membicarakan pertandinganmu, mampirlah kapan-kapan.
+10872|Akhir pekan aku mampir, Yah
+9144|Ayah kabari semua orang!
+10873|Pasti ramai, Yah, nanti saja
+10874|Baik, tapi mereka menunggumu.
+10875|Mau daftar kursus mengemudi?
+10876|Mau sekali, Yah
+10877|Baik, Ayah daftarkan, jangan bolos.
+10878|Untuk sekarang aku fokus ke sepak bola dulu
+10879|Masuk akal, tidak perlu buru-buru.
+10880|Ayah sedang bertengkar dengan pamanmu, bisa kamu telepon dia?
+10881|Aku telepon, Yah, kita damaikan
+10882|Kalau kamu turun tangan, semua beres.
+10883|Aku tidak mau ikut campur urusan orang tua
+10884|Kamu benar, Ayah yang urus.
+10885|Ayah mau memancing, mau ikut?
+10886|Ikut, Yah, sekalian menenangkan pikiran
+10887|Pancinganmu sudah Ayah siapkan.
+10888|Ada latihan, Yah, lain kali
+10889|Baik, Ayah tangkapkan satu untukmu.
+10890|Ada yang menelepon Ayah minta uang atas namamu, itu penipuan?
+10891|Pasti penipuan, jangan kasih apa pun
+10892|Untung Ayah tanya, nomornya sudah Ayah blokir.
+10893|Kirim nomornya, aku laporkan ke klub
+10894|Sudah Ayah kirim, kamu urus ya.
+10895|Suporter tim lawan mengejek Ayah, Ayah kesal sekali.
+10896|Abaikan, Yah, kita jawab di lapangan
+10897|Kamu benar, Ayah tetap tenang.
+10898|Lain kali aku carikan tiket di tribun lain
+10899|Baik, Ayah pindah ke tribun beratap.
+10900|Uang pensiun tidak cukup, bisa bantu sedikit bulan ini?
+10901|Tentu, Yah, aku kirim sekarang
+10902|Terima kasih, Nak, Ayah jadi sungkan.
+10903|Bulan ini aku lagi pas-pasan, Yah, minggu depan ya
+10904|Ayah mengerti, jangan khawatir.
+10905|Ayah menemukan sepatu bola pertamamu, mau disimpan?
+10906|Simpan, Yah, suatu hari kita taruh di museum
+10907|Ayah bingkai dan gantung di dinding.
+10908|Kita berikan ke seorang anak
+10909|Ide bagus, ayo kita lakukan.
+10910|Ada wartawan menelepon Ayah dan bertanya tentangmu.
+10911|Jangan bilang apa-apa, Yah, agenku yang urus
+10912|Baik, sudah Ayah tutup.
+10913|Kalau Ayah cerita yang baik-baik, tidak masalah
+10914|Ayah cuma memujimu.
+10915|Dokter bilang Ayah harus menjaga tekanan darah.
+10916|Ayo jalan pagi bersama, Yah
+10917|Jam 7, jangan sampai telat.
+10918|Jangan lupa minum obat, Yah
+10919|Iya, ibumu juga mengawasi.
+10920|Mobil lamamu kita jual saja?, ada tetangga yang mau.
+10921|Jual saja, Yah, uangnya untuk Ayah
+10922|Terima kasih, Nak, sangat membantu.
+10923|Banyak kenangannya, simpan saja
+10924|Baik, tetap di garasi.
+10925|Kenapa kamu tidak mengoper di situasi itu, temanmu bebas.
+10926|Ayah benar, aku tidak melihatnya
+10927|Kamu harus lihat, angkat kepalamu.
+10928|Pelatih maunya begitu, Yah
+10929|Pelatih lebih tahu, Ayah cuma bilang.
+10930|Rumah di desa kita perbaiki ya?, musim panas kita ke sana.
+10931|Perbaiki saja, biayanya dariku
+10932|Kamu tumbuh di sana, pasti menyenangkan.
+10933|Kita bicarakan setelah musim selesai
+10934|Baik, tidak buru-buru.
+10935|Akhir pekan kamu belajar atau nonton bola?
+10936|Dua-duanya, Yah, janji
+10937|Kalau seimbang, tidak masalah.
+10938|Nonton bola, menganalisis lawan
+10939|Analisis juga seperti belajar, bagus.
+10940|Ayah belikan buku tentang kisah hidup seorang atlet hebat.
+10941|Akan kubaca, Yah, terima kasih
+10942|Membuka wawasan, Ayah rekomendasikan.
+10943|Aku tidak punya banyak waktu membaca
+10944|Satu halaman sebelum tidur sudah cukup.
+10945|Lapangan kampung butuh rumput baru, kamu mau mendukung?
+10946|Biayanya aku tanggung, Yah
+10947|Semua orang akan membicarakanmu, bagus.
+10948|Aku tanda tangani petisinya dan ikut sebarkan
+10949|Suara mereka jadi didengar, terima kasih.
+10950|Kamu tahu waktu muda Ayah juga jago main?
+10951|Aku tahu, Yah, bakatku dari Ayah
+10952|Itu baru anakku!
+10953|Aku tidak pernah lihat Ayah main
+10954|Sekarang juga tidak bisa, lutut Ayah sudah habis.
+10955|Kami berpikir mau ambil pinjaman bank untuk memperluas rumah.
+10956|Jangan ambil pinjaman, aku bantu
+10957|Kamu membuat kami sungkan, Nak.
+10958|Cek dulu bunganya, Yah
+10959|Kamu benar, kami cek dulu.
+10960|Ayah ingin memberikan jam tangan kakekmu.
+10961|Itu suatu kehormatan, Yah
+10962|Kamu orang yang paling tepat memakainya.
+10963|Simpan saja, Yah, Ayah yang pakai
+10964|Baik, tapi suatu hari jadi milikmu.
+10965|Di pertandingan terakhir tim kacau sekali, apa kata pelatih?
+10966|Minggu ini kami bangkit, Yah
+10967|Semoga, Ayah pantau.
+10968|Tidak tahu, Yah, semangat tim sedang turun
+10969|Sabar, ini juga akan berlalu.
+10970|Tahun ini kita beri kejutan liburan untuk ibumu?
+10971|Ayo, hotelnya aku yang bayar
+10972|Dia pasti senang, rahasiakan ya.
+10973|Ayah yang atur, aku ikut patungan
+10974|Baik, setengahnya darimu.
+10975|Ayah pasang aplikasi di ponsel, nanti nonton pertandinganmu dari situ.
+10976|Keren, Yah, nanti aku ajari cara pakainya
+10977|Lihat, Ayah tidak ketinggalan zaman.
+10978|Memangnya bisa jalan?
+10979|Tidak ada suaranya, tapi Ayah tonton.
+10980|Temanku ulang tahun, kita datang bareng Sabtu malam?
+10981|Ayo, tapi kita pulang cepat
+10982|Sepakat, tengah malam sudah di rumah.
+10983|Aku ada pertandingan, kamu saja yang bersenang-senang
+10984|Baik, nanti mereka menanyakanmu.
+10985|Kamu komentar di foto seorang perempuan, siapa dia?
+10986|Penggemar, aku bahkan tidak kenal
+10987|Baik, tapi aku awasi dia.
+10988|Tolong jangan cemburu, bagiku cuma ada kamu
+10989|Baik, aku percaya.
+10990|Kita adopsi anjing yuk?
+10991|Ayo, kamu yang kasih nama
+10992|Namanya Piala saja!
+10993|Sekarang belum bisa merawat, aku terlalu sering bepergian
+10994|Kamu benar, mungkin nanti.
+10995|Orang tuaku mengundangmu makan malam.
+10996|Aku datang, bunganya aku bawa
+10997|Ibuku sudah tidak sabar.
+10998|Ini minggu pertandingan, nanti saja ya
+10999|Aku dapat tawaran kerja baru, tapi di kota lain.
+11000|Ambil demi kariermu, aku dukung
+11001|Bicara denganmu sangat membantu.
+11002|Hubungan jarak jauh pasti sulit
+11003|Aku tahu, akan kupikirkan.
+11004|Hari ini hariku buruk sekali, bisa telepon aku?
+11005|Aku telepon sekarang
+11006|Dengar suaramu langsung hilang sedihnya.
+11007|Aku sedang latihan, kita bicara nanti malam
+11008|Baik, aku tunggu.
+11009|Liburan: pantai atau gunung?
+11010|Pantai, aku butuh matahari
+11011|Aku sudah cari pemesanan!
+11012|Gunung, biar tenang
+11013|Kamu bisa belajar ski, tapi jangan cedera.
+11014|Kita ikut kursus memasak bersama yuk?
+11015|Ayo, nanti aku masakkan pasta
+11016|Sepakat, celemeknya kamu yang bawa.
+11017|Dapur bukan bidangku
+11018|Kalau begitu aku yang belajar.
+11019|Mantanmu mengirim pesan padaku, isinya aneh-aneh.
+11020|Blokir saja, jangan diladeni
+11021|Sudah kublokir, lega rasanya.
+11022|Biar aku yang bicara, dia tidak akan menulis lagi
+11023|Baik, tapi jangan sampai ribut.
+11024|Boleh aku unggah foto kita?
+11025|Unggah saja, biar semua lihat
+11026|Banjir hati, aku bahagia sekali!
+11027|Kita jaga kehidupan pribadi tetap pribadi
+11028|Aku mengerti, kamu benar.
+11029|Aku punya kejutan untuk ulang tahunmu, tapi tidak akan kasih petunjuk.
+11030|Aku tidak sabar
+11031|Pasti sepadan dengan penantiannya.
+11032|Kasih satu petunjuk dong
+11033|Tidak, tapi warnanya biru.
+11034|Setiap hari pertandingan kita tidak pernah bisa bicara, aku agak tersinggung.
+11035|Kamu benar, setelah pertandingan aku selalu telepon
+11036|Janji ya, oke.
+11037|Ini pekerjaanku, tolong mengerti
+11038|Aku mengerti, tapi aku juga ada di sini.
+11039|Kita ke gym bersama yuk?
+11040|Ayo, biar aku yang melatihmu
+11041|Tapi jangan jadi pelatih galak!
+11042|Latihan saja sudah cukup bikin capek
+11043|Baik, kita jalan santai saja.
+11044|Teman-temanku terus bertanya kapan kita menikah.
+11045|Kalau sudah waktunya, tidak usah buru-buru
+11046|Entahlah, aku cuma penasaran.
+11047|Mungkin lebih cepat dari dugaanmu
+11048|Jantungku berhenti, kamu serius?
+11049|Aku sedang cari sofa baru untuk rumah, berapa anggaran kita?
+11050|Kamu yang pilih, anggaran bukan masalah
+9409|Kamu memang luar biasa!
+11051|Kita beli yang wajar saja
+11052|Baik, aku tunggu diskon.
+11053|Kapan kita bicara soal punya anak?
+11054|Kita bicara nanti malam
+11055|Nanti malam aku peluk kamu lalu kita bicara.
+11056|Kita pikirkan setelah karierku selesai
+11057|Baik, kita tunggu sebentar.
+11058|Aku lihat gaun yang cantik sekali, tapi mahal sekali.
+11059|Beli saja, hadiah dariku
+11060|Serius?, kamu luar biasa!
+11061|Tunggu sebentar, nanti diskon
+11062|Kamu benar, aku akan sabar.
+11063|Hari ini ada yang memakimu di tribun, aku sedih sekali.
+11064|Abaikan, aku selalu bersamamu
+11065|Kalau kamu di sampingku, aku tidak takut.
+11066|Kita jangan duduk di tribun itu lagi
+11067|Baik, aku pindah ke tribun keluarga.
+11068|Bisa pilihkan satu lagu untukku?
+11069|Sudah kukirim, dengarkan liriknya
+11070|Kamu membuatku menangis.
+11071|Kamu yang pilih, aku dengarkan
+11072|Ya sudah, kamu tidak romantis sama sekali.
+11073|Aku teleponan dengan ibumu, kami cocok sekali.
+11074|Aku senang sekali mendengarnya
+11075|Ibumu mau memberiku resep.
+11076|Jangan membicarakan aku di belakang
+11077|Tidak kok, aku cuma bercanda.
+11078|Malam ini aku ingin pergi berdansa, kamu ikut?
+11079|Aku ikut, tapi kita pulang cepat
+11080|Baik, dua jam cukup.
+11081|Besok ada pertandingan, pergi saja dengan teman-temanmu
+11082|Baik, sayang sekali kamu tidak ikut.
+11083|Akhir pekan kita main ski yuk?
+11084|Terlalu berisiko, kalau cedera pelatih bisa marah besar
+11085|Kamu benar, kita main kereta luncur saja.
+11086|Ayo pergi, aku akan hati-hati
+11087|Asyik, pasti seru sekali!
+11088|Aku menemukan kucing di jalan, boleh tinggal bersama kita?
+11089|Boleh, kamu yang kasih nama
+11090|Namanya Penalti!
+11091|Aku alergi, kita carikan rumah untuknya
+11092|Baik, aku pasang iklan.
+11093|Hari ini aku merasa sangat kesepian.
+11094|Malam ini aku menemanimu
+11095|Pintunya kubiarkan terbuka.
+11096|Setelah pemusatan latihan aku tebus
+11097|Aku tahu, aku akan menunggu.
+11098|Sebuah majalah mengundang kita wawancara bersama.
+11099|Kita pergi bersama, pasti seru
+11100|Bajunya aku yang pilih!
+11101|Jangan umbar kehidupan pribadi kita
+11102|Kamu benar, sudah kutolak.
+11103|Kamu suka potongan rambut baruku?
+11104|Cocok sekali
+11105|Aku sudah tahu kamu pasti suka.
+11106|Kayaknya yang lama lebih bagus
+11107|Ya sudah, aku tidak potong lagi.
+11108|Waktu menuju pertandinganmu aku terjebak macet dan ketinggalan babak pertama.
+11109|Tidak apa-apa, yang penting kamu datang
+11110|Kamu lihat wajahku di tribun?
+11111|Aku juga mencarimu di antara penonton
+11112|Kamu manis sekali.
+11113|Keluargaku bertengkar, boleh aku menginap beberapa hari di tempatmu?
+11114|Tentu, pintuku selalu terbuka
+11115|Apa jadinya aku tanpamu.
+11116|Aku masuk pemusatan latihan, tapi kuncinya kutinggalkan
+11117|Terima kasih, kamu baik sekali.
+11118|Besok jam 7 pagi ada latihan tambahan, kamu datang?
+9252|Aku akan datang, Coach
+11119|Saya suka sikap ini.
+11120|Aku perlu istirahat, Coach
+11121|Baik, tapi itu terlihat.
+11122|Kamu terlihat di luar larut malam kemarin, benar?
+11123|Coach benar, tidak akan terulang
+11124|Peringatan terakhir, ingat itu.
+11125|Aku pulang cepat, Coach, ini salah paham
+11126|Saya ingin kamu jadi teladan bagi para pemain muda di tim.
+11127|Akan kulakukan yang terbaik, Coach
+11128|Itu yang ingin saya dengar.
+11129|Aku fokus pada diriku dulu, Coach
+11130|Jangan lupakan permainan tim.
+11131|Jaga berat badanmu, temui ahli gizi.
+11132|Minggu ini aku menemuinya, Coach
+11133|Bagus, kamu akan merasakan bedanya.
+11134|Berat badanku normal, Coach
+11135|Hasil tes berkata lain.
+11136|Perhatikan bek kiri lawan, titik lemahnya di situ.
+11137|Aku akan menonton videonya, Coach
+11138|Saya suka keseriusan ini.
+11139|Kita lihat di lapangan, Coach
+11140|Jangan datang tanpa persiapan.
+11141|Informasi dari dalam tim bocor ke media, kamu tahu sesuatu?
+11142|Aku tidak tahu, Coach, aku tidak bicara dengan siapa pun
+11143|Saya tahu, saya percaya padamu.
+11144|Aku punya dugaan, tapi tidak akan sebut nama
+11145|Melindungi rekan itu baik, tapi hati-hati.
+11146|Kapten absen minggu ini, kamu mau bicara di ruang ganti?
+11147|Tentu, Coach, aku ambil tanggung jawab
+11148|Itu jiwa pemimpin.
+11149|Aku tidak nyaman di peran itu, Coach
+11150|Lama-lama kamu akan belajar.
+11151|Apa pendapatmu tentang latihan taktik baru?, bicara terus terang.
+11152|Cocok untukku, Coach, aku menikmatinya
+11153|Bagus, kita lanjutkan.
+11154|Jujur aku agak kesulitan, Coach
+11155|Terima kasih atas kejujuranmu, kita latihan individu.
+11156|Saya dengar kamu bertengkar dengan rekan saat latihan, ada apa?
+11157|Itu salahku, Coach, aku akan minta maaf
+11158|Sikap yang dewasa.
+11159|Dia yang mulai, Coach
+11160|Kalian berdua saya panggil ke ruangan saya.
+11161|Apa targetmu musim ini, berapa menit ingin bermain?
+11162|Mendapatkan setiap menit dengan layak
+11163|Itu jawaban yang tepat.
+11164|Aku ingin jadi starter, Coach
+11165|Kamu ambisius, tunjukkan di latihan.
+11166|Kamu mengkritik wasit di media sosial, klub tidak senang.
+11167|Coach benar, sudah kuhapus
+11168|Pintar, kita hindari skorsing.
+11169|Aku menulis yang benar, Coach
+11170|Meski benar, tetap ada sanksi, hati-hati.
+11171|Saat jeda internasional, kamu mau istirahat atau berlatih?
+11172|Berlatih, Coach
+11173|Saya suka semangat ini.
+11174|Aku butuh sedikit istirahat, Coach
+11175|Baik, tapi jangan sampai turun performa.
+11176|Mau membimbing anak muda yang ikut pemusatan latihan?, dia mirip sekali denganmu.
+11177|Mau, Coach, aku akan jadi seperti kakak baginya
+11178|Anak itu beruntung.
+11179|Sekarang aku sangat sibuk dengan urusanku sendiri, Coach
+11180|Dimengerti.
+11181|Kita akan tentukan siapa penendang penalti, kamu bersedia?
+11182|Bersedia, Coach, aku ambil tanggung jawab
+11183|Dicatat.
+11184|Biar penendang terbaik tim yang menendang
+11185|Saya suka pola pikir timmu.
+11186|Ada acara klub untuk lembaga amal, kamu ikut?
+11187|Aku ikut, Coach
+11188|Presiden klub juga akan senang.
+11189|Hari itu aku sudah janji dengan keluarga
+11190|Saya mengerti.
+11191|Kamu kelihatan lelah, minggu ini latihan ringan saja?
+11192|Tidak perlu, Coach, aku baik-baik saja
+11193|Tapi jangan memaksakan diri.
+11194|Boleh, Coach, itu membantu
+11195|Baik, kesehatan nomor satu.
+11196|Musik keras di ruang ganti sebelum pertandingan dilarang, ingatkan rekan-rekanmu.
+11197|Baik, Coach, aku sampaikan
+11198|Terima kasih.
+11199|Tapi musik memotivasi kami, Coach
+11200|Aturan tetap aturan.
+11201|Saya merekam latihan, gerakanmu sangat bagus.
+9257|Terima kasih, Coach, yang lebih baik masih akan datang
+11202|Saya tunggu.
+11203|Melihat diri sendiri terasa aneh
+11204|Nanti terbiasa, begitulah cara berkembang.
+11205|Bisa ajak pemain baru berkeliling kota?
+11206|Bisa, Coach, makan malamnya aku traktir
+11207|Begitulah semangat tim terbentuk.
+11208|Biar orang lain saja, Coach
+11209|Baik, tapi setidaknya sapa dia.
+11210|Manajemen menanyakan pendapat saya tentang kontrakmu.
+11211|Aku senang kalau Coach bicara positif
+11212|Saya akan bilang kamu pantas.
+11213|Yang penting adalah apa yang kulakukan di lapangan
+11214|Saya suka jawaban itu.
+11215|Bro, malam ini ada turnamen game, kamu ikut?
+11216|Ikut, trofinya punyaku
+11217|Kami tunggu, jangan menangis kalau kalah.
+11218|Malam ini aku tidur cepat
+11219|Kamu membosankan, tapi kamu benar.
+11220|Besok siapa yang traktir sarapan?, kayaknya giliranmu.
+11221|Aku yang traktir, semua datang
+11222|Keren!
+11223|Minggu lalu aku sudah traktir
+11224|Bohong, tidak ada yang ingat.
+11225|Malam ini setelah pertandingan kita keluar, kamu ikut?
+11226|Ikut, tapi aku kabur duluan
+11227|Oke, sejam juga cukup.
+11228|Kalau pelatih tahu, kita habis, aku tidak ikut
+11229|Sebenarnya kamu benar, aku juga batal.
+11230|Aku taruhan dengan kiper, siapa yang paling banyak cetak penalti?
+11231|Ikut, yang kalah traktir makan malam
+11232|Deal, bersiaplah.
+11233|Risiko cedera, aku tidak ikut
+11234|Penakut!
+11235|Ada yang menaruh lem di sepatuku di ruang ganti, kamu ya?
+11236|Sumpah bukan aku
+11237|Tapi tatapanmu mencurigakan.
+11238|Iya aku, kok tahu?
+11239|Balas dendamku akan dingin, bro.
+11240|Bro, aku butuh pinjaman uang mendesak, akhir bulan aku bayar.
+11241|Sudah kukirim, santai saja
+11242|Kamu menyelamatkan hidupku.
+11243|Maaf, aku juga lagi pas-pasan
+11244|Mengerti, tidak masalah.
+11245|Kamu paham taktik baru pelatih?, aku sama sekali tidak paham.
+11246|Nanti malam kita bahas bersama
+11247|Kamu memang terbaik, pizzanya aku traktir.
+11248|Jujur aku juga tidak paham
+11249|Kita tenggelam, bro.
+11250|Pemain baru kelihatan kesepian, kita ajak gabung yuk?
+11251|Aku ajak dia makan malam
+11252|Ide bagus, aku ikut.
+11253|Biar dia buktikan diri dulu di lapangan
+11254|Kamu agak dingin, tapi oke.
+11255|Kenalanku ajak daftar situs taruhan, kamu mau?
+11256|Tidak akan, pesepak bola tidak berjudi
+11257|Kamu benar, aku juga batal.
+11258|Aku harus melaporkan ini ke pelatih
+11259|Santai bro, cuma bercanda.
+11260|Jerseyku ketinggalan, kamu punya cadangan?
+11261|Ada, ambil di tasku
+11262|Penyelamat!
+11263|Tidak ada, bro, tanya petugas perlengkapan
+11264|Oke, aku lari.
+11265|Ada video yang membahas kita, sudah lihat?
+11266|Abaikan, fokus ke pertandingan
+11267|Kamu benar, aplikasinya sudah kuhapus.
+11268|Sudah lihat dan aku kesal sekali
+11269|Tenang bro, jangan dibalas.
+11270|Kapten ulang tahun, kita patungan untuk kado.
+11271|Aku ikut
+11272|Bersama-sama kami belikan sesuatu yang bagus.
+11273|Aku belikan kado sendiri
+11274|Oke, biar jadi kejutan.
+11275|Hubunganku dengan pelatih memburuk, kayaknya aku bakal dicoret.
+11276|Bicara dengannya, aku dukung kamu
+11277|Kamu sahabat sejati.
+11278|Buktikan di latihan, itu jawaban terbaik
+11279|Kamu benar, aku diam dan bekerja.
+11280|Kali ini kamu jadi DJ di bus tandang.
+11281|Oke, aku siapkan playlist
+11282|Ini bakal jadi perjalanan legendaris!
+11283|Aku mau tidur di jalan
+11284|Tidur lagi?
+11285|Temanku buka restoran, kita datang satu tim yuk?
+11286|Ayo, kita bagi tagihannya
+11287|Minggu malam, sudah kukabari semua.
+11288|Aku lagi diet, bro
+11289|Ada salad juga kok!
+11290|Ada anggota kelompok suporter ingin menonton latihan, bisa jadi perantara?
+11291|Aku bicara dengan mereka, biar datang
+11292|Mereka pasti suka sekali padamu.
+11293|Pelatih ingin latihan tertutup
+11294|Benar, aku sampaikan ke mereka.
+11295|Derbi sudah dekat, aku tidak bisa tidur malam, kamu bagaimana?
+11296|Aku juga tegang, coba latihan pernapasan
+11297|Sudah kucoba, ampuh.
+11298|Aku tidur nyenyak seperti bayi
+11299|Hati batu!
+11300|Sejak cedera aku belum mencetak gol, aku lagi down.
+11301|Di peluang berikutnya bolanya kuoper ke kamu
+11302|Janji ya, aku tunggu.
+11303|Semua orang mengalaminya, sabar
+11304|Kamu benar, makasih.
+11305|Akhir pekan main paintball satu tim yuk?
+11306|Ikut, timnya aku yang pilih
+11307|Siap-siap kena tembak!
+11308|Jangan sampai cedera, main bowling saja
+11309|Bowling juga boleh.
+11310|Kamu suka sepatu baruku?, mahal sekali.
+11311|Kelihatan legendaris
+11312|Kalau tidak cetak gol, aku kembalikan.
+11313|Yang penting kakinya, bukan sepatunya
+11314|Sok tahu!
+11315|Musik ruang ganti jelek lagi, lakukan sesuatu.
+11316|Biar aku yang urus
+11317|Penyelamat kita!
+11318|Itu playlist kapten, aku tidak ikut campur
+11319|Pengecut.
+11320|Kenapa di pertandingan kamu tidak mengoper ke aku?, aku bebas.
+11321|Kamu benar, bro, aku tidak lihat
+11322|Sudut tembakanku lebih bagus
+11323|Tapi jangan egois.
+11324|Bro, aku mau beli mobil baru, model apa yang kamu sarankan?
+11325|Ayo kita lihat bersama
+11326|Ketemu di dealer ya.
+11327|Beli yang irit saja
+11328|Kamu membosankan sekali.
+11329|Besok pagi lari bareng yuk?
+11330|Ayo, jam 7 aku di depan pintumu
+11331|Kalau tidak datang, aku telepon.
+11332|Aku larinya sore
+11333|Pemalas!
+11334|Klub memberi kita baju olahraga baru, warnanya jelek sekali.
+11335|Aku malah suka
+11336|Selera memang beda-beda.
+11337|Kita foto lalu kita ledek
+11338|Sudah kuunggah, suporter tertawa terbahak-bahak.
+11339|Pelatih tidak memberi libur ke siapa pun, kita bicara bersama yuk?
+11340|Kita datang bersama kapten
+11341|Masuk akal.
+11342|Aturan tetap aturan, bro
+11343|Anak emas pelatih.
+11344|Setelah latihan kita latihan tendangan tambahan yuk?
+11345|Ayo, panggil kipernya juga
+11346|Ketemu di depan gawang.
+11347|Hari ini kakiku sudah habis
+11348|Besok saja kalau begitu.
+11349|Kamu dengar ada pemain tim yang menjelekkanmu ke media?
+11350|Aku akan bicara langsung dengannya dulu
+11351|Itu namanya dewasa.
+11352|Aku tidak peduli, aku jawab di lapangan
+11353|Pertahankan pola pikir itu.
+11354|Suporter menunggu kita setelah pertandingan, kita bagi tanda tangan yuk?
+11355|Ayo, kita berutang pada mereka
+11356|Anak-anak tersenyum lebar.
+11357|Aku capek sekali, cukup melambaikan tangan
+11358|Mereka mengerti.
+11359|Sekadar info, besok yang datang paling awal yang mengumpulkan bola.
+11360|Aku biasa datang pagi, tidak masalah
+11361|Pahlawan!
+11362|Kalau begitu aku datang telat
+11363|Licik!
+11364|Sebuah merek minuman olahraga mencari bintang iklan, syutingnya sehari.
+11365|Terima, uangnya bagus
+11366|Kontraknya sudah kutandatangani.
+11367|Jangan di minggu pertandingan
+11368|Tidak bisa ditunda, kesempatannya lewat.
+8816|Sebuah acara TV ingin kamu jadi bintang tamu.
+11369|Aku datang, pasti seru
+11370|Siaran langsung Senin malam.
+11371|Untuk sekarang kita jauhi kamera dulu
+11372|Betul, diam juga sebuah strategi.
+11373|Seorang investor menawarimu jadi pemilik saham klub malam.
+11374|Tidak cocok dengan citra pesepak bola, tolak
+11375|Pintar, sudah kutolak.
+11376|Untungnya besar, kita pertimbangkan
+11377|Berisiko, tapi kesepakatan sudah kututup.
+11378|Sebuah penerbit ingin menjadikan kisah hidupmu buku.
+11379|Masih terlalu cepat, tapi bisa dipikirkan
+11380|Sudah kutunda sampai akhir musim.
+11381|Kita mulai sekarang
+11382|Aku sudah dapat penulis, kalian bicara sejam setiap minggu.
+11383|Kita adakan acara tanda tangan bersama lembaga amal?
+11384|Ikut, aku tidak minta bayaran
+11385|Semua orang sangat terharu.
+11386|Jadwalku penuh bulan ini
+11387|Lain kali saja.
+11388|Sebuah perusahaan game ingin kamu jadi atlet sampul.
+11389|Keren, kirim syaratnya
+11390|Kesepakatan beres!
+11391|Aku bakal marah kalau rating-ku di game rendah
+11392|Haha, rating tinggi sudah kujadikan syarat.
+11393|Aku menemukan rumah baru yang lebih dekat ke klub.
+11394|Ayo pindah, biar perjalanan tidak melelahkan
+11395|Jasa pindahan sudah kupesan.
+11396|Aku suka lingkunganku
+11397|Oke, kita tetap di sini.
+11398|Media menulis kamu akan pindah klub, perlu pernyataan?
+11399|Bilang aku tetap di klubku
+11400|Suporter senang sekali.
+11401|Jangan bilang apa-apa
+11402|Tapi spekulasinya makin besar.
+11403|Sebuah merek fesyen mengundangmu ke peragaan busana.
+11404|Aku datang, aku percaya gayaku
+11405|Fotonya ada di mana-mana!
+11406|Bukan gayaku
+11407|Oke, sudah kutolak.
+11408|Kamu mau menyewa pelatih pribadi?
+11409|Ayo, aku ingin berkembang
+11410|Sudah kutemukan yang terbaik.
+11411|Pelatih fisik klub sudah cukup
+11412|Hemat itu bagus.
+11413|Sebuah merek jam ingin membuat seri khusus atas namamu.
+11414|Terima, namaku ada di jam itu
+11415|Penjualan sudah dimulai!
+11416|Untuk sekarang aku tidak mau kontrak merek
+11417|Media sosialmu kita serahkan ke agensi?
+11418|Boleh, biar lebih profesional
+11419|Pengikut bertambah.
+11420|Aku kelola sendiri, biar tetap tulus
+11421|Suporter suka ketulusan.
+11422|Seorang politisi ingin berfoto denganmu.
+11423|Kita jauhi politik, tolak
+11424|Keputusan tepat.
+11425|Satu foto tidak masalah
+11426|Suporter jadi terbelah.
+11427|Penasihat keuangan menyiapkan rencana baru, kamu tanda tangani?
+11428|Aku harus membaca dan memahaminya dulu
+11429|Pintar, pertemuan sudah kuatur.
+11430|Aku percaya padamu, kutandatangani
+11431|Sudah ditandatangani, semua beres.
+11432|Kita buka kamp sepak bola gratis untuk anak-anak?
+11433|Ayo, berbagi itu penting
+11434|Anak-anak sudah antre!
+11435|Sekarang aku tidak punya waktu
+11436|Mungkin akhir musim.
+11437|Tim dokumenter ingin mengikutimu sepanjang musim.
+11438|Terima, kita ceritakan kisahku
+11439|Syuting sudah dimulai.
+11440|Aku tidak mau ada kamera di mana-mana
+11441|Klub rival ingin bertemu denganmu diam-diam.
+11442|Itu tidak menghormati klubku, aku tidak mau bertemu
+11443|Benar, ini tetap rahasia.
+11444|Ngopi sebentar tidak masalah
+11445|Kami sudah bertemu, mereka sangat tertarik.
+11446|Mereka mengirim pertanyaan untuk sebuah podcast.
+11447|Aku jawab, pasti seru
+11448|Episodenya banyak didengar.
+11449|Wawancara bukan gayaku
+11450|Oke.
+11451|Bro, aku mau menikah, kamu mau jadi pendamping pengantinku?
+11452|Suatu kehormatan
+11453|Kamu saudaraku.
+11454|Jadwal pertandinganku padat sekali, bro
+11455|Aku mengerti, tapi aku kecewa.
+11456|Bro, aku mau buka usaha, butuh sedikit modal.
+11457|Kirim rencanamu, nanti kulihat
+11458|Sudah kukirim, aku semangat sekali!
+11459|Uang dan persahabatan tidak cocok dicampur
+11460|Kamu benar, jangan sampai persahabatan kita rusak.
+11461|Tim sekolah kita dulu main pertandingan, kamu ikut ya.
+11462|Aku ikut, seperti masa lalu
+11463|Semua bakal heboh!
+11464|Aku tidak mau cedera, aku datang menonton
+11465|Teriak dari pinggir lapangan saja cukup.
+11466|Aku putus dengan pacarku, rasanya hancur.
+11467|Nanti malam aku datang, kita ngobrol
+11468|Nanti berlalu, bro, waktu menyembuhkan segalanya
+11469|Aku tahu, tapi berat sekali.
+11470|Aku butuh tiket pertandingan, kami berempat.
+11471|Aku urus, kalian tamuku
+11472|Kamu terbaik, semua pasti suka.
+11473|Klub cuma memberi dua tiket
+11474|Dua juga cukup, makasih.
+11475|Bro, malam ini ada pesta besar, kamu harus datang!
+11476|Minggu ini tidak bisa, ada pertandingan
+11477|Oke, terserah kamu.
+11478|Aku datang, tapi tengah malam aku pulang
+11479|Kamu sudah janji, bro!
+11480|Ibuku terus menanyakanmu, mampirlah ke rumah.
+11481|Minggu ini aku mampir
+11482|Ibuku sedang bikin kue!
+11483|Sampaikan salam, aku datang saat libur musim
+11484|Akan kusampaikan.
+11485|Ada game baru, kita main online bareng yuk?
+11486|Malam ini aku online
+11487|Kita satu tim ya.
+11488|Aku tidak boleh terlalu lama di depan layar
+11489|Bro, boleh pinjam mobilmu akhir pekan ini?
+11490|Pakai saja, tapi hati-hati
+11491|Tidak akan ada goresan.
+11492|Mobilku tidak kupinjamkan ke siapa pun
+11493|Oke, aku mengerti.
+11494|Ada gosip tentangmu di internet, tidak benar kan?
+11495|Sama sekali bohong, abaikan
+11496|Sudah kuduga.
+11497|Jangan tanya hal seperti itu
+11498|Oke, aku tidak ikut campur.
+11499|Aku unggah foto masa kecil kita, kamu tidak marah kan?
+11500|Bagus sekali, aku juga komentar
+11501|Semua orang mengenalimu!
+11502|Jangan unggah tanpa tanya aku
+11503|Sudah kuhapus, kamu benar.
+11504|Bro, boleh aku datang ke latihanmu?
+11505|Datang saja, nanti kuajak keliling fasilitas
+11506|Aku bakal foto di mana-mana!
+11507|Latihan tertutup, bro, akhir musim saja
+11508|Temanku main di sebuah serial, kita kunjungi lokasi syuting yuk?
+11509|Ayo, aku penasaran sekali
+11510|Di lokasi syuting semua menanyakanmu.
+11511|Aku harus menjauhi kamera
+11512|Sepakat.
+11513|Kami bikin turnamen untuk anak-anak di kampung, kamu mau menyerahkan hadiahnya?
+11514|Pialanya aku yang beli
+11515|Anak-anak bakal mengalami hari terbaik dalam hidup mereka.
+11516|Aku kirim bola bertanda tangan
+11517|Mereka pasti senang sekali.
+11518|Ingat tidak, di pertandingan pertama kita kamu menendang ke gawang sendiri.
+11519|Sampai sekarang aku masih malu
+11520|Tidak akan pernah kulupakan!
+11521|Kamu juga gagal penalti
+11522|Haha, kita impas.
+11523|Bro, aku dibawa ke rumah sakit, tapi tidak serius kok.
+11524|Aku segera datang
+11525|Lihat kamu langsung sembuh.
+11526|Cepat sembuh, aku kirim bunga
+11527|Kamu baik sekali.
+11528|Besok aku ujian, doakan aku ya.
+11529|Semoga sukses, kamu pasti bisa
+11530|Aku lulus berkat kamu!
+11531|Kalau aku cetak gol, kupersembahkan untukmu
+11532|Janji ya, aku nonton!
+11533|Aku mau tato nomor punggungmu!
+11534|Kamu gila, tapi aku terharu
+11535|Fotonya sudah kukirim.
+11536|Jangan, bagaimana kalau aku pindah klub?
+11537|Haha, kamu benar.
+11538|Bro, aku dapat kerja di kota lain, aku pindah.
+11539|Aku sedih, tapi senang sekali untukmu
+11540|Aku akan datang ke setiap pertandinganmu.
+11541|Makan malam perpisahan aku yang traktir
+11542|Malam yang tak terlupakan.
+11543|Kamu mau rekam video untuk kampanye amal?
+11544|Aku rekam, kirim naskahnya
+11545|Donasinya jadi dua kali lipat!
+11546|Jangan sekarang, bro
+11547|Aku lihat kamu di TV, kamu bicara keren sekali.
+11548|Aku gemetar karena gugup
+11549|Sama sekali tidak kelihatan.
+11550|Agenku yang menyuruhku menghafal
+11551|Haha, kelihatan kok.
+11552|Bro, guru lama kita pensiun.
+11553|Hadiahnya aku yang beli
+11554|Dia pasti terharu sekali.
+11555|Aku kirim pesan saja
+11556|Dia pasti senang.
+11557|Ada yang membuat akun palsu atas namamu, kita harus bagaimana?
+11558|Aku laporkan ke pengacara klub
+11559|Akunnya sudah ditutup.
+11560|Abaikan saja, tidak penting
+11561|Tapi mereka menipu orang.
+11562|Akhir pekan kita bikin api unggun, kamu ikut ya.
+11563|Aku ikut, aku bawa gitar
+11564|Kamu yang nyanyi!
+11565|Setelah pertandingan aku pasti capek sekali
+11566|Datang belakangan saja kalau begitu.
+11567|Aku bikin chant untukmu, dengarkan!
+11568|Legendaris
+11569|Kukirim ke tribun!
+11570|Aku agak malu
+11571|Jangan malu, semua akan menyanyikannya.
+11572|Bro, aku mau menikah, kamu mau jadi saksi nikahku?
+11573|Dengan senang hati
+11574|Minggu itu mungkin aku sedang pemusatan latihan
+11575|Kita cek tanggalnya bersama.
+11576|Persahabatan

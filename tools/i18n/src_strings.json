@@ -1108,12 +1108,23 @@
 "phone.js"
 ],
 "Kalan süre": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "{} yıl": [
 "career2.js",
 "coachui.js",
 "game.js",
+"hub.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -1126,10 +1137,30 @@
 "lang-zh.js"
 ],
 "İmza yılı": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Forma numaran": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "İlk 11 sözü": [
 "career2.js",
@@ -1146,7 +1177,17 @@
 "nego2.js"
 ],
 "Bu sezon geçerli": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Yok": [
 "career2.js",
@@ -1201,19 +1242,69 @@
 "star.js"
 ],
 "Asıl kulübün": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Satın alma opsiyonu": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Kiralık sözleşme": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Profesyonel sözleşme": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Maaş artışı için menajerinle konuşabilir, sözleşmen bitince yeni teklifleri değerlendirebilirsin.": [
-"career2.js"
+"career2.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Agresif": [
 "career2.js",
@@ -6019,6 +6110,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js",
 "starlife.js",
 "wc.js"
@@ -6066,6 +6158,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js",
 "starlife.js"
 ],
@@ -6155,6 +6248,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js",
 "star.js",
 "starlife.js",
@@ -11433,6 +11527,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
+"msgx.js",
 "phone.js",
 "school.js",
 "starlife.js",
@@ -48466,6 +48561,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js",
 "school.js",
 "starlife.js"
@@ -48498,6 +48594,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
+"msgx.js",
 "phone.js",
 "starlife.js"
 ],
@@ -49162,7 +49259,17 @@
 "lang-zh.js"
 ],
 "Sözleşmeyi gör": [
-"game.js"
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "/hafta · {} yıl kaldı{}{}": [
 "game.js"
@@ -52533,7 +52640,17 @@
 "lang-zh.js"
 ],
 "Yeni kulüpler seninle ilgileniyor. Birini seçerek kariyerine devam et.": [
-"game.js"
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "seasonEnd": [
 "game.js"
@@ -54148,6 +54265,9 @@
 "@plan": [
 "hub.js"
 ],
+"@contract": [
+"hub.js"
+],
 "Takımla takıl": [
 "hub.js",
 "lang-ar.js",
@@ -54438,6 +54558,19 @@
 "lang-zh.js"
 ],
 "Özellikler": [
+"hub.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sözleşmem": [
 "hub.js",
 "lang-ar.js",
 "lang-de.js",
@@ -106757,6 +106890,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js"
 ],
 "Gel baba, seni gururlandıracağım": [
@@ -108220,6 +108354,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js"
 ],
 "İyi. Rakibi iyi çalış.": [
@@ -108307,6 +108442,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js"
 ],
 "Ben de bunu bekliyorum.": [
@@ -110400,6 +110536,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"msgx.js",
 "phone.js"
 ],
 "Ben de yapmadım daha": [
@@ -122899,6 +123036,841 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Yeni kulüpler seninle ilgileniyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Birini seçerek kariyerine devam et.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Maçtan önce ne yiyorsun? Makarna mı, pilav mı?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Maçtan önce ne yiyorsun?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Makarna mı, pilav mı?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Makarna anne, enerji veriyor": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tamam, gelince bol bol yaparım.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Hafif bir şeyler, midem rahat olsun": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Akıllı oğlum benim.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Seni ne zaman arayayım, hangi saat daha rahat?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Akşamları anne, antrenmandan sonra": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tamam, akşam ararım.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Maçtan önce arama, odaklanıyorum": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Peki, maçtan sonra ararım.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sence takımın en iyi oyuncusu kim? Sen hariç!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sence takımın en iyi oyuncusu kim?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sen hariç!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Kaptanımız, sahada çok konuşuyor": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Liderlik önemli, ondan öğren.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Bence hepimiz bir takımız baba": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Güzel cevap, hocalık yapacaksın sen.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Penaltıda hangi köşeye vurursun?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Kaleciye bakarım, son anda karar veririm": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Soğukkanlılık işte, aferin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Hep sağ alt, sırrım bu": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sakın kimseye söyleme!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Penaltıda hangi köşeye uçacağına nasıl karar veriyorsun?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Forvetin bakışını okuyorum": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Göz göze gelmek her şey.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"İçgüdü baba, düşünmeye vakit yok": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Senin içgüdün sağlam.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Antrenmanda en çok neye çalışmak istiyorsun?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Fizik gücüme hocam": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Kondisyon her şeyin temeli.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tekniğime hocam": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tekrar, tekrar, tekrar. Başarı orada.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tekrar, tekrar, tekrar.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Başarı orada.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Önümüzdeki maçta nasıl bir rol istersin?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Hangi rolü verirseniz hocam": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Takım oyuncusu böyle olur.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Daha ofansif bir rol isterim": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Antrenmanda göster, düşünürüm.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Kanka maçtan sonra soyunma odasında hangi şarkı çalsın?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Hareketli bir şey, kutlama havası!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Tamamdır, listeyi ben yapıyorum!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sen seç, ben dans ederim": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Anlaştık, kamerayı hazırlıyorum!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Deplasmanda otelde oda arkadaşı olalım mı?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Olur, horlamıyorsun değil mi?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Söz vermem ama denerim!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Ben tek kalmayı severim kanka": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Anladım, sessizlik lazım sana.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Gelecek sezon için hedefin ne? Ona göre plan yapalım.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Gelecek sezon için hedefin ne?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Ona göre plan yapalım.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Daha büyük bir kulübe geçmek": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Kulaklarımı açık tutuyorum.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Burada kalıp kendimi kanıtlamak": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Doğru karar, istikrar değerlidir.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sosyal medyada daha aktif mi olalım, sessiz mi kalalım?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Aktif olalım, taraftarla bağ önemli": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Haftaya bir paylaşım planı hazırlıyorum.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sessiz kalalım, sahada konuşalım": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
+"Sahada konuşmak en iyisi.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js"
+],
 "(Asist)": [
 "lang-ar.js",
 "lang-de.js",
@@ -128864,6 +129836,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "life.js",
+"msgx.js",
 "phone.js",
 "starlife.js"
 ],
@@ -197830,6 +198803,798 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"YENİ KULÜPLER SENİNLE İLGİLENİYOR.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BİRİNİ SEÇEREK KARİYERİNE DEVAM ET.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SÖZLEŞMEYİ GÖR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KALAN SÜRE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İMZA YILI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FORMA NUMARAN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU SEZON GEÇERLİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ASIL KULÜBÜN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SATIN ALMA OPSİYONU": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KİRALIK SÖZLEŞME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PROFESYONEL SÖZLEŞME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MAÇTAN ÖNCE NE YİYORSUN?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MAKARNA MI, PİLAV MI?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MAKARNA ANNE, ENERJİ VERİYOR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAMAM, GELİNCE BOL BOL YAPARIM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HAFİF BİR ŞEYLER, MİDEM RAHAT OLSUN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AKILLI OĞLUM BENİM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AKŞAMLARI ANNE, ANTRENMANDAN SONRA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAMAM, AKŞAM ARARIM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MAÇTAN ÖNCE ARAMA, ODAKLANIYORUM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PEKİ, MAÇTAN SONRA ARARIM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SENCE TAKIMIN EN İYİ OYUNCUSU KİM?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SEN HARİÇ!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KAPTANIMIZ, SAHADA ÇOK KONUŞUYOR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"LİDERLİK ÖNEMLİ, ONDAN ÖĞREN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BENCE HEPİMİZ BİR TAKIMIZ BABA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GÜZEL CEVAP, HOCALIK YAPACAKSIN SEN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PENALTIDA HANGİ KÖŞEYE VURURSUN?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KALECİYE BAKARIM, SON ANDA KARAR VERİRİM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SOĞUKKANLILIK İŞTE, AFERİN.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HEP SAĞ ALT, SIRRIM BU": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAKIN KİMSEYE SÖYLEME!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FORVETİN BAKIŞINI OKUYORUM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GÖZ GÖZE GELMEK HER ŞEY.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İÇGÜDÜ BABA, DÜŞÜNMEYE VAKİT YOK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SENİN İÇGÜDÜN SAĞLAM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FİZİK GÜCÜME HOCAM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KONDİSYON HER ŞEYİN TEMELİ.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEKNİĞİME HOCAM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEKRAR, TEKRAR, TEKRAR. BAŞARI ORADA.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEKRAR, TEKRAR, TEKRAR.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BAŞARI ORADA.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ÖNÜMÜZDEKİ MAÇTA NASIL BİR ROL İSTERSİN?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HANGİ ROLÜ VERİRSENİZ HOCAM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAKIM OYUNCUSU BÖYLE OLUR.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DAHA OFANSİF BİR ROL İSTERİM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANTRENMANDA GÖSTER, DÜŞÜNÜRÜM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HAREKETLİ BİR ŞEY, KUTLAMA HAVASI!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TAMAMDIR, LİSTEYİ BEN YAPIYORUM!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SEN SEÇ, BEN DANS EDERİM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANLAŞTIK, KAMERAYI HAZIRLIYORUM!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"OLUR, HORLAMIYORSUN DEĞİL Mİ?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SÖZ VERMEM AMA DENERİM!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BEN TEK KALMAYI SEVERİM KANKA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ANLADIM, SESSİZLİK LAZIM SANA.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"GELECEK SEZON İÇİN HEDEFİN NE?": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ONA GÖRE PLAN YAPALIM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DAHA BÜYÜK BİR KULÜBE GEÇMEK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KULAKLARIMI AÇIK TUTUYORUM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BURADA KALIP KENDİMİ KANITLAMAK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DOĞRU KARAR, İSTİKRAR DEĞERLİDİR.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AKTİF OLALIM, TARAFTARLA BAĞ ÖNEMLİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HAFTAYA BİR PAYLAŞIM PLANI HAZIRLIYORUM.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SESSİZ KALALIM, SAHADA KONUŞALIM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SAHADA KONUŞMAK EN İYİSİ.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SÖZLEŞMEM": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -260708,6 +262473,234 @@
 "Dein erstes Spiel ist ein": [
 "lang-de.js"
 ],
+"Neue Vereine interessieren sich für dich. Wähle einen, um deine Karriere fortzusetzen.": [
+"lang-de.js"
+],
+"Neue Vereine interessieren sich für dich.": [
+"lang-de.js"
+],
+"Wähle einen, um deine Karriere fortzusetzen.": [
+"lang-de.js"
+],
+"Vertrag ansehen": [
+"lang-de.js"
+],
+"Restlaufzeit": [
+"lang-de.js"
+],
+"Deine Rückennummer": [
+"lang-de.js"
+],
+"Gilt diese Saison": [
+"lang-de.js"
+],
+"Stammverein": [
+"lang-de.js"
+],
+"Kaufoption": [
+"lang-de.js"
+],
+"Leihvertrag": [
+"lang-de.js"
+],
+"Profivertrag": [
+"lang-de.js"
+],
+"Du kannst mit deinem Berater über eine Gehaltserhöhung sprechen und neue Angebote prüfen, wenn dein Vertrag ausläuft.": [
+"lang-de.js"
+],
+"Was isst du vor einem Spiel? Nudeln oder Reis?": [
+"lang-de.js"
+],
+"Was isst du vor einem Spiel?": [
+"lang-de.js"
+],
+"Nudeln oder Reis?": [
+"lang-de.js"
+],
+"Nudeln, Mama, die geben Energie": [
+"lang-de.js"
+],
+"Gut, ich koche reichlich, wenn du kommst.": [
+"lang-de.js"
+],
+"Etwas Leichtes, damit der Magen ruhig bleibt": [
+"lang-de.js"
+],
+"Mein kluger Junge.": [
+"lang-de.js"
+],
+"Wann soll ich dich anrufen? Welche Uhrzeit passt dir am besten?": [
+"lang-de.js"
+],
+"Abends, Mama, nach dem Training": [
+"lang-de.js"
+],
+"Gut, ich rufe abends an.": [
+"lang-de.js"
+],
+"Ruf nicht vor einem Spiel an, ich konzentriere mich": [
+"lang-de.js"
+],
+"In Ordnung, ich rufe nach dem Spiel an.": [
+"lang-de.js"
+],
+"Wer ist der beste Spieler in deinem Team? Außer dir!": [
+"lang-de.js"
+],
+"Wer ist der beste Spieler in deinem Team?": [
+"lang-de.js"
+],
+"Außer dir!": [
+"lang-de.js"
+],
+"Unser Kapitän, er redet viel auf dem Platz": [
+"lang-de.js"
+],
+"Führung ist wichtig, lerne von ihm.": [
+"lang-de.js"
+],
+"Ich finde, wir sind alle ein Team, Papa": [
+"lang-de.js"
+],
+"Gute Antwort, du wirst mal Trainer.": [
+"lang-de.js"
+],
+"In welche Ecke schießt du beim Elfmeter?": [
+"lang-de.js"
+],
+"Ich schaue auf den Torwart und entscheide im letzten Moment": [
+"lang-de.js"
+],
+"Das ist Coolness, gut gemacht.": [
+"lang-de.js"
+],
+"Immer unten rechts, das ist mein Geheimnis": [
+"lang-de.js"
+],
+"Sag es niemandem!": [
+"lang-de.js"
+],
+"Wie entscheidest du beim Elfmeter, in welche Ecke du springst?": [
+"lang-de.js"
+],
+"Ich lese den Blick des Stürmers": [
+"lang-de.js"
+],
+"Blickkontakt ist alles.": [
+"lang-de.js"
+],
+"Instinkt, Papa, zum Nachdenken ist keine Zeit": [
+"lang-de.js"
+],
+"Dein Instinkt ist stark.": [
+"lang-de.js"
+],
+"Woran willst du im Training am meisten arbeiten?": [
+"lang-de.js"
+],
+"An meiner Kraft, Trainer": [
+"lang-de.js"
+],
+"Kondition ist die Grundlage von allem.": [
+"lang-de.js"
+],
+"An meiner Technik, Trainer": [
+"lang-de.js"
+],
+"Wiederholen, wiederholen, wiederholen. Da liegt der Erfolg.": [
+"lang-de.js"
+],
+"Wiederholen, wiederholen, wiederholen.": [
+"lang-de.js"
+],
+"Da liegt der Erfolg.": [
+"lang-de.js"
+],
+"Welche Rolle willst du im nächsten Spiel?": [
+"lang-de.js"
+],
+"Welche Rolle Sie mir auch geben, Trainer": [
+"lang-de.js"
+],
+"So redet ein Teamspieler.": [
+"lang-de.js"
+],
+"Ich hätte gern eine offensivere Rolle": [
+"lang-de.js"
+],
+"Zeig es mir im Training, dann denke ich darüber nach.": [
+"lang-de.js"
+],
+"Kumpel, welcher Song soll nach dem Spiel in der Kabine laufen?": [
+"lang-de.js"
+],
+"Etwas Flottes, Partystimmung!": [
+"lang-de.js"
+],
+"Erledigt, ich mache die Playlist!": [
+"lang-de.js"
+],
+"Du wählst, ich tanze": [
+"lang-de.js"
+],
+"Abgemacht, ich mache die Kamera bereit!": [
+"lang-de.js"
+],
+"Wollen wir bei Auswärtsspielen im Hotel Zimmernachbarn sein?": [
+"lang-de.js"
+],
+"Klar, du schnarchst doch nicht, oder?": [
+"lang-de.js"
+],
+"Kein Versprechen, aber ich versuche es!": [
+"lang-de.js"
+],
+"Ich bin lieber allein im Zimmer, Kumpel": [
+"lang-de.js"
+],
+"Verstanden, du brauchst deine Ruhe.": [
+"lang-de.js"
+],
+"Was ist dein Ziel für die nächste Saison? Danach planen wir.": [
+"lang-de.js"
+],
+"Was ist dein Ziel für die nächste Saison?": [
+"lang-de.js"
+],
+"Danach planen wir.": [
+"lang-de.js"
+],
+"Zu einem größeren Verein wechseln": [
+"lang-de.js"
+],
+"Ich halte die Ohren offen.": [
+"lang-de.js"
+],
+"Hierbleiben und mich beweisen": [
+"lang-de.js"
+],
+"Richtige Entscheidung, Beständigkeit ist wertvoll.": [
+"lang-de.js"
+],
+"Sollen wir in den sozialen Medien aktiver sein oder ruhig bleiben?": [
+"lang-de.js"
+],
+"Lass uns aktiv sein, die Bindung zu den Fans ist wichtig": [
+"lang-de.js"
+],
+"Ich bereite einen Posting-Plan für nächste Woche vor.": [
+"lang-de.js"
+],
+"Lass uns ruhig bleiben und auf dem Platz sprechen": [
+"lang-de.js"
+],
+"Auf dem Platz zu sprechen ist am besten.": [
+"lang-de.js"
+],
+"Mein Vertrag": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -275804,6 +277797,201 @@
 "lang-de.js"
 ],
 "DEIN ERSTES SPIEL IST EIN": [
+"lang-de.js"
+],
+"NEUE VEREINE INTERESSIEREN SICH FÜR DICH.": [
+"lang-de.js"
+],
+"WÄHLE EINEN, UM DEINE KARRIERE FORTZUSETZEN.": [
+"lang-de.js"
+],
+"VERTRAG ANSEHEN": [
+"lang-de.js"
+],
+"RESTLAUFZEIT": [
+"lang-de.js"
+],
+"DEINE RÜCKENNUMMER": [
+"lang-de.js"
+],
+"GILT DIESE SAISON": [
+"lang-de.js"
+],
+"STAMMVEREIN": [
+"lang-de.js"
+],
+"KAUFOPTION": [
+"lang-de.js"
+],
+"LEIHVERTRAG": [
+"lang-de.js"
+],
+"PROFIVERTRAG": [
+"lang-de.js"
+],
+"WAS ISST DU VOR EINEM SPIEL?": [
+"lang-de.js"
+],
+"NUDELN ODER REIS?": [
+"lang-de.js"
+],
+"NUDELN, MAMA, DIE GEBEN ENERGIE": [
+"lang-de.js"
+],
+"GUT, ICH KOCHE REICHLICH, WENN DU KOMMST.": [
+"lang-de.js"
+],
+"ETWAS LEICHTES, DAMIT DER MAGEN RUHIG BLEIBT": [
+"lang-de.js"
+],
+"MEIN KLUGER JUNGE.": [
+"lang-de.js"
+],
+"ABENDS, MAMA, NACH DEM TRAINING": [
+"lang-de.js"
+],
+"GUT, ICH RUFE ABENDS AN.": [
+"lang-de.js"
+],
+"RUF NICHT VOR EINEM SPIEL AN, ICH KONZENTRIERE MICH": [
+"lang-de.js"
+],
+"IN ORDNUNG, ICH RUFE NACH DEM SPIEL AN.": [
+"lang-de.js"
+],
+"WER IST DER BESTE SPIELER IN DEINEM TEAM?": [
+"lang-de.js"
+],
+"AUSSER DIR!": [
+"lang-de.js"
+],
+"UNSER KAPITÄN, ER REDET VIEL AUF DEM PLATZ": [
+"lang-de.js"
+],
+"FÜHRUNG IST WICHTIG, LERNE VON IHM.": [
+"lang-de.js"
+],
+"ICH FINDE, WIR SIND ALLE EIN TEAM, PAPA": [
+"lang-de.js"
+],
+"GUTE ANTWORT, DU WIRST MAL TRAINER.": [
+"lang-de.js"
+],
+"IN WELCHE ECKE SCHIESST DU BEIM ELFMETER?": [
+"lang-de.js"
+],
+"ICH SCHAUE AUF DEN TORWART UND ENTSCHEIDE IM LETZTEN MOMENT": [
+"lang-de.js"
+],
+"DAS IST COOLNESS, GUT GEMACHT.": [
+"lang-de.js"
+],
+"IMMER UNTEN RECHTS, DAS IST MEIN GEHEIMNIS": [
+"lang-de.js"
+],
+"SAG ES NIEMANDEM!": [
+"lang-de.js"
+],
+"ICH LESE DEN BLICK DES STÜRMERS": [
+"lang-de.js"
+],
+"BLICKKONTAKT IST ALLES.": [
+"lang-de.js"
+],
+"INSTINKT, PAPA, ZUM NACHDENKEN IST KEINE ZEIT": [
+"lang-de.js"
+],
+"DEIN INSTINKT IST STARK.": [
+"lang-de.js"
+],
+"AN MEINER KRAFT, TRAINER": [
+"lang-de.js"
+],
+"KONDITION IST DIE GRUNDLAGE VON ALLEM.": [
+"lang-de.js"
+],
+"AN MEINER TECHNIK, TRAINER": [
+"lang-de.js"
+],
+"WIEDERHOLEN, WIEDERHOLEN, WIEDERHOLEN. DA LIEGT DER ERFOLG.": [
+"lang-de.js"
+],
+"WIEDERHOLEN, WIEDERHOLEN, WIEDERHOLEN.": [
+"lang-de.js"
+],
+"DA LIEGT DER ERFOLG.": [
+"lang-de.js"
+],
+"WELCHE ROLLE WILLST DU IM NÄCHSTEN SPIEL?": [
+"lang-de.js"
+],
+"WELCHE ROLLE SIE MIR AUCH GEBEN, TRAINER": [
+"lang-de.js"
+],
+"SO REDET EIN TEAMSPIELER.": [
+"lang-de.js"
+],
+"ICH HÄTTE GERN EINE OFFENSIVERE ROLLE": [
+"lang-de.js"
+],
+"ZEIG ES MIR IM TRAINING, DANN DENKE ICH DARÜBER NACH.": [
+"lang-de.js"
+],
+"ETWAS FLOTTES, PARTYSTIMMUNG!": [
+"lang-de.js"
+],
+"ERLEDIGT, ICH MACHE DIE PLAYLIST!": [
+"lang-de.js"
+],
+"DU WÄHLST, ICH TANZE": [
+"lang-de.js"
+],
+"ABGEMACHT, ICH MACHE DIE KAMERA BEREIT!": [
+"lang-de.js"
+],
+"KLAR, DU SCHNARCHST DOCH NICHT, ODER?": [
+"lang-de.js"
+],
+"KEIN VERSPRECHEN, ABER ICH VERSUCHE ES!": [
+"lang-de.js"
+],
+"ICH BIN LIEBER ALLEIN IM ZIMMER, KUMPEL": [
+"lang-de.js"
+],
+"VERSTANDEN, DU BRAUCHST DEINE RUHE.": [
+"lang-de.js"
+],
+"WAS IST DEIN ZIEL FÜR DIE NÄCHSTE SAISON?": [
+"lang-de.js"
+],
+"DANACH PLANEN WIR.": [
+"lang-de.js"
+],
+"ZU EINEM GRÖSSEREN VEREIN WECHSELN": [
+"lang-de.js"
+],
+"ICH HALTE DIE OHREN OFFEN.": [
+"lang-de.js"
+],
+"HIERBLEIBEN UND MICH BEWEISEN": [
+"lang-de.js"
+],
+"RICHTIGE ENTSCHEIDUNG, BESTÄNDIGKEIT IST WERTVOLL.": [
+"lang-de.js"
+],
+"LASS UNS AKTIV SEIN, DIE BINDUNG ZU DEN FANS IST WICHTIG": [
+"lang-de.js"
+],
+"ICH BEREITE EINEN POSTING-PLAN FÜR NÄCHSTE WOCHE VOR.": [
+"lang-de.js"
+],
+"LASS UNS RUHIG BLEIBEN UND AUF DEM PLATZ SPRECHEN": [
+"lang-de.js"
+],
+"AUF DEM PLATZ ZU SPRECHEN IST AM BESTEN.": [
+"lang-de.js"
+],
+"MEIN VERTRAG": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -297573,6 +299761,237 @@
 "Your first match is a": [
 "lang-en.js"
 ],
+"New clubs are interested in you. Pick one to continue your career.": [
+"lang-en.js"
+],
+"New clubs are interested in you.": [
+"lang-en.js"
+],
+"Pick one to continue your career.": [
+"lang-en.js"
+],
+"View contract": [
+"lang-en.js"
+],
+"Time left": [
+"lang-en.js"
+],
+"Signed in": [
+"lang-en.js"
+],
+"Your shirt number": [
+"lang-en.js"
+],
+"Valid this season": [
+"lang-en.js"
+],
+"Parent club": [
+"lang-en.js"
+],
+"Buy option": [
+"lang-en.js"
+],
+"Loan contract": [
+"lang-en.js"
+],
+"Professional contract": [
+"lang-en.js"
+],
+"You can talk to your agent about a pay rise, and weigh new offers when your contract ends.": [
+"lang-en.js"
+],
+"What do you eat before a match? Pasta or rice?": [
+"lang-en.js"
+],
+"What do you eat before a match?": [
+"lang-en.js"
+],
+"Pasta or rice?": [
+"lang-en.js"
+],
+"Pasta, Mom, it gives me energy": [
+"lang-en.js"
+],
+"Okay, I'll make plenty when you come.": [
+"lang-en.js"
+],
+"Something light, so my stomach feels fine": [
+"lang-en.js"
+],
+"That's my smart boy.": [
+"lang-en.js"
+],
+"When should I call you? What time suits you best?": [
+"lang-en.js"
+],
+"In the evenings, Mom, after training": [
+"lang-en.js"
+],
+"Okay, I'll call in the evening.": [
+"lang-en.js"
+],
+"Don't call before a match, I'm focusing": [
+"lang-en.js"
+],
+"Alright, I'll call after the match.": [
+"lang-en.js"
+],
+"Who's the best player on your team? Apart from you!": [
+"lang-en.js"
+],
+"Who's the best player on your team?": [
+"lang-en.js"
+],
+"Apart from you!": [
+"lang-en.js"
+],
+"Our captain, he talks a lot on the pitch": [
+"lang-en.js"
+],
+"Leadership matters, learn from him.": [
+"lang-en.js"
+],
+"I think we're all one team, Dad": [
+"lang-en.js"
+],
+"Good answer, you'll be a coach one day.": [
+"lang-en.js"
+],
+"Which corner do you go for on a penalty?": [
+"lang-en.js"
+],
+"I watch the keeper and decide at the last moment": [
+"lang-en.js"
+],
+"That's composure, well done.": [
+"lang-en.js"
+],
+"Always bottom right, that's my secret": [
+"lang-en.js"
+],
+"Don't tell anyone!": [
+"lang-en.js"
+],
+"How do you decide which way to dive on a penalty?": [
+"lang-en.js"
+],
+"I read the striker's eyes": [
+"lang-en.js"
+],
+"Eye contact is everything.": [
+"lang-en.js"
+],
+"Instinct, Dad, there's no time to think": [
+"lang-en.js"
+],
+"Your instincts are solid.": [
+"lang-en.js"
+],
+"What do you most want to work on in training?": [
+"lang-en.js"
+],
+"My physical strength, coach": [
+"lang-en.js"
+],
+"Fitness is the foundation of everything.": [
+"lang-en.js"
+],
+"My technique, coach": [
+"lang-en.js"
+],
+"Repeat, repeat, repeat. That's where success is.": [
+"lang-en.js"
+],
+"Repeat, repeat, repeat.": [
+"lang-en.js"
+],
+"That's where success is.": [
+"lang-en.js"
+],
+"What role do you want in the next match?": [
+"lang-en.js"
+],
+"Whatever role you give me, coach": [
+"lang-en.js"
+],
+"That's what a team player says.": [
+"lang-en.js"
+],
+"I'd like a more attacking role": [
+"lang-en.js"
+],
+"Show me in training and I'll think about it.": [
+"lang-en.js"
+],
+"Mate, what song should play in the dressing room after the match?": [
+"lang-en.js"
+],
+"Something upbeat, party mood!": [
+"lang-en.js"
+],
+"Done, I'm making the playlist!": [
+"lang-en.js"
+],
+"You pick, I'll dance": [
+"lang-en.js"
+],
+"Deal, I'm getting the camera ready!": [
+"lang-en.js"
+],
+"Want to be roommates at the hotel for away games?": [
+"lang-en.js"
+],
+"Sure, you don't snore, right?": [
+"lang-en.js"
+],
+"No promises, but I'll try!": [
+"lang-en.js"
+],
+"I like rooming alone, mate": [
+"lang-en.js"
+],
+"Got it, you need your quiet.": [
+"lang-en.js"
+],
+"What's your goal for next season? Let's plan around it.": [
+"lang-en.js"
+],
+"What's your goal for next season?": [
+"lang-en.js"
+],
+"Let's plan around it.": [
+"lang-en.js"
+],
+"Moving to a bigger club": [
+"lang-en.js"
+],
+"I'll keep my ears open.": [
+"lang-en.js"
+],
+"Staying here and proving myself": [
+"lang-en.js"
+],
+"Right call, stability is valuable.": [
+"lang-en.js"
+],
+"Should we be more active on social media, or stay quiet?": [
+"lang-en.js"
+],
+"Let's be active, the bond with fans matters": [
+"lang-en.js"
+],
+"I'll prepare a posting plan for next week.": [
+"lang-en.js"
+],
+"Let's stay quiet and let our football talk": [
+"lang-en.js"
+],
+"Letting the football talk is best.": [
+"lang-en.js"
+],
+"My contract": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -311883,6 +314302,204 @@
 "lang-en.js"
 ],
 "YOUR FIRST MATCH IS A": [
+"lang-en.js"
+],
+"NEW CLUBS ARE INTERESTED IN YOU.": [
+"lang-en.js"
+],
+"PICK ONE TO CONTINUE YOUR CAREER.": [
+"lang-en.js"
+],
+"VIEW CONTRACT": [
+"lang-en.js"
+],
+"TIME LEFT": [
+"lang-en.js"
+],
+"SIGNED IN": [
+"lang-en.js"
+],
+"YOUR SHIRT NUMBER": [
+"lang-en.js"
+],
+"VALID THIS SEASON": [
+"lang-en.js"
+],
+"PARENT CLUB": [
+"lang-en.js"
+],
+"BUY OPTION": [
+"lang-en.js"
+],
+"LOAN CONTRACT": [
+"lang-en.js"
+],
+"PROFESSIONAL CONTRACT": [
+"lang-en.js"
+],
+"WHAT DO YOU EAT BEFORE A MATCH?": [
+"lang-en.js"
+],
+"PASTA OR RICE?": [
+"lang-en.js"
+],
+"PASTA, MOM, IT GIVES ME ENERGY": [
+"lang-en.js"
+],
+"OKAY, I'LL MAKE PLENTY WHEN YOU COME.": [
+"lang-en.js"
+],
+"SOMETHING LIGHT, SO MY STOMACH FEELS FINE": [
+"lang-en.js"
+],
+"THAT'S MY SMART BOY.": [
+"lang-en.js"
+],
+"IN THE EVENINGS, MOM, AFTER TRAINING": [
+"lang-en.js"
+],
+"OKAY, I'LL CALL IN THE EVENING.": [
+"lang-en.js"
+],
+"DON'T CALL BEFORE A MATCH, I'M FOCUSING": [
+"lang-en.js"
+],
+"ALRIGHT, I'LL CALL AFTER THE MATCH.": [
+"lang-en.js"
+],
+"WHO'S THE BEST PLAYER ON YOUR TEAM?": [
+"lang-en.js"
+],
+"APART FROM YOU!": [
+"lang-en.js"
+],
+"OUR CAPTAIN, HE TALKS A LOT ON THE PITCH": [
+"lang-en.js"
+],
+"LEADERSHIP MATTERS, LEARN FROM HIM.": [
+"lang-en.js"
+],
+"I THINK WE'RE ALL ONE TEAM, DAD": [
+"lang-en.js"
+],
+"GOOD ANSWER, YOU'LL BE A COACH ONE DAY.": [
+"lang-en.js"
+],
+"WHICH CORNER DO YOU GO FOR ON A PENALTY?": [
+"lang-en.js"
+],
+"I WATCH THE KEEPER AND DECIDE AT THE LAST MOMENT": [
+"lang-en.js"
+],
+"THAT'S COMPOSURE, WELL DONE.": [
+"lang-en.js"
+],
+"ALWAYS BOTTOM RIGHT, THAT'S MY SECRET": [
+"lang-en.js"
+],
+"DON'T TELL ANYONE!": [
+"lang-en.js"
+],
+"I READ THE STRIKER'S EYES": [
+"lang-en.js"
+],
+"EYE CONTACT IS EVERYTHING.": [
+"lang-en.js"
+],
+"INSTINCT, DAD, THERE'S NO TIME TO THINK": [
+"lang-en.js"
+],
+"YOUR INSTINCTS ARE SOLID.": [
+"lang-en.js"
+],
+"MY PHYSICAL STRENGTH, COACH": [
+"lang-en.js"
+],
+"FITNESS IS THE FOUNDATION OF EVERYTHING.": [
+"lang-en.js"
+],
+"MY TECHNIQUE, COACH": [
+"lang-en.js"
+],
+"REPEAT, REPEAT, REPEAT. THAT'S WHERE SUCCESS IS.": [
+"lang-en.js"
+],
+"REPEAT, REPEAT, REPEAT.": [
+"lang-en.js"
+],
+"THAT'S WHERE SUCCESS IS.": [
+"lang-en.js"
+],
+"WHAT ROLE DO YOU WANT IN THE NEXT MATCH?": [
+"lang-en.js"
+],
+"WHATEVER ROLE YOU GIVE ME, COACH": [
+"lang-en.js"
+],
+"THAT'S WHAT A TEAM PLAYER SAYS.": [
+"lang-en.js"
+],
+"I'D LIKE A MORE ATTACKING ROLE": [
+"lang-en.js"
+],
+"SHOW ME IN TRAINING AND I'LL THINK ABOUT IT.": [
+"lang-en.js"
+],
+"SOMETHING UPBEAT, PARTY MOOD!": [
+"lang-en.js"
+],
+"DONE, I'M MAKING THE PLAYLIST!": [
+"lang-en.js"
+],
+"YOU PICK, I'LL DANCE": [
+"lang-en.js"
+],
+"DEAL, I'M GETTING THE CAMERA READY!": [
+"lang-en.js"
+],
+"SURE, YOU DON'T SNORE, RIGHT?": [
+"lang-en.js"
+],
+"NO PROMISES, BUT I'LL TRY!": [
+"lang-en.js"
+],
+"I LIKE ROOMING ALONE, MATE": [
+"lang-en.js"
+],
+"GOT IT, YOU NEED YOUR QUIET.": [
+"lang-en.js"
+],
+"WHAT'S YOUR GOAL FOR NEXT SEASON?": [
+"lang-en.js"
+],
+"LET'S PLAN AROUND IT.": [
+"lang-en.js"
+],
+"MOVING TO A BIGGER CLUB": [
+"lang-en.js"
+],
+"I'LL KEEP MY EARS OPEN.": [
+"lang-en.js"
+],
+"STAYING HERE AND PROVING MYSELF": [
+"lang-en.js"
+],
+"RIGHT CALL, STABILITY IS VALUABLE.": [
+"lang-en.js"
+],
+"LET'S BE ACTIVE, THE BOND WITH FANS MATTERS": [
+"lang-en.js"
+],
+"I'LL PREPARE A POSTING PLAN FOR NEXT WEEK.": [
+"lang-en.js"
+],
+"LET'S STAY QUIET AND LET OUR FOOTBALL TALK": [
+"lang-en.js"
+],
+"LETTING THE FOOTBALL TALK IS BEST.": [
+"lang-en.js"
+],
+"MY CONTRACT": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -333793,6 +336410,239 @@
 "Tu primer partido es un": [
 "lang-es.js"
 ],
+"Nuevos clubes se interesan por ti. Elige uno para seguir tu carrera.": [
+"lang-es.js"
+],
+"Nuevos clubes se interesan por ti.": [
+"lang-es.js"
+],
+"Elige uno para seguir tu carrera.": [
+"lang-es.js"
+],
+"Ver contrato": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Tiempo restante": [
+"lang-es.js"
+],
+"Firmado en": [
+"lang-es.js"
+],
+"Tu dorsal": [
+"lang-es.js"
+],
+"Válido esta temporada": [
+"lang-es.js"
+],
+"Club de origen": [
+"lang-es.js"
+],
+"Opción de compra": [
+"lang-es.js"
+],
+"Contrato de cesión": [
+"lang-es.js"
+],
+"Contrato profesional": [
+"lang-es.js"
+],
+"Puedes hablar con tu agente sobre una subida de sueldo y valorar nuevas ofertas cuando termine tu contrato.": [
+"lang-es.js"
+],
+"¿Qué comes antes de un partido? ¿Pasta o arroz?": [
+"lang-es.js"
+],
+"¿Qué comes antes de un partido?": [
+"lang-es.js"
+],
+"¿Pasta o arroz?": [
+"lang-es.js"
+],
+"Pasta, mamá, me da energía": [
+"lang-es.js"
+],
+"Vale, cuando vengas te hago un montón.": [
+"lang-es.js"
+],
+"Algo ligero, para tener el estómago tranquilo": [
+"lang-es.js"
+],
+"Ese es mi chico listo.": [
+"lang-es.js"
+],
+"¿Cuándo te llamo? ¿Qué hora te viene mejor?": [
+"lang-es.js"
+],
+"Por las tardes, mamá, después del entrenamiento": [
+"lang-es.js"
+],
+"Vale, te llamo por la tarde.": [
+"lang-es.js"
+],
+"No me llames antes de un partido, me estoy concentrando": [
+"lang-es.js"
+],
+"De acuerdo, te llamo después del partido.": [
+"lang-es.js"
+],
+"¿Quién es el mejor jugador de tu equipo? ¡Aparte de ti!": [
+"lang-es.js"
+],
+"¿Quién es el mejor jugador de tu equipo?": [
+"lang-es.js"
+],
+"¡Aparte de ti!": [
+"lang-es.js"
+],
+"Nuestro capitán, habla mucho en el campo": [
+"lang-es.js"
+],
+"El liderazgo importa, aprende de él.": [
+"lang-es.js"
+],
+"Creo que todos somos un equipo, papá": [
+"lang-es.js"
+],
+"Buena respuesta, algún día serás entrenador.": [
+"lang-es.js"
+],
+"¿A qué esquina tiras los penaltis?": [
+"lang-es.js"
+],
+"Miro al portero y decido en el último momento": [
+"lang-es.js"
+],
+"Eso es sangre fría, bien hecho.": [
+"lang-es.js"
+],
+"Siempre abajo a la derecha, es mi secreto": [
+"lang-es.js"
+],
+"¡No se lo digas a nadie!": [
+"lang-es.js"
+],
+"¿Cómo decides hacia dónde tirarte en un penalti?": [
+"lang-es.js"
+],
+"Leo la mirada del delantero": [
+"lang-es.js"
+],
+"El contacto visual lo es todo.": [
+"lang-es.js"
+],
+"Instinto, papá, no hay tiempo para pensar": [
+"lang-es.js"
+],
+"Tu instinto es muy bueno.": [
+"lang-es.js"
+],
+"¿En qué quieres trabajar más en el entrenamiento?": [
+"lang-es.js"
+],
+"En mi fuerza física, míster": [
+"lang-es.js"
+],
+"La forma física es la base de todo.": [
+"lang-es.js"
+],
+"En mi técnica, míster": [
+"lang-es.js"
+],
+"Repetir, repetir, repetir. Ahí está el éxito.": [
+"lang-es.js"
+],
+"Repetir, repetir, repetir.": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Ahí está el éxito.": [
+"lang-es.js"
+],
+"¿Qué papel quieres en el próximo partido?": [
+"lang-es.js"
+],
+"El que usted me dé, míster": [
+"lang-es.js"
+],
+"Así habla un jugador de equipo.": [
+"lang-es.js"
+],
+"Me gustaría un papel más ofensivo": [
+"lang-es.js"
+],
+"Demuéstralo en el entrenamiento y lo pensaré.": [
+"lang-es.js"
+],
+"Tío, ¿qué canción ponemos en el vestuario después del partido?": [
+"lang-es.js"
+],
+"¡Algo movido, ambiente de fiesta!": [
+"lang-es.js"
+],
+"¡Hecho, yo hago la lista!": [
+"lang-es.js"
+],
+"Tú eliges, yo bailo": [
+"lang-es.js"
+],
+"¡Trato hecho, preparo la cámara!": [
+"lang-es.js"
+],
+"¿Compartimos habitación en el hotel en los partidos fuera?": [
+"lang-es.js"
+],
+"Claro, no roncas, ¿verdad?": [
+"lang-es.js"
+],
+"¡No prometo nada, pero lo intentaré!": [
+"lang-es.js"
+],
+"Prefiero estar solo en la habitación, tío": [
+"lang-es.js"
+],
+"Entendido, necesitas tu tranquilidad.": [
+"lang-es.js"
+],
+"¿Cuál es tu objetivo para la próxima temporada? Planifiquemos en torno a eso.": [
+"lang-es.js"
+],
+"¿Cuál es tu objetivo para la próxima temporada?": [
+"lang-es.js"
+],
+"Planifiquemos en torno a eso.": [
+"lang-es.js"
+],
+"Fichar por un club más grande": [
+"lang-es.js"
+],
+"Estaré atento.": [
+"lang-es.js"
+],
+"Quedarme aquí y demostrar lo que valgo": [
+"lang-es.js"
+],
+"Buena decisión, la estabilidad vale mucho.": [
+"lang-es.js"
+],
+"¿Somos más activos en redes sociales o nos quedamos callados?": [
+"lang-es.js"
+],
+"Seamos activos, el vínculo con la afición importa": [
+"lang-es.js"
+],
+"Prepararé un plan de publicaciones para la próxima semana.": [
+"lang-es.js"
+],
+"Quedémonos callados y hablemos en el campo": [
+"lang-es.js"
+],
+"Hablar en el campo es lo mejor.": [
+"lang-es.js"
+],
+"Mi contrato": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -348223,6 +351073,206 @@
 "lang-es.js"
 ],
 "TU PRIMER PARTIDO ES UN": [
+"lang-es.js"
+],
+"NUEVOS CLUBES SE INTERESAN POR TI.": [
+"lang-es.js"
+],
+"ELIGE UNO PARA SEGUIR TU CARRERA.": [
+"lang-es.js"
+],
+"VER CONTRATO": [
+"lang-es.js",
+"lang-pt.js"
+],
+"TIEMPO RESTANTE": [
+"lang-es.js"
+],
+"FIRMADO EN": [
+"lang-es.js"
+],
+"TU DORSAL": [
+"lang-es.js"
+],
+"VÁLIDO ESTA TEMPORADA": [
+"lang-es.js"
+],
+"CLUB DE ORIGEN": [
+"lang-es.js"
+],
+"OPCIÓN DE COMPRA": [
+"lang-es.js"
+],
+"CONTRATO DE CESIÓN": [
+"lang-es.js"
+],
+"CONTRATO PROFESIONAL": [
+"lang-es.js"
+],
+"¿QUÉ COMES ANTES DE UN PARTIDO?": [
+"lang-es.js"
+],
+"¿PASTA O ARROZ?": [
+"lang-es.js"
+],
+"PASTA, MAMÁ, ME DA ENERGÍA": [
+"lang-es.js"
+],
+"VALE, CUANDO VENGAS TE HAGO UN MONTÓN.": [
+"lang-es.js"
+],
+"ALGO LIGERO, PARA TENER EL ESTÓMAGO TRANQUILO": [
+"lang-es.js"
+],
+"ESE ES MI CHICO LISTO.": [
+"lang-es.js"
+],
+"POR LAS TARDES, MAMÁ, DESPUÉS DEL ENTRENAMIENTO": [
+"lang-es.js"
+],
+"VALE, TE LLAMO POR LA TARDE.": [
+"lang-es.js"
+],
+"NO ME LLAMES ANTES DE UN PARTIDO, ME ESTOY CONCENTRANDO": [
+"lang-es.js"
+],
+"DE ACUERDO, TE LLAMO DESPUÉS DEL PARTIDO.": [
+"lang-es.js"
+],
+"¿QUIÉN ES EL MEJOR JUGADOR DE TU EQUIPO?": [
+"lang-es.js"
+],
+"¡APARTE DE TI!": [
+"lang-es.js"
+],
+"NUESTRO CAPITÁN, HABLA MUCHO EN EL CAMPO": [
+"lang-es.js"
+],
+"EL LIDERAZGO IMPORTA, APRENDE DE ÉL.": [
+"lang-es.js"
+],
+"CREO QUE TODOS SOMOS UN EQUIPO, PAPÁ": [
+"lang-es.js"
+],
+"BUENA RESPUESTA, ALGÚN DÍA SERÁS ENTRENADOR.": [
+"lang-es.js"
+],
+"¿A QUÉ ESQUINA TIRAS LOS PENALTIS?": [
+"lang-es.js"
+],
+"MIRO AL PORTERO Y DECIDO EN EL ÚLTIMO MOMENTO": [
+"lang-es.js"
+],
+"ESO ES SANGRE FRÍA, BIEN HECHO.": [
+"lang-es.js"
+],
+"SIEMPRE ABAJO A LA DERECHA, ES MI SECRETO": [
+"lang-es.js"
+],
+"¡NO SE LO DIGAS A NADIE!": [
+"lang-es.js"
+],
+"LEO LA MIRADA DEL DELANTERO": [
+"lang-es.js"
+],
+"EL CONTACTO VISUAL LO ES TODO.": [
+"lang-es.js"
+],
+"INSTINTO, PAPÁ, NO HAY TIEMPO PARA PENSAR": [
+"lang-es.js"
+],
+"TU INSTINTO ES MUY BUENO.": [
+"lang-es.js"
+],
+"EN MI FUERZA FÍSICA, MÍSTER": [
+"lang-es.js"
+],
+"LA FORMA FÍSICA ES LA BASE DE TODO.": [
+"lang-es.js"
+],
+"EN MI TÉCNICA, MÍSTER": [
+"lang-es.js"
+],
+"REPETIR, REPETIR, REPETIR. AHÍ ESTÁ EL ÉXITO.": [
+"lang-es.js"
+],
+"REPETIR, REPETIR, REPETIR.": [
+"lang-es.js",
+"lang-pt.js"
+],
+"AHÍ ESTÁ EL ÉXITO.": [
+"lang-es.js"
+],
+"¿QUÉ PAPEL QUIERES EN EL PRÓXIMO PARTIDO?": [
+"lang-es.js"
+],
+"EL QUE USTED ME DÉ, MÍSTER": [
+"lang-es.js"
+],
+"ASÍ HABLA UN JUGADOR DE EQUIPO.": [
+"lang-es.js"
+],
+"ME GUSTARÍA UN PAPEL MÁS OFENSIVO": [
+"lang-es.js"
+],
+"DEMUÉSTRALO EN EL ENTRENAMIENTO Y LO PENSARÉ.": [
+"lang-es.js"
+],
+"¡ALGO MOVIDO, AMBIENTE DE FIESTA!": [
+"lang-es.js"
+],
+"¡HECHO, YO HAGO LA LISTA!": [
+"lang-es.js"
+],
+"TÚ ELIGES, YO BAILO": [
+"lang-es.js"
+],
+"¡TRATO HECHO, PREPARO LA CÁMARA!": [
+"lang-es.js"
+],
+"CLARO, NO RONCAS, ¿VERDAD?": [
+"lang-es.js"
+],
+"¡NO PROMETO NADA, PERO LO INTENTARÉ!": [
+"lang-es.js"
+],
+"PREFIERO ESTAR SOLO EN LA HABITACIÓN, TÍO": [
+"lang-es.js"
+],
+"ENTENDIDO, NECESITAS TU TRANQUILIDAD.": [
+"lang-es.js"
+],
+"¿CUÁL ES TU OBJETIVO PARA LA PRÓXIMA TEMPORADA?": [
+"lang-es.js"
+],
+"PLANIFIQUEMOS EN TORNO A ESO.": [
+"lang-es.js"
+],
+"FICHAR POR UN CLUB MÁS GRANDE": [
+"lang-es.js"
+],
+"ESTARÉ ATENTO.": [
+"lang-es.js"
+],
+"QUEDARME AQUÍ Y DEMOSTRAR LO QUE VALGO": [
+"lang-es.js"
+],
+"BUENA DECISIÓN, LA ESTABILIDAD VALE MUCHO.": [
+"lang-es.js"
+],
+"SEAMOS ACTIVOS, EL VÍNCULO CON LA AFICIÓN IMPORTA": [
+"lang-es.js"
+],
+"PREPARARÉ UN PLAN DE PUBLICACIONES PARA LA PRÓXIMA SEMANA.": [
+"lang-es.js"
+],
+"QUEDÉMONOS CALLADOS Y HABLEMOS EN EL CAMPO": [
+"lang-es.js"
+],
+"HABLAR EN EL CAMPO ES LO MEJOR.": [
+"lang-es.js"
+],
+"MI CONTRATO": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -369753,6 +372803,237 @@
 "Ton premier match est un": [
 "lang-fr.js"
 ],
+"De nouveaux clubs s'intéressent à toi. Choisis-en un pour poursuivre ta carrière.": [
+"lang-fr.js"
+],
+"De nouveaux clubs s'intéressent à toi.": [
+"lang-fr.js"
+],
+"Choisis-en un pour poursuivre ta carrière.": [
+"lang-fr.js"
+],
+"Voir le contrat": [
+"lang-fr.js"
+],
+"Durée restante": [
+"lang-fr.js"
+],
+"Signé en": [
+"lang-fr.js"
+],
+"Ton numéro de maillot": [
+"lang-fr.js"
+],
+"Valable cette saison": [
+"lang-fr.js"
+],
+"Club d'origine": [
+"lang-fr.js"
+],
+"Option d'achat": [
+"lang-fr.js"
+],
+"Contrat de prêt": [
+"lang-fr.js"
+],
+"Contrat professionnel": [
+"lang-fr.js"
+],
+"Tu peux parler d'une augmentation avec ton agent et étudier de nouvelles offres à la fin de ton contrat.": [
+"lang-fr.js"
+],
+"Tu manges quoi avant un match ? Pâtes ou riz ?": [
+"lang-fr.js"
+],
+"Tu manges quoi avant un match ?": [
+"lang-fr.js"
+],
+"Pâtes ou riz ?": [
+"lang-fr.js"
+],
+"Des pâtes, maman, ça donne de l'énergie": [
+"lang-fr.js"
+],
+"D'accord, je t'en ferai plein quand tu viendras.": [
+"lang-fr.js"
+],
+"Quelque chose de léger, pour avoir l'estomac tranquille": [
+"lang-fr.js"
+],
+"C'est mon fils intelligent.": [
+"lang-fr.js"
+],
+"Quand est-ce que je t'appelle ? Quelle heure te convient le mieux ?": [
+"lang-fr.js"
+],
+"Le soir, maman, après l'entraînement": [
+"lang-fr.js"
+],
+"D'accord, j'appelle le soir.": [
+"lang-fr.js"
+],
+"N'appelle pas avant un match, je me concentre": [
+"lang-fr.js"
+],
+"D'accord, j'appelle après le match.": [
+"lang-fr.js"
+],
+"Qui est le meilleur joueur de ton équipe ? À part toi !": [
+"lang-fr.js"
+],
+"Qui est le meilleur joueur de ton équipe ?": [
+"lang-fr.js"
+],
+"À part toi !": [
+"lang-fr.js"
+],
+"Notre capitaine, il parle beaucoup sur le terrain": [
+"lang-fr.js"
+],
+"Le leadership compte, apprends de lui.": [
+"lang-fr.js"
+],
+"Je pense qu'on est tous une équipe, papa": [
+"lang-fr.js"
+],
+"Bonne réponse, tu seras entraîneur un jour.": [
+"lang-fr.js"
+],
+"Tu tires tes penaltys dans quel coin ?": [
+"lang-fr.js"
+],
+"Je regarde le gardien et je décide au dernier moment": [
+"lang-fr.js"
+],
+"Ça, c'est du sang-froid, bravo.": [
+"lang-fr.js"
+],
+"Toujours en bas à droite, c'est mon secret": [
+"lang-fr.js"
+],
+"Ne le dis à personne !": [
+"lang-fr.js"
+],
+"Comment tu choisis de quel côté plonger sur un penalty ?": [
+"lang-fr.js"
+],
+"Je lis le regard de l'attaquant": [
+"lang-fr.js"
+],
+"Le regard, c'est tout.": [
+"lang-fr.js"
+],
+"L'instinct, papa, on n'a pas le temps de réfléchir": [
+"lang-fr.js"
+],
+"Ton instinct est solide.": [
+"lang-fr.js"
+],
+"Sur quoi veux-tu le plus travailler à l'entraînement ?": [
+"lang-fr.js"
+],
+"Ma condition physique, coach": [
+"lang-fr.js"
+],
+"La forme physique est la base de tout.": [
+"lang-fr.js"
+],
+"Ma technique, coach": [
+"lang-fr.js"
+],
+"Répéter, répéter, répéter. C'est là qu'est la réussite.": [
+"lang-fr.js"
+],
+"Répéter, répéter, répéter.": [
+"lang-fr.js"
+],
+"C'est là qu'est la réussite.": [
+"lang-fr.js"
+],
+"Quel rôle veux-tu pour le prochain match ?": [
+"lang-fr.js"
+],
+"Le rôle que vous me donnerez, coach": [
+"lang-fr.js"
+],
+"C'est ce que dit un joueur collectif.": [
+"lang-fr.js"
+],
+"J'aimerais un rôle plus offensif": [
+"lang-fr.js"
+],
+"Montre-le à l'entraînement et j'y réfléchirai.": [
+"lang-fr.js"
+],
+"Frérot, quelle chanson on met au vestiaire après le match ?": [
+"lang-fr.js"
+],
+"Un truc qui bouge, ambiance fête !": [
+"lang-fr.js"
+],
+"C'est fait, je m'occupe de la playlist !": [
+"lang-fr.js"
+],
+"Tu choisis, je danse": [
+"lang-fr.js"
+],
+"Marché conclu, je prépare la caméra !": [
+"lang-fr.js"
+],
+"On partage la chambre à l'hôtel pour les matchs à l'extérieur ?": [
+"lang-fr.js"
+],
+"D'accord, tu ne ronfles pas, hein ?": [
+"lang-fr.js"
+],
+"Je ne promets rien, mais j'essaierai !": [
+"lang-fr.js"
+],
+"Je préfère dormir seul, frérot": [
+"lang-fr.js"
+],
+"Compris, tu as besoin de calme.": [
+"lang-fr.js"
+],
+"Quel est ton objectif pour la saison prochaine ? On va s'organiser en fonction.": [
+"lang-fr.js"
+],
+"Quel est ton objectif pour la saison prochaine ?": [
+"lang-fr.js"
+],
+"On va s'organiser en fonction.": [
+"lang-fr.js"
+],
+"Rejoindre un plus grand club": [
+"lang-fr.js"
+],
+"Je garde l'oreille tendue.": [
+"lang-fr.js"
+],
+"Rester ici et faire mes preuves": [
+"lang-fr.js"
+],
+"Bonne décision, la stabilité a de la valeur.": [
+"lang-fr.js"
+],
+"On est plus actifs sur les réseaux sociaux ou on reste discrets ?": [
+"lang-fr.js"
+],
+"Soyons actifs, le lien avec les supporters compte": [
+"lang-fr.js"
+],
+"Je prépare un planning de publications pour la semaine prochaine.": [
+"lang-fr.js"
+],
+"Restons discrets et parlons sur le terrain": [
+"lang-fr.js"
+],
+"Parler sur le terrain, c'est le mieux.": [
+"lang-fr.js"
+],
+"Mon contrat": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -383686,6 +386967,204 @@
 "lang-fr.js"
 ],
 "TON PREMIER MATCH EST UN": [
+"lang-fr.js"
+],
+"DE NOUVEAUX CLUBS S'INTÉRESSENT À TOI.": [
+"lang-fr.js"
+],
+"CHOISIS-EN UN POUR POURSUIVRE TA CARRIÈRE.": [
+"lang-fr.js"
+],
+"VOIR LE CONTRAT": [
+"lang-fr.js"
+],
+"DURÉE RESTANTE": [
+"lang-fr.js"
+],
+"SIGNÉ EN": [
+"lang-fr.js"
+],
+"TON NUMÉRO DE MAILLOT": [
+"lang-fr.js"
+],
+"VALABLE CETTE SAISON": [
+"lang-fr.js"
+],
+"CLUB D'ORIGINE": [
+"lang-fr.js"
+],
+"OPTION D'ACHAT": [
+"lang-fr.js"
+],
+"CONTRAT DE PRÊT": [
+"lang-fr.js"
+],
+"CONTRAT PROFESSIONNEL": [
+"lang-fr.js"
+],
+"TU MANGES QUOI AVANT UN MATCH ?": [
+"lang-fr.js"
+],
+"PÂTES OU RIZ ?": [
+"lang-fr.js"
+],
+"DES PÂTES, MAMAN, ÇA DONNE DE L'ÉNERGIE": [
+"lang-fr.js"
+],
+"D'ACCORD, JE T'EN FERAI PLEIN QUAND TU VIENDRAS.": [
+"lang-fr.js"
+],
+"QUELQUE CHOSE DE LÉGER, POUR AVOIR L'ESTOMAC TRANQUILLE": [
+"lang-fr.js"
+],
+"C'EST MON FILS INTELLIGENT.": [
+"lang-fr.js"
+],
+"LE SOIR, MAMAN, APRÈS L'ENTRAÎNEMENT": [
+"lang-fr.js"
+],
+"D'ACCORD, J'APPELLE LE SOIR.": [
+"lang-fr.js"
+],
+"N'APPELLE PAS AVANT UN MATCH, JE ME CONCENTRE": [
+"lang-fr.js"
+],
+"D'ACCORD, J'APPELLE APRÈS LE MATCH.": [
+"lang-fr.js"
+],
+"QUI EST LE MEILLEUR JOUEUR DE TON ÉQUIPE ?": [
+"lang-fr.js"
+],
+"À PART TOI !": [
+"lang-fr.js"
+],
+"NOTRE CAPITAINE, IL PARLE BEAUCOUP SUR LE TERRAIN": [
+"lang-fr.js"
+],
+"LE LEADERSHIP COMPTE, APPRENDS DE LUI.": [
+"lang-fr.js"
+],
+"JE PENSE QU'ON EST TOUS UNE ÉQUIPE, PAPA": [
+"lang-fr.js"
+],
+"BONNE RÉPONSE, TU SERAS ENTRAÎNEUR UN JOUR.": [
+"lang-fr.js"
+],
+"TU TIRES TES PENALTYS DANS QUEL COIN ?": [
+"lang-fr.js"
+],
+"JE REGARDE LE GARDIEN ET JE DÉCIDE AU DERNIER MOMENT": [
+"lang-fr.js"
+],
+"ÇA, C'EST DU SANG-FROID, BRAVO.": [
+"lang-fr.js"
+],
+"TOUJOURS EN BAS À DROITE, C'EST MON SECRET": [
+"lang-fr.js"
+],
+"NE LE DIS À PERSONNE !": [
+"lang-fr.js"
+],
+"JE LIS LE REGARD DE L'ATTAQUANT": [
+"lang-fr.js"
+],
+"LE REGARD, C'EST TOUT.": [
+"lang-fr.js"
+],
+"L'INSTINCT, PAPA, ON N'A PAS LE TEMPS DE RÉFLÉCHIR": [
+"lang-fr.js"
+],
+"TON INSTINCT EST SOLIDE.": [
+"lang-fr.js"
+],
+"MA CONDITION PHYSIQUE, COACH": [
+"lang-fr.js"
+],
+"LA FORME PHYSIQUE EST LA BASE DE TOUT.": [
+"lang-fr.js"
+],
+"MA TECHNIQUE, COACH": [
+"lang-fr.js"
+],
+"RÉPÉTER, RÉPÉTER, RÉPÉTER. C'EST LÀ QU'EST LA RÉUSSITE.": [
+"lang-fr.js"
+],
+"RÉPÉTER, RÉPÉTER, RÉPÉTER.": [
+"lang-fr.js"
+],
+"C'EST LÀ QU'EST LA RÉUSSITE.": [
+"lang-fr.js"
+],
+"QUEL RÔLE VEUX-TU POUR LE PROCHAIN MATCH ?": [
+"lang-fr.js"
+],
+"LE RÔLE QUE VOUS ME DONNEREZ, COACH": [
+"lang-fr.js"
+],
+"C'EST CE QUE DIT UN JOUEUR COLLECTIF.": [
+"lang-fr.js"
+],
+"J'AIMERAIS UN RÔLE PLUS OFFENSIF": [
+"lang-fr.js"
+],
+"MONTRE-LE À L'ENTRAÎNEMENT ET J'Y RÉFLÉCHIRAI.": [
+"lang-fr.js"
+],
+"UN TRUC QUI BOUGE, AMBIANCE FÊTE !": [
+"lang-fr.js"
+],
+"C'EST FAIT, JE M'OCCUPE DE LA PLAYLIST !": [
+"lang-fr.js"
+],
+"TU CHOISIS, JE DANSE": [
+"lang-fr.js"
+],
+"MARCHÉ CONCLU, JE PRÉPARE LA CAMÉRA !": [
+"lang-fr.js"
+],
+"D'ACCORD, TU NE RONFLES PAS, HEIN ?": [
+"lang-fr.js"
+],
+"JE NE PROMETS RIEN, MAIS J'ESSAIERAI !": [
+"lang-fr.js"
+],
+"JE PRÉFÈRE DORMIR SEUL, FRÉROT": [
+"lang-fr.js"
+],
+"COMPRIS, TU AS BESOIN DE CALME.": [
+"lang-fr.js"
+],
+"QUEL EST TON OBJECTIF POUR LA SAISON PROCHAINE ?": [
+"lang-fr.js"
+],
+"ON VA S'ORGANISER EN FONCTION.": [
+"lang-fr.js"
+],
+"REJOINDRE UN PLUS GRAND CLUB": [
+"lang-fr.js"
+],
+"JE GARDE L'OREILLE TENDUE.": [
+"lang-fr.js"
+],
+"RESTER ICI ET FAIRE MES PREUVES": [
+"lang-fr.js"
+],
+"BONNE DÉCISION, LA STABILITÉ A DE LA VALEUR.": [
+"lang-fr.js"
+],
+"SOYONS ACTIFS, LE LIEN AVEC LES SUPPORTERS COMPTE": [
+"lang-fr.js"
+],
+"JE PRÉPARE UN PLANNING DE PUBLICATIONS POUR LA SEMAINE PROCHAINE.": [
+"lang-fr.js"
+],
+"RESTONS DISCRETS ET PARLONS SUR LE TERRAIN": [
+"lang-fr.js"
+],
+"PARLER SUR LE TERRAIN, C'EST LE MIEUX.": [
+"lang-fr.js"
+],
+"MON CONTRAT": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -404736,6 +408215,237 @@
 "Laga pertamamu adalah": [
 "lang-id.js"
 ],
+"Klub-klub baru tertarik padamu. Pilih salah satu untuk melanjutkan kariermu.": [
+"lang-id.js"
+],
+"Klub-klub baru tertarik padamu.": [
+"lang-id.js"
+],
+"Pilih salah satu untuk melanjutkan kariermu.": [
+"lang-id.js"
+],
+"Lihat kontrak": [
+"lang-id.js"
+],
+"Sisa waktu": [
+"lang-id.js"
+],
+"Ditandatangani": [
+"lang-id.js"
+],
+"Nomor punggungmu": [
+"lang-id.js"
+],
+"Berlaku musim ini": [
+"lang-id.js"
+],
+"Klub induk": [
+"lang-id.js"
+],
+"Opsi pembelian": [
+"lang-id.js"
+],
+"Kontrak pinjaman": [
+"lang-id.js"
+],
+"Kontrak profesional": [
+"lang-id.js"
+],
+"Kamu bisa bicara dengan agenmu soal kenaikan gaji, dan menimbang tawaran baru saat kontrakmu habis.": [
+"lang-id.js"
+],
+"Kamu makan apa sebelum pertandingan? Pasta atau nasi?": [
+"lang-id.js"
+],
+"Kamu makan apa sebelum pertandingan?": [
+"lang-id.js"
+],
+"Pasta atau nasi?": [
+"lang-id.js"
+],
+"Pasta, Bu, bikin bertenaga": [
+"lang-id.js"
+],
+"Oke, nanti kalau datang Ibu masakkan yang banyak.": [
+"lang-id.js"
+],
+"Yang ringan saja, biar perut nyaman": [
+"lang-id.js"
+],
+"Anakku yang pintar.": [
+"lang-id.js"
+],
+"Kapan Ibu sebaiknya menelepon? Jam berapa yang paling enak?": [
+"lang-id.js"
+],
+"Malam hari, Bu, setelah latihan": [
+"lang-id.js"
+],
+"Oke, Ibu telepon malam.": [
+"lang-id.js"
+],
+"Jangan telepon sebelum pertandingan, aku sedang fokus": [
+"lang-id.js"
+],
+"Baiklah, Ibu telepon setelah pertandingan.": [
+"lang-id.js"
+],
+"Siapa pemain terbaik di timmu? Selain kamu!": [
+"lang-id.js"
+],
+"Siapa pemain terbaik di timmu?": [
+"lang-id.js"
+],
+"Selain kamu!": [
+"lang-id.js"
+],
+"Kapten kami, dia banyak bicara di lapangan": [
+"lang-id.js"
+],
+"Kepemimpinan itu penting, belajarlah darinya.": [
+"lang-id.js"
+],
+"Menurutku kami semua satu tim, Yah": [
+"lang-id.js"
+],
+"Jawaban bagus, suatu hari kamu akan jadi pelatih.": [
+"lang-id.js"
+],
+"Kamu menendang penalti ke sudut mana?": [
+"lang-id.js"
+],
+"Aku lihat kipernya dan memutuskan di detik terakhir": [
+"lang-id.js"
+],
+"Itu namanya tenang, bagus.": [
+"lang-id.js"
+],
+"Selalu kanan bawah, itu rahasiaku": [
+"lang-id.js"
+],
+"Jangan bilang siapa-siapa!": [
+"lang-id.js"
+],
+"Bagaimana kamu memutuskan ke arah mana melompat saat penalti?": [
+"lang-id.js"
+],
+"Aku membaca tatapan penyerangnya": [
+"lang-id.js"
+],
+"Kontak mata adalah segalanya.": [
+"lang-id.js"
+],
+"Insting, Yah, tidak ada waktu untuk berpikir": [
+"lang-id.js"
+],
+"Instingmu kuat.": [
+"lang-id.js"
+],
+"Apa yang paling ingin kamu latih?": [
+"lang-id.js"
+],
+"Kekuatan fisikku, Coach": [
+"lang-id.js"
+],
+"Kebugaran adalah dasar dari segalanya.": [
+"lang-id.js"
+],
+"Teknikku, Coach": [
+"lang-id.js"
+],
+"Ulangi, ulangi, ulangi. Di situlah kesuksesan.": [
+"lang-id.js"
+],
+"Ulangi, ulangi, ulangi.": [
+"lang-id.js"
+],
+"Di situlah kesuksesan.": [
+"lang-id.js"
+],
+"Peran apa yang kamu mau di pertandingan berikutnya?": [
+"lang-id.js"
+],
+"Peran apa pun yang Coach berikan": [
+"lang-id.js"
+],
+"Begitulah pemain tim berbicara.": [
+"lang-id.js"
+],
+"Aku ingin peran yang lebih menyerang": [
+"lang-id.js"
+],
+"Tunjukkan di latihan, nanti aku pertimbangkan.": [
+"lang-id.js"
+],
+"Bro, lagu apa yang diputar di ruang ganti setelah pertandingan?": [
+"lang-id.js"
+],
+"Yang semangat, suasana pesta!": [
+"lang-id.js"
+],
+"Beres, aku yang bikin playlist-nya!": [
+"lang-id.js"
+],
+"Kamu yang pilih, aku yang joget": [
+"lang-id.js"
+],
+"Sepakat, aku siapkan kameranya!": [
+"lang-id.js"
+],
+"Mau sekamar di hotel saat laga tandang?": [
+"lang-id.js"
+],
+"Boleh, kamu tidak mendengkur, kan?": [
+"lang-id.js"
+],
+"Tidak janji, tapi akan kucoba!": [
+"lang-id.js"
+],
+"Aku lebih suka sekamar sendiri, bro": [
+"lang-id.js"
+],
+"Paham, kamu butuh ketenangan.": [
+"lang-id.js"
+],
+"Apa targetmu untuk musim depan? Kita rencanakan dari situ.": [
+"lang-id.js"
+],
+"Apa targetmu untuk musim depan?": [
+"lang-id.js"
+],
+"Kita rencanakan dari situ.": [
+"lang-id.js"
+],
+"Pindah ke klub yang lebih besar": [
+"lang-id.js"
+],
+"Aku akan pasang telinga.": [
+"lang-id.js"
+],
+"Bertahan di sini dan membuktikan diri": [
+"lang-id.js"
+],
+"Keputusan tepat, stabilitas itu berharga.": [
+"lang-id.js"
+],
+"Kita lebih aktif di media sosial atau diam saja?": [
+"lang-id.js"
+],
+"Ayo aktif, kedekatan dengan suporter itu penting": [
+"lang-id.js"
+],
+"Aku siapkan rencana unggahan untuk minggu depan.": [
+"lang-id.js"
+],
+"Kita diam saja dan bicara di lapangan": [
+"lang-id.js"
+],
+"Bicara di lapangan adalah yang terbaik.": [
+"lang-id.js"
+],
+"Kontrakku": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -418421,6 +422131,204 @@
 "lang-id.js"
 ],
 "LAGA PERTAMAMU ADALAH": [
+"lang-id.js"
+],
+"KLUB-KLUB BARU TERTARIK PADAMU.": [
+"lang-id.js"
+],
+"PILIH SALAH SATU UNTUK MELANJUTKAN KARIERMU.": [
+"lang-id.js"
+],
+"LIHAT KONTRAK": [
+"lang-id.js"
+],
+"SISA WAKTU": [
+"lang-id.js"
+],
+"DITANDATANGANI": [
+"lang-id.js"
+],
+"NOMOR PUNGGUNGMU": [
+"lang-id.js"
+],
+"BERLAKU MUSIM INI": [
+"lang-id.js"
+],
+"KLUB INDUK": [
+"lang-id.js"
+],
+"OPSI PEMBELIAN": [
+"lang-id.js"
+],
+"KONTRAK PINJAMAN": [
+"lang-id.js"
+],
+"KONTRAK PROFESIONAL": [
+"lang-id.js"
+],
+"KAMU MAKAN APA SEBELUM PERTANDINGAN?": [
+"lang-id.js"
+],
+"PASTA ATAU NASI?": [
+"lang-id.js"
+],
+"PASTA, BU, BIKIN BERTENAGA": [
+"lang-id.js"
+],
+"OKE, NANTI KALAU DATANG IBU MASAKKAN YANG BANYAK.": [
+"lang-id.js"
+],
+"YANG RINGAN SAJA, BIAR PERUT NYAMAN": [
+"lang-id.js"
+],
+"ANAKKU YANG PINTAR.": [
+"lang-id.js"
+],
+"MALAM HARI, BU, SETELAH LATIHAN": [
+"lang-id.js"
+],
+"OKE, IBU TELEPON MALAM.": [
+"lang-id.js"
+],
+"JANGAN TELEPON SEBELUM PERTANDINGAN, AKU SEDANG FOKUS": [
+"lang-id.js"
+],
+"BAIKLAH, IBU TELEPON SETELAH PERTANDINGAN.": [
+"lang-id.js"
+],
+"SIAPA PEMAIN TERBAIK DI TIMMU?": [
+"lang-id.js"
+],
+"SELAIN KAMU!": [
+"lang-id.js"
+],
+"KAPTEN KAMI, DIA BANYAK BICARA DI LAPANGAN": [
+"lang-id.js"
+],
+"KEPEMIMPINAN ITU PENTING, BELAJARLAH DARINYA.": [
+"lang-id.js"
+],
+"MENURUTKU KAMI SEMUA SATU TIM, YAH": [
+"lang-id.js"
+],
+"JAWABAN BAGUS, SUATU HARI KAMU AKAN JADI PELATIH.": [
+"lang-id.js"
+],
+"KAMU MENENDANG PENALTI KE SUDUT MANA?": [
+"lang-id.js"
+],
+"AKU LIHAT KIPERNYA DAN MEMUTUSKAN DI DETIK TERAKHIR": [
+"lang-id.js"
+],
+"ITU NAMANYA TENANG, BAGUS.": [
+"lang-id.js"
+],
+"SELALU KANAN BAWAH, ITU RAHASIAKU": [
+"lang-id.js"
+],
+"JANGAN BILANG SIAPA-SIAPA!": [
+"lang-id.js"
+],
+"AKU MEMBACA TATAPAN PENYERANGNYA": [
+"lang-id.js"
+],
+"KONTAK MATA ADALAH SEGALANYA.": [
+"lang-id.js"
+],
+"INSTING, YAH, TIDAK ADA WAKTU UNTUK BERPIKIR": [
+"lang-id.js"
+],
+"INSTINGMU KUAT.": [
+"lang-id.js"
+],
+"KEKUATAN FISIKKU, COACH": [
+"lang-id.js"
+],
+"KEBUGARAN ADALAH DASAR DARI SEGALANYA.": [
+"lang-id.js"
+],
+"TEKNIKKU, COACH": [
+"lang-id.js"
+],
+"ULANGI, ULANGI, ULANGI. DI SITULAH KESUKSESAN.": [
+"lang-id.js"
+],
+"ULANGI, ULANGI, ULANGI.": [
+"lang-id.js"
+],
+"DI SITULAH KESUKSESAN.": [
+"lang-id.js"
+],
+"PERAN APA YANG KAMU MAU DI PERTANDINGAN BERIKUTNYA?": [
+"lang-id.js"
+],
+"PERAN APA PUN YANG COACH BERIKAN": [
+"lang-id.js"
+],
+"BEGITULAH PEMAIN TIM BERBICARA.": [
+"lang-id.js"
+],
+"AKU INGIN PERAN YANG LEBIH MENYERANG": [
+"lang-id.js"
+],
+"TUNJUKKAN DI LATIHAN, NANTI AKU PERTIMBANGKAN.": [
+"lang-id.js"
+],
+"YANG SEMANGAT, SUASANA PESTA!": [
+"lang-id.js"
+],
+"BERES, AKU YANG BIKIN PLAYLIST-NYA!": [
+"lang-id.js"
+],
+"KAMU YANG PILIH, AKU YANG JOGET": [
+"lang-id.js"
+],
+"SEPAKAT, AKU SIAPKAN KAMERANYA!": [
+"lang-id.js"
+],
+"BOLEH, KAMU TIDAK MENDENGKUR, KAN?": [
+"lang-id.js"
+],
+"TIDAK JANJI, TAPI AKAN KUCOBA!": [
+"lang-id.js"
+],
+"AKU LEBIH SUKA SEKAMAR SENDIRI, BRO": [
+"lang-id.js"
+],
+"PAHAM, KAMU BUTUH KETENANGAN.": [
+"lang-id.js"
+],
+"APA TARGETMU UNTUK MUSIM DEPAN?": [
+"lang-id.js"
+],
+"KITA RENCANAKAN DARI SITU.": [
+"lang-id.js"
+],
+"PINDAH KE KLUB YANG LEBIH BESAR": [
+"lang-id.js"
+],
+"AKU AKAN PASANG TELINGA.": [
+"lang-id.js"
+],
+"BERTAHAN DI SINI DAN MEMBUKTIKAN DIRI": [
+"lang-id.js"
+],
+"KEPUTUSAN TEPAT, STABILITAS ITU BERHARGA.": [
+"lang-id.js"
+],
+"AYO AKTIF, KEDEKATAN DENGAN SUPORTER ITU PENTING": [
+"lang-id.js"
+],
+"AKU SIAPKAN RENCANA UNGGAHAN UNTUK MINGGU DEPAN.": [
+"lang-id.js"
+],
+"KITA DIAM SAJA DAN BICARA DI LAPANGAN": [
+"lang-id.js"
+],
+"BICARA DI LAPANGAN ADALAH YANG TERBAIK.": [
+"lang-id.js"
+],
+"KONTRAKKU": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -439462,6 +443370,237 @@
 "La tua prima partita è una": [
 "lang-it.js"
 ],
+"Nuovi club sono interessati a te. Scegline uno per continuare la tua carriera.": [
+"lang-it.js"
+],
+"Nuovi club sono interessati a te.": [
+"lang-it.js"
+],
+"Scegline uno per continuare la tua carriera.": [
+"lang-it.js"
+],
+"Vedi contratto": [
+"lang-it.js"
+],
+"Durata residua": [
+"lang-it.js"
+],
+"Firmato nel": [
+"lang-it.js"
+],
+"Il tuo numero di maglia": [
+"lang-it.js"
+],
+"Valido questa stagione": [
+"lang-it.js"
+],
+"Club di appartenenza": [
+"lang-it.js"
+],
+"Diritto di riscatto": [
+"lang-it.js"
+],
+"Contratto di prestito": [
+"lang-it.js"
+],
+"Contratto professionistico": [
+"lang-it.js"
+],
+"Puoi parlare con il tuo agente di un aumento e valutare nuove offerte quando il contratto scade.": [
+"lang-it.js"
+],
+"Cosa mangi prima di una partita? Pasta o riso?": [
+"lang-it.js"
+],
+"Cosa mangi prima di una partita?": [
+"lang-it.js"
+],
+"Pasta o riso?": [
+"lang-it.js"
+],
+"Pasta, mamma, dà energia": [
+"lang-it.js"
+],
+"Va bene, quando vieni ne preparo tanta.": [
+"lang-it.js"
+],
+"Qualcosa di leggero, per stare bene di stomaco": [
+"lang-it.js"
+],
+"Questo è il mio ragazzo intelligente.": [
+"lang-it.js"
+],
+"Quando ti chiamo? Che ora ti va meglio?": [
+"lang-it.js"
+],
+"La sera, mamma, dopo l'allenamento": [
+"lang-it.js"
+],
+"Va bene, chiamo la sera.": [
+"lang-it.js"
+],
+"Non chiamarmi prima di una partita, mi concentro": [
+"lang-it.js"
+],
+"D'accordo, chiamo dopo la partita.": [
+"lang-it.js"
+],
+"Chi è il miglior giocatore della tua squadra? A parte te!": [
+"lang-it.js"
+],
+"Chi è il miglior giocatore della tua squadra?": [
+"lang-it.js"
+],
+"A parte te!": [
+"lang-it.js"
+],
+"Il nostro capitano, parla molto in campo": [
+"lang-it.js"
+],
+"La leadership conta, impara da lui.": [
+"lang-it.js"
+],
+"Credo che siamo tutti una squadra, papà": [
+"lang-it.js"
+],
+"Bella risposta, un giorno farai l'allenatore.": [
+"lang-it.js"
+],
+"In che angolo tiri i rigori?": [
+"lang-it.js"
+],
+"Guardo il portiere e decido all'ultimo momento": [
+"lang-it.js"
+],
+"Questo è sangue freddo, bravo.": [
+"lang-it.js"
+],
+"Sempre in basso a destra, è il mio segreto": [
+"lang-it.js"
+],
+"Non dirlo a nessuno!": [
+"lang-it.js"
+],
+"Come decidi da che parte tuffarti su un rigore?": [
+"lang-it.js"
+],
+"Leggo lo sguardo dell'attaccante": [
+"lang-it.js"
+],
+"Lo sguardo è tutto.": [
+"lang-it.js"
+],
+"Istinto, papà, non c'è tempo per pensare": [
+"lang-it.js"
+],
+"Il tuo istinto è solido.": [
+"lang-it.js"
+],
+"Su cosa vuoi lavorare di più in allenamento?": [
+"lang-it.js"
+],
+"Sulla mia forza fisica, mister": [
+"lang-it.js"
+],
+"La condizione fisica è la base di tutto.": [
+"lang-it.js"
+],
+"Sulla mia tecnica, mister": [
+"lang-it.js"
+],
+"Ripetere, ripetere, ripetere. Lì sta il successo.": [
+"lang-it.js"
+],
+"Ripetere, ripetere, ripetere.": [
+"lang-it.js"
+],
+"Lì sta il successo.": [
+"lang-it.js"
+],
+"Che ruolo vuoi nella prossima partita?": [
+"lang-it.js"
+],
+"Quello che mi darà, mister": [
+"lang-it.js"
+],
+"Così parla un giocatore di squadra.": [
+"lang-it.js"
+],
+"Vorrei un ruolo più offensivo": [
+"lang-it.js"
+],
+"Dimostralo in allenamento e ci penserò.": [
+"lang-it.js"
+],
+"Fra, che canzone mettiamo nello spogliatoio dopo la partita?": [
+"lang-it.js"
+],
+"Qualcosa di movimentato, aria di festa!": [
+"lang-it.js"
+],
+"Fatto, la playlist la faccio io!": [
+"lang-it.js"
+],
+"Scegli tu, io ballo": [
+"lang-it.js"
+],
+"Affare fatto, preparo la telecamera!": [
+"lang-it.js"
+],
+"Dividiamo la camera in albergo nelle trasferte?": [
+"lang-it.js"
+],
+"Certo, non russi, vero?": [
+"lang-it.js"
+],
+"Non prometto, ma ci provo!": [
+"lang-it.js"
+],
+"Preferisco stare da solo, fra": [
+"lang-it.js"
+],
+"Capito, ti serve tranquillità.": [
+"lang-it.js"
+],
+"Qual è il tuo obiettivo per la prossima stagione? Pianifichiamo di conseguenza.": [
+"lang-it.js"
+],
+"Qual è il tuo obiettivo per la prossima stagione?": [
+"lang-it.js"
+],
+"Pianifichiamo di conseguenza.": [
+"lang-it.js"
+],
+"Passare a un club più grande": [
+"lang-it.js"
+],
+"Tengo le orecchie aperte.": [
+"lang-it.js"
+],
+"Restare qui e dimostrare il mio valore": [
+"lang-it.js"
+],
+"Scelta giusta, la stabilità vale molto.": [
+"lang-it.js"
+],
+"Siamo più attivi sui social o restiamo in silenzio?": [
+"lang-it.js"
+],
+"Siamo attivi, il legame con i tifosi conta": [
+"lang-it.js"
+],
+"Preparo un piano di post per la prossima settimana.": [
+"lang-it.js"
+],
+"Restiamo in silenzio e parliamo in campo": [
+"lang-it.js"
+],
+"Parlare in campo è la cosa migliore.": [
+"lang-it.js"
+],
+"Il mio contratto": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -453160,6 +457299,204 @@
 "LA TUA PRIMA PARTITA È UNA": [
 "lang-it.js"
 ],
+"NUOVI CLUB SONO INTERESSATI A TE.": [
+"lang-it.js"
+],
+"SCEGLINE UNO PER CONTINUARE LA TUA CARRIERA.": [
+"lang-it.js"
+],
+"VEDI CONTRATTO": [
+"lang-it.js"
+],
+"DURATA RESIDUA": [
+"lang-it.js"
+],
+"FIRMATO NEL": [
+"lang-it.js"
+],
+"IL TUO NUMERO DI MAGLIA": [
+"lang-it.js"
+],
+"VALIDO QUESTA STAGIONE": [
+"lang-it.js"
+],
+"CLUB DI APPARTENENZA": [
+"lang-it.js"
+],
+"DIRITTO DI RISCATTO": [
+"lang-it.js"
+],
+"CONTRATTO DI PRESTITO": [
+"lang-it.js"
+],
+"CONTRATTO PROFESSIONISTICO": [
+"lang-it.js"
+],
+"COSA MANGI PRIMA DI UNA PARTITA?": [
+"lang-it.js"
+],
+"PASTA O RISO?": [
+"lang-it.js"
+],
+"PASTA, MAMMA, DÀ ENERGIA": [
+"lang-it.js"
+],
+"VA BENE, QUANDO VIENI NE PREPARO TANTA.": [
+"lang-it.js"
+],
+"QUALCOSA DI LEGGERO, PER STARE BENE DI STOMACO": [
+"lang-it.js"
+],
+"QUESTO È IL MIO RAGAZZO INTELLIGENTE.": [
+"lang-it.js"
+],
+"LA SERA, MAMMA, DOPO L'ALLENAMENTO": [
+"lang-it.js"
+],
+"VA BENE, CHIAMO LA SERA.": [
+"lang-it.js"
+],
+"NON CHIAMARMI PRIMA DI UNA PARTITA, MI CONCENTRO": [
+"lang-it.js"
+],
+"D'ACCORDO, CHIAMO DOPO LA PARTITA.": [
+"lang-it.js"
+],
+"CHI È IL MIGLIOR GIOCATORE DELLA TUA SQUADRA?": [
+"lang-it.js"
+],
+"A PARTE TE!": [
+"lang-it.js"
+],
+"IL NOSTRO CAPITANO, PARLA MOLTO IN CAMPO": [
+"lang-it.js"
+],
+"LA LEADERSHIP CONTA, IMPARA DA LUI.": [
+"lang-it.js"
+],
+"CREDO CHE SIAMO TUTTI UNA SQUADRA, PAPÀ": [
+"lang-it.js"
+],
+"BELLA RISPOSTA, UN GIORNO FARAI L'ALLENATORE.": [
+"lang-it.js"
+],
+"IN CHE ANGOLO TIRI I RIGORI?": [
+"lang-it.js"
+],
+"GUARDO IL PORTIERE E DECIDO ALL'ULTIMO MOMENTO": [
+"lang-it.js"
+],
+"QUESTO È SANGUE FREDDO, BRAVO.": [
+"lang-it.js"
+],
+"SEMPRE IN BASSO A DESTRA, È IL MIO SEGRETO": [
+"lang-it.js"
+],
+"NON DIRLO A NESSUNO!": [
+"lang-it.js"
+],
+"LEGGO LO SGUARDO DELL'ATTACCANTE": [
+"lang-it.js"
+],
+"LO SGUARDO È TUTTO.": [
+"lang-it.js"
+],
+"ISTINTO, PAPÀ, NON C'È TEMPO PER PENSARE": [
+"lang-it.js"
+],
+"IL TUO ISTINTO È SOLIDO.": [
+"lang-it.js"
+],
+"SULLA MIA FORZA FISICA, MISTER": [
+"lang-it.js"
+],
+"LA CONDIZIONE FISICA È LA BASE DI TUTTO.": [
+"lang-it.js"
+],
+"SULLA MIA TECNICA, MISTER": [
+"lang-it.js"
+],
+"RIPETERE, RIPETERE, RIPETERE. LÌ STA IL SUCCESSO.": [
+"lang-it.js"
+],
+"RIPETERE, RIPETERE, RIPETERE.": [
+"lang-it.js"
+],
+"LÌ STA IL SUCCESSO.": [
+"lang-it.js"
+],
+"CHE RUOLO VUOI NELLA PROSSIMA PARTITA?": [
+"lang-it.js"
+],
+"QUELLO CHE MI DARÀ, MISTER": [
+"lang-it.js"
+],
+"COSÌ PARLA UN GIOCATORE DI SQUADRA.": [
+"lang-it.js"
+],
+"VORREI UN RUOLO PIÙ OFFENSIVO": [
+"lang-it.js"
+],
+"DIMOSTRALO IN ALLENAMENTO E CI PENSERÒ.": [
+"lang-it.js"
+],
+"QUALCOSA DI MOVIMENTATO, ARIA DI FESTA!": [
+"lang-it.js"
+],
+"FATTO, LA PLAYLIST LA FACCIO IO!": [
+"lang-it.js"
+],
+"SCEGLI TU, IO BALLO": [
+"lang-it.js"
+],
+"AFFARE FATTO, PREPARO LA TELECAMERA!": [
+"lang-it.js"
+],
+"CERTO, NON RUSSI, VERO?": [
+"lang-it.js"
+],
+"NON PROMETTO, MA CI PROVO!": [
+"lang-it.js"
+],
+"PREFERISCO STARE DA SOLO, FRA": [
+"lang-it.js"
+],
+"CAPITO, TI SERVE TRANQUILLITÀ.": [
+"lang-it.js"
+],
+"QUAL È IL TUO OBIETTIVO PER LA PROSSIMA STAGIONE?": [
+"lang-it.js"
+],
+"PIANIFICHIAMO DI CONSEGUENZA.": [
+"lang-it.js"
+],
+"PASSARE A UN CLUB PIÙ GRANDE": [
+"lang-it.js"
+],
+"TENGO LE ORECCHIE APERTE.": [
+"lang-it.js"
+],
+"RESTARE QUI E DIMOSTRARE IL MIO VALORE": [
+"lang-it.js"
+],
+"SCELTA GIUSTA, LA STABILITÀ VALE MOLTO.": [
+"lang-it.js"
+],
+"SIAMO ATTIVI, IL LEGAME CON I TIFOSI CONTA": [
+"lang-it.js"
+],
+"PREPARO UN PIANO DI POST PER LA PROSSIMA SETTIMANA.": [
+"lang-it.js"
+],
+"RESTIAMO IN SILENZIO E PARLIAMO IN CAMPO": [
+"lang-it.js"
+],
+"PARLARE IN CAMPO È LA COSA MIGLIORE.": [
+"lang-it.js"
+],
+"IL MIO CONTRATTO": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -461948,6 +466285,15 @@
 "lang-ja.js"
 ],
 "Starpediaページの上部はいつでも見られます。全ページはプレミアムで開放。": [
+"lang-ja.js"
+],
+"PKはどのコースに蹴るんだ？": [
+"lang-ja.js"
+],
+"PKでどっちに飛ぶかはどうやって決めるんだ？": [
+"lang-ja.js"
+],
+"SNSではもっと積極的にいく？それとも静かにしておく？": [
 "lang-ja.js"
 ],
 "（PK戦）": [
@@ -475087,6 +479433,231 @@
 "lang-pt.js"
 ],
 "Seu primeiro jogo é uma": [
+"lang-pt.js"
+],
+"Novos clubes estão interessados em você. Escolha um para continuar sua carreira.": [
+"lang-pt.js"
+],
+"Novos clubes estão interessados em você.": [
+"lang-pt.js"
+],
+"Escolha um para continuar sua carreira.": [
+"lang-pt.js"
+],
+"Tempo restante": [
+"lang-pt.js"
+],
+"Assinado em": [
+"lang-pt.js"
+],
+"Sua camisa": [
+"lang-pt.js"
+],
+"Válido nesta temporada": [
+"lang-pt.js"
+],
+"Clube de origem": [
+"lang-pt.js"
+],
+"Opção de compra": [
+"lang-pt.js"
+],
+"Contrato de empréstimo": [
+"lang-pt.js"
+],
+"Contrato profissional": [
+"lang-pt.js"
+],
+"Você pode falar com seu empresário sobre um aumento e avaliar novas propostas quando seu contrato terminar.": [
+"lang-pt.js"
+],
+"O que você come antes de um jogo? Macarrão ou arroz?": [
+"lang-pt.js"
+],
+"O que você come antes de um jogo?": [
+"lang-pt.js"
+],
+"Macarrão ou arroz?": [
+"lang-pt.js"
+],
+"Macarrão, mãe, dá energia": [
+"lang-pt.js"
+],
+"Tá bom, quando vier eu faço bastante.": [
+"lang-pt.js"
+],
+"Algo leve, pro estômago ficar tranquilo": [
+"lang-pt.js"
+],
+"Esse é o meu menino esperto.": [
+"lang-pt.js"
+],
+"Quando eu te ligo? Que horário é melhor pra você?": [
+"lang-pt.js"
+],
+"À noite, mãe, depois do treino": [
+"lang-pt.js"
+],
+"Tá bom, ligo à noite.": [
+"lang-pt.js"
+],
+"Não liga antes do jogo, estou me concentrando": [
+"lang-pt.js"
+],
+"Tudo bem, ligo depois do jogo.": [
+"lang-pt.js"
+],
+"Quem é o melhor jogador do seu time? Tirando você!": [
+"lang-pt.js"
+],
+"Quem é o melhor jogador do seu time?": [
+"lang-pt.js"
+],
+"Tirando você!": [
+"lang-pt.js"
+],
+"Nosso capitão, ele fala muito em campo": [
+"lang-pt.js"
+],
+"Liderança importa, aprenda com ele.": [
+"lang-pt.js"
+],
+"Acho que somos todos um time, pai": [
+"lang-pt.js"
+],
+"Boa resposta, um dia você vai ser técnico.": [
+"lang-pt.js"
+],
+"Em que canto você bate o pênalti?": [
+"lang-pt.js"
+],
+"Olho para o goleiro e decido no último momento": [
+"lang-pt.js"
+],
+"Isso é frieza, muito bem.": [
+"lang-pt.js"
+],
+"Sempre no canto direito embaixo, é o meu segredo": [
+"lang-pt.js"
+],
+"Não conta pra ninguém!": [
+"lang-pt.js"
+],
+"Como você decide para que lado pular no pênalti?": [
+"lang-pt.js"
+],
+"Leio o olhar do atacante": [
+"lang-pt.js"
+],
+"O olho no olho é tudo.": [
+"lang-pt.js"
+],
+"Instinto, pai, não dá tempo de pensar": [
+"lang-pt.js"
+],
+"Seu instinto é ótimo.": [
+"lang-pt.js"
+],
+"No que você mais quer trabalhar no treino?": [
+"lang-pt.js"
+],
+"Na minha força física, professor": [
+"lang-pt.js"
+],
+"O condicionamento é a base de tudo.": [
+"lang-pt.js"
+],
+"Na minha técnica, professor": [
+"lang-pt.js"
+],
+"Repetir, repetir, repetir. É aí que está o sucesso.": [
+"lang-pt.js"
+],
+"É aí que está o sucesso.": [
+"lang-pt.js"
+],
+"Que função você quer no próximo jogo?": [
+"lang-pt.js"
+],
+"A que o senhor me der, professor": [
+"lang-pt.js"
+],
+"É assim que fala um jogador de equipe.": [
+"lang-pt.js"
+],
+"Eu queria uma função mais ofensiva": [
+"lang-pt.js"
+],
+"Mostre no treino e eu penso no assunto.": [
+"lang-pt.js"
+],
+"Mano, que música toca no vestiário depois do jogo?": [
+"lang-pt.js"
+],
+"Algo animado, clima de festa!": [
+"lang-pt.js"
+],
+"Fechado, eu monto a playlist!": [
+"lang-pt.js"
+],
+"Você escolhe, eu danço": [
+"lang-pt.js"
+],
+"Combinado, já vou preparar a câmera!": [
+"lang-pt.js"
+],
+"Vamos dividir o quarto no hotel nos jogos fora?": [
+"lang-pt.js"
+],
+"Claro, você não ronca, né?": [
+"lang-pt.js"
+],
+"Não prometo, mas vou tentar!": [
+"lang-pt.js"
+],
+"Prefiro ficar sozinho no quarto, mano": [
+"lang-pt.js"
+],
+"Entendi, você precisa do seu silêncio.": [
+"lang-pt.js"
+],
+"Qual é sua meta para a próxima temporada? Vamos planejar em cima disso.": [
+"lang-pt.js"
+],
+"Qual é sua meta para a próxima temporada?": [
+"lang-pt.js"
+],
+"Vamos planejar em cima disso.": [
+"lang-pt.js"
+],
+"Ir para um clube maior": [
+"lang-pt.js"
+],
+"Vou ficar de olho.": [
+"lang-pt.js"
+],
+"Ficar aqui e provar meu valor": [
+"lang-pt.js"
+],
+"Decisão certa, estabilidade vale muito.": [
+"lang-pt.js"
+],
+"Vamos ser mais ativos nas redes sociais ou ficar quietos?": [
+"lang-pt.js"
+],
+"Vamos ser ativos, a ligação com a torcida importa": [
+"lang-pt.js"
+],
+"Vou preparar um plano de postagens para a próxima semana.": [
+"lang-pt.js"
+],
+"Vamos ficar quietos e falar dentro de campo": [
+"lang-pt.js"
+],
+"Falar dentro de campo é o melhor.": [
+"lang-pt.js"
+],
+"Meu contrato": [
 "lang-pt.js"
 ],
 "— nos classificamos!": [
@@ -488487,6 +493058,198 @@
 "SEU PRIMEIRO JOGO É UMA": [
 "lang-pt.js"
 ],
+"NOVOS CLUBES ESTÃO INTERESSADOS EM VOCÊ.": [
+"lang-pt.js"
+],
+"ESCOLHA UM PARA CONTINUAR SUA CARREIRA.": [
+"lang-pt.js"
+],
+"TEMPO RESTANTE": [
+"lang-pt.js"
+],
+"ASSINADO EM": [
+"lang-pt.js"
+],
+"SUA CAMISA": [
+"lang-pt.js"
+],
+"VÁLIDO NESTA TEMPORADA": [
+"lang-pt.js"
+],
+"CLUBE DE ORIGEM": [
+"lang-pt.js"
+],
+"OPÇÃO DE COMPRA": [
+"lang-pt.js"
+],
+"CONTRATO DE EMPRÉSTIMO": [
+"lang-pt.js"
+],
+"CONTRATO PROFISSIONAL": [
+"lang-pt.js"
+],
+"O QUE VOCÊ COME ANTES DE UM JOGO?": [
+"lang-pt.js"
+],
+"MACARRÃO OU ARROZ?": [
+"lang-pt.js"
+],
+"MACARRÃO, MÃE, DÁ ENERGIA": [
+"lang-pt.js"
+],
+"TÁ BOM, QUANDO VIER EU FAÇO BASTANTE.": [
+"lang-pt.js"
+],
+"ALGO LEVE, PRO ESTÔMAGO FICAR TRANQUILO": [
+"lang-pt.js"
+],
+"ESSE É O MEU MENINO ESPERTO.": [
+"lang-pt.js"
+],
+"À NOITE, MÃE, DEPOIS DO TREINO": [
+"lang-pt.js"
+],
+"TÁ BOM, LIGO À NOITE.": [
+"lang-pt.js"
+],
+"NÃO LIGA ANTES DO JOGO, ESTOU ME CONCENTRANDO": [
+"lang-pt.js"
+],
+"TUDO BEM, LIGO DEPOIS DO JOGO.": [
+"lang-pt.js"
+],
+"QUEM É O MELHOR JOGADOR DO SEU TIME?": [
+"lang-pt.js"
+],
+"TIRANDO VOCÊ!": [
+"lang-pt.js"
+],
+"NOSSO CAPITÃO, ELE FALA MUITO EM CAMPO": [
+"lang-pt.js"
+],
+"LIDERANÇA IMPORTA, APRENDA COM ELE.": [
+"lang-pt.js"
+],
+"ACHO QUE SOMOS TODOS UM TIME, PAI": [
+"lang-pt.js"
+],
+"BOA RESPOSTA, UM DIA VOCÊ VAI SER TÉCNICO.": [
+"lang-pt.js"
+],
+"EM QUE CANTO VOCÊ BATE O PÊNALTI?": [
+"lang-pt.js"
+],
+"OLHO PARA O GOLEIRO E DECIDO NO ÚLTIMO MOMENTO": [
+"lang-pt.js"
+],
+"ISSO É FRIEZA, MUITO BEM.": [
+"lang-pt.js"
+],
+"SEMPRE NO CANTO DIREITO EMBAIXO, É O MEU SEGREDO": [
+"lang-pt.js"
+],
+"NÃO CONTA PRA NINGUÉM!": [
+"lang-pt.js"
+],
+"LEIO O OLHAR DO ATACANTE": [
+"lang-pt.js"
+],
+"O OLHO NO OLHO É TUDO.": [
+"lang-pt.js"
+],
+"INSTINTO, PAI, NÃO DÁ TEMPO DE PENSAR": [
+"lang-pt.js"
+],
+"SEU INSTINTO É ÓTIMO.": [
+"lang-pt.js"
+],
+"NA MINHA FORÇA FÍSICA, PROFESSOR": [
+"lang-pt.js"
+],
+"O CONDICIONAMENTO É A BASE DE TUDO.": [
+"lang-pt.js"
+],
+"NA MINHA TÉCNICA, PROFESSOR": [
+"lang-pt.js"
+],
+"REPETIR, REPETIR, REPETIR. É AÍ QUE ESTÁ O SUCESSO.": [
+"lang-pt.js"
+],
+"É AÍ QUE ESTÁ O SUCESSO.": [
+"lang-pt.js"
+],
+"QUE FUNÇÃO VOCÊ QUER NO PRÓXIMO JOGO?": [
+"lang-pt.js"
+],
+"A QUE O SENHOR ME DER, PROFESSOR": [
+"lang-pt.js"
+],
+"É ASSIM QUE FALA UM JOGADOR DE EQUIPE.": [
+"lang-pt.js"
+],
+"EU QUERIA UMA FUNÇÃO MAIS OFENSIVA": [
+"lang-pt.js"
+],
+"MOSTRE NO TREINO E EU PENSO NO ASSUNTO.": [
+"lang-pt.js"
+],
+"ALGO ANIMADO, CLIMA DE FESTA!": [
+"lang-pt.js"
+],
+"FECHADO, EU MONTO A PLAYLIST!": [
+"lang-pt.js"
+],
+"VOCÊ ESCOLHE, EU DANÇO": [
+"lang-pt.js"
+],
+"COMBINADO, JÁ VOU PREPARAR A CÂMERA!": [
+"lang-pt.js"
+],
+"CLARO, VOCÊ NÃO RONCA, NÉ?": [
+"lang-pt.js"
+],
+"NÃO PROMETO, MAS VOU TENTAR!": [
+"lang-pt.js"
+],
+"PREFIRO FICAR SOZINHO NO QUARTO, MANO": [
+"lang-pt.js"
+],
+"ENTENDI, VOCÊ PRECISA DO SEU SILÊNCIO.": [
+"lang-pt.js"
+],
+"QUAL É SUA META PARA A PRÓXIMA TEMPORADA?": [
+"lang-pt.js"
+],
+"VAMOS PLANEJAR EM CIMA DISSO.": [
+"lang-pt.js"
+],
+"IR PARA UM CLUBE MAIOR": [
+"lang-pt.js"
+],
+"VOU FICAR DE OLHO.": [
+"lang-pt.js"
+],
+"FICAR AQUI E PROVAR MEU VALOR": [
+"lang-pt.js"
+],
+"DECISÃO CERTA, ESTABILIDADE VALE MUITO.": [
+"lang-pt.js"
+],
+"VAMOS SER ATIVOS, A LIGAÇÃO COM A TORCIDA IMPORTA": [
+"lang-pt.js"
+],
+"VOU PREPARAR UM PLANO DE POSTAGENS PARA A PRÓXIMA SEMANA.": [
+"lang-pt.js"
+],
+"VAMOS FICAR QUIETOS E FALAR DENTRO DE CAMPO": [
+"lang-pt.js"
+],
+"FALAR DENTRO DE CAMPO É O MELHOR.": [
+"lang-pt.js"
+],
+"MEU CONTRATO": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -499477,6 +504240,2556 @@
 ],
 "VERKAÇ  {}/{}": [
 "minigame.js"
+],
+"Teyzenin kızı nişanlanıyor, cumartesi sen de gelir misin?": [
+"msgx.js"
+],
+"Gelirim anne, hediyeyi ben alırım": [
+"msgx.js"
+],
+"Teyzen çok sevinecek, aferin oğlum.": [
+"msgx.js"
+],
+"Maç haftası anne, gelemem": [
+"msgx.js"
+],
+"Peki, ben senin yerine tebrik ederim.": [
+"msgx.js"
+],
+"Anneannen biraz rahatsızlandı, bir arasan çok sevinir.": [
+"msgx.js"
+],
+"Hemen arıyorum anne": [
+"msgx.js"
+],
+"Seni duyunca yüzü güldü, sağ ol.": [
+"msgx.js"
+],
+"Akşam ararım, şu an antrenmandayım": [
+"msgx.js"
+],
+"Unutma ama, seni soruyor.": [
+"msgx.js"
+],
+"Komşunun oğlu senin gibi futbolcu olmak istiyor, bir forma imzalar mısın?": [
+"msgx.js"
+],
+"Tabii, ismini yaz bana": [
+"msgx.js"
+],
+"Çocuk havalara uçacak!": [
+"msgx.js"
+],
+"Şimdi olmaz anne, sonra bakarım": [
+"msgx.js"
+],
+"Peki, ben idare ederim.": [
+"msgx.js"
+],
+"Mutfak dolabı kırıldı, usta çağıracağım, biraz yardım eder misin?": [
+"msgx.js"
+],
+"Masrafı ben öderim anne": [
+"msgx.js"
+],
+"Sen olmasan ne yapardık oğlum.": [
+"msgx.js"
+],
+"Hafta sonu gelip kendim tamir ederim": [
+"msgx.js"
+],
+"Elinden her iş gelir senin.": [
+"msgx.js"
+],
+"Odanı yine dağınık bırakmışsın, akşam topluyorsun.": [
+"msgx.js"
+],
+"Tamam anne, söz topluyorum": [
+"msgx.js"
+],
+"Aferin, bak ne güzel oldu.": [
+"msgx.js"
+],
+"Antrenmandan yorgun geliyorum ama": [
+"msgx.js"
+],
+"Yorgunluk bahane değil, haftaya bakarım.": [
+"msgx.js"
+],
+"Sana sarma yaptım, akşam gelip alır mısın?": [
+"msgx.js"
+],
+"Gelir alırım, kokusu buraya geldi": [
+"msgx.js"
+],
+"Bekliyorum, sıcak sıcak ye.": [
+"msgx.js"
+],
+"Diyetteyim anne, hoca kızar": [
+"msgx.js"
+],
+"Peki, babana veririm o zaman.": [
+"msgx.js"
+],
+"Kuzenin iş arıyor, kulüpte bir şey ayarlayabilir misin?": [
+"msgx.js"
+],
+"Kulüpte sorarım, söz vermeyeyim": [
+"msgx.js"
+],
+"Sağ ol oğlum, denemen bile yeter.": [
+"msgx.js"
+],
+"Kulübe böyle şeyler soramam anne": [
+"msgx.js"
+],
+"Haklısın, ben teyzene anlatırım.": [
+"msgx.js"
+],
+"Doktor kontrolün ne zaman, aksatma sakın.": [
+"msgx.js"
+],
+"Bu hafta gidiyorum anne": [
+"msgx.js"
+],
+"Aferin, sağlık her şeyden önce gelir.": [
+"msgx.js"
+],
+"Kulüp doktoru bakıyor zaten": [
+"msgx.js"
+],
+"Yine de bir de bizim doktora görün.": [
+"msgx.js"
+],
+"Öğretmenin aradı, derslerin biraz düşmüş.": [
+"msgx.js"
+],
+"Bu hafta ekstra çalışacağım anne": [
+"msgx.js"
+],
+"Söz verdin, takip edeceğim.": [
+"msgx.js"
+],
+"Futbol daha önemli anne": [
+"msgx.js"
+],
+"Okulu bırakmak yok, babanla konuşacağız.": [
+"msgx.js"
+],
+"Bayramda herkes bizde toplanıyor, kesin gel.": [
+"msgx.js"
+],
+"Gelirim, tatlıları ben getiririm": [
+"msgx.js"
+],
+"Gözüm yolda olacak oğlum.": [
+"msgx.js"
+],
+"Kamp var anne, bu sefer olmuyor": [
+"msgx.js"
+],
+"Çok üzüldüm ama işin bu, anlıyorum.": [
+"msgx.js"
+],
+"Televizyonda senin hakkında kötü konuştular, çok sinirlendim.": [
+"msgx.js"
+],
+"Boş ver anne, sahada cevap veririm": [
+"msgx.js"
+],
+"Doğru, sen işine bak.": [
+"msgx.js"
+],
+"Ben de üzüldüm açıkçası": [
+"msgx.js"
+],
+"Üzülme, onlar seni tanımıyor.": [
+"msgx.js"
+],
+"Babanın doğum günü yaklaşıyor, ne alalım?": [
+"msgx.js"
+],
+"Ona güzel bir saat alalım, ben öderim": [
+"msgx.js"
+],
+"Çok sevinecek, sen bir tanesin.": [
+"msgx.js"
+],
+"Sen seç anne, yarısını ben veririm": [
+"msgx.js"
+],
+"Tamam, beraber hallederiz.": [
+"msgx.js"
+],
+"Mahallede senin için duvara afiş asmışlar, fotoğrafını çektim!": [
+"msgx.js"
+],
+"Çok güzel, gönder bakayım": [
+"msgx.js"
+],
+"Gönderdim, herkes seni bekliyor.": [
+"msgx.js"
+],
+"Biraz utandım açıkçası": [
+"msgx.js"
+],
+"Utanma, gurur duyuyorlar.": [
+"msgx.js"
+],
+"Evi boyatacağız, birkaç gün bize yardıma gelebilir misin?": [
+"msgx.js"
+],
+"Tabii anne, ben de fırçayı alırım": [
+"msgx.js"
+],
+"Sen gelince ev şenleniyor.": [
+"msgx.js"
+],
+"Usta tutalım, parasını ben veririm": [
+"msgx.js"
+],
+"Çok düşüncelisin oğlum.": [
+"msgx.js"
+],
+"Kız arkadaşını pazar yemeğe getir, tanışmak istiyorum.": [
+"msgx.js"
+],
+"Getiririm anne, o da çok istiyor": [
+"msgx.js"
+],
+"Sofrayı şimdiden kuruyorum!": [
+"msgx.js"
+],
+"Biraz erken anne, acele etmeyelim": [
+"msgx.js"
+],
+"Peki ama çok merak ediyorum.": [
+"msgx.js"
+],
+"Komşunun kızı çok tatlı, bir kahve içseniz mi?": [
+"msgx.js"
+],
+"Anne ya, ben kendim bulurum": [
+"msgx.js"
+],
+"Peki peki, karışmıyorum.": [
+"msgx.js"
+],
+"Olur, bir kahveden zarar gelmez": [
+"msgx.js"
+],
+"Söyleyeyim, çok sevinecek.": [
+"msgx.js"
+],
+"Sakatlanmandan çok korkuyorum, dikkatli oyna oğlum.": [
+"msgx.js"
+],
+"Merak etme anne, dikkat ediyorum": [
+"msgx.js"
+],
+"İçim biraz rahatladı.": [
+"msgx.js"
+],
+"Futbol böyle anne, korkarsan oynayamazsın": [
+"msgx.js"
+],
+"Haklısın ama ben anneyim, korkarım.": [
+"msgx.js"
+],
+"Gazetede bir yatırım ilanı gördüm, babana sorsam mı?": [
+"msgx.js"
+],
+"Sakın anne, önce bana sorun": [
+"msgx.js"
+],
+"İyi ki sormuşum, vazgeçtik.": [
+"msgx.js"
+],
+"Ben bakayım, menajerime sorarım": [
+"msgx.js"
+],
+"Tamam, sen bilirsin.": [
+"msgx.js"
+],
+"Eski mahalle takımının hocası seni sordu, selam söyledi.": [
+"msgx.js"
+],
+"Selamımı söyle, bir gün ziyaret ederim": [
+"msgx.js"
+],
+"Çok sevinecek, seni hep anlatıyor.": [
+"msgx.js"
+],
+"Kim olduğunu hatırlamadım ama selam söyle": [
+"msgx.js"
+],
+"Ayıp oğlum, ilk hocandı o.": [
+"msgx.js"
+],
+"Bu kış eve kombi taktıralım diyoruz.": [
+"msgx.js"
+],
+"Masraf benden anne, hemen taktırın": [
+"msgx.js"
+],
+"Allah razı olsun oğlum.": [
+"msgx.js"
+],
+"Yarısını ben vereyim": [
+"msgx.js"
+],
+"Sağ ol, yeter de artar.": [
+"msgx.js"
+],
+"Akşam misafir var, maçtan sonra direkt eve gel.": [
+"msgx.js"
+],
+"Tamam anne, direkt geliyorum": [
+"msgx.js"
+],
+"Aferin, herkes seni görmek istiyor.": [
+"msgx.js"
+],
+"Arkadaşlarla çıkacaktık ama": [
+"msgx.js"
+],
+"Bu sefer olmaz, misafire ayıp olur.": [
+"msgx.js"
+],
+"Rüyamda seni kupa kaldırırken gördüm!": [
+"msgx.js"
+],
+"İnşallah çıkar anne": [
+"msgx.js"
+],
+"Çıkacak, ben biliyorum.": [
+"msgx.js"
+],
+"Rüyalara inanma anne": [
+"msgx.js"
+],
+"İnanırım, sen de inan.": [
+"msgx.js"
+],
+"Hayır kurumu için bağış topluyoruz, katkı yapar mısın?": [
+"msgx.js"
+],
+"Benden de olsun anne": [
+"msgx.js"
+],
+"Hayırlı bir iş yaptın oğlum.": [
+"msgx.js"
+],
+"Bu ay olmaz anne": [
+"msgx.js"
+],
+"Peki, gelecek sefere.": [
+"msgx.js"
+],
+"Sana yeni bir hırka ördüm, rengini beğenir misin bilmiyorum.": [
+"msgx.js"
+],
+"Ne renk olursa giyerim anne": [
+"msgx.js"
+],
+"Canım oğlum, kışın üşümezsin.": [
+"msgx.js"
+],
+"Turuncu değilse tamam": [
+"msgx.js"
+],
+"Turuncu ama çok yakışacak.": [
+"msgx.js"
+],
+"Gelinimle konuştuk, bu hafta sonu size gelelim mi?": [
+"msgx.js"
+],
+"Gelin anne, çok seviniriz": [
+"msgx.js"
+],
+"Yaşasın, börek getiriyorum!": [
+"msgx.js"
+],
+"Maç haftası, sonra ayarlayalım": [
+"msgx.js"
+],
+"Peki, takvime bakarız.": [
+"msgx.js"
+],
+"Bugün eski fotoğraflarına baktım, ne kadar büyümüşsün.": [
+"msgx.js"
+],
+"O günleri ben de özledim anne": [
+"msgx.js"
+],
+"Bir dahaki gelişinde beraber bakarız.": [
+"msgx.js"
+],
+"Bana da gönder, paylaşırım": [
+"msgx.js"
+],
+"Gönderdim, çok tatlısın.": [
+"msgx.js"
+],
+"Arabayı servise götürmem lazım ama işten çıkamıyorum.": [
+"msgx.js"
+],
+"Ben götürürüm baba": [
+"msgx.js"
+],
+"Kurtardın beni oğlum.": [
+"msgx.js"
+],
+"Kulüpten birini ayarlarım": [
+"msgx.js"
+],
+"Sağ ol, öyle de olur.": [
+"msgx.js"
+],
+"Bir dükkan açmayı düşünüyorum, ortak olur musun?": [
+"msgx.js"
+],
+"Olur baba, ama önce planı göreyim": [
+"msgx.js"
+],
+"Akıllıca, planı hazırlıyorum.": [
+"msgx.js"
+],
+"Riskli bence baba, birikimini koru": [
+"msgx.js"
+],
+"Belki haklısın, biraz daha düşüneyim.": [
+"msgx.js"
+],
+"Kahvede herkes senin maçını konuşuyor, bir ara uğra.": [
+"msgx.js"
+],
+"Hafta sonu uğrarım baba": [
+"msgx.js"
+],
+"Kalabalık olur baba, sonra": [
+"msgx.js"
+],
+"Peki, ama seni bekliyorlar.": [
+"msgx.js"
+],
+"Ehliyet kursuna yazılmak ister misin?": [
+"msgx.js"
+],
+"Çok isterim baba": [
+"msgx.js"
+],
+"Tamam, yazdırıyorum, dersleri aksatma.": [
+"msgx.js"
+],
+"Şimdilik futbola odaklanayım": [
+"msgx.js"
+],
+"Mantıklı, acele yok.": [
+"msgx.js"
+],
+"Amcanla aram bozuldu, sen bir arasan?": [
+"msgx.js"
+],
+"Ararım baba, barıştırırız": [
+"msgx.js"
+],
+"Sen araya girince iş çözülür.": [
+"msgx.js"
+],
+"Büyüklerin arasına girmeyeyim": [
+"msgx.js"
+],
+"Haklısın, ben hallederim.": [
+"msgx.js"
+],
+"Balığa gidiyorum, gelmek ister misin?": [
+"msgx.js"
+],
+"Gelirim baba, kafa dinleriz": [
+"msgx.js"
+],
+"Oltanı hazırladım bile.": [
+"msgx.js"
+],
+"Antrenman var baba, başka sefer": [
+"msgx.js"
+],
+"Tamam, ben sana da tutarım.": [
+"msgx.js"
+],
+"Biri beni arayıp senin adına para istedi, dolandırıcı mı bu?": [
+"msgx.js"
+],
+"Kesinlikle dolandırıcı, sakın verme": [
+"msgx.js"
+],
+"İyi ki sordum, numarayı engelledim.": [
+"msgx.js"
+],
+"Bana numarayı at, kulübe bildireyim": [
+"msgx.js"
+],
+"Attım, sen ilgilen.": [
+"msgx.js"
+],
+"Rakip takımın taraftarları bana laf attı, çok sinirlendim.": [
+"msgx.js"
+],
+"Takma baba, sahada cevap veriyoruz": [
+"msgx.js"
+],
+"Haklısın, sakin kaldım.": [
+"msgx.js"
+],
+"Bir dahakine sana başka tribünden bilet ayarlarım": [
+"msgx.js"
+],
+"Tamam, kapalı tribüne geçerim.": [
+"msgx.js"
+],
+"Emekli maaşı yetmiyor, bu ay biraz desteğin olur mu?": [
+"msgx.js"
+],
+"Tabii baba, hemen gönderiyorum": [
+"msgx.js"
+],
+"Sağ ol oğlum, mahcubum.": [
+"msgx.js"
+],
+"Bu ay sıkışığım baba, haftaya": [
+"msgx.js"
+],
+"Anlıyorum, dert etme.": [
+"msgx.js"
+],
+"Senin ilk kramponlarını buldum, saklayayım mı?": [
+"msgx.js"
+],
+"Sakla baba, bir gün müzeye koyarız": [
+"msgx.js"
+],
+"Çerçeveleyip duvara asıyorum.": [
+"msgx.js"
+],
+"Bir çocuğa hediye edelim": [
+"msgx.js"
+],
+"Ne güzel fikir, öyle yapalım.": [
+"msgx.js"
+],
+"Bir gazeteci beni arayıp senin hakkında sorular sordu.": [
+"msgx.js"
+],
+"Bir şey söyleme baba, menajerim halleder": [
+"msgx.js"
+],
+"Tamam, telefonu kapattım.": [
+"msgx.js"
+],
+"Güzel şeyler anlattıysan sorun yok": [
+"msgx.js"
+],
+"Sadece seni övdüm.": [
+"msgx.js"
+],
+"Doktor tansiyonuma dikkat etmemi söyledi.": [
+"msgx.js"
+],
+"Sabah yürüyüşüne beraber çıkalım baba": [
+"msgx.js"
+],
+"Sabah 7, sakın gecikme.": [
+"msgx.js"
+],
+"İlaçlarını aksatma baba": [
+"msgx.js"
+],
+"Tamam, annen takipte zaten.": [
+"msgx.js"
+],
+"Eski arabanı satalım mı, mahallede alan var.": [
+"msgx.js"
+],
+"Satalım baba, parası senin olsun": [
+"msgx.js"
+],
+"Sağ ol oğlum, işime yarar.": [
+"msgx.js"
+],
+"Hatırası var, kalsın": [
+"msgx.js"
+],
+"Peki, garajda dursun.": [
+"msgx.js"
+],
+"Maçta neden o pozisyonda pas vermedin, arkadaşın boştaydı.": [
+"msgx.js"
+],
+"Haklısın baba, görmedim": [
+"msgx.js"
+],
+"Görmen lazım, kafanı kaldır.": [
+"msgx.js"
+],
+"Hoca öyle istedi baba": [
+"msgx.js"
+],
+"Hoca bilir, ben sadece söylüyorum.": [
+"msgx.js"
+],
+"Köydeki evi tamir ettirelim mi, yazın gideriz.": [
+"msgx.js"
+],
+"Ettirelim, masraf benden": [
+"msgx.js"
+],
+"Çocukluğun orada geçti, iyi olur.": [
+"msgx.js"
+],
+"Sezon bitince konuşalım": [
+"msgx.js"
+],
+"Tamam, acele yok.": [
+"msgx.js"
+],
+"Hafta sonu ders mi çalışıyorsun, maç mı izliyorsun?": [
+"msgx.js"
+],
+"İkisini de baba, söz": [
+"msgx.js"
+],
+"Dengeyi bulursan sorun yok.": [
+"msgx.js"
+],
+"Maç izliyorum, rakibi analiz ediyorum": [
+"msgx.js"
+],
+"Analiz de ders gibi zaten, aferin.": [
+"msgx.js"
+],
+"Sana bir kitap aldım, büyük bir sporcunun hayatını anlatıyor.": [
+"msgx.js"
+],
+"Okurum baba, sağ ol": [
+"msgx.js"
+],
+"Kafanı açar, tavsiye ederim.": [
+"msgx.js"
+],
+"Okumaya pek vaktim yok": [
+"msgx.js"
+],
+"Uyumadan önce birer sayfa yeter.": [
+"msgx.js"
+],
+"Mahalle sahasına yeni çim lazım, destek verir misin?": [
+"msgx.js"
+],
+"Masrafı ben karşılayayım baba": [
+"msgx.js"
+],
+"Herkes seni konuşacak, aferin.": [
+"msgx.js"
+],
+"İmzamı veririm, paylaşırım da": [
+"msgx.js"
+],
+"Sesini duyururlar, sağ ol.": [
+"msgx.js"
+],
+"Gençken ben de iyi oynardım, biliyor musun?": [
+"msgx.js"
+],
+"Biliyorum baba, genlerim senden": [
+"msgx.js"
+],
+"İşte benim oğlum!": [
+"msgx.js"
+],
+"Hiç izlemedim ki baba": [
+"msgx.js"
+],
+"Şimdi de izleyemezsin, dizlerim gitti.": [
+"msgx.js"
+],
+"Bankadan kredi çekip evi büyütmeyi düşünüyoruz.": [
+"msgx.js"
+],
+"Kredi çekmeyin, ben yardım ederim": [
+"msgx.js"
+],
+"Mahcup ettin bizi oğlum.": [
+"msgx.js"
+],
+"Faizleri bir araştırın baba": [
+"msgx.js"
+],
+"Doğru söylüyorsun, bakarız.": [
+"msgx.js"
+],
+"Dedenin saatini sana vermek istiyorum.": [
+"msgx.js"
+],
+"Onur duyarım baba": [
+"msgx.js"
+],
+"Onu taşıyacak en doğru kişi sensin.": [
+"msgx.js"
+],
+"Sende kalsın baba, sen tak": [
+"msgx.js"
+],
+"Peki, ama bir gün senin olacak.": [
+"msgx.js"
+],
+"Son maçta takım çok dağınıktı, hoca ne düşünüyor?": [
+"msgx.js"
+],
+"Bu hafta toparlanacağız baba": [
+"msgx.js"
+],
+"İnşallah, takipteyim.": [
+"msgx.js"
+],
+"Bilmiyorum baba, moraller bozuk": [
+"msgx.js"
+],
+"Sabır, bu da geçer.": [
+"msgx.js"
+],
+"Annene bu yıl tatil sürprizi yapalım mı?": [
+"msgx.js"
+],
+"Yapalım, otel benden": [
+"msgx.js"
+],
+"Çok sevinecek, aramızda kalsın.": [
+"msgx.js"
+],
+"Sen ayarla, ben de katılırım": [
+"msgx.js"
+],
+"Tamam, yarısı senden.": [
+"msgx.js"
+],
+"Telefonuma bir uygulama yükledim, maçlarını oradan izleyeceğim.": [
+"msgx.js"
+],
+"Süper baba, nasıl kullanılır gösteririm": [
+"msgx.js"
+],
+"Teknolojiye ayak uydurdum işte.": [
+"msgx.js"
+],
+"Çalışıyor mu bari?": [
+"msgx.js"
+],
+"Ses yok ama izliyorum.": [
+"msgx.js"
+],
+"Arkadaşım doğum günü yapıyor, cumartesi gece beraber gidelim mi?": [
+"msgx.js"
+],
+"Gidelim ama erken döneriz": [
+"msgx.js"
+],
+"Anlaştık, gece yarısı evdeyiz.": [
+"msgx.js"
+],
+"Maç var, sen git eğlen": [
+"msgx.js"
+],
+"Peki, seni de soracaklar.": [
+"msgx.js"
+],
+"Bir kız fotoğrafının altına yorum yazmışsın, kim o?": [
+"msgx.js"
+],
+"Bir hayranım, tanımıyorum bile": [
+"msgx.js"
+],
+"Tamam ama gözüm üstünde.": [
+"msgx.js"
+],
+"Kıskanma lütfen, benim için sadece sen varsın": [
+"msgx.js"
+],
+"Tamam, inandım.": [
+"msgx.js"
+],
+"Bir köpek sahiplenelim mi?": [
+"msgx.js"
+],
+"Sahiplenelim, adını sen koy": [
+"msgx.js"
+],
+"Adı Kupa olsun!": [
+"msgx.js"
+],
+"Şu an bakamayız, çok seyahat ediyorum": [
+"msgx.js"
+],
+"Haklısın, belki sonra.": [
+"msgx.js"
+],
+"Annemle babam seni yemeğe davet ediyor.": [
+"msgx.js"
+],
+"Gelirim, çiçeği ben alırım": [
+"msgx.js"
+],
+"Annem şimdiden heyecanlandı.": [
+"msgx.js"
+],
+"Maç haftası, sonra gidelim": [
+"msgx.js"
+],
+"Yeni bir iş teklifi aldım ama başka şehirde.": [
+"msgx.js"
+],
+"Kariyerin için git, ben desteklerim": [
+"msgx.js"
+],
+"Seninle konuşmak çok iyi geldi.": [
+"msgx.js"
+],
+"Uzak ilişki zor olur": [
+"msgx.js"
+],
+"Biliyorum, düşüneceğim.": [
+"msgx.js"
+],
+"Bugün çok kötü bir gün geçirdim, arayabilir misin?": [
+"msgx.js"
+],
+"Hemen arıyorum": [
+"msgx.js"
+],
+"Sesini duyunca geçti.": [
+"msgx.js"
+],
+"Antrenmandayım, akşam konuşalım": [
+"msgx.js"
+],
+"Tamam, bekliyorum.": [
+"msgx.js"
+],
+"Tatil için deniz mi, dağ mı?": [
+"msgx.js"
+],
+"Deniz, güneşe ihtiyacım var": [
+"msgx.js"
+],
+"Rezervasyona bakıyorum!": [
+"msgx.js"
+],
+"Dağ, kafa dinleriz": [
+"msgx.js"
+],
+"Kayak da öğrenirsin, ama sakatlanma.": [
+"msgx.js"
+],
+"Beraber yemek kursuna yazılalım mı?": [
+"msgx.js"
+],
+"Yazılalım, sana makarna yaparım": [
+"msgx.js"
+],
+"Anlaştık, önlük senden.": [
+"msgx.js"
+],
+"Mutfakta işim olmaz": [
+"msgx.js"
+],
+"Ben öğrenirim o zaman.": [
+"msgx.js"
+],
+"Eski sevgilin bana mesaj attı, garip şeyler yazıyor.": [
+"msgx.js"
+],
+"Engelle, hiç muhatap olma": [
+"msgx.js"
+],
+"Engelledim, rahatladım.": [
+"msgx.js"
+],
+"Ben onunla konuşayım, bir daha yazmaz": [
+"msgx.js"
+],
+"Tamam ama kavga çıkmasın.": [
+"msgx.js"
+],
+"Fotoğrafımızı paylaşabilir miyim?": [
+"msgx.js"
+],
+"Paylaş, herkes görsün": [
+"msgx.js"
+],
+"Kalp yağıyor, çok mutluyum!": [
+"msgx.js"
+],
+"Özel hayatımızı gizli tutalım": [
+"msgx.js"
+],
+"Anladım, haklısın.": [
+"msgx.js"
+],
+"Doğum günün için bir sürprizim var ama ipucu vermeyeceğim.": [
+"msgx.js"
+],
+"Sabırsızlanıyorum": [
+"msgx.js"
+],
+"Beklemeye değecek.": [
+"msgx.js"
+],
+"Bir ipucu ver lütfen": [
+"msgx.js"
+],
+"Hayır, ama mavi bir şey.": [
+"msgx.js"
+],
+"Maç günleri seninle hiç konuşamıyoruz, biraz kırıldım.": [
+"msgx.js"
+],
+"Haklısın, maçtan sonra hep seni ararım": [
+"msgx.js"
+],
+"Söz mü, tamam.": [
+"msgx.js"
+],
+"İşim bu, lütfen anlayışlı ol": [
+"msgx.js"
+],
+"Anlıyorum ama ben de buradayım.": [
+"msgx.js"
+],
+"Beraber spor salonuna gidelim mi?": [
+"msgx.js"
+],
+"Gel, sana antrenman yaptırayım": [
+"msgx.js"
+],
+"Sert hoca olma ama!": [
+"msgx.js"
+],
+"Antrenman yeterince yoruyor beni": [
+"msgx.js"
+],
+"Peki, yürüyüş yaparız.": [
+"msgx.js"
+],
+"Arkadaşlarım ne zaman evleneceğimizi soruyor.": [
+"msgx.js"
+],
+"Zamanı gelince, acele yok": [
+"msgx.js"
+],
+"Bilmiyorum, sadece merak ediyorum.": [
+"msgx.js"
+],
+"Belki düşündüğünden yakındır": [
+"msgx.js"
+],
+"Kalbim durdu, ciddi misin?": [
+"msgx.js"
+],
+"Ev için yeni koltuk bakıyorum, bütçemiz ne kadar?": [
+"msgx.js"
+],
+"Sen seç, bütçe sorun değil": [
+"msgx.js"
+],
+"Makul bir şey alalım": [
+"msgx.js"
+],
+"Tamam, indirime bakarım.": [
+"msgx.js"
+],
+"Çocuk konusunu ne zaman konuşacağız?": [
+"msgx.js"
+],
+"Bu akşam konuşalım": [
+"msgx.js"
+],
+"Bu akşam sana sarılıp konuşacağım.": [
+"msgx.js"
+],
+"Kariyerim bitince düşünelim": [
+"msgx.js"
+],
+"Peki, biraz bekleriz.": [
+"msgx.js"
+],
+"Çok güzel bir elbise gördüm ama çok pahalı.": [
+"msgx.js"
+],
+"Al, benden hediye": [
+"msgx.js"
+],
+"Ciddi misin, sen harikasın!": [
+"msgx.js"
+],
+"Biraz bekle, indirime girer": [
+"msgx.js"
+],
+"Haklısın, sabredeceğim.": [
+"msgx.js"
+],
+"Bugün tribünde biri sana küfür etti, çok kötü oldum.": [
+"msgx.js"
+],
+"Duymazdan gel, ben hep seninleyim": [
+"msgx.js"
+],
+"Sen yanımdayken korkmuyorum.": [
+"msgx.js"
+],
+"Bir daha o tribüne oturmayalım": [
+"msgx.js"
+],
+"Tamam, aile tribününe geçerim.": [
+"msgx.js"
+],
+"Benim için bir şarkı seçer misin?": [
+"msgx.js"
+],
+"Gönderdim, sözlerini dinle": [
+"msgx.js"
+],
+"Ağlattın beni.": [
+"msgx.js"
+],
+"Sen seç, ben dinlerim": [
+"msgx.js"
+],
+"Peki, hiç romantik değilsin.": [
+"msgx.js"
+],
+"Annenle telefonda konuştuk, çok iyi anlaştık.": [
+"msgx.js"
+],
+"Buna çok sevindim": [
+"msgx.js"
+],
+"Annen bana tarif verecek.": [
+"msgx.js"
+],
+"Arkamdan konuşmayın ama": [
+"msgx.js"
+],
+"Hiç konuşmadık, şakaydı.": [
+"msgx.js"
+],
+"Bu akşam dans etmeye gitmek istiyorum, gelir misin?": [
+"msgx.js"
+],
+"Gelirim ama erken çıkarız": [
+"msgx.js"
+],
+"Tamam, iki saat yeter.": [
+"msgx.js"
+],
+"Yarın maç var, sen arkadaşlarınla git": [
+"msgx.js"
+],
+"Peki, keşke gelsen.": [
+"msgx.js"
+],
+"Hafta sonu kayak yapalım mı?": [
+"msgx.js"
+],
+"Riskli, sakatlanırsam hoca kızar": [
+"msgx.js"
+],
+"Haklısın, kızakla yetiniriz.": [
+"msgx.js"
+],
+"Hadi gidelim, dikkatli olurum": [
+"msgx.js"
+],
+"Harika, çok eğleneceğiz!": [
+"msgx.js"
+],
+"Sokakta bir kedi buldum, bizde kalabilir mi?": [
+"msgx.js"
+],
+"Kalsın, adını sen koy": [
+"msgx.js"
+],
+"Adı Penaltı oldu!": [
+"msgx.js"
+],
+"Alerjim var, ona yuva bulalım": [
+"msgx.js"
+],
+"Tamam, ilan veriyorum.": [
+"msgx.js"
+],
+"Bugün kendimi çok yalnız hissettim.": [
+"msgx.js"
+],
+"Akşam yanındayım": [
+"msgx.js"
+],
+"Kapıyı açık bırakıyorum.": [
+"msgx.js"
+],
+"Kamp bitince telafi edeceğim": [
+"msgx.js"
+],
+"Biliyorum, bekleyeceğim.": [
+"msgx.js"
+],
+"Bir dergi bizi beraber röportaja çağırdı.": [
+"msgx.js"
+],
+"Beraber gidelim, eğlenceli olur": [
+"msgx.js"
+],
+"Kıyafetleri ben seçiyorum!": [
+"msgx.js"
+],
+"Özel hayatımızı ortaya dökmeyelim": [
+"msgx.js"
+],
+"Haklısın, reddettim.": [
+"msgx.js"
+],
+"Yeni saç modelimi beğendin mi?": [
+"msgx.js"
+],
+"Çok yakışmış": [
+"msgx.js"
+],
+"Beğeneceğini biliyordum.": [
+"msgx.js"
+],
+"Eskisi daha iyiydi sanki": [
+"msgx.js"
+],
+"Peki, bir daha kestirmem.": [
+"msgx.js"
+],
+"Maçına gelirken trafikte kaldım, ilk yarıyı kaçırdım.": [
+"msgx.js"
+],
+"Önemli değil, sen geldin ya": [
+"msgx.js"
+],
+"Tribünde yüzümü gördün mü?": [
+"msgx.js"
+],
+"Ben de gözlerimle seni arıyordum": [
+"msgx.js"
+],
+"Çok tatlısın.": [
+"msgx.js"
+],
+"Ailem kavga etti, birkaç gün sende kalabilir miyim?": [
+"msgx.js"
+],
+"Tabii, kapım hep açık": [
+"msgx.js"
+],
+"Sen olmasan ne yapardım.": [
+"msgx.js"
+],
+"Kampa giriyorum ama anahtarı bırakırım": [
+"msgx.js"
+],
+"Sağ ol, çok iyisin.": [
+"msgx.js"
+],
+"Yarın sabah 7'de ekstra antrenman var, gelir misin?": [
+"msgx.js"
+],
+"Bu tavrı seviyorum.": [
+"msgx.js"
+],
+"Dinlenmem lazım hocam": [
+"msgx.js"
+],
+"Peki, ama göze batıyor.": [
+"msgx.js"
+],
+"Dün gece geç saatte dışarıda görülmüşsün, doğru mu?": [
+"msgx.js"
+],
+"Haklısınız hocam, bir daha olmaz": [
+"msgx.js"
+],
+"Son uyarı, aklında olsun.": [
+"msgx.js"
+],
+"Erken döndüm hocam, yanlış anlaşılmış": [
+"msgx.js"
+],
+"Umarım öyledir, takipteyim.": [
+"msgx.js"
+],
+"Takımdaki gençlere örnek olmanı istiyorum.": [
+"msgx.js"
+],
+"Elimden geleni yaparım hocam": [
+"msgx.js"
+],
+"Bunu duymak istiyordum.": [
+"msgx.js"
+],
+"Önce kendime odaklanayım hocam": [
+"msgx.js"
+],
+"Takım oyununu da unutma.": [
+"msgx.js"
+],
+"Kilona dikkat et, beslenme uzmanıyla görüş.": [
+"msgx.js"
+],
+"Bu hafta görüşüyorum hocam": [
+"msgx.js"
+],
+"Aferin, farkı göreceksin.": [
+"msgx.js"
+],
+"Kilom normal hocam": [
+"msgx.js"
+],
+"Testler öyle demiyor.": [
+"msgx.js"
+],
+"Rakibin sol bekini iyi izle, zayıf noktası orası.": [
+"msgx.js"
+],
+"Videolarını izleyeceğim hocam": [
+"msgx.js"
+],
+"Bu ciddiyet hoşuma gidiyor.": [
+"msgx.js"
+],
+"Sahada görürüz hocam": [
+"msgx.js"
+],
+"Hazırlıksız gelme.": [
+"msgx.js"
+],
+"Basına takım içinden bilgi sızıyor, bir şey biliyor musun?": [
+"msgx.js"
+],
+"Bilmiyorum hocam, ben kimseyle konuşmuyorum": [
+"msgx.js"
+],
+"Biliyorum, sana güveniyorum.": [
+"msgx.js"
+],
+"Tahminim var ama isim vermem": [
+"msgx.js"
+],
+"Arkadaşını korumak güzel ama dikkat et.": [
+"msgx.js"
+],
+"Kaptan bu hafta yok, soyunma odasında konuşmayı sen yapar mısın?": [
+"msgx.js"
+],
+"Tabii hocam, sorumluluk alırım": [
+"msgx.js"
+],
+"Liderlik ruhu bu işte.": [
+"msgx.js"
+],
+"Bu rolde rahat değilim hocam": [
+"msgx.js"
+],
+"Zamanla öğrenirsin.": [
+"msgx.js"
+],
+"Yeni taktik çalışmalarına ne diyorsun, açık konuş.": [
+"msgx.js"
+],
+"Bana uyuyor hocam, keyif alıyorum": [
+"msgx.js"
+],
+"Güzel, devam ediyoruz.": [
+"msgx.js"
+],
+"Açıkçası biraz zorlanıyorum hocam": [
+"msgx.js"
+],
+"Dürüstlüğün için sağ ol, bireysel çalışalım.": [
+"msgx.js"
+],
+"Antrenmanda takım arkadaşınla tartışmışsın, ne oldu?": [
+"msgx.js"
+],
+"Benim hatamdı hocam, özür dileyeceğim": [
+"msgx.js"
+],
+"Olgunca bir tavır.": [
+"msgx.js"
+],
+"O başlattı hocam": [
+"msgx.js"
+],
+"İkinizi de odama çağırıyorum.": [
+"msgx.js"
+],
+"Bu sezon hedefin ne, kaç dakika oynamak istiyorsun?": [
+"msgx.js"
+],
+"Her dakikayı hak ederek almak": [
+"msgx.js"
+],
+"İşte doğru cevap.": [
+"msgx.js"
+],
+"İlk 11'de olmak istiyorum hocam": [
+"msgx.js"
+],
+"Hırslısın, antrenmanda göster.": [
+"msgx.js"
+],
+"Sosyal medyada hakemi eleştirmişsin, kulüp rahatsız.": [
+"msgx.js"
+],
+"Haklısınız hocam, sildim": [
+"msgx.js"
+],
+"Akıllıca, ceza almayalım.": [
+"msgx.js"
+],
+"Doğruyu yazdım hocam": [
+"msgx.js"
+],
+"Doğru da olsa ceza gelir, dikkat et.": [
+"msgx.js"
+],
+"Milli maç arasında dinlenmek mi, çalışmak mı istersin?": [
+"msgx.js"
+],
+"Çalışmak hocam": [
+"msgx.js"
+],
+"Bu açlığı seviyorum.": [
+"msgx.js"
+],
+"Biraz dinlenmem lazım hocam": [
+"msgx.js"
+],
+"Tamam, ama formdan düşme.": [
+"msgx.js"
+],
+"Kampa gelecek bir gençle ilgilenir misin, sana çok benziyor.": [
+"msgx.js"
+],
+"İlgilenirim hocam, ağabeylik yaparım": [
+"msgx.js"
+],
+"Bu çocuk şanslı.": [
+"msgx.js"
+],
+"Şu an kendi işim çok yoğun hocam": [
+"msgx.js"
+],
+"Anlaşıldı.": [
+"msgx.js"
+],
+"Penaltıları kimin atacağını konuşacağız, istekli misin?": [
+"msgx.js"
+],
+"İstekliyim hocam, sorumluluk alırım": [
+"msgx.js"
+],
+"Not ettim.": [
+"msgx.js"
+],
+"Takımın en iyi atıcısı atsın": [
+"msgx.js"
+],
+"Takım düşüncen güzel.": [
+"msgx.js"
+],
+"Bir yardım kuruluşu için kulüp etkinliği var, katılır mısın?": [
+"msgx.js"
+],
+"Katılırım hocam": [
+"msgx.js"
+],
+"Başkan da çok sevinecek.": [
+"msgx.js"
+],
+"O gün ailemle sözüm var": [
+"msgx.js"
+],
+"Anlıyorum.": [
+"msgx.js"
+],
+"Yorgun görünüyorsun, bu hafta antrenmanı hafif tutalım mı?": [
+"msgx.js"
+],
+"Gerek yok hocam, iyiyim": [
+"msgx.js"
+],
+"Kendini zorlama ama.": [
+"msgx.js"
+],
+"Olur hocam, iyi gelir": [
+"msgx.js"
+],
+"Tamam, sağlık önce gelir.": [
+"msgx.js"
+],
+"Maç öncesi soyunma odasında yüksek sesle müzik açmak yasak, arkadaşlarını uyar.": [
+"msgx.js"
+],
+"Tamam hocam, söylerim": [
+"msgx.js"
+],
+"Sağ ol.": [
+"msgx.js"
+],
+"Müzik motive ediyor hocam ama": [
+"msgx.js"
+],
+"Kural kuraldır.": [
+"msgx.js"
+],
+"Antrenmanı videoya çektim, hareketlerin çok iyiydi.": [
+"msgx.js"
+],
+"Bekliyorum.": [
+"msgx.js"
+],
+"Kendimi izlemek garip geliyor": [
+"msgx.js"
+],
+"Alışırsın, gelişmenin yolu bu.": [
+"msgx.js"
+],
+"Yeni gelen oyuncuya şehri gezdirir misin?": [
+"msgx.js"
+],
+"Gezdiririm hocam, yemeği de ben ısmarlarım": [
+"msgx.js"
+],
+"Takım ruhu böyle oluşur.": [
+"msgx.js"
+],
+"Başkası gezdirsin hocam": [
+"msgx.js"
+],
+"Peki, ama bir merhaba de.": [
+"msgx.js"
+],
+"Yönetim sözleşmen hakkında fikrimi sordu.": [
+"msgx.js"
+],
+"Olumlu konuşursanız sevinirim hocam": [
+"msgx.js"
+],
+"Hak ettiğini söyleyeceğim.": [
+"msgx.js"
+],
+"Önemli olan sahada ne yaptığım": [
+"msgx.js"
+],
+"Bu cevabı sevdim.": [
+"msgx.js"
+],
+"Kanka bu akşam oyun turnuvası var, geliyor musun?": [
+"msgx.js"
+],
+"Geliyorum, kupayı ben alırım": [
+"msgx.js"
+],
+"Bekliyoruz, kaybedince ağlama.": [
+"msgx.js"
+],
+"Erken yatacağım bu akşam": [
+"msgx.js"
+],
+"Sıkıcısın ama haklısın.": [
+"msgx.js"
+],
+"Yarın kahvaltıyı kim ısmarlıyor, sıra sende galiba?": [
+"msgx.js"
+],
+"Benden, herkes gelsin": [
+"msgx.js"
+],
+"Kral hareket!": [
+"msgx.js"
+],
+"Geçen hafta ben ısmarlamıştım": [
+"msgx.js"
+],
+"Yalan söyleme, kimse hatırlamıyor.": [
+"msgx.js"
+],
+"Maçtan sonra gece dışarı çıkıyoruz, takılır mısın?": [
+"msgx.js"
+],
+"Gelirim ama erken kaçarım": [
+"msgx.js"
+],
+"Tamam, bir saat bile yeter.": [
+"msgx.js"
+],
+"Hoca duyarsa yanarız, gelmiyorum": [
+"msgx.js"
+],
+"Aslında haklısın, ben de vazgeçtim.": [
+"msgx.js"
+],
+"Kaleciyle iddiaya girdik, kim daha çok penaltı atacak?": [
+"msgx.js"
+],
+"Varım, kaybeden yemek ısmarlar": [
+"msgx.js"
+],
+"Kapıştık, hazırlan.": [
+"msgx.js"
+],
+"Sakatlık riski var, girmeyeyim": [
+"msgx.js"
+],
+"Korkak!": [
+"msgx.js"
+],
+"Biri soyunma odasında ayakkabıma yapıştırıcı sürmüş, sen misin?": [
+"msgx.js"
+],
+"Yemin ederim ben değilim": [
+"msgx.js"
+],
+"Bakışların şüpheli ama.": [
+"msgx.js"
+],
+"Evet benim, nasıl anladın?": [
+"msgx.js"
+],
+"İntikamım soğuk olacak kanka.": [
+"msgx.js"
+],
+"Kanka acil biraz borç lazım, ay sonunda öderim.": [
+"msgx.js"
+],
+"Gönderdim, acele etme": [
+"msgx.js"
+],
+"Hayatımı kurtardın.": [
+"msgx.js"
+],
+"Kusura bakma, ben de sıkışığım": [
+"msgx.js"
+],
+"Anlıyorum, sorun değil.": [
+"msgx.js"
+],
+"Hocanın yeni taktiğini anladın mı, ben hiçbir şey anlamadım.": [
+"msgx.js"
+],
+"Akşam beraber üzerinden geçelim": [
+"msgx.js"
+],
+"Kralsın, pizza benden.": [
+"msgx.js"
+],
+"Ben de anlamadım açıkçası": [
+"msgx.js"
+],
+"Batıyoruz kanka.": [
+"msgx.js"
+],
+"Yeni transfer çok yalnız görünüyor, onu aramıza alalım mı?": [
+"msgx.js"
+],
+"Ben yemeğe çağırırım": [
+"msgx.js"
+],
+"İyi fikir, ben de gelirim.": [
+"msgx.js"
+],
+"Önce sahada kendini göstersin": [
+"msgx.js"
+],
+"Biraz soğuksun ama tamam.": [
+"msgx.js"
+],
+"Bir tanıdık iddia sitesine üye olalım diyor, girer misin?": [
+"msgx.js"
+],
+"Asla, futbolcu bahis oynamaz": [
+"msgx.js"
+],
+"Haklısın, ben de vazgeçtim.": [
+"msgx.js"
+],
+"Bunu hocaya söylemem lazım": [
+"msgx.js"
+],
+"Abartma kanka, şakaydı.": [
+"msgx.js"
+],
+"Formamı unuttum, yedeğin var mı?": [
+"msgx.js"
+],
+"Var, çantamdan al": [
+"msgx.js"
+],
+"Hayat kurtardın!": [
+"msgx.js"
+],
+"Yok kanka, malzemeciye sor": [
+"msgx.js"
+],
+"Tamam, koşuyorum.": [
+"msgx.js"
+],
+"Bizi tartışan bir video çıkmış, gördün mü?": [
+"msgx.js"
+],
+"Boş ver, maça odaklanalım": [
+"msgx.js"
+],
+"Haklısın, uygulamayı sildim.": [
+"msgx.js"
+],
+"Gördüm ve çok sinirlendim": [
+"msgx.js"
+],
+"Sakin ol kanka, cevap verme.": [
+"msgx.js"
+],
+"Kaptanın doğum günü, hediye için para topluyoruz.": [
+"msgx.js"
+],
+"Benden de olsun": [
+"msgx.js"
+],
+"Hep beraber güzel bir şey aldık.": [
+"msgx.js"
+],
+"Ben ayrı bir şey alacağım": [
+"msgx.js"
+],
+"Tamam, sürpriz olsun.": [
+"msgx.js"
+],
+"Hocayla aram bozuk, beni kadrodan çıkaracak gibi.": [
+"msgx.js"
+],
+"Git konuş, ben de arkanda olurum": [
+"msgx.js"
+],
+"Sen gerçek dostsun.": [
+"msgx.js"
+],
+"Antrenmanda göster, en iyi cevap o": [
+"msgx.js"
+],
+"Haklısın, susup çalışacağım.": [
+"msgx.js"
+],
+"Deplasman otobüsünde bu sefer DJ sen ol.": [
+"msgx.js"
+],
+"Tamam, listeyi hazırlıyorum": [
+"msgx.js"
+],
+"Efsane bir yolculuk olacak!": [
+"msgx.js"
+],
+"Ben yolda uyuyacağım": [
+"msgx.js"
+],
+"Yine mi uyku?": [
+"msgx.js"
+],
+"Bir arkadaşım restoran açtı, takımca gidelim mi?": [
+"msgx.js"
+],
+"Gidelim, hesabı paylaşırız": [
+"msgx.js"
+],
+"Pazar akşamı, herkese yazdım.": [
+"msgx.js"
+],
+"Diyetteyim kanka": [
+"msgx.js"
+],
+"Salata da var!": [
+"msgx.js"
+],
+"Taraftar grubundan biri antrenmanı izlemek istiyor, aracı olur musun?": [
+"msgx.js"
+],
+"Konuşurum, gelsinler": [
+"msgx.js"
+],
+"Seni çok sevecekler.": [
+"msgx.js"
+],
+"Hoca kapalı antrenman istiyor": [
+"msgx.js"
+],
+"Doğru, ben söylerim.": [
+"msgx.js"
+],
+"Derbi yaklaşıyor, gece uyuyamıyorum, sen nasılsın?": [
+"msgx.js"
+],
+"Ben de heyecanlıyım, nefes egzersizi yap": [
+"msgx.js"
+],
+"Denedim, işe yarıyor.": [
+"msgx.js"
+],
+"Ben mışıl mışıl uyuyorum": [
+"msgx.js"
+],
+"Taş kalpli!": [
+"msgx.js"
+],
+"Sakatlığımdan sonra hiç gol atamadım, moralim bozuk.": [
+"msgx.js"
+],
+"Bir sonraki pozisyonda topu sana atacağım": [
+"msgx.js"
+],
+"Söz mü, bekliyorum.": [
+"msgx.js"
+],
+"Herkes bunu yaşıyor, sabret": [
+"msgx.js"
+],
+"Haklısın, sağ ol.": [
+"msgx.js"
+],
+"Hafta sonu takımca paintball yapalım mı?": [
+"msgx.js"
+],
+"Varım, takımı ben seçiyorum": [
+"msgx.js"
+],
+"Vuruşmaya hazır ol!": [
+"msgx.js"
+],
+"Sakatlanmayalım, bowling olsun": [
+"msgx.js"
+],
+"Bowling de olur.": [
+"msgx.js"
+],
+"Yeni kramponumu beğendin mi, çok pahalıydı.": [
+"msgx.js"
+],
+"Efsane görünüyor": [
+"msgx.js"
+],
+"Gol atamazsam iade ederim.": [
+"msgx.js"
+],
+"Krampon değil ayak önemli": [
+"msgx.js"
+],
+"Çok bilmiş!": [
+"msgx.js"
+],
+"Soyunma odasının müziği yine çok kötü, bir şey yap.": [
+"msgx.js"
+],
+"Ben hallederim": [
+"msgx.js"
+],
+"Kurtarıcımız!": [
+"msgx.js"
+],
+"Kaptanın listesi, karışmayayım": [
+"msgx.js"
+],
+"Cesaretsiz.": [
+"msgx.js"
+],
+"Maçta neden o pası bana vermedin, boştum.": [
+"msgx.js"
+],
+"Haklısın kanka, görmedim": [
+"msgx.js"
+],
+"Tamam, bir dahakine.": [
+"msgx.js"
+],
+"Şut açısını ben daha iyi görmüştüm": [
+"msgx.js"
+],
+"Bencillik yapma ama.": [
+"msgx.js"
+],
+"Kanka yeni araba alacağım, hangi modeli önerirsin?": [
+"msgx.js"
+],
+"Gel beraber bakalım": [
+"msgx.js"
+],
+"Galeride buluşuyoruz.": [
+"msgx.js"
+],
+"Ekonomik bir şey al": [
+"msgx.js"
+],
+"Sen ne sıkıcısın.": [
+"msgx.js"
+],
+"Yarın sabah koşuya beraber çıkalım mı?": [
+"msgx.js"
+],
+"Çıkalım, 7'de kapındayım": [
+"msgx.js"
+],
+"Gelmezsen ararım.": [
+"msgx.js"
+],
+"Ben akşam koşarım": [
+"msgx.js"
+],
+"Tembel!": [
+"msgx.js"
+],
+"Kulüp yeni eşofman vermiş, rengi korkunç.": [
+"msgx.js"
+],
+"Ben beğendim aslında": [
+"msgx.js"
+],
+"Zevkine kurban.": [
+"msgx.js"
+],
+"Fotoğraf çekip dalga geçelim": [
+"msgx.js"
+],
+"Paylaştım, taraftar gülmekten öldü.": [
+"msgx.js"
+],
+"Hoca kimseye izin vermiyor, birlikte konuşalım mı?": [
+"msgx.js"
+],
+"Kaptanla beraber gidelim": [
+"msgx.js"
+],
+"Mantıklı.": [
+"msgx.js"
+],
+"Kural kuraldır kanka": [
+"msgx.js"
+],
+"Hocanın adamı.": [
+"msgx.js"
+],
+"Antrenmandan sonra ek şut çalışması yapalım mı?": [
+"msgx.js"
+],
+"Yapalım, kaleciyi de çağır": [
+"msgx.js"
+],
+"Kale başında buluşalım.": [
+"msgx.js"
+],
+"Bugün bacaklarım bitti": [
+"msgx.js"
+],
+"Yarın o zaman.": [
+"msgx.js"
+],
+"Takımdan biri seni basına kötü anlatmış, duydun mu?": [
+"msgx.js"
+],
+"Önce onunla yüz yüze konuşacağım": [
+"msgx.js"
+],
+"Olgunluk bu işte.": [
+"msgx.js"
+],
+"Umursamıyorum, sahada konuşurum": [
+"msgx.js"
+],
+"Bu kafayla devam.": [
+"msgx.js"
+],
+"Taraftarlar maç sonu bizi bekliyor, imza dağıtalım mı?": [
+"msgx.js"
+],
+"Dağıtalım, onlar sayesindeyiz": [
+"msgx.js"
+],
+"Çocukların yüzü güldü.": [
+"msgx.js"
+],
+"Çok yorgunum, sadece el sallarım": [
+"msgx.js"
+],
+"Anlıyorlar.": [
+"msgx.js"
+],
+"Yarın kim erken gelirse topları o toplar, haberin olsun.": [
+"msgx.js"
+],
+"Ben erkenciyim, sorun değil": [
+"msgx.js"
+],
+"Kahraman!": [
+"msgx.js"
+],
+"Ben geç gelirim o zaman": [
+"msgx.js"
+],
+"Kurnaz!": [
+"msgx.js"
+],
+"Bir spor içeceği markası reklam yüzü arıyor, çekim bir gün sürer.": [
+"msgx.js"
+],
+"Kabul et, iyi para": [
+"msgx.js"
+],
+"Anlaşmayı imzaladım.": [
+"msgx.js"
+],
+"Maç haftasında olmaz": [
+"msgx.js"
+],
+"Erteleyemiyorlar, fırsat kaçtı.": [
+"msgx.js"
+],
+"Bir televizyon programı konuk olmanı istiyor.": [
+"msgx.js"
+],
+"Giderim, eğlenceli olur": [
+"msgx.js"
+],
+"Pazartesi akşamı canlı yayın.": [
+"msgx.js"
+],
+"Şu an kamera önüne çıkmayalım": [
+"msgx.js"
+],
+"Doğru, sessiz kalmak da bir strateji.": [
+"msgx.js"
+],
+"Bir yatırımcı gece kulübüne ortak olmanı teklif ediyor.": [
+"msgx.js"
+],
+"Futbolcu imajına uymaz, reddet": [
+"msgx.js"
+],
+"Akıllıca, reddettim.": [
+"msgx.js"
+],
+"İyi para kazandırır, değerlendirelim": [
+"msgx.js"
+],
+"Riskli ama anlaştım.": [
+"msgx.js"
+],
+"Bir yayınevi hayatını kitap yapmak istiyor.": [
+"msgx.js"
+],
+"Erken ama düşünebiliriz": [
+"msgx.js"
+],
+"Sezon sonuna erteledim.": [
+"msgx.js"
+],
+"Hemen başlayalım": [
+"msgx.js"
+],
+"Bir yazar ayarladım, haftada bir saat konuşacaksınız.": [
+"msgx.js"
+],
+"Bir hayır kurumuyla imza günü düzenleyelim mi?": [
+"msgx.js"
+],
+"Varım, ücret istemiyorum": [
+"msgx.js"
+],
+"Herkes çok etkilendi.": [
+"msgx.js"
+],
+"Bu ay takvim dolu": [
+"msgx.js"
+],
+"Bir dahaki sefere.": [
+"msgx.js"
+],
+"Bir oyun şirketi seni kapak sporcusu yapmak istiyor.": [
+"msgx.js"
+],
+"Harika, şartları gönder": [
+"msgx.js"
+],
+"Anlaşma tamam!": [
+"msgx.js"
+],
+"Oyundaki puanım düşük olursa kızarım": [
+"msgx.js"
+],
+"Haha, yüksek puan şartı koydum.": [
+"msgx.js"
+],
+"Kulübe daha yakın yeni bir ev buldum.": [
+"msgx.js"
+],
+"Taşınalım, yol yormasın": [
+"msgx.js"
+],
+"Nakliye şirketini ayarladım.": [
+"msgx.js"
+],
+"Mahallemi seviyorum": [
+"msgx.js"
+],
+"Peki, kalıyoruz.": [
+"msgx.js"
+],
+"Basın transfer olacağını yazıyor, açıklama yapalım mı?": [
+"msgx.js"
+],
+"Kulübümdeyim diye açıklama yap": [
+"msgx.js"
+],
+"Taraftar çok mutlu.": [
+"msgx.js"
+],
+"Hiçbir şey söyleme": [
+"msgx.js"
+],
+"Spekülasyon büyüyor ama.": [
+"msgx.js"
+],
+"Bir moda markası seni defileye davet etti.": [
+"msgx.js"
+],
+"Giderim, tarzıma güvenirim": [
+"msgx.js"
+],
+"Fotoğraflar her yerde!": [
+"msgx.js"
+],
+"Bana göre değil": [
+"msgx.js"
+],
+"Peki, reddettim.": [
+"msgx.js"
+],
+"Kişisel antrenör tutmayı düşünür müsün?": [
+"msgx.js"
+],
+"Tutalım, gelişmek istiyorum": [
+"msgx.js"
+],
+"En iyisini buldum.": [
+"msgx.js"
+],
+"Kulübün antrenörleri yeter": [
+"msgx.js"
+],
+"Tasarruf iyidir.": [
+"msgx.js"
+],
+"Bir saat markası adına özel seri yapmak istiyor.": [
+"msgx.js"
+],
+"Kabul, adım saatte olsun": [
+"msgx.js"
+],
+"Satışlar başladı!": [
+"msgx.js"
+],
+"Şimdilik marka işi istemiyorum": [
+"msgx.js"
+],
+"Sosyal medya hesaplarını bir ajansa yönettirelim mi?": [
+"msgx.js"
+],
+"Yönettirelim, daha profesyonel olur": [
+"msgx.js"
+],
+"Takipçiler artıyor.": [
+"msgx.js"
+],
+"Kendim yönetirim, samimi olsun": [
+"msgx.js"
+],
+"Taraftar samimiyeti sever.": [
+"msgx.js"
+],
+"Bir siyasetçi seninle fotoğraf çektirmek istiyor.": [
+"msgx.js"
+],
+"Siyasete karışmayalım, reddet": [
+"msgx.js"
+],
+"Doğru karar.": [
+"msgx.js"
+],
+"Bir fotoğraf zarar vermez": [
+"msgx.js"
+],
+"Taraftar ikiye bölündü.": [
+"msgx.js"
+],
+"Mali danışman yeni bir plan hazırladı, imzalar mısın?": [
+"msgx.js"
+],
+"Önce okuyup anlamam lazım": [
+"msgx.js"
+],
+"Akıllıca, toplantı ayarladım.": [
+"msgx.js"
+],
+"Sana güveniyorum, imzalarım": [
+"msgx.js"
+],
+"İmzaladın, her şey yolunda.": [
+"msgx.js"
+],
+"Çocuklar için ücretsiz futbol kampı açalım mı?": [
+"msgx.js"
+],
+"Açalım, geri vermek önemli": [
+"msgx.js"
+],
+"Çocuklar sırada bekliyor!": [
+"msgx.js"
+],
+"Şu an zamanım yok": [
+"msgx.js"
+],
+"Sezon sonu belki.": [
+"msgx.js"
+],
+"Bir belgesel ekibi sezon boyunca seni takip etmek istiyor.": [
+"msgx.js"
+],
+"Kabul, hikayemi anlatalım": [
+"msgx.js"
+],
+"Çekimler başladı.": [
+"msgx.js"
+],
+"Kamera her yerde olmasın": [
+"msgx.js"
+],
+"Rakip bir kulüp seninle gizlice görüşmek istiyor.": [
+"msgx.js"
+],
+"Kulübüme saygısızlık olur, görüşmem": [
+"msgx.js"
+],
+"Doğru, bilgi bende kalsın.": [
+"msgx.js"
+],
+"Bir kahve içmekten zarar gelmez": [
+"msgx.js"
+],
+"Görüştük, ilgileri büyük.": [
+"msgx.js"
+],
+"Bir podcast için sorular gönderdiler.": [
+"msgx.js"
+],
+"Cevaplarım, eğlenceli olur": [
+"msgx.js"
+],
+"Bölüm çok dinlendi.": [
+"msgx.js"
+],
+"Röportajlar bana göre değil": [
+"msgx.js"
+],
+"Peki.": [
+"msgx.js"
+],
+"Kanka düğünüm var, sağdıcım olur musun?": [
+"msgx.js"
+],
+"Onur duyarım": [
+"msgx.js"
+],
+"Kardeşimsin sen.": [
+"msgx.js"
+],
+"Maç takvimim çok yoğun kanka": [
+"msgx.js"
+],
+"Anlıyorum ama kırıldım.": [
+"msgx.js"
+],
+"Kanka iş kuruyorum, biraz sermaye lazım.": [
+"msgx.js"
+],
+"Planını gönder, bakarım": [
+"msgx.js"
+],
+"Gönderdim, çok heyecanlıyım!": [
+"msgx.js"
+],
+"Arkadaşlıkta para işi olmaz": [
+"msgx.js"
+],
+"Haklısın, aramız bozulmasın.": [
+"msgx.js"
+],
+"Eski okul takımımız maç yapıyor, sen de gel.": [
+"msgx.js"
+],
+"Gelirim, eski günlerdeki gibi": [
+"msgx.js"
+],
+"Herkes çıldıracak!": [
+"msgx.js"
+],
+"Sakatlanmayayım, izlemeye gelirim": [
+"msgx.js"
+],
+"Kenardan bağırman yeter.": [
+"msgx.js"
+],
+"Sevgilimden ayrıldım, çok kötüyüm.": [
+"msgx.js"
+],
+"Akşam geliyorum, konuşuruz": [
+"msgx.js"
+],
+"Geçer kanka, zaman her şeyin ilacı": [
+"msgx.js"
+],
+"Biliyorum ama çok zor.": [
+"msgx.js"
+],
+"Maç biletine ihtiyacım var, dört kişiyiz.": [
+"msgx.js"
+],
+"Ayarlarım, misafirimsiniz": [
+"msgx.js"
+],
+"Kralsın, herkes bayılacak.": [
+"msgx.js"
+],
+"Kulüp ancak iki bilet veriyor": [
+"msgx.js"
+],
+"İki de olur, sağ ol.": [
+"msgx.js"
+],
+"Kanka bu gece büyük bir parti var, geliyorsun!": [
+"msgx.js"
+],
+"Bu hafta olmaz, maç var": [
+"msgx.js"
+],
+"Peki, sen bilirsin.": [
+"msgx.js"
+],
+"Geliyorum ama gece yarısı çıkarım": [
+"msgx.js"
+],
+"Söz verdin kanka!": [
+"msgx.js"
+],
+"Annem seni çok soruyor, bir ara bize gel.": [
+"msgx.js"
+],
+"Bu hafta uğrarım": [
+"msgx.js"
+],
+"Annem börek yapıyor!": [
+"msgx.js"
+],
+"Selam söyle, sezon arası gelirim": [
+"msgx.js"
+],
+"Söylerim.": [
+"msgx.js"
+],
+"Yeni bir oyun çıktı, online beraber oynayalım mı?": [
+"msgx.js"
+],
+"Akşam bağlanırım": [
+"msgx.js"
+],
+"Takım arkadaşı olalım.": [
+"msgx.js"
+],
+"Ekran başında çok kalmamalıyım": [
+"msgx.js"
+],
+"Kanka hafta sonu arabanı ödünç verir misin?": [
+"msgx.js"
+],
+"Al ama dikkatli kullan": [
+"msgx.js"
+],
+"Çizik bile olmayacak.": [
+"msgx.js"
+],
+"Arabamı kimseye vermiyorum": [
+"msgx.js"
+],
+"Tamam, anlarım.": [
+"msgx.js"
+],
+"Senin hakkında internette bir dedikodu çıkmış, yalan değil mi?": [
+"msgx.js"
+],
+"Tamamen yalan, takma": [
+"msgx.js"
+],
+"Biliyordum zaten.": [
+"msgx.js"
+],
+"Bana öyle şeyler sorma": [
+"msgx.js"
+],
+"Peki, karışmıyorum.": [
+"msgx.js"
+],
+"Çocukluk fotoğrafımızı paylaştım, kızmazsın değil mi?": [
+"msgx.js"
+],
+"Çok güzel, ben de yorum yazdım": [
+"msgx.js"
+],
+"Herkes seni tanıdı!": [
+"msgx.js"
+],
+"Bana sormadan paylaşma ama": [
+"msgx.js"
+],
+"Sildim, haklısın.": [
+"msgx.js"
+],
+"Kanka antrenmana gelip seni ziyaret edebilir miyim?": [
+"msgx.js"
+],
+"Gel, tesisleri gezdiririm": [
+"msgx.js"
+],
+"Her yerde fotoğraf çekeceğim!": [
+"msgx.js"
+],
+"Antrenmanlar kapalı kanka, sezon sonu": [
+"msgx.js"
+],
+"Bir arkadaşım dizide oynuyor, set ziyaretine gidelim mi?": [
+"msgx.js"
+],
+"Gidelim, çok merak ediyorum": [
+"msgx.js"
+],
+"Sette herkes seni sordu.": [
+"msgx.js"
+],
+"Kameralardan uzak durmam lazım": [
+"msgx.js"
+],
+"Anlaştık.": [
+"msgx.js"
+],
+"Mahallede çocuklar için turnuva yapıyoruz, ödülleri verir misin?": [
+"msgx.js"
+],
+"Kupaları ben alırım": [
+"msgx.js"
+],
+"Çocuklar hayatlarının gününü yaşayacak.": [
+"msgx.js"
+],
+"İmzalı top gönderirim": [
+"msgx.js"
+],
+"Çok sevinecekler.": [
+"msgx.js"
+],
+"Hatırlıyor musun, ilk maçımızda kendi kalemize vurmuştun.": [
+"msgx.js"
+],
+"Hâlâ utanıyorum": [
+"msgx.js"
+],
+"Asla unutmayacağım!": [
+"msgx.js"
+],
+"Sen de penaltı kaçırmıştın": [
+"msgx.js"
+],
+"Haha, berabereyiz.": [
+"msgx.js"
+],
+"Kanka hastaneye kaldırıldım, ciddi bir şey yok ama.": [
+"msgx.js"
+],
+"Hemen geliyorum": [
+"msgx.js"
+],
+"Seni görünce iyileştim.": [
+"msgx.js"
+],
+"Geçmiş olsun, çiçek gönderiyorum": [
+"msgx.js"
+],
+"Çok naziksin.": [
+"msgx.js"
+],
+"Yarın sınavım var, bana şans dile.": [
+"msgx.js"
+],
+"Bol şans, sen yaparsın": [
+"msgx.js"
+],
+"Sayende geçtim!": [
+"msgx.js"
+],
+"Gol atarsam sana armağan edeceğim": [
+"msgx.js"
+],
+"Söz mü, izliyorum!": [
+"msgx.js"
+],
+"Senin forma numaranı dövme yaptıracağım!": [
+"msgx.js"
+],
+"Çılgınsın ama çok duygulandım": [
+"msgx.js"
+],
+"Fotoğrafını gönderdim.": [
+"msgx.js"
+],
+"Sakın, transfer olursam ne yapacaksın?": [
+"msgx.js"
+],
+"Haha, haklısın.": [
+"msgx.js"
+],
+"Kanka başka bir şehirde iş buldum, taşınıyorum.": [
+"msgx.js"
+],
+"Üzüldüm ama senin adına çok sevindim": [
+"msgx.js"
+],
+"Her maçına geleceğim.": [
+"msgx.js"
+],
+"Veda yemeği benden": [
+"msgx.js"
+],
+"Unutulmaz bir akşamdı.": [
+"msgx.js"
+],
+"Bir yardım kampanyası için video çeker misin?": [
+"msgx.js"
+],
+"Çekerim, metni gönder": [
+"msgx.js"
+],
+"Bağışlar ikiye katlandı!": [
+"msgx.js"
+],
+"Şu an olmaz kanka": [
+"msgx.js"
+],
+"Seni televizyonda gördüm, çok havalı konuşmuşsun.": [
+"msgx.js"
+],
+"Heyecandan titriyordum": [
+"msgx.js"
+],
+"Hiç belli olmadı.": [
+"msgx.js"
+],
+"Menajerim ezberletti": [
+"msgx.js"
+],
+"Haha, belliydi.": [
+"msgx.js"
+],
+"Kanka eski öğretmenimiz emekli oluyor.": [
+"msgx.js"
+],
+"Hediyesini ben alayım": [
+"msgx.js"
+],
+"Çok duygulanacak.": [
+"msgx.js"
+],
+"Bir mesaj atarım": [
+"msgx.js"
+],
+"Mutlu olur.": [
+"msgx.js"
+],
+"Biri senin adınla sahte hesap açmış, ne yapalım?": [
+"msgx.js"
+],
+"Kulübün avukatına bildireyim": [
+"msgx.js"
+],
+"Hesap kapandı.": [
+"msgx.js"
+],
+"Takma, çok önemli değil": [
+"msgx.js"
+],
+"Ama insanları dolandırıyorlar.": [
+"msgx.js"
+],
+"Hafta sonu kamp ateşi yapacağız, sen de gel.": [
+"msgx.js"
+],
+"Gelirim, gitarı getiririm": [
+"msgx.js"
+],
+"Şarkıları sen söylüyorsun!": [
+"msgx.js"
+],
+"Maçtan sonra çok yorgun olurum": [
+"msgx.js"
+],
+"Sonra gel o zaman.": [
+"msgx.js"
+],
+"Senin için bir tezahürat besteledim, dinle!": [
+"msgx.js"
+],
+"Efsane olmuş": [
+"msgx.js"
+],
+"Tribüne göndereceğim!": [
+"msgx.js"
+],
+"Biraz utandım": [
+"msgx.js"
+],
+"Utanma, hep beraber söyleyecekler.": [
+"msgx.js"
+],
+"Kanka evleniyorum, nikah şahidim olur musun?": [
+"msgx.js"
+],
+"Seve seve": [
+"msgx.js"
+],
+"Kardeşimsin.": [
+"msgx.js"
+],
+"O hafta kampta olabilirim": [
+"msgx.js"
+],
+"Tarihe beraber bakalım.": [
+"msgx.js"
+],
+"Arkadaşlık": [
+"msgx.js"
 ],
 "QWFyb24gVmFuLUJpc3Nha2E=": [
 "namefix.js"
@@ -514122,36 +521435,6 @@
 "linear-gradient(135deg,#46e08f,#1f9d5c)": [
 "phone.js"
 ],
-"Maçtan önce ne yiyorsun? Makarna mı, pilav mı?": [
-"phone.js"
-],
-"Makarna anne, enerji veriyor": [
-"phone.js"
-],
-"Tamam, gelince bol bol yaparım.": [
-"phone.js"
-],
-"Hafif bir şeyler, midem rahat olsun": [
-"phone.js"
-],
-"Akıllı oğlum benim.": [
-"phone.js"
-],
-"Seni ne zaman arayayım, hangi saat daha rahat?": [
-"phone.js"
-],
-"Akşamları anne, antrenmandan sonra": [
-"phone.js"
-],
-"Tamam, akşam ararım.": [
-"phone.js"
-],
-"Maçtan önce arama, odaklanıyorum": [
-"phone.js"
-],
-"Peki, maçtan sonra ararım.": [
-"phone.js"
-],
 "Akşam yemeği 7\\'de, geç kalma!": [
 "phone.js"
 ],
@@ -514159,51 +521442,6 @@
 "phone.js"
 ],
 "linear-gradient(135deg,#34c4b0,#147a6c)": [
-"phone.js"
-],
-"Sence takımın en iyi oyuncusu kim? Sen hariç!": [
-"phone.js"
-],
-"Kaptanımız, sahada çok konuşuyor": [
-"phone.js"
-],
-"Liderlik önemli, ondan öğren.": [
-"phone.js"
-],
-"Bence hepimiz bir takımız baba": [
-"phone.js"
-],
-"Güzel cevap, hocalık yapacaksın sen.": [
-"phone.js"
-],
-"Penaltıda hangi köşeye vurursun?": [
-"phone.js"
-],
-"Kaleciye bakarım, son anda karar veririm": [
-"phone.js"
-],
-"Soğukkanlılık işte, aferin.": [
-"phone.js"
-],
-"Hep sağ alt, sırrım bu": [
-"phone.js"
-],
-"Sakın kimseye söyleme!": [
-"phone.js"
-],
-"Penaltıda hangi köşeye uçacağına nasıl karar veriyorsun?": [
-"phone.js"
-],
-"Forvetin bakışını okuyorum": [
-"phone.js"
-],
-"Göz göze gelmek her şey.": [
-"phone.js"
-],
-"İçgüdü baba, düşünmeye vakit yok": [
-"phone.js"
-],
-"Senin içgüdün sağlam.": [
 "phone.js"
 ],
 "Anlaştık, sabah 9\\'da parktayız!": [
@@ -514227,103 +521465,13 @@
 "linear-gradient(135deg,#9aa6c4,#4b5878)": [
 "phone.js"
 ],
-"Antrenmanda en çok neye çalışmak istiyorsun?": [
-"phone.js"
-],
-"Fizik gücüme hocam": [
-"phone.js"
-],
-"Kondisyon her şeyin temeli.": [
-"phone.js"
-],
-"Tekniğime hocam": [
-"phone.js"
-],
-"Tekrar, tekrar, tekrar. Başarı orada.": [
-"phone.js"
-],
-"Önümüzdeki maçta nasıl bir rol istersin?": [
-"phone.js"
-],
-"Hangi rolü verirseniz hocam": [
-"phone.js"
-],
-"Takım oyuncusu böyle olur.": [
-"phone.js"
-],
-"Daha ofansif bir rol isterim": [
-"phone.js"
-],
-"Antrenmanda göster, düşünürüm.": [
-"phone.js"
-],
 "linear-gradient(135deg,#7fb2ff,#1e5bd8)": [
-"phone.js"
-],
-"Kanka maçtan sonra soyunma odasında hangi şarkı çalsın?": [
-"phone.js"
-],
-"Hareketli bir şey, kutlama havası!": [
-"phone.js"
-],
-"Tamamdır, listeyi ben yapıyorum!": [
-"phone.js"
-],
-"Sen seç, ben dans ederim": [
-"phone.js"
-],
-"Anlaştık, kamerayı hazırlıyorum!": [
-"phone.js"
-],
-"Deplasmanda otelde oda arkadaşı olalım mı?": [
-"phone.js"
-],
-"Olur, horlamıyorsun değil mi?": [
-"phone.js"
-],
-"Söz vermem ama denerim!": [
-"phone.js"
-],
-"Ben tek kalmayı severim kanka": [
-"phone.js"
-],
-"Anladım, sessizlik lazım sana.": [
 "phone.js"
 ],
 "Saat 9\\'da kafede.": [
 "phone.js"
 ],
 "linear-gradient(135deg,#ffcf3f,#e08d0c)": [
-"phone.js"
-],
-"Gelecek sezon için hedefin ne? Ona göre plan yapalım.": [
-"phone.js"
-],
-"Daha büyük bir kulübe geçmek": [
-"phone.js"
-],
-"Kulaklarımı açık tutuyorum.": [
-"phone.js"
-],
-"Burada kalıp kendimi kanıtlamak": [
-"phone.js"
-],
-"Doğru karar, istikrar değerlidir.": [
-"phone.js"
-],
-"Sosyal medyada daha aktif mi olalım, sessiz mi kalalım?": [
-"phone.js"
-],
-"Aktif olalım, taraftarla bağ önemli": [
-"phone.js"
-],
-"Haftaya bir paylaşım planı hazırlıyorum.": [
-"phone.js"
-],
-"Sessiz kalalım, sahada konuşalım": [
-"phone.js"
-],
-"Sahada konuşmak en iyisi.": [
 "phone.js"
 ],
 "Bir kulübün scout\\'u seni izlemeye geldi.": [

@@ -213,7 +213,7 @@
     return g.length ? g[(h >>> 8) % g.length] : { k: 'def', t: '👋', x: false };
   }
   // kişinin bu haftaki mesajı + o mesaja uygun cevaplar
-  function conv(id, list, R, avoid) { const e = pickMsg(id, list, avoid); if (avoid) avoid.add(e.t); return { m: e.t, mk: e.k, ctx: !!e.x, R, r: e.r || R[e.k] || R.def }; }
+  function conv(id, list, R, avoid) { const ex = typeof MsgX !== 'undefined' ? MsgX.list(id) : []; const e = pickMsg(id, ex.length ? list.concat(ex) : list, avoid); if (avoid) avoid.add(e.t); return { m: e.t, mk: e.k, ctx: !!e.x, R, r: e.r || R[e.k] || R.def }; }
   const T = (t, ok) => ({ t, ok });
   const A = (t, ok, act, more) => Object.assign({ t, ok, act, ap: 1 }, more || {});
   // arkadaşla buluşma: 1 aksiyon hakkı, arkadaşlık ve moral artar
@@ -515,6 +515,7 @@
   // bu haftaki mesaja uygun cevaplar (kayıttaki mesaj bugünkü seçimden farklıysa türüne göre)
   function repliesOf(info, k) {
     const w = Phone.week(), e = logOf(k).filter((x) => x.w === w && x.wk).pop();
+    if (e && e.mk === 'mx' && e.t !== info.m && typeof MsgX !== 'undefined') { const rr = MsgX.byText(e.t); if (rr) return rr; }
     if (!e || e.t === info.m || !e.mk || !info.R) return info.r || [];
     return info.R[e.mk] || info.R.def || info.r || [];
   }
@@ -1147,6 +1148,8 @@
       if (Game.state.ap >= ap0) { cap.forEach((m) => flash(m.msg, m.type)); Phone.render(); return; } // hak harcanmadıysa (para yok, hak yok vb.) cevap gönderilmemiş sayılır
       note = cap.map((m) => m.msg).slice(0, 3);
     }
+    // gündelik mesajların (msgx.js) seçime bağlı küçük sonuçları
+    if (r.fx && typeof MsgX !== 'undefined') { try { note = MsgX.apply(r.fx, k); } catch (e) { note = null; } }
     d.rep[k] = w;
     pushLog(k, { d: 'out', t: r.t }); pushLog(k, { d: 'in', t: r.ok });
     if (note && note.length) pushLog(k, { d: 'sys', n: note });
