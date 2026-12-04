@@ -610,7 +610,7 @@ const Places = (() => {
     const u = used(), p = Game.p, st = Game.state;
     if (!a.open && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
     // her aktivite 1 aksiyon hakkı harcar (enerji/moral sınırsız doldurulamasın)
-    if (!a.open && st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (!a.open && !canDo()) return askAd(a); // hak bitti: reklamla ya da Premium ek hakla devam
     if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
@@ -647,6 +647,10 @@ const Places = (() => {
   function finish(a, face) {
     const d = P.def, p = Game.p, st = Game.state, res = [];
     const c = actCost(a);
+    // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz)
+    if (!canDo()) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
+    spend(res);
     if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
     res.en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} +${v}`); };
     res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
@@ -657,8 +661,6 @@ const Places = (() => {
       const lbl = (typeof STATS !== 'undefined' && STATS.find((x) => x.k === stat)) || { l: '' };
       res.push(`${T2(lbl.l)} +${g.toFixed(2)}`);
     };
-    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
-    st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`);
     try { a.run(res); } catch (e) { console.error(e); }
     used()[d.k + '.' + a.id] = 1;
     // poz
@@ -716,13 +718,48 @@ const Places = (() => {
     const d = document.createElement('div'); d.className = 'h3-t ' + (type || ''); d.textContent = T2(msg);
     t.appendChild(d); setTimeout(() => d.remove(), 2600);
   }
+  // ---------- aksiyon hakkı bitince: haftada 3 reklamla ek hak; Premium'da reklamsız haftada 2 ek hak ----------
+  const AD_MAX = 3, PREM_MAX = 2;
+  const prem = () => (typeof Premium !== 'undefined' && !!Premium.active) || (typeof Plus !== 'undefined' && !!Plus.active);
+  function extra() { const h = S(); if (!h.extra || h.extra.w !== weekKey()) h.extra = { w: weekKey(), ads: 0, prem: 0, pend: 0 }; return h.extra; }
+  function canDo() { const x = extra(); return Game.state.ap > 0 || x.pend > 0 || (prem() && x.prem < PREM_MAX); }
+  // önce normal hak, sonra reklamla kazanılmış hak, sonra Premium ek hakkı
+  function spend(res) {
+    const st = Game.state, x = extra();
+    if (st.ap > 0) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); return true; }
+    if (x.pend > 0) { x.pend -= 1; res.unshift(`📺 ${T2('Reklam hakkı')}`); return true; }
+    if (prem() && x.prem < PREM_MAX) { x.prem += 1; res.unshift(`⭐ ${T2('Premium ek hakkı')}`); return true; }
+    return false;
+  }
+  function askAd(a) {
+    if (prem()) return toast('Bu hafta ek hakların da bitti', 'bad');
+    const x = extra(), left = AD_MAX - x.ads;
+    if (left <= 0) return toast('Bu hafta reklam hakların da bitti', 'bad');
+    const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
+    const d = document.createElement('div'); d.className = 'p3-ask';
+    d.innerHTML = `<div class="p3-card"><b>${esc(T2('Aksiyon hakkın bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${left}/${AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button><button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
+    v.appendChild(d); P.askAct = a.id;
+  }
+  function watchAd() {
+    const q = P.el.querySelector('.p3-ask'); if (q) q.remove();
+    const id = P.askAct; P.askAct = null;
+    if (typeof Ads === 'undefined' || !Ads.show) return toast('Reklam şu an hazır değil', 'bad');
+    const x = extra(); if (x.ads >= AD_MAX) return toast('Bu hafta reklam hakların da bitti', 'bad');
+    Ads.show().then((ok) => {
+      if (!P) { if (ok) { const y = extra(); y.ads += 1; y.pend += 1; Game.save(); } return; }
+      if (!ok) return toast('Reklam tamamlanmadı', 'bad');
+      const y = extra(); y.ads += 1; y.pend += 1; Game.save(); renderBar();
+      const a = actsNow().find((z) => z.id === id); if (a) useAct(a);
+    }).catch(() => toast('Reklam şu an hazır değil', 'bad'));
+  }
   function renderBar() {
     if (!P) return;
     const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = st.ap;
     const bar = P.el.querySelector('.h3-bar');
     const acts = actsNow().map((a) => {
       const done = !a.open && !!u[P.def.k + '.' + a.id], c = actCost(a);
-      const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(T2('1 aksiyon'))} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
+      const tag = st.ap > 0 ? T2('1 aksiyon') : extra().pend > 0 ? `📺 ${T2('Reklam hakkı')}` : prem() ? (extra().prem < PREM_MAX ? `⭐ ${T2('Premium ek hakkı')}` : T2('Hak kalmadı')) : (extra().ads < AD_MAX ? `📺 ${T2('Reklam izle')}` : T2('Hak kalmadı'));
+      const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(tag)} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
       return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
     }).join('');
     bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;
@@ -751,6 +788,8 @@ const Places = (() => {
     if (!t || !P) return;
     if (t.dataset.p3act) { const a = actsNow().find((x) => x.id === t.dataset.p3act); if (a && P.ren) useAct(a); return; }
     const k = t.dataset.p3;
+    if (k === 'ad') return watchAd();
+    if (k === 'noad') { const q = P.el.querySelector('.p3-ask'); if (q) q.remove(); P.askAct = null; return; }
     if (k === 'close') return close();
     if (k === 'map') { close(); K.backToPhone('map'); return; }
     if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }
@@ -776,7 +815,11 @@ const Places = (() => {
   }
   if (!document.getElementById('p3css')) {
     const st = document.createElement('style'); st.id = 'p3css';
-    st.textContent = '.pl3 .h3-tools .h3-btn{flex:1}.pl3 .h3-house{stroke:#4a9bff}.pl3 .h3-pb i{background:#4a9bff}';
+    st.textContent = '.pl3 .h3-tools .h3-btn{flex:1}.pl3 .h3-house{stroke:#4a9bff}.pl3 .h3-pb i{background:#4a9bff}'
+      + '.p3-ask{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(6,9,20,.55);padding:16px}'
+      + '.p3-card{width:100%;max-width:320px;background:#161c36;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}'
+      + '.p3-card b{font-size:17px}.p3-card p{margin:0;font-size:13px;opacity:.85}.p3-card small{font-size:12px;color:#ffcf3f}.p3-card .h3-btn{flex:none;padding:11px}'
+      + '.ad-ov{z-index:9600}';
     document.head.appendChild(st);
   }
   // test/geliştirme: başlangıçtan her aktivite hedefine yol var mı
