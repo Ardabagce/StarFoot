@@ -217,3 +217,66 @@
 11801|Anche le azioni da spot sono finite questa settimana
 11802|Spot non completato
 11803|Lo spot non è pronto ora
+11804|Sei finito sui giornali di gossip
+11805|Spogliatoio e museo dei trofei
+11806|Prima devi entrare in un club
+11807|Preparati nello spogliatoio
+11808|Morale +3 · Squadra +2
+11809|Studia la lavagna tattica
+11810|Guarda il campo dal tunnel
+11811|Visita il museo dei trofei
+11812|I tuoi trofei
+11813|Firma autografi ai tifosi
+11814|Tifosi +3 · Fama +0.3
+11815|Vetrine e caffè
+11816|Fai shopping nei negozi
+11817|Apre l'app Shopping
+11818|Negozio sportivo
+11819|Apre l'app Negozio sportivo
+11820|Guarda le vetrine
+11821|Pausa caffè
+11822|Incontra i tifosi
+11823|Tifosi +2 · Fama +0.3
+11824|Concessionaria
+11825|Sono arrivati i nuovi modelli
+11826|Guarda le auto
+11827|Apre l'app Auto
+11828|Giro di prova
+11829|Porta l'auto in officina
+11830|Vita notturna · 18+
+11831|Vietato ai minori di 18 anni
+11832|Balla
+11833|Morale +5 · Energia -8 · Rischioso
+11834|Tavolo VIP
+11835|Morale +4 · Fama +0.3 · Rischioso
+11836|Passa il tempo al bar
+11837|Morale +2 · Energia -3
+11838|Balla con il partner
+11839|Rapporto +4 · Morale +3
+11840|Lezioni e ricreazione
+11841|Hai finito la scuola
+11842|Segui la lezione
+11843|Intelligenza +1.5 · Morale +1
+11844|Fai i compiti
+11845|Intelligenza +1
+11846|Gioca a calcio in ricreazione
+11847|Chiacchiera con gli amici
+11848|App della scuola
+11849|Apre l'app della scuola
+11850|Aeroporto
+11851|Partenze e viaggi
+11852|Pianifica un viaggio
+11853|Apre l'app Viaggi
+11854|Rilassati nella lounge
+11855|Energia +4
+11856|Caffè al bar
+11857|Foto con i tifosi
+11858|Fama +0.3 · Morale +2
+11859|Si va allo stadio…
+11860|Si va al centro commerciale…
+11861|Si va in concessionaria…
+11862|Si va in discoteca…
+11863|Si va a scuola…
+11864|Si va in aeroporto…
+11865|Non puoi entrare
+11866|Gossip: {} avvistato in discoteca.

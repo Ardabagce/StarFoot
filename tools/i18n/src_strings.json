@@ -3288,7 +3288,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Kapasite ve bilet geliri artar.": [
 "coach.js",
@@ -6167,6 +6168,7 @@
 "lang-zh.js",
 "msgx.js",
 "phone.js",
+"places.js",
 "starlife.js"
 ],
 "Yönetim": [
@@ -16730,6 +16732,7 @@
 "data.js",
 "lang-es.js",
 "lang-pt.js",
+"places-models.js",
 "squads.js",
 "wc.js"
 ],
@@ -16870,6 +16873,7 @@
 "BER": [
 "cups.js",
 "data.js",
+"places-models.js",
 "wc.js"
 ],
 "GRN": [
@@ -17031,6 +17035,7 @@
 "MAD": [
 "cups.js",
 "data.js",
+"places-models.js",
 "wc.js"
 ],
 "TAN": [
@@ -21585,7 +21590,8 @@
 "ROM": [
 "data.js",
 "legends.js",
-"meta.js"
+"meta.js",
+"places-models.js"
 ],
 "Roma Akıncıları": [
 "data.js",
@@ -27044,7 +27050,8 @@
 "data.js"
 ],
 "NYC": [
-"data.js"
+"data.js",
+"places-models.js"
 ],
 "Nevyork Kalesi": [
 "data.js",
@@ -48651,6 +48658,16 @@
 ],
 "Reklam izle": [
 "game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
 "match.js",
 "places.js",
 "premium.js"
@@ -51366,6 +51383,7 @@
 ],
 "Çantan": [
 "game.js",
+"hub.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -54934,7 +54952,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Atıştır": [
 "home3d.js",
@@ -55156,7 +55175,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Gitar çal": [
 "home3d.js",
@@ -55234,7 +55254,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Şık giyin": [
 "home3d.js",
@@ -56169,6 +56190,19 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Haftalık Plan": [
+"hub.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "{} aksiyon hakkın var": [
 "hub.js",
 "lang-ar.js",
@@ -56382,19 +56416,6 @@
 "lang-zh.js"
 ],
 "GÜÇ": [
-"hub.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Haftalık Plan": [
 "hub.js",
 "lang-ar.js",
 "lang-de.js",
@@ -84492,6 +84513,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "phone.js",
+"phonemap.js",
+"places.js",
 "school.js"
 ],
 "Sabah okul zili çaldı ama hoca da ekstra antrenman koydu. Hangisine gideceksin?": [
@@ -84637,6 +84660,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "phone.js",
+"places.js",
 "school.js"
 ],
 "· Derste işlenen konular dönem sınavında çıkar.": [
@@ -136748,7 +136772,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Gece kulübü": [
 "lang-ar.js",
@@ -136761,7 +136786,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"places.js"
 ],
 "Araba": [
 "lang-ar.js",
@@ -137921,6 +137947,139 @@
 "lang-pt.js",
 "lang-zh.js",
 "phonemap.js"
+],
+"Reklam hakkı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Premium ek hakkı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"إجراء Premium إضافي": [
+"lang-ar.js"
+],
+"Aksiyon hakkın bitti": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Bu hafta kalan reklam hakkı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Hak kalmadı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Bu hafta ek hakların da bitti": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Bu hafta reklam hakların da bitti": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Reklam tamamlanmadı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Reklam şu an hazır değil": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -224438,6 +224597,129 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"REKLAM HAKKI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PREMİUM EK HAKKI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"إجراء PREMIUM إضافي": [
+"lang-ar.js"
+],
+"AKSİYON HAKKIN BİTTİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU HAFTA KALAN REKLAM HAKKI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REKLAM İZLE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"HAK KALMADI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU HAFTA EK HAKLARIN DA BİTTİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BU HAFTA REKLAM HAKLARIN DA BİTTİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REKLAM TAMAMLANMADI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REKLAM ŞU AN HAZIR DEĞİL": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -290674,6 +290956,39 @@
 "1 Aktion": [
 "lang-de.js"
 ],
+"Werbe-Aktion": [
+"lang-de.js"
+],
+"Premium-Bonusaktion": [
+"lang-de.js"
+],
+"Keine Aktionen mehr": [
+"lang-de.js"
+],
+"Sieh dir eine kurze Werbung an, um diese Aktivität zu machen.": [
+"lang-de.js"
+],
+"Verbleibende Werbungen diese Woche": [
+"lang-de.js"
+],
+"Werbung ansehen": [
+"lang-de.js"
+],
+"Nichts mehr übrig": [
+"lang-de.js"
+],
+"Auch deine Bonusaktionen sind diese Woche aufgebraucht": [
+"lang-de.js"
+],
+"Auch deine Werbe-Aktionen sind diese Woche aufgebraucht": [
+"lang-de.js"
+],
+"Werbung nicht abgeschlossen": [
+"lang-de.js"
+],
+"Werbung gerade nicht verfügbar": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -296699,7 +297014,8 @@
 "lang-es.js",
 "lang-fr.js",
 "lang-it.js",
-"lang-pt.js"
+"lang-pt.js",
+"places-models.js"
 ],
 "WÄHRUNG": [
 "lang-de.js"
@@ -299051,7 +299367,8 @@
 ],
 "GOLD": [
 "lang-de.js",
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "GOLDENER TITEL IM STARFEED-PROFIL": [
 "lang-de.js"
@@ -304951,7 +305268,8 @@
 ],
 "CAFÉ": [
 "lang-de.js",
-"lang-fr.js"
+"lang-fr.js",
+"places-models.js"
 ],
 "RESTAURANT": [
 "lang-de.js",
@@ -308623,6 +308941,36 @@
 "1 AKTION": [
 "lang-de.js"
 ],
+"WERBE-AKTION": [
+"lang-de.js"
+],
+"PREMIUM-BONUSAKTION": [
+"lang-de.js"
+],
+"KEINE AKTIONEN MEHR": [
+"lang-de.js"
+],
+"VERBLEIBENDE WERBUNGEN DIESE WOCHE": [
+"lang-de.js"
+],
+"WERBUNG ANSEHEN": [
+"lang-de.js"
+],
+"NICHTS MEHR ÜBRIG": [
+"lang-de.js"
+],
+"AUCH DEINE BONUSAKTIONEN SIND DIESE WOCHE AUFGEBRAUCHT": [
+"lang-de.js"
+],
+"AUCH DEINE WERBE-AKTIONEN SIND DIESE WOCHE AUFGEBRAUCHT": [
+"lang-de.js"
+],
+"WERBUNG NICHT ABGESCHLOSSEN": [
+"lang-de.js"
+],
+"WERBUNG GERADE NICHT VERFÜGBAR": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -309286,7 +309634,8 @@
 "lang-de.js",
 "lang-en.js",
 "lang-id.js",
-"lang-pt.js"
+"lang-pt.js",
+"places-models.js"
 ],
 "DEIN STATUS": [
 "lang-de.js"
@@ -333782,6 +334131,39 @@
 "Go inside": [
 "lang-en.js"
 ],
+"Ad action": [
+"lang-en.js"
+],
+"Premium bonus action": [
+"lang-en.js"
+],
+"You're out of actions": [
+"lang-en.js"
+],
+"Watch a short ad to do this activity.": [
+"lang-en.js"
+],
+"Ads left this week": [
+"lang-en.js"
+],
+"Watch ad": [
+"lang-en.js"
+],
+"None left": [
+"lang-en.js"
+],
+"Your bonus actions are used up this week too": [
+"lang-en.js"
+],
+"Your ad actions are used up this week too": [
+"lang-en.js"
+],
+"Ad not completed": [
+"lang-en.js"
+],
+"Ad isn't ready right now": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -337423,7 +337805,8 @@
 ],
 "CHAMPIONS": [
 "lang-en.js",
-"lang-fr.js"
+"lang-fr.js",
+"places-models.js"
 ],
 "BRITAIN 2": [
 "lang-en.js"
@@ -339431,7 +339814,8 @@
 "lang-en.js"
 ],
 "SEASON": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "LAST MATCH": [
 "lang-en.js"
@@ -344283,7 +344667,8 @@
 ],
 "STYLE": [
 "lang-en.js",
-"lang-fr.js"
+"lang-fr.js",
+"places-models.js"
 ],
 "MOST DANGEROUS PLAYER": [
 "lang-en.js"
@@ -344894,7 +345279,8 @@
 "lang-en.js"
 ],
 "MONDAY": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "TUESDAY": [
 "lang-en.js"
@@ -346774,7 +347160,8 @@
 ],
 "SNEAKERS": [
 "lang-en.js",
-"lang-it.js"
+"lang-it.js",
+"places-models.js"
 ],
 "SUNGLASSES": [
 "lang-en.js"
@@ -346840,7 +347227,8 @@
 "lang-en.js"
 ],
 "SHOES": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "ACCESSORIES": [
 "lang-en.js"
@@ -346861,7 +347249,8 @@
 "lang-en.js"
 ],
 "ECONOMY": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "WHITE": [
 "lang-en.js"
@@ -350981,7 +351370,8 @@
 "lang-en.js"
 ],
 "YOU ARE HERE": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "GO INSIDE": [
 "lang-en.js"
@@ -350989,6 +351379,33 @@
 "1 ACTION": [
 "lang-en.js",
 "lang-fr.js"
+],
+"AD ACTION": [
+"lang-en.js"
+],
+"PREMIUM BONUS ACTION": [
+"lang-en.js"
+],
+"YOU'RE OUT OF ACTIONS": [
+"lang-en.js"
+],
+"ADS LEFT THIS WEEK": [
+"lang-en.js"
+],
+"WATCH AD": [
+"lang-en.js"
+],
+"YOUR BONUS ACTIONS ARE USED UP THIS WEEK TOO": [
+"lang-en.js"
+],
+"YOUR AD ACTIONS ARE USED UP THIS WEEK TOO": [
+"lang-en.js"
+],
+"AD NOT COMPLETED": [
+"lang-en.js"
+],
+"AD ISN'T READY RIGHT NOW": [
+"lang-en.js"
 ],
 "— WE QUALIFIED!": [
 "lang-en.js"
@@ -353217,7 +353634,8 @@
 "lang-en.js"
 ],
 "HARD": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "DIFFICULTY": [
 "lang-en.js"
@@ -353944,7 +354362,8 @@
 "lang-en.js"
 ],
 "STUDY": [
-"lang-en.js"
+"lang-en.js",
+"places-models.js"
 ],
 "🔥 I'LL SHOW MYSELF": [
 "lang-en.js"
@@ -376288,6 +376707,39 @@
 "lang-es.js",
 "lang-pt.js"
 ],
+"Acción por anuncio": [
+"lang-es.js"
+],
+"Acción extra Premium": [
+"lang-es.js"
+],
+"Te quedaste sin acciones": [
+"lang-es.js"
+],
+"Mira un anuncio corto para hacer esta actividad.": [
+"lang-es.js"
+],
+"Anuncios restantes esta semana": [
+"lang-es.js"
+],
+"Ver anuncio": [
+"lang-es.js"
+],
+"No quedan": [
+"lang-es.js"
+],
+"También se acabaron tus acciones extra esta semana": [
+"lang-es.js"
+],
+"También se acabaron tus acciones por anuncio esta semana": [
+"lang-es.js"
+],
+"Anuncio no completado": [
+"lang-es.js"
+],
+"El anuncio no está listo ahora": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -393589,6 +394041,36 @@
 "lang-pt.js"
 ],
 "1 ACCIÓN": [
+"lang-es.js"
+],
+"ACCIÓN POR ANUNCIO": [
+"lang-es.js"
+],
+"ACCIÓN EXTRA PREMIUM": [
+"lang-es.js"
+],
+"TE QUEDASTE SIN ACCIONES": [
+"lang-es.js"
+],
+"ANUNCIOS RESTANTES ESTA SEMANA": [
+"lang-es.js"
+],
+"VER ANUNCIO": [
+"lang-es.js"
+],
+"NO QUEDAN": [
+"lang-es.js"
+],
+"TAMBIÉN SE ACABARON TUS ACCIONES EXTRA ESTA SEMANA": [
+"lang-es.js"
+],
+"TAMBIÉN SE ACABARON TUS ACCIONES POR ANUNCIO ESTA SEMANA": [
+"lang-es.js"
+],
+"ANUNCIO NO COMPLETADO": [
+"lang-es.js"
+],
+"EL ANUNCIO NO ESTÁ LISTO AHORA": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -418480,6 +418962,39 @@
 "Entrer": [
 "lang-fr.js"
 ],
+"Action pub": [
+"lang-fr.js"
+],
+"Action bonus Premium": [
+"lang-fr.js"
+],
+"Tu n'as plus d'actions": [
+"lang-fr.js"
+],
+"Regarde une courte pub pour faire cette activité.": [
+"lang-fr.js"
+],
+"Pubs restantes cette semaine": [
+"lang-fr.js"
+],
+"Regarder une pub": [
+"lang-fr.js"
+],
+"Plus rien": [
+"lang-fr.js"
+],
+"Tes actions bonus sont aussi épuisées cette semaine": [
+"lang-fr.js"
+],
+"Tes actions pub sont aussi épuisées cette semaine": [
+"lang-fr.js"
+],
+"Pub non terminée": [
+"lang-fr.js"
+],
+"Pub indisponible pour le moment": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -435249,6 +435764,36 @@
 "lang-fr.js"
 ],
 "ENTRER": [
+"lang-fr.js"
+],
+"ACTION PUB": [
+"lang-fr.js"
+],
+"ACTION BONUS PREMIUM": [
+"lang-fr.js"
+],
+"TU N'AS PLUS D'ACTIONS": [
+"lang-fr.js"
+],
+"PUBS RESTANTES CETTE SEMAINE": [
+"lang-fr.js"
+],
+"REGARDER UNE PUB": [
+"lang-fr.js"
+],
+"PLUS RIEN": [
+"lang-fr.js"
+],
+"TES ACTIONS BONUS SONT AUSSI ÉPUISÉES CETTE SEMAINE": [
+"lang-fr.js"
+],
+"TES ACTIONS PUB SONT AUSSI ÉPUISÉES CETTE SEMAINE": [
+"lang-fr.js"
+],
+"PUB NON TERMINÉE": [
+"lang-fr.js"
+],
+"PUB INDISPONIBLE POUR LE MOMENT": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -459656,6 +460201,39 @@
 "Masuk": [
 "lang-id.js"
 ],
+"Aksi iklan": [
+"lang-id.js"
+],
+"Aksi bonus Premium": [
+"lang-id.js"
+],
+"Aksimu habis": [
+"lang-id.js"
+],
+"Tonton iklan singkat untuk melakukan aktivitas ini.": [
+"lang-id.js"
+],
+"Sisa iklan minggu ini": [
+"lang-id.js"
+],
+"Tonton iklan": [
+"lang-id.js"
+],
+"Sudah habis": [
+"lang-id.js"
+],
+"Aksi bonusmu juga habis minggu ini": [
+"lang-id.js"
+],
+"Aksi iklanmu juga habis minggu ini": [
+"lang-id.js"
+],
+"Iklan tidak selesai": [
+"lang-id.js"
+],
+"Iklan belum siap": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -476182,6 +476760,36 @@
 "lang-id.js"
 ],
 "1 AKSI": [
+"lang-id.js"
+],
+"AKSI IKLAN": [
+"lang-id.js"
+],
+"AKSI BONUS PREMIUM": [
+"lang-id.js"
+],
+"AKSIMU HABIS": [
+"lang-id.js"
+],
+"SISA IKLAN MINGGU INI": [
+"lang-id.js"
+],
+"TONTON IKLAN": [
+"lang-id.js"
+],
+"SUDAH HABIS": [
+"lang-id.js"
+],
+"AKSI BONUSMU JUGA HABIS MINGGU INI": [
+"lang-id.js"
+],
+"AKSI IKLANMU JUGA HABIS MINGGU INI": [
+"lang-id.js"
+],
+"IKLAN TIDAK SELESAI": [
+"lang-id.js"
+],
+"IKLAN BELUM SIAP": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -500581,6 +501189,39 @@
 "Sei qui": [
 "lang-it.js"
 ],
+"Azione da spot": [
+"lang-it.js"
+],
+"Azione bonus Premium": [
+"lang-it.js"
+],
+"Hai finito le azioni": [
+"lang-it.js"
+],
+"Guarda un breve spot per fare questa attività.": [
+"lang-it.js"
+],
+"Spot rimasti questa settimana": [
+"lang-it.js"
+],
+"Guarda spot": [
+"lang-it.js"
+],
+"Esaurite": [
+"lang-it.js"
+],
+"Anche le azioni bonus sono finite questa settimana": [
+"lang-it.js"
+],
+"Anche le azioni da spot sono finite questa settimana": [
+"lang-it.js"
+],
+"Spot non completato": [
+"lang-it.js"
+],
+"Lo spot non è pronto ora": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -517109,6 +517750,33 @@
 "lang-it.js"
 ],
 "1 AZIONE": [
+"lang-it.js"
+],
+"AZIONE DA SPOT": [
+"lang-it.js"
+],
+"AZIONE BONUS PREMIUM": [
+"lang-it.js"
+],
+"HAI FINITO LE AZIONI": [
+"lang-it.js"
+],
+"SPOT RIMASTI QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"GUARDA SPOT": [
+"lang-it.js"
+],
+"ANCHE LE AZIONI BONUS SONO FINITE QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"ANCHE LE AZIONI DA SPOT SONO FINITE QUESTA SETTIMANA": [
+"lang-it.js"
+],
+"SPOT NON COMPLETATO": [
+"lang-it.js"
+],
+"LO SPOT NON È PRONTO ORA": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -542370,6 +543038,39 @@
 "1 ação": [
 "lang-pt.js"
 ],
+"Ação por anúncio": [
+"lang-pt.js"
+],
+"Ação extra Premium": [
+"lang-pt.js"
+],
+"Suas ações acabaram": [
+"lang-pt.js"
+],
+"Assista a um anúncio curto para fazer esta atividade.": [
+"lang-pt.js"
+],
+"Anúncios restantes esta semana": [
+"lang-pt.js"
+],
+"Ver anúncio": [
+"lang-pt.js"
+],
+"Nada restante": [
+"lang-pt.js"
+],
+"Suas ações extras também acabaram esta semana": [
+"lang-pt.js"
+],
+"Suas ações por anúncio também acabaram esta semana": [
+"lang-pt.js"
+],
+"Anúncio não concluído": [
+"lang-pt.js"
+],
+"O anúncio não está pronto agora": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -548191,7 +548892,8 @@
 "lang-pt.js"
 ],
 "TIME": [
-"lang-pt.js"
+"lang-pt.js",
+"places-models.js"
 ],
 "JOGADOR": [
 "lang-pt.js"
@@ -558537,6 +559239,36 @@
 "1 AÇÃO": [
 "lang-pt.js"
 ],
+"AÇÃO POR ANÚNCIO": [
+"lang-pt.js"
+],
+"AÇÃO EXTRA PREMIUM": [
+"lang-pt.js"
+],
+"SUAS AÇÕES ACABARAM": [
+"lang-pt.js"
+],
+"ANÚNCIOS RESTANTES ESTA SEMANA": [
+"lang-pt.js"
+],
+"VER ANÚNCIO": [
+"lang-pt.js"
+],
+"NADA RESTANTE": [
+"lang-pt.js"
+],
+"SUAS AÇÕES EXTRAS TAMBÉM ACABARAM ESTA SEMANA": [
+"lang-pt.js"
+],
+"SUAS AÇÕES POR ANÚNCIO TAMBÉM ACABARAM ESTA SEMANA": [
+"lang-pt.js"
+],
+"ANÚNCIO NÃO CONCLUÍDO": [
+"lang-pt.js"
+],
+"O ANÚNCIO NÃO ESTÁ PRONTO AGORA": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -567060,6 +567792,9 @@
 "去吧，我们AA": [
 "lang-zh.js"
 ],
+"Premium额外行动": [
+"lang-zh.js"
+],
 "这孩子会成为下一个 Mezzi": [
 "lang-zh.js"
 ],
@@ -567382,6 +568117,9 @@
 "lang-zh.js"
 ],
 "STARPEDIA 预览": [
+"lang-zh.js"
+],
+"PREMIUM额外行动": [
 "lang-zh.js"
 ],
 "这孩子会成为下一个 MEZZI": [
@@ -584344,7 +585082,27 @@
 "[data-phone-open], #tabs [data-phone]": [
 "phone.js"
 ],
+"Araba galerisi": [
+"phonemap.js",
+"places.js"
+],
+"Havalimanı": [
+"phonemap.js",
+"places.js"
+],
 "· {} km · {} ·": [
+"phonemap.js"
+],
+"Giremezsin": [
+"phonemap.js"
+],
+"calc(100px + env(safe-area-inset-bottom, 0px))": [
+"phonemap.js"
+],
+"max(42%, calc(286px + env(safe-area-inset-bottom, 0px)))": [
+"phonemap.js"
+],
+"position:absolute;visibility:hidden;height:{}": [
 "phonemap.js"
 ],
 "linear-gradient(145deg,#4a9bff,#1f5fd6 60%,#2fae6b)": [
@@ -585133,6 +585891,966 @@
 "cbPen": [
 "places-models.js"
 ],
+"900 70px Arial, sans-serif": [
+"places-models.js"
+],
+"shirtM": [
+"places-models.js"
+],
+"lkFrame": [
+"places-models.js"
+],
+"lkPlates": [
+"places-models.js"
+],
+"700 20px Arial, sans-serif": [
+"places-models.js"
+],
+"lkPlatesM": [
+"places-models.js"
+],
+"lkHangers": [
+"places-models.js"
+],
+"lkBoots": [
+"places-models.js"
+],
+"lkBags": [
+"places-models.js"
+],
+"lkLed": [
+"places-models.js"
+],
+"lbLegs": [
+"places-models.js"
+],
+"lbSlats": [
+"places-models.js"
+],
+"lbItems": [
+"places-models.js"
+],
+"tactWallT": [
+"places-models.js"
+],
+"italic 700 20px Arial, sans-serif": [
+"places-models.js"
+],
+"MATCH PLAN": [
+"places-models.js"
+],
+"700 11px Arial, sans-serif": [
+"places-models.js"
+],
+"twFrame": [
+"places-models.js"
+],
+"tactWallM": [
+"places-models.js"
+],
+"twTray": [
+"places-models.js"
+],
+"scPlateM": [
+"places-models.js"
+],
+"scPlateT": [
+"places-models.js"
+],
+"HALL OF HONOURS": [
+"places-models.js"
+],
+"scPosts": [
+"places-models.js"
+],
+"scShelf": [
+"places-models.js"
+],
+"scPanes": [
+"places-models.js"
+],
+"bigCup": [
+"places-models.js"
+],
+"scGold": [
+"places-models.js"
+],
+"scSilver": [
+"places-models.js"
+],
+"scBases": [
+"places-models.js"
+],
+"bcPlaqueT": [
+"places-models.js"
+],
+"700 30px Georgia, serif": [
+"places-models.js"
+],
+"400 20px Georgia, serif": [
+"places-models.js"
+],
+"LEAGUE WINNERS": [
+"places-models.js"
+],
+"bcPlaqueM": [
+"places-models.js"
+],
+"bcCup": [
+"places-models.js"
+],
+"bcRib": [
+"places-models.js"
+],
+"tunFacade": [
+"places-models.js"
+],
+"tunInnerT": [
+"places-models.js"
+],
+"tunInnerM": [
+"places-models.js"
+],
+"tunTrim": [
+"places-models.js"
+],
+"tunPads": [
+"places-models.js"
+],
+"tunPadLines": [
+"places-models.js"
+],
+"tunLampBox": [
+"places-models.js"
+],
+"tunLamps": [
+"places-models.js"
+],
+"tunSignT": [
+"places-models.js"
+],
+"900 84px Arial, sans-serif": [
+"places-models.js"
+],
+"tunSignM": [
+"places-models.js"
+],
+"tunMatT": [
+"places-models.js"
+],
+"tunMatM": [
+"places-models.js"
+],
+"700 11px Georgia, serif": [
+"places-models.js"
+],
+"pwFrames": [
+"places-models.js"
+],
+"pwMats": [
+"places-models.js"
+],
+"teamphotoM": [
+"places-models.js"
+],
+"pwPlaques": [
+"places-models.js"
+],
+"sfBackM": [
+"places-models.js"
+],
+"sfBack": [
+"places-models.js"
+],
+"sfLampArm": [
+"places-models.js"
+],
+"TECH": [
+"places-models.js"
+],
+"sfFrame": [
+"places-models.js"
+],
+"sfBulk": [
+"places-models.js"
+],
+"sfGlass": [
+"places-models.js"
+],
+"sfDoorBits": [
+"places-models.js"
+],
+"shopSign": [
+"places-models.js"
+],
+"700 64px Georgia, serif": [
+"places-models.js"
+],
+"900 62px Arial, sans-serif": [
+"places-models.js"
+],
+"shopSignM": [
+"places-models.js"
+],
+"sfSignBox": [
+"places-models.js"
+],
+"sfDown": [
+"places-models.js"
+],
+"sfManq": [
+"places-models.js"
+],
+"sfClothes": [
+"places-models.js"
+],
+"techScreenT": [
+"places-models.js"
+],
+"sfTechDark": [
+"places-models.js"
+],
+"sfTechScr": [
+"places-models.js"
+],
+"techScreenM": [
+"places-models.js"
+],
+"sfTechGlow": [
+"places-models.js"
+],
+"sfShelves": [
+"places-models.js"
+],
+"sfSneakers": [
+"places-models.js"
+],
+"sfPeds": [
+"places-models.js"
+],
+"sfVelvet": [
+"places-models.js"
+],
+"sfCases": [
+"places-models.js"
+],
+"sfJewels": [
+"places-models.js"
+],
+"sfGems": [
+"places-models.js"
+],
+"sfSpots": [
+"places-models.js"
+],
+"fntBasin": [
+"places-models.js"
+],
+"fntWater": [
+"places-models.js"
+],
+"fntSheet": [
+"places-models.js"
+],
+"fntStone": [
+"places-models.js"
+],
+"fntBowl": [
+"places-models.js"
+],
+"fntTop": [
+"places-models.js"
+],
+"fntJet": [
+"places-models.js"
+],
+"fntFoam": [
+"places-models.js"
+],
+"fntFoamM": [
+"places-models.js"
+],
+"fntCoins": [
+"places-models.js"
+],
+"fntLights": [
+"places-models.js"
+],
+"mbEnds": [
+"places-models.js"
+],
+"mbSlats": [
+"places-models.js"
+],
+"mbSteel": [
+"places-models.js"
+],
+"mbBag": [
+"places-models.js"
+],
+"escSteps": [
+"places-models.js"
+],
+"escSkirt": [
+"places-models.js"
+],
+"escSkirtG": [
+"places-models.js"
+],
+"escGlassG": [
+"places-models.js"
+],
+"escRail": [
+"places-models.js"
+],
+"escLed": [
+"places-models.js"
+],
+"escPosts": [
+"places-models.js"
+],
+"kioskFront": [
+"places-models.js"
+],
+"900 30px Georgia, serif": [
+"places-models.js"
+],
+"kioskFrontM": [
+"places-models.js"
+],
+"kWheels": [
+"places-models.js"
+],
+"kPosts": [
+"places-models.js"
+],
+"kioskAwn": [
+"places-models.js"
+],
+"kioskAwnM": [
+"places-models.js"
+],
+"kValance": [
+"places-models.js"
+],
+"700 16px Georgia, serif": [
+"places-models.js"
+],
+"COFFEE": [
+"places-models.js"
+],
+"400 11px Arial, sans-serif": [
+"places-models.js"
+],
+"ESPRESSO": [
+"places-models.js"
+],
+"LATTE": [
+"places-models.js"
+],
+"CAPPUCCINO": [
+"places-models.js"
+],
+"TEA": [
+"places-models.js"
+],
+"kMach": [
+"places-models.js"
+],
+"plSlats": [
+"places-models.js"
+],
+"plStems": [
+"places-models.js"
+],
+"plLeaves": [
+"places-models.js"
+],
+"dirMapT": [
+"places-models.js"
+],
+"900 26px Arial, sans-serif": [
+"places-models.js"
+],
+"DIRECTORY": [
+"places-models.js"
+],
+"700 14px Arial, sans-serif": [
+"places-models.js"
+],
+"FASHION": [
+"places-models.js"
+],
+"FOOD COURT": [
+"places-models.js"
+],
+"CINEMA": [
+"places-models.js"
+],
+"700 15px Arial, sans-serif": [
+"places-models.js"
+],
+"700 12px Arial, sans-serif": [
+"places-models.js"
+],
+"LEVEL 1": [
+"places-models.js"
+],
+"dirMapM": [
+"places-models.js"
+],
+"dirIconsT": [
+"places-models.js"
+],
+"900 30px Arial, sans-serif": [
+"places-models.js"
+],
+"dirIconsM": [
+"places-models.js"
+],
+"dirTrim": [
+"places-models.js"
+],
+"carGlass": [
+"places-models.js"
+],
+"carBody": [
+"places-models.js"
+],
+"carCab": [
+"places-models.js"
+],
+"carRoof": [
+"places-models.js"
+],
+"carPaint": [
+"places-models.js"
+],
+"carTires": [
+"places-models.js"
+],
+"carRims": [
+"places-models.js"
+],
+"carDark": [
+"places-models.js"
+],
+"carHL": [
+"places-models.js"
+],
+"carTL": [
+"places-models.js"
+],
+"carBrochureM": [
+"places-models.js"
+],
+"carBrochure": [
+"places-models.js"
+],
+"700 13px Arial, sans-serif": [
+"places-models.js"
+],
+"NEW MODEL": [
+"places-models.js"
+],
+"400 9px Arial, sans-serif": [
+"places-models.js"
+],
+"TEST DRIVE TODAY": [
+"places-models.js"
+],
+"sdDesk": [
+"places-models.js"
+],
+"sdScreen": [
+"places-models.js"
+],
+"sdScreenT": [
+"places-models.js"
+],
+"sdMon": [
+"places-models.js"
+],
+"sdItems": [
+"places-models.js"
+],
+"carSignT": [
+"places-models.js"
+],
+"900 92px Arial, sans-serif": [
+"places-models.js"
+],
+"300 70px Arial, sans-serif": [
+"places-models.js"
+],
+"carSignM": [
+"places-models.js"
+],
+"csStand": [
+"places-models.js"
+],
+"csLed": [
+"places-models.js"
+],
+"trFrame": [
+"places-models.js"
+],
+"trTires": [
+"places-models.js"
+],
+"trRims": [
+"places-models.js"
+],
+"trTags": [
+"places-models.js"
+],
+"kbKeys": [
+"places-models.js"
+],
+"kbStand": [
+"places-models.js"
+],
+"dfTrim": [
+"places-models.js"
+],
+"dfTileM": [
+"places-models.js"
+],
+"dfTiles": [
+"places-models.js"
+],
+"djFront": [
+"places-models.js"
+],
+"djFrontM": [
+"places-models.js"
+],
+"djEdge": [
+"places-models.js"
+],
+"djDecks": [
+"places-models.js"
+],
+"djLabels": [
+"places-models.js"
+],
+"cbNeon1": [
+"places-models.js"
+],
+"cbNeon2": [
+"places-models.js"
+],
+"cbBot": [
+"places-models.js"
+],
+"cbBotGlow": [
+"places-models.js"
+],
+"cbGlasses": [
+"places-models.js"
+],
+"cbDrinks": [
+"places-models.js"
+],
+"cbStoolBase": [
+"places-models.js"
+],
+"cbStoolSeat": [
+"places-models.js"
+],
+"cbStoolRing": [
+"places-models.js"
+],
+"vipSofa": [
+"places-models.js"
+],
+"vipButtons": [
+"places-models.js"
+],
+"vipGlow": [
+"places-models.js"
+],
+"vipTable": [
+"places-models.js"
+],
+"vipIce": [
+"places-models.js"
+],
+"vipFlutes": [
+"places-models.js"
+],
+"vipFizz": [
+"places-models.js"
+],
+"spkCabs": [
+"places-models.js"
+],
+"spkCorners": [
+"places-models.js"
+],
+"spkCone": [
+"places-models.js"
+],
+"spkCones": [
+"places-models.js"
+],
+"vcDbl6": [
+"places-models.js"
+],
+"spkRings": [
+"places-models.js"
+],
+"spkCable": [
+"places-models.js"
+],
+"trussBars": [
+"places-models.js"
+],
+"trussCans": [
+"places-models.js"
+],
+"trussLens": [
+"places-models.js"
+],
+"trussLenses": [
+"places-models.js"
+],
+"trussBeam": [
+"places-models.js"
+],
+"trussBeams": [
+"places-models.js"
+],
+"mirrorBall": [
+"places-models.js"
+],
+"mirrorBallT": [
+"places-models.js"
+],
+"bballT": [
+"places-models.js"
+],
+"schChairF": [
+"places-models.js"
+],
+"schChairS": [
+"places-models.js"
+],
+"sdkFrame": [
+"places-models.js"
+],
+"notebookT": [
+"places-models.js"
+],
+"notebookM": [
+"places-models.js"
+],
+"sdkItems": [
+"places-models.js"
+],
+"chalkT": [
+"places-models.js"
+],
+"700 26px \"Comic Sans MS\", \"Chalkboard SE\", cursive": [
+"places-models.js"
+],
+"ATTACK!": [
+"places-models.js"
+],
+"700 40px \"Comic Sans MS\", \"Chalkboard SE\", cursive": [
+"places-models.js"
+],
+"400 22px \"Comic Sans MS\", cursive": [
+"places-models.js"
+],
+"chalkM": [
+"places-models.js"
+],
+"bbFrame": [
+"places-models.js"
+],
+"bbChalk": [
+"places-models.js"
+],
+"tdDesk": [
+"places-models.js"
+],
+"tdDrawers": [
+"places-models.js"
+],
+"tdKnobs": [
+"places-models.js"
+],
+"tdBooks": [
+"places-models.js"
+],
+"globeT": [
+"places-models.js"
+],
+"tdGlobeStand": [
+"places-models.js"
+],
+"globeM": [
+"places-models.js"
+],
+"slBody": [
+"places-models.js"
+],
+"lockerVentT": [
+"places-models.js"
+],
+"lockerDoorM": [
+"places-models.js"
+],
+"slDoors": [
+"places-models.js"
+],
+"slHandles": [
+"places-models.js"
+],
+"slLock": [
+"places-models.js"
+],
+"slBag": [
+"places-models.js"
+],
+"binNetM": [
+"places-models.js"
+],
+"binNetT": [
+"places-models.js"
+],
+"binFrame": [
+"places-models.js"
+],
+"binCasters": [
+"places-models.js"
+],
+"binFoot": [
+"places-models.js"
+],
+"binBask": [
+"places-models.js"
+],
+"psEasel": [
+"places-models.js"
+],
+"posterT": [
+"places-models.js"
+],
+"900 44px Arial, sans-serif": [
+"places-models.js"
+],
+"700 21px Arial, sans-serif": [
+"places-models.js"
+],
+"ÇALIŞ · OYNA · KAZAN": [
+"places-models.js"
+],
+"posterM": [
+"places-models.js"
+],
+"ciBody": [
+"places-models.js"
+],
+"ciTops": [
+"places-models.js"
+],
+"ciAcc": [
+"places-models.js"
+],
+"ciScale": [
+"places-models.js"
+],
+"ciSuitcase": [
+"places-models.js"
+],
+"ciPoles": [
+"places-models.js"
+],
+"ciScreen": [
+"places-models.js"
+],
+"CHECK-IN": [
+"places-models.js"
+],
+"700 30px Arial, sans-serif": [
+"places-models.js"
+],
+"SF 215": [
+"places-models.js"
+],
+"SF 102": [
+"places-models.js"
+],
+"IST → MAD": [
+"places-models.js"
+],
+"IST → LON": [
+"places-models.js"
+],
+"400 16px Arial, sans-serif": [
+"places-models.js"
+],
+"ALL CLASSES": [
+"places-models.js"
+],
+"ciScreenM": [
+"places-models.js"
+],
+"ciDesk": [
+"places-models.js"
+],
+"gsFrame": [
+"places-models.js"
+],
+"gsShells": [
+"places-models.js"
+],
+"gsPads": [
+"places-models.js"
+],
+"gsArms": [
+"places-models.js"
+],
+"gsCup": [
+"places-models.js"
+],
+"depLegs": [
+"places-models.js"
+],
+"departT": [
+"places-models.js"
+],
+"DEPARTURES": [
+"places-models.js"
+],
+"TO": [
+"places-models.js"
+],
+"FLIGHT": [
+"places-models.js"
+],
+"GATE": [
+"places-models.js"
+],
+"IST": [
+"places-models.js"
+],
+"BOARDING": [
+"places-models.js"
+],
+"LON": [
+"places-models.js"
+],
+"ON TIME": [
+"places-models.js"
+],
+"SF 330": [
+"places-models.js"
+],
+"SF 447": [
+"places-models.js"
+],
+"DELAYED": [
+"places-models.js"
+],
+"SF 512": [
+"places-models.js"
+],
+"SF 618": [
+"places-models.js"
+],
+"SF 724": [
+"places-models.js"
+],
+"GATE OPEN": [
+"places-models.js"
+],
+"DXB": [
+"places-models.js"
+],
+"SF 809": [
+"places-models.js"
+],
+"700 20px \"Courier New\", monospace": [
+"places-models.js"
+],
+"departM": [
+"places-models.js"
+],
+"apronT": [
+"places-models.js"
+],
+"apronM": [
+"places-models.js"
+],
+"pwnFrame": [
+"places-models.js"
+],
+"lgShell": [
+"places-models.js"
+],
+"lgBits": [
+"places-models.js"
+],
+"ccBody": [
+"places-models.js"
+],
+"cafeFront": [
+"places-models.js"
+],
+"900 64px Georgia, serif": [
+"places-models.js"
+],
+"cafeFrontM": [
+"places-models.js"
+],
+"ccCase": [
+"places-models.js"
+],
+"ccGlass": [
+"places-models.js"
+],
+"ccLight": [
+"places-models.js"
+],
+"ccPastry": [
+"places-models.js"
+],
+"ccMach": [
+"places-models.js"
+],
+"ccPosts": [
+"places-models.js"
+],
+"cafeMenuT": [
+"places-models.js"
+],
+"700 28px Georgia, serif": [
+"places-models.js"
+],
+"COFFEE · TEA · PASTRY": [
+"places-models.js"
+],
+"400 19px Arial, sans-serif": [
+"places-models.js"
+],
+"FLAT WHITE": [
+"places-models.js"
+],
+"CROISSANT": [
+"places-models.js"
+],
+"MUFFIN": [
+"places-models.js"
+],
+"DONUT": [
+"places-models.js"
+],
+"cafeMenuM": [
+"places-models.js"
+],
 "PlaceModels: build failed for": [
 "places-models.js"
 ],
@@ -585140,6 +586858,12 @@
 "places.js"
 ],
 "yüklenemedi": [
+"places.js"
+],
+"Magazin: {} gece kulübünde görüntülendi.": [
+"places.js"
+],
+"Magazine düştün": [
 "places.js"
 ],
 "plantA": [
@@ -585154,34 +586878,178 @@
 "plantD": [
 "places.js"
 ],
-"Reklam hakkı": [
+"Soyunma odası ve kupa müzesi": [
 "places.js"
 ],
-"Premium ek hakkı": [
+"Önce bir kulübe katılmalısın": [
 "places.js"
 ],
-"Bu hafta ek hakların da bitti": [
+"Soyunma odasında hazırlan": [
 "places.js"
 ],
-"Bu hafta reklam hakların da bitti": [
+"Moral +3 · Takım +2": [
 "places.js"
 ],
-"Aksiyon hakkın bitti": [
+"Taktik tahtasını incele": [
 "places.js"
 ],
-"Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.": [
+"Tünelden sahaya bak": [
 "places.js"
 ],
-"Bu hafta kalan reklam hakkı": [
+"Kupa müzesini gez": [
 "places.js"
 ],
-"Reklam şu an hazır değil": [
+"Kupaların": [
 "places.js"
 ],
-"Reklam tamamlanmadı": [
+"Taraftarlara imza dağıt": [
 "places.js"
 ],
-"Hak kalmadı": [
+"Taraftar +3 · Ün +0.3": [
+"places.js"
+],
+"Vitrinler ve kafeler": [
+"places.js"
+],
+"Mağazalarda alışveriş": [
+"places.js"
+],
+"Alışveriş uygulamasını açar": [
+"places.js"
+],
+"Spor mağazası": [
+"places.js"
+],
+"Spor Mağazası uygulamasını açar": [
+"places.js"
+],
+"Vitrinleri gez": [
+"places.js"
+],
+"Kahve molası": [
+"places.js"
+],
+"Taraftarlarla karşılaş": [
+"places.js"
+],
+"Taraftar +2 · Ün +0.3": [
+"places.js"
+],
+"Yeni modeller burada": [
+"places.js"
+],
+"Arabalara bak": [
+"places.js"
+],
+"Araba uygulamasını açar": [
+"places.js"
+],
+"Test sürüşü": [
+"places.js"
+],
+"Arabanı bakıma ver": [
+"places.js"
+],
+"Gece hayatı · 18+": [
+"places.js"
+],
+"18 yaşından küçükler giremez": [
+"places.js"
+],
+"Dans et": [
+"places.js"
+],
+"Moral +5 · Enerji -8 · Riskli": [
+"places.js"
+],
+"VIP masası": [
+"places.js"
+],
+"Moral +4 · Ün +0.3 · Riskli": [
+"places.js"
+],
+"Barda takıl": [
+"places.js"
+],
+"Moral +2 · Enerji -3": [
+"places.js"
+],
+"Sevgilinle dans et": [
+"places.js"
+],
+"İlişki +4 · Moral +3": [
+"places.js"
+],
+"Ders ve teneffüs": [
+"places.js"
+],
+"Okulu bitirdin": [
+"places.js"
+],
+"Derse katıl": [
+"places.js"
+],
+"Zeka +1.5 · Moral +1": [
+"places.js"
+],
+"Ödev yap": [
+"places.js"
+],
+"Zeka +1": [
+"places.js"
+],
+"Teneffüste top oyna": [
+"places.js"
+],
+"Arkadaşlarınla sohbet et": [
+"places.js"
+],
+"Okul uygulaması": [
+"places.js"
+],
+"Okul uygulamasını açar": [
+"places.js"
+],
+"Kalkışlar ve seyahat": [
+"places.js"
+],
+"Seyahat planla": [
+"places.js"
+],
+"Seyahat uygulamasını açar": [
+"places.js"
+],
+"Bekleme salonunda dinlen": [
+"places.js"
+],
+"Enerji +4": [
+"places.js"
+],
+"Kafede kahve": [
+"places.js"
+],
+"Taraftarlarla fotoğraf": [
+"places.js"
+],
+"Ün +0.3 · Moral +2": [
+"places.js"
+],
+"Stadyuma gidiyorsun…": [
+"places.js"
+],
+"Alışveriş merkezine gidiyorsun…": [
+"places.js"
+],
+"Galeriye gidiyorsun…": [
+"places.js"
+],
+"Gece kulübüne gidiyorsun…": [
+"places.js"
+],
+"Okula gidiyorsun…": [
+"places.js"
+],
+"Havalimanına gidiyorsun…": [
 "places.js"
 ],
 "[data-p3],[data-p3act]": [

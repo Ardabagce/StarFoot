@@ -217,3 +217,66 @@
 11801|Auch deine Werbe-Aktionen sind diese Woche aufgebraucht
 11802|Werbung nicht abgeschlossen
 11803|Werbung gerade nicht verfügbar
+11804|Du bist in der Klatschpresse
+11805|Kabine und Trophäenmuseum
+11806|Du musst erst einem Verein beitreten
+11807|Mach dich in der Kabine bereit
+11808|Moral +3 · Team +2
+11809|Taktiktafel studieren
+11810|Aus dem Spielertunnel schauen
+11811|Trophäenmuseum besuchen
+11812|Deine Trophäen
+11813|Autogramme für Fans
+11814|Fans +3 · Ruhm +0.3
+11815|Schaufenster und Cafés
+11816|In den Läden shoppen
+11817|Öffnet die Shopping-App
+11818|Sportladen
+11819|Öffnet die Sportladen-App
+11820|Schaufensterbummel
+11821|Kaffeepause
+11822|Fans treffen
+11823|Fans +2 · Ruhm +0.3
+11824|Autohaus
+11825|Neue Modelle sind da
+11826|Autos ansehen
+11827|Öffnet die Auto-App
+11828|Probefahrt
+11829|Auto zur Wartung bringen
+11830|Nachtleben · 18+
+11831|Kein Zutritt unter 18
+11832|Tanzen
+11833|Moral +5 · Energie -8 · Riskant
+11834|VIP-Tisch
+11835|Moral +4 · Ruhm +0.3 · Riskant
+11836|An der Bar abhängen
+11837|Moral +2 · Energie -3
+11838|Mit deinem Schatz tanzen
+11839|Beziehung +4 · Moral +3
+11840|Unterricht und Pausen
+11841|Du hast die Schule abgeschlossen
+11842|Am Unterricht teilnehmen
+11843|Intelligenz +1.5 · Moral +1
+11844|Hausaufgaben machen
+11845|Intelligenz +1
+11846|In der Pause kicken
+11847|Mit Freunden quatschen
+11848|Schul-App
+11849|Öffnet die Schul-App
+11850|Flughafen
+11851|Abflüge und Reisen
+11852|Reise planen
+11853|Öffnet die Reise-App
+11854|In der Lounge entspannen
+11855|Energie +4
+11856|Kaffee im Café
+11857|Fotos mit Fans
+11858|Ruhm +0.3 · Moral +2
+11859|Auf zum Stadion…
+11860|Auf zum Einkaufszentrum…
+11861|Auf zum Autohaus…
+11862|Auf zum Nachtclub…
+11863|Auf zur Schule…
+11864|Auf zum Flughafen…
+11865|Kein Zutritt
+11866|Klatsch: {} im Nachtclub gesichtet.

@@ -217,3 +217,66 @@
 11801|Suas ações por anúncio também acabaram esta semana
 11802|Anúncio não concluído
 11803|O anúncio não está pronto agora
+11804|Você caiu na fofoca
+11805|Vestiário e museu de troféus
+11806|Primeiro você precisa entrar num clube
+11807|Prepare-se no vestiário
+11808|Moral +3 · Time +2
+11809|Estudar o quadro tático
+11810|Olhar o campo do túnel
+11811|Visitar o museu de troféus
+11812|Seus troféus
+11813|Dar autógrafos
+11814|Torcida +3 · Fama +0.3
+11815|Vitrines e cafés
+11816|Fazer compras nas lojas
+11817|Abre o app de Compras
+11818|Loja de esportes
+11819|Abre o app Loja de esportes
+11820|Ver vitrines
+11821|Pausa para o café
+11822|Encontrar torcedores
+11823|Torcida +2 · Fama +0.3
+11824|Concessionária
+11825|Os novos modelos chegaram
+11826|Ver carros
+11827|Abre o app de Carros
+11828|Test drive
+11829|Levar o carro para revisão
+11830|Vida noturna · 18+
+11831|Proibida a entrada de menores de 18
+11832|Dançar
+11833|Moral +5 · Energia -8 · Arriscado
+11834|Mesa VIP
+11835|Moral +4 · Fama +0.3 · Arriscado
+11836|Curtir no bar
+11837|Moral +2 · Energia -3
+11838|Dançar com seu amor
+11839|Relacionamento +4 · Moral +3
+11840|Aulas e recreio
+11841|Você já terminou a escola
+11842|Assistir à aula
+11843|Inteligência +1.5 · Moral +1
+11844|Fazer a lição de casa
+11845|Inteligência +1
+11846|Jogar bola no recreio
+11847|Conversar com os amigos
+11848|App da escola
+11849|Abre o app da escola
+11850|Aeroporto
+11851|Partidas e viagens
+11852|Planejar uma viagem
+11853|Abre o app de Viagens
+11854|Descansar na sala VIP
+11855|Energia +4
+11856|Café na cafeteria
+11857|Fotos com torcedores
+11858|Fama +0.3 · Moral +2
+11859|Indo para o estádio…
+11860|Indo para o shopping…
+11861|Indo para a concessionária…
+11862|Indo para a balada…
+11863|Indo para a escola…
+11864|Indo para o aeroporto…
+11865|Você não pode entrar
+11866|Fofoca: {} visto numa balada.

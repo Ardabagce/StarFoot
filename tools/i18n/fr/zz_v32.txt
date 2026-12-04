@@ -217,3 +217,66 @@
 11801|Tes actions pub sont aussi épuisées cette semaine
 11802|Pub non terminée
 11803|Pub indisponible pour le moment
+11804|Tu fais la une des magazines people
+11805|Vestiaire et musée des trophées
+11806|Tu dois d'abord rejoindre un club
+11807|Te préparer au vestiaire
+11808|Moral +3 · Équipe +2
+11809|Étudier le tableau tactique
+11810|Regarder le terrain depuis le tunnel
+11811|Visiter le musée des trophées
+11812|Tes trophées
+11813|Signer des autographes
+11814|Supporters +3 · Célébrité +0.3
+11815|Vitrines et cafés
+11816|Faire les boutiques
+11817|Ouvre l'appli Shopping
+11818|Magasin de sport
+11819|Ouvre l'appli Magasin de sport
+11820|Lèche-vitrines
+11821|Pause café
+11822|Croiser des supporters
+11823|Supporters +2 · Célébrité +0.3
+11824|Concession auto
+11825|Les nouveaux modèles sont là
+11826|Regarder les voitures
+11827|Ouvre l'appli Voiture
+11828|Essai routier
+11829|Faire réviser ta voiture
+11830|Vie nocturne · 18+
+11831|Interdit aux moins de 18 ans
+11832|Danser
+11833|Moral +5 · Énergie -8 · Risqué
+11834|Table VIP
+11835|Moral +4 · Célébrité +0.3 · Risqué
+11836|Traîner au bar
+11837|Moral +2 · Énergie -3
+11838|Danser avec ton amour
+11839|Relation +4 · Moral +3
+11840|Cours et récré
+11841|Tu as fini l'école
+11842|Aller en cours
+11843|Intelligence +1.5 · Moral +1
+11844|Faire tes devoirs
+11845|Intelligence +1
+11846|Jouer au foot à la récré
+11847|Discuter avec tes amis
+11848|Appli de l'école
+11849|Ouvre l'appli de l'école
+11850|Aéroport
+11851|Départs et voyages
+11852|Planifier un voyage
+11853|Ouvre l'appli Voyages
+11854|Te reposer au salon
+11855|Énergie +4
+11856|Café en terrasse
+11857|Photos avec les supporters
+11858|Célébrité +0.3 · Moral +2
+11859|En route pour le stade…
+11860|En route pour le centre commercial…
+11861|En route pour la concession…
+11862|En route pour la boîte de nuit…
+11863|En route pour l'école…
+11864|En route pour l'aéroport…
+11865|Tu ne peux pas entrer
+11866|Rumeur : {} aperçu en boîte de nuit.

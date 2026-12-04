@@ -275,7 +275,7 @@ const Places = (() => {
         { id: 'lock1', m: 'lockers', x: 0, y: 0, club: true }, { id: 'lock2', m: 'lockers', x: 3, y: 0, club: true }, { id: 'tunnel', m: 'tunnel', x: 7, y: 0 },
         { id: 'case1', m: 'showcase', x: 10, y: 0 }, { id: 'shirt', m: 'shirtframe', x: 12, y: 0 }, { id: 'photos', m: 'photowall', x: 0, y: 6, r: 1 },
         { id: 'bench1', m: 'lbench', x: 0, y: 2 }, { id: 'bench2', m: 'lbench', x: 3, y: 2 }, { id: 'tact', m: 'tactwall', x: 0, y: 4, r: 1 },
-        { id: 'cup', m: 'bigcup', x: 11, y: 4 }, { id: 'case2', m: 'showcase', x: 12, y: 7, r: 3 }, { id: 'bed', m: 'treatbed', x: 4, y: 7, r: 1 },
+        { id: 'cup', m: 'bigcup', x: 11, y: 4 }, { id: 'bed', m: 'treatbed', x: 4, y: 7, r: 1 },
       ],
       npcs: [
         { id: 'tm1', kind: 'matekit', seed: 201, on: 'bench1', seat: 0, pose: 'sit' }, { id: 'tm2', kind: 'matekit', seed: 202, on: 'bench2', seat: 2, pose: 'sittalk' },

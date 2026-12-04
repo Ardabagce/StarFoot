@@ -217,3 +217,66 @@
 11801|Aksi iklanmu juga habis minggu ini
 11802|Iklan tidak selesai
 11803|Iklan belum siap
+11804|Kamu masuk berita gosip
+11805|Ruang ganti dan museum trofi
+11806|Kamu harus bergabung dengan klub dulu
+11807|Bersiap di ruang ganti
+11808|Moral +3 · Tim +2
+11809|Pelajari papan taktik
+11810|Lihat lapangan dari terowongan
+11811|Jelajahi museum trofi
+11812|Trofimu
+11813|Bagikan tanda tangan
+11814|Suporter +3 · Ketenaran +0.3
+11815|Etalase dan kafe
+11816|Belanja di toko
+11817|Membuka aplikasi Belanja
+11818|Toko olahraga
+11819|Membuka aplikasi Toko Olahraga
+11820|Lihat-lihat etalase
+11821|Rehat kopi
+11822|Bertemu suporter
+11823|Suporter +2 · Ketenaran +0.3
+11824|Dealer mobil
+11825|Model baru sudah datang
+11826|Lihat mobil
+11827|Membuka aplikasi Mobil
+11828|Test drive
+11829|Servis mobilmu
+11830|Kehidupan malam · 18+
+11831|Di bawah 18 tahun dilarang masuk
+11832|Berdansa
+11833|Moral +5 · Energi -8 · Berisiko
+11834|Meja VIP
+11835|Moral +4 · Ketenaran +0.3 · Berisiko
+11836|Nongkrong di bar
+11837|Moral +2 · Energi -3
+11838|Berdansa dengan pasangan
+11839|Hubungan +4 · Moral +3
+11840|Pelajaran dan istirahat
+11841|Kamu sudah lulus sekolah
+11842|Ikut pelajaran
+11843|Kecerdasan +1.5 · Moral +1
+11844|Kerjakan PR
+11845|Kecerdasan +1
+11846|Main bola saat istirahat
+11847|Ngobrol dengan teman
+11848|Aplikasi sekolah
+11849|Membuka aplikasi Sekolah
+11850|Bandara
+11851|Keberangkatan dan perjalanan
+11852|Rencanakan perjalanan
+11853|Membuka aplikasi Perjalanan
+11854|Bersantai di ruang tunggu
+11855|Energi +4
+11856|Ngopi di kafe
+11857|Foto dengan suporter
+11858|Ketenaran +0.3 · Moral +2
+11859|Menuju stadion…
+11860|Menuju mal…
+11861|Menuju dealer…
+11862|Menuju kelab malam…
+11863|Menuju sekolah…
+11864|Menuju bandara…
+11865|Kamu tidak bisa masuk
+11866|Gosip: {} terlihat di kelab malam.
