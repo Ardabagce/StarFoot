@@ -80,6 +80,8 @@ const Places = (() => {
     if (kind === 'mom') return mkChar(parentLook('mom'), { female: true, old: true, outfit: 'apron', shirt: '#b5543c', number: null });
     if (kind === 'dad') return mkChar(parentLook('dad'), { old: true, glasses: true, outfit: 'shirt', shirt: '#6f8fae', number: null });
     if (kind === 'gf') return mkChar(gfLook(), { female: true, outfit: P && P.def.k === 'beach' ? 'swim' : 'dress', shirt: P && P.def.k === 'beach' ? '#e04f8a' : '#7a2e4a', number: null });
+    if (kind === 'coach') return mkChar({ skin: pick(r, SKINS), hair: '#3a3a3a', style: 'short', beard: true }, { old: true, outfit: 'casual', shirt: cc[0], pants: '#1d2028', number: null });
+    if (kind === 'matekit') return mkChar(randLook(r, false), { outfit: 'kit', shirt: cc[0], shirt2: cc[1], number: 2 + (i % 20) });
     if (kind === 'mate') return mkChar(randLook(r, false), { outfit: P && P.def.k === 'beach' ? 'swim' : 'casual', shirt: i % 2 ? cc[0] : pick(r, SHIRTS), number: null });
     return mkChar(randLook(r, r() < 0.5), { outfit: 'casual', shirt: pick(r, SHIRTS), number: null });
   }
@@ -180,6 +182,78 @@ const Places = (() => {
         { id: 'gift', t: 'Ailene harçlık ver', ic: '💝', at: 'npc:dad', pose: 'talk', ok: () => adult() && pro(), usd: 150, wk: 0.25, d: () => 'Aile +5 · Moral +2', run: (r) => { r.fam(5); r.mo(2); } },
       ],
     },
+    train: {
+      // kulübün antrenman sahası: yarı saha, kale, koniler, merdiven, baraj mankenleri
+      k: 'train', mk: 'train', n: 'Antrenman tesisi', sub: 'Antrenman günü', W: 22, D: 16, outdoor: true, grass: true, outfit: 'kit', spawn: [15, 15], zoom: 0.5,
+      items: [
+        { id: 'goal', m: 'tgoal', x: 9, y: 0 }, { id: 'wall', m: 'mannequins', x: 10, y: 5 }, { id: 'balls', m: 'ballcart', x: 14, y: 4 },
+        { id: 'cones', m: 'cones', x: 3, y: 6 }, { id: 'ladder', m: 'ladder', x: 6, y: 6 }, { id: 'sled', m: 'sled', x: 17, y: 7 },
+        { id: 'bench', m: 'tbench', x: 9, y: 14, r: 2 }, { id: 'board', m: 'tboard', x: 13, y: 13 }, { id: 'water', m: 'wateresk', x: 7, y: 14 },
+        { id: 'fl1', m: 'floodlight', x: 0, y: 0 }, { id: 'fl2', m: 'floodlight', x: 21, y: 0 }, { id: 'fl3', m: 'floodlight', x: 0, y: 15 }, { id: 'fl4', m: 'floodlight', x: 21, y: 15 },
+      ],
+      npcs: [
+        { id: 'coach', kind: 'coach', x: 12, y: 12, face: Math.PI, pose: 'talk' },
+        { id: 'gk', seed: 91, opts: { outfit: 'kit', shirt: '#f2d24b', number: 1 }, x: 11, y: 1, face: 0, pose: 'idle' },
+        { id: 'm1', kind: 'matekit', seed: 92, x: 8, y: 7, face: Math.PI * 0.9, pose: 'kick' },
+        { id: 'm2', kind: 'matekit', seed: 93, x: 4, y: 9, face: 0.3, pose: 'run' },
+        { id: 'm3', kind: 'matekit', seed: 94, x: 18, y: 10, face: -2.2, pose: 'idle' },
+      ],
+      acts: [
+        { id: 'shoot', t: 'Şut antrenmanı', ic: '🎯', at: [11, 6], face: Math.PI, pose: 'kick', train: 'shooting', d: () => 'Şut antrenmanı', run: (r) => { r.train('shooting'); } },
+        { id: 'fk', t: 'Serbest vuruş çalış', ic: '🧱', at: [11, 8], face: Math.PI, pose: 'kick', train: 'technique', d: () => 'Teknik antrenmanı', run: (r) => { r.train('technique'); } },
+        { id: 'drib', t: 'Koni slalomu', ic: '🔶', at: 'cones', pose: 'run', train: 'dribbling', d: () => 'Top sürme antrenmanı', run: (r) => { r.train('dribbling'); } },
+        { id: 'agil', t: 'Çeviklik merdiveni', ic: '🪜', at: 'ladder', pose: 'run', train: 'pace', d: () => 'Hız antrenmanı', run: (r) => { r.train('pace'); } },
+        { id: 'sled', t: 'Kuvvet kızağı', ic: '🏋️', at: 'sled', pose: 'run', train: 'physical', d: () => 'Fizik antrenmanı', run: (r) => { r.train('physical'); } },
+        { id: 'coach', t: 'Hocayla görüş', ic: '🗣️', at: 'npc:coach', pose: 'talk', ok: pro, d: () => 'Hocanla ilişki +3', run: (r) => { Player.addRel(Game.p, 'coach', 3); r.push(`${T2('Hoca')} +3`); } },
+      ],
+    },
+    physio: {
+      // toparlanma merkezi: masaj, buz banyosu, kriyoterapi, rehabilitasyon, sakatlık tedavisi
+      k: 'physio', mk: 'physio', n: 'Fizyoterapi merkezi', sub: 'Toparlanma ve tedavi', W: 10, D: 8, spawn: [5, 7],
+      floor: ['tile', '#e3ecef', 'rgba(110,140,150,.35)'], wall: '#eef3f5', wain: '#7fb3bf', win: [['x', 4.6, 1.4], ['z', 6.2, 1.2]],
+      items: [
+        { id: 'rack', m: 'foamrack', x: 0, y: 0 }, { id: 'skel', m: 'skeleton', x: 2, y: 0 }, { id: 'cryo', m: 'cryo', x: 3, y: 0 },
+        { id: 'tub', m: 'icetub', x: 5, y: 0 }, { id: 'pool', m: 'hydropool', x: 7, y: 0 },
+        { id: 'bed1', m: 'treatbed', x: 1, y: 3 }, { id: 'bed2', m: 'treatbed', x: 3, y: 3 }, { id: 'mass', m: 'massage', x: 5, y: 3 },
+        { id: 'bike1', m: 'rehabbike', x: 8, y: 4 }, { id: 'bike2', m: 'rehabbike', x: 9, y: 4 },
+        { id: 'desk', m: 'physiodesk', x: 1, y: 7, r: 2 }, { id: 'plant', m: 'plant', lib: 'H', x: 9, y: 7 },
+      ],
+      npcs: [
+        { id: 'physio', seed: 101, female: true, opts: { outfit: 'shirt', shirt: '#ffffff', pants: '#2b6f7a' }, x: 6, y: 4, face: -Math.PI / 2, pose: 'idle' },
+        { id: 'doc', seed: 102, opts: { outfit: 'shirt', shirt: '#dfeff3', glasses: true }, on: 'desk', seat: 0, pose: 'sittalk' },
+        { id: 'pat', kind: 'matekit', seed: 103, on: 'bike2', seat: 0, pose: 'sit' },
+      ],
+      acts: [
+        { id: 'massage', t: 'Spor masajı', ic: '💆', at: 'mass', seat: 0, pose: 'lie', lie: true, usd: 40, wk: 0.02, d: () => 'Enerji +8', run: (r) => { r.en(8); } },
+        { id: 'ice', t: 'Buz banyosu', ic: '🧊', at: 'tub', seat: 0, pose: 'sit', d: () => 'Enerji +6', run: (r) => { r.en(6); } },
+        { id: 'cryo', t: 'Kriyoterapi', ic: '❄️', at: 'cryo', pose: 'idle', usd: 60, wk: 0.03, d: () => 'Enerji +5 · Moral +1', run: (r) => { r.en(5); r.mo(1); } },
+        { id: 'rehab', t: 'Rehabilitasyon bisikleti', ic: '🚴', at: 'bike1', seat: 0, pose: 'sit', train: 'stamina', d: () => 'Dayanıklılık antrenmanı', run: (r) => { r.train('stamina'); } },
+        { id: 'treat', t: 'Sakatlık tedavisi', ic: '🩺', at: 'bed1', seat: 0, pose: 'lie', lie: true, ok: () => (Game.p.injuryWeeks || 0) > 0, usd: 200, wk: 0.2, d: () => 'Sakatlık süresi -1 hafta',
+          run: (r) => { const p = Game.p; p.injuryWeeks = Math.max(0, (p.injuryWeeks || 0) - 1); r.push(`${T2('Sakatlık')} -1 ${T2('hafta')}`); } },
+      ],
+    },
+    agent: {
+      // menajer ofisi: görüşme, sözleşme, sponsorlar, reklam çekimi
+      k: 'agent', mk: 'agent', n: 'Menajer ofisi', sub: 'Kariyerini konuş', W: 9, D: 7, spawn: [7, 6],
+      floor: ['carpet', '#5b4a3d'], wall: '#d9d2c5', wain: '#3b2a20',
+      items: [
+        { id: 'shelf', m: 'shelfwall', x: 0, y: 0 }, { id: 'window', m: 'citywindow', x: 3, y: 0 }, { id: 'plantA', m: 'plant2', x: 6, y: 0 }, { id: 'cooler', m: 'watercooler', x: 8, y: 0 },
+        { id: 'desk', m: 'execdesk', x: 3, y: 2 }, { id: 'v1', m: 'visitchair', x: 3, y: 4, r: 2 }, { id: 'v2', m: 'visitchair', x: 5, y: 4, r: 2 },
+        { id: 'sofa', m: 'leathersofa', x: 0, y: 4, r: 1 }, { id: 'glass', m: 'glasstable', x: 1, y: 4 }, { id: 'box', m: 'contractbox', x: 8, y: 3 }, { id: 'plantB', m: 'plant2', x: 8, y: 6 },
+      ],
+      npcs: [
+        { id: 'agent', seed: 111, opts: { outfit: 'shirt', shirt: '#2a2f3a', pants: '#1d2028' }, on: 'desk', seat: 0, pose: 'sittalk' },
+      ],
+      acts: [
+        { id: 'talk', t: 'Menajerinle görüş', ic: '🤝', at: 'v1', seat: 0, pose: 'sittalk', ok: () => !!life().manager, d: () => 'Moral +3 · Ün +0.2',
+          run: (r) => { r.mo(3); try { Player.addFame(Game.p, 0.2); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.2`); } },
+        { id: 'ad', t: 'Reklam çekimi', ic: '🎬', at: [6, 5], face: Math.PI * 0.25, pose: 'selfie', ok: () => !!life().manager && pro() && (Game.p.fame || 0) >= 15, d: () => 'Para · Ün +0.4 · Enerji -6',
+          run: (r) => { const p = Game.p; let g = Home3D.priceOf(500); try { g = Math.max(g, Math.round(Game.weeklyIncome() * 0.4)); } catch (e) { /* yok */ } p.money += g; r.push(`+${money(g)}`); try { Player.addFame(p, 0.4); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.4`); Player.addEnergy(p, -6); r.push(`${T2('Enerji')} -6`); } },
+        { id: 'contract', t: 'Sözleşmeni incele', ic: '📄', at: 'v2', pose: 'talk', ok: () => pro() && typeof Contract !== 'undefined', open: () => Contract.open(), d: () => 'Sözleşmem ekranını açar' },
+        { id: 'offers', t: 'Sponsor tekliflerine bak', ic: '💼', at: 'box', pose: 'talk', ok: () => !!life().manager, open: () => Phone.show('agent'), d: () => 'Menajer uygulamasını açar' },
+        { id: 'find', t: 'Menajer bul', ic: '🔎', at: 'v1', pose: 'talk', ok: () => !life().manager, open: () => Phone.show('agent'), d: () => 'Menajer uygulamasını açar' },
+      ],
+    },
   };
 
   // ---------- 3D sahne ----------
@@ -202,8 +276,39 @@ const Places = (() => {
   }
   function lieH(it) { const o = P.objs[it.id]; return (o && o.model && o.model.userData && o.model.userData.lieH) || 0.38; }
 
+  let GRASST = null;
+  function grassMat(w, d) {
+    if (!GRASST) {
+      GRASST = K.ctex(256, 256, (g, cw, ch) => {
+        for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#3f8f3a' : '#47a042'; g.fillRect(0, i * ch / 4, cw, ch / 4); } // biçilmiş çim şeritleri
+        for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '20,60,15' : '160,220,120'},${(Math.random() * 0.12).toFixed(3)})`; g.fillRect(Math.random() * cw, Math.random() * ch, 1.5, 2.5); }
+      });
+      GRASST.wrapS = GRASST.wrapT = T.RepeatWrapping;
+    }
+    const t = GRASST.clone(); t.needsUpdate = true; t.repeat.set(w / 4, d / 4); t.wrapS = t.wrapT = T.RepeatWrapping;
+    return new T.MeshStandardMaterial({ map: t, roughness: 0.92 });
+  }
+  function line(g, x, z, w, d) { const m = new T.Mesh(new T.PlaneGeometry(w, d), K.mat('#f4f6f0', 0.8)); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.006, z); m.receiveShadow = true; g.add(m); }
   function ground(def) {
     const g = new T.Group(), W = def.W, D = def.D;
+    if (def.outdoor && def.grass) {
+      // antrenman sahası: geniş çim, yarı saha çizgileri, arkada file çit
+      const gr = new T.Mesh(new T.PlaneGeometry(W + 40, D + 30), grassMat(W + 40, D + 30));
+      gr.rotation.x = -Math.PI / 2; gr.position.set(W / 2 + 10, 0, D / 2 + 8); gr.receiveShadow = true; gr.userData.floor = true; g.add(gr);
+      const L = 0.1, x0 = 1, x1 = W - 1, cx = W / 2, z1 = D - 1.5;
+      line(g, cx, 0.6, x1 - x0, L); line(g, x0, (0.6 + z1) / 2, L, z1 - 0.6); line(g, x1, (0.6 + z1) / 2, L, z1 - 0.6); line(g, cx, z1, x1 - x0, L); // dış çizgiler + orta çizgi
+      line(g, cx, 0.6 + 4.5, 11, L); line(g, cx - 5.5, 0.6 + 2.25, L, 4.5); line(g, cx + 5.5, 0.6 + 2.25, L, 4.5); // ceza sahası
+      line(g, cx, 0.6 + 1.8, 5, L); line(g, cx - 2.5, 0.6 + 0.9, L, 1.8); line(g, cx + 2.5, 0.6 + 0.9, L, 1.8); // kale alanı
+      const spot = new T.Mesh(new T.CircleGeometry(0.12, 12), K.mat('#f4f6f0', 0.8)); spot.rotation.x = -Math.PI / 2; spot.position.set(cx, 0.007, 0.6 + 3.4); g.add(spot);
+      const arc = new T.Mesh(new T.RingGeometry(2.9, 3.0, 40, 1, Math.PI, Math.PI), K.mat('#f4f6f0', 0.8)); arc.rotation.x = -Math.PI / 2; arc.position.set(cx, 0.007, z1); g.add(arc);
+      // file çit: arka ve sol kenar
+      const net = new T.MeshStandardMaterial({ color: '#1f3b2a', transparent: true, opacity: 0.55, roughness: 0.9, side: T.DoubleSide });
+      const f1 = new T.Mesh(new T.PlaneGeometry(W + 6, 3), net); f1.position.set(W / 2, 1.5, -1.2); g.add(f1);
+      const f2 = new T.Mesh(new T.PlaneGeometry(D + 6, 3), net); f2.rotation.y = Math.PI / 2; f2.position.set(-1.2, 1.5, D / 2); g.add(f2);
+      for (let x = -1; x <= W + 2; x += 3) K.Cy(g, 0.04, 0.04, 3.1, x, 0, -1.2, '#2b2f33', { r: 0.5, seg: 6 });
+      for (let z = 2; z <= D + 2; z += 3) K.Cy(g, 0.04, 0.04, 3.1, -1.2, 0, z, '#2b2f33', { r: 0.5, seg: 6 });
+      return g;
+    }
     if (def.outdoor) {
       // kum: oynanan alandan geniş; deniz: arka tarafta (düşük z)
       const wl = def.water, sd = D + 24 - (wl - 0.6); // kum yalnız kıyıdan öne: denizin altına girmez
@@ -308,7 +413,7 @@ const Places = (() => {
   function placeNpc(n) {
     const d = P.def;
     let look = n.look, opts = Object.assign({ number: null }, n.opts || {});
-    if (n.kind) { const c = companion(n.kind, 0); if (!c) return; n.ch = c; }
+    if (n.kind) { const c = companion(n.kind, n.seed || 0); if (!c) return; n.ch = c; }
     else {
       const r = rnd(1000 + (n.seed || 1) * 97 + d.k.length * 13);
       look = look || randLook(r, !!n.female); if (n.female) opts.female = true;
@@ -334,7 +439,7 @@ const Places = (() => {
   function setPose(ch, p) { if (!ch || ch.cur === p) return; ch.cur = p; if (ch.setPose) ch.setPose(p); }
 
   // ---------- aç ----------
-  const LOADT = { rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…' };
+  const LOADT = { rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
   function open(k) {
     const def = DEFS[k];
     if (P || !def || !Game.state || !Game.state.player || typeof Home3D === 'undefined' || !Home3D.kit) return;
@@ -410,7 +515,7 @@ const Places = (() => {
     P.npcs = list.map((n) => Object.assign({}, n));
     P.npcs.forEach((n) => { try { placeNpc(n); } catch (e) { n.ch = null; } });
     buildGrid();
-    P.char = playerChar(d.k === 'beach' ? 'swim' : 'casual');
+    P.char = playerChar(d.outfit || (d.k === 'beach' ? 'swim' : 'casual'));
     scene.add(P.char.g);
     P.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (P.ro) P.ro.observe(P.cv); else window.addEventListener('resize', resize);
@@ -503,9 +608,9 @@ const Places = (() => {
   function actCost(a) { return a.usd ? cost(a.usd, a.wk) : 0; }
   function useAct(a) {
     const u = used(), p = Game.p, st = Game.state;
-    if (u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
+    if (!a.open && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
     // her aktivite 1 aksiyon hakkı harcar (enerji/moral sınırsız doldurulamasın)
-    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (!a.open && st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
     if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
@@ -530,6 +635,11 @@ const Places = (() => {
       if (!P) return;
       face = a.face != null ? a.face : Math.atan2(target[0] - (P.pl.x + 0.5), target[1] - (P.pl.y + 0.5));
       P.pl.face = face;
+      if (a.open) { // bir ekran açan aktivite: mekândan çıkıp o ekranı açar (aksiyon harcamaz)
+        P.pl.anchor = { x: P.pl.x + 0.5, z: P.pl.y + 0.5, y: 0, face, pose: a.pose || 'talk', t: 2 };
+        setTimeout(() => { if (!P) return; const fn = a.open; close(); setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, 80); }, 900);
+        return;
+      }
       finish(a, face);
     });
   }
@@ -611,8 +721,8 @@ const Places = (() => {
     const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = st.ap;
     const bar = P.el.querySelector('.h3-bar');
     const acts = actsNow().map((a) => {
-      const done = !!u[P.def.k + '.' + a.id], c = actCost(a);
-      const sub = done ? esc(T2('Bu hafta yapıldı')) : `${esc(T2('1 aksiyon'))} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
+      const done = !a.open && !!u[P.def.k + '.' + a.id], c = actCost(a);
+      const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(T2('1 aksiyon'))} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
       return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
     }).join('');
     bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;

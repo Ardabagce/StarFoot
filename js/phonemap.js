@@ -15,12 +15,14 @@
   // (sıra değişmesin: konumlar bu sırayla dağıtılır, yeni yer en sona eklenir)
   const SOON = [
     { k: 'stadium', n: 'Stadyum', c: '#e0663a' },
-    { k: 'train', n: 'Antrenman tesisi', c: '#2fae6b' },
+    { k: 'train', n: 'Antrenman tesisi', c: '#2fae6b', go: 'train' },
     { k: 'mall', n: 'Alışveriş merkezi', c: '#9b6bff' },
     { k: 'beach', n: 'Sahil', c: '#2e9bd6', go: 'beach' },
     { k: 'food', n: 'Restoran', c: '#f2a93b', go: 'rest' },
     { k: 'club', n: 'Gece kulübü', c: '#e04f8a' },
     { k: 'family', n: 'Ailenin evi', c: '#46c08f', go: 'family' },
+    { k: 'physio', n: 'Fizyoterapi merkezi', c: '#3fb6c9', go: 'physio' },
+    { k: 'agent', n: 'Menajer ofisi', c: '#c9a227', go: 'agent' },
   ];
   const isOpen = (p) => !!(p && p.go && typeof Places !== 'undefined' && Places.DEFS && Places.DEFS[p.go]);
   function placeSub(p) { try { return Places.DEFS[p.go].sub; } catch (e) { return ''; } }
@@ -33,6 +35,8 @@
     food: '<path d="M-2.5-4.5v9M-4-4.5v3a1.5 1.5 0 0 0 3 0v-3"/><path d="M2.6 4.5v-9c1.6.6 2 2.6 2 4.5h-2"/>',
     club: '<path d="M-1.5 3.2V-3.6l4.5-1v6.3"/><circle cx="-2.8" cy="3.2" r="1.4"/><circle cx="1.7" cy="2.2" r="1.4"/>',
     family: '<path d="M0 4.2S-4.8 1-4.8-1.6A2.5 2.5 0 0 1 0-3.1a2.5 2.5 0 0 1 4.8 1.5C4.8 1 0 4.2 0 4.2z"/>',
+    physio: '<path d="M-1.6-4.4h3.2v2.8h2.8v3.2h-2.8v2.8h-3.2v-2.8h-2.8v-3.2h2.8z"/>',
+    agent: '<rect x="-4.6" y="-2" width="9.2" height="6" rx=".8"/><path d="M-1.8-2v-1.6h3.6V-2M-4.6 1h9.2"/>',
     lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
   };
 
