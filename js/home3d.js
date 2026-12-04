@@ -2,7 +2,7 @@
 // Alışveriş'ten aldığın eşyalar ve evdeki mobilya mağazasından aldıkların yerleştirilir; karakter evde yürür
 // ve eşyalarla haftada bir küçük aktiviteler yapar. three.js yalnız ev ilk açıldığında yüklenir (açılışı yavaşlatmaz).
 const Home3D = (() => {
-  const SRC3 = 'js/vendor/three.min.js', SRCM = 'js/home3d-models.js';
+  const SRC3 = 'js/vendor/three.min.js', SRCM = 'js/home3d-models.js', SRCC = 'js/home3d-char.js';
   let loading = null;
   function addScript(src) {
     return new Promise((res, rej) => {
@@ -15,7 +15,8 @@ const Home3D = (() => {
   function load() {
     if (window.THREE && window.HomeModels) return Promise.resolve();
     if (!loading) {
-      loading = (window.THREE ? Promise.resolve() : addScript(SRC3)).then(() => (window.HomeModels ? null : addScript(SRCM)));
+      loading = (window.THREE ? Promise.resolve() : addScript(SRC3)).then(() => (window.HomeModels ? null : addScript(SRCM)))
+        .then(() => (window.HomeChar ? null : addScript(SRCC).catch(() => null)));
       loading.catch(() => { loading = null; });
     }
     return loading;
@@ -87,6 +88,12 @@ const Home3D = (() => {
     kitchenIsland: { t: 'Kahvaltı hazırla', d: 'Enerji +5 · Moral +1', k: 'breakfast' },
   };
   const ICON = { sleep: '🛏️', rest: '🛋️', tv: '📺', game: '🎮', eat: '🧃', cook: '🍳', coffee: '☕', run: '🏃', lift: '🏋️', shoot: '⚽', ice: '🧊', trophy: '🏆', jersey: '👕', music: '🎵', chess: '♟️', read: '📚', video: '💻', dress: '👔', calm: '🐠', pool: '🎱', bar: '🍹', speaker: '🔊', bath: '🛁', shower: '🚿', breakfast: '🥐' };
+  // aktivitede karakterin pozu ve eşyaya göre yeri (on: eşyanın üstünde, dz: eşyanın önüne doğru kayma)
+  const POSE = {
+    sleep: { p: 'lie', on: true }, rest: { p: 'sit', on: true, dz: 0.08 }, game: { p: 'sit', on: true, dz: 0.05, only: ['gamechair'] },
+    run: { p: 'run', on: true, only: ['treadmill'] }, lift: { p: 'lift' }, shoot: { p: 'kick' }, music: { p: 'play' }, trophy: { p: 'cheer' }, jersey: { p: 'cheer' },
+    cook: { p: 'cook' }, breakfast: { p: 'cook' }, tv: { p: 'watch' }, calm: { p: 'watch' }, video: { p: 'watch' }, pool: { p: 'watch' }, speaker: { p: 'wave' },
+  };
   // eşyanın tercih ettiği oda
   const PREF = {
     bed: 'bed', bedKid: 'room', nightstand: 'bed', wardrobe: 'bed', desk: 'office', bookshelf: 'office',
@@ -289,9 +296,12 @@ const Home3D = (() => {
   // ---------- karakter ----------
   function makeChar() {
     const p = Game.p, L = (typeof Sprites !== 'undefined' && Sprites.me) ? Sprites.me(p) : { skin: '#dda67d', hair: '#2b1d14' };
-    let shirt = '#c8102e';
-    try { const c = Game.inStreet() ? null : Game.club(); if (c && c.c1) shirt = c.c1; } catch (e) { /* yok */ }
+    let shirt = '#c8102e', shirt2 = '#ffffff';
+    try { const c = Game.inStreet() ? null : Game.club(); if (c && c.c1) { shirt = c.c1; shirt2 = c.c2 || shirt2; } } catch (e) { /* yok */ }
     const kid = p.age <= 13;
+    if (typeof HomeChar !== 'undefined' && HomeChar.make) {
+      try { const hc = HomeChar.make(L, { shirt, shirt2, number: p.shirt || 10, kid }, T); hc.hc = true; return hc; } catch (e) { /* eski karaktere düş */ }
+    }
     const g = new T.Group(), skin = mat(L.skin, 0.55), top = mat(shirt, 0.8), bot = mat('#22252d', 0.85), hair = mat(L.hair || '#2b1d14', 0.5), shoe = mat('#f2f2f2', 0.45);
     const legs = [], arms = [];
     [-1, 1].forEach((s) => {
@@ -591,6 +601,7 @@ const Home3D = (() => {
     return null;
   }
   function walkTo(tx, ty, cb) {
+    R.pl.anchor = null;
     const sx = Math.round(R.pl.x), sy = Math.round(R.pl.y);
     const path = findPath(sx, sy, tx, ty);
     if (path === null) { toast('Oraya yol yok', 'bad'); return; }
@@ -612,9 +623,17 @@ const Home3D = (() => {
     if (pl.poseT > 0) { pl.poseT -= dt; if (pl.poseT <= 0) pl.pose = null; }
     if (R.tgtT > 0 && !moving) { R.tgtT -= dt; const tg = R.room.getObjectByName('tgt'); if (tg) { tg.material.opacity = Math.max(0, Math.min(0.8, R.tgtT)); if (R.tgtT <= 0) { R.room.remove(tg); tg.geometry.dispose(); tg.material.dispose(); } } }
     const ch = R.char;
-    ch.g.position.x = pl.x + 0.5; ch.g.position.z = pl.y + 0.5;
-    ch.g.rotation.y = lerpAng(ch.g.rotation.y, pl.face, Math.min(1, dt * 12));
-    animChar(ch, pl.phase, moving, pl.pose);
+    if (!pl.anchor || moving) {
+      ch.g.position.x = pl.x + 0.5; ch.g.position.z = pl.y + 0.5; ch.g.position.y = 0;
+      ch.g.rotation.y = lerpAng(ch.g.rotation.y, pl.face, Math.min(1, dt * 12));
+    }
+    if (ch.hc) {
+      const want = moving ? 'walk' : pl.anchor ? pl.anchor.pose : pl.pose === 'busy' ? 'cook' : pl.pose || 'idle';
+      if (ch.cur !== want) { ch.cur = want; ch.setPose(want); }
+      ch.update(dt);
+    } else animChar(ch, pl.phase, moving, pl.pose);
+    if (pl.anchor && pl.anchor.t != null && !moving) { pl.anchor.t -= dt; if (pl.anchor.t <= 0) pl.anchor = null; }
+    if (pl.anchor && !moving) { ch.g.position.x = pl.anchor.x; ch.g.position.z = pl.anchor.z; ch.g.position.y = pl.anchor.y || 0; ch.g.rotation.y = pl.anchor.face; }
     placeCam(Math.min(1, dt * 3));
     R.ren.render(R.scene, R.cam);
     R.raf = requestAnimationFrame(loop);
@@ -663,9 +682,25 @@ const Home3D = (() => {
     used[a.k] = 1;
     R.pl.pose = a.ap || a.k === 'music' || a.k === 'game' || a.k === 'cook' ? 'busy' : a.k === 'trophy' || a.k === 'jersey' ? 'cheer' : null;
     R.pl.poseT = 2.2;
+    poseAt(o, a.k);
     toast(`${T2(a.t)}: ${res.join(' · ')}`, 'good');
     Game.save();
     renderBar();
+  }
+  // karakteri eşyaya yerleştir (koltuğa oturur, yatağa uzanır, koşu bandına çıkar); yeni karakter yoksa önünde durur
+  function poseAt(o, k) {
+    const P = POSE[k];
+    if (!R.char.hc || !P) return;
+    const s = R.src[o.id], f = fp(o), fc = FACES[o.r];
+    if (P.only && P.only.indexOf(s.m) < 0) { R.pl.anchor = { x: R.pl.x + 0.5, z: R.pl.y + 0.5, face: R.pl.face, pose: P.p === 'sit' ? 'watch' : P.p, t: 4.5 }; return; }
+    if (P.on) {
+      const cx = f.x + f.w / 2, cz = f.y + f.d / 2, rot = o.r * Math.PI / 2;
+      const off = (P.dz || 0) * Math.max(f.w, f.d);
+      // yatak: baş arka tarafta; oturma: yüz eşyanın önüne dönük
+      R.pl.anchor = { x: cx + fc[0] * off, z: cz + fc[1] * off, y: s.m === 'treadmill' ? 0.16 : 0, face: k === 'sleep' ? rot : rot, pose: P.p };
+      return;
+    }
+    R.pl.anchor = { x: R.pl.x + 0.5, z: R.pl.y + 0.5, face: R.pl.face, pose: P.p, t: 4.5 };
   }
   function useObj(o) {
     const tiles = frontTiles(o);
@@ -883,7 +918,7 @@ const Home3D = (() => {
     try { if (R.ro) R.ro.disconnect(); else window.removeEventListener('resize', resize); } catch (e) { /* yok */ }
     try {
       if (R.room) disposeTree(R.room);
-      if (R.char) disposeTree(R.char.g);
+      if (R.char) { if (R.char.dispose) R.char.dispose(); else disposeTree(R.char.g); }
       if (R.ren) { R.ren.dispose(); if (R.ren.forceContextLoss) R.ren.forceContextLoss(); }
     } catch (e) { /* yok */ }
     R.el.remove();
