@@ -965,7 +965,7 @@ const Home3D = (() => {
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene(); scene.background = new T.Color('#0d1020');
-    const cam = new T.PerspectiveCamera(30, 1, 0.1, 120);
+    const cam = new T.PerspectiveCamera(30, 1, 0.8, 120); // yakın sınır 0.8: derinlik hassasiyeti artar, yüzey titremesi azalır
     scene.add(new T.HemisphereLight('#e4ecff', '#6b5846', 0.62));
     const N = info.n, sun = new T.DirectionalLight('#fff1dc', 1.35);
     sun.position.set(N / 2 + 6.5, 12, N / 2 + 3); sun.target.position.set(N / 2, 0, N / 2); scene.add(sun, sun.target);

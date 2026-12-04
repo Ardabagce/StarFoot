@@ -636,7 +636,7 @@ const Places = (() => {
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = d.outdoor ? 1.0 : 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene();
-    const cam = new T.PerspectiveCamera(30, 1, 0.1, 160);
+    const cam = new T.PerspectiveCamera(30, 1, 0.8, 160); // yakın sınır 0.8: derinlik hassasiyeti artar, yüzey titremesi azalır
     const N = Math.max(d.W, d.D);
     let sun;
     if (d.outdoor) {
