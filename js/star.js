@@ -623,9 +623,9 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- Güncelleme duyurusu (her sürümde bir kez) ----------
-const APP_VER = '1.0.30';
+const APP_VER = '1.0.31';
 // Duyuru içeriğinin sürümü: yeni duyuru yazılınca güncellenir (yalnız sürüm atlamak tekrar göstermez)
-const WN_VER = '1.0.30';
+const WN_VER = '1.0.31';
 const WhatsNew = {
   KEY: 'starfoot_whatsnew',
   // Hub'a girişte bir kez gösterir; gösterdiyse true döner. done(): pencere kapanınca çalışır.
@@ -643,6 +643,13 @@ const WhatsNew = {
   // Duyuruyu gösterir (Ayarlar'dan yeniden açılabilir): bu ve bir önceki güncelleme, geçmiş gibi
   show(done) {
     const it = (ic, t, d) => `<li><i data-emo>${ic}</i><span><b>${t}</b><small>${d}</small></span></li>`;
+    const v31 = [
+      it('💬', 'Yüzlerce yeni mesaj', 'Ailen, sevgilin, arkadaşların, hocan ve menajerin gündelik hayattan yazıyor; her cevabın kendi sonucu var.'),
+      it('📄', 'Sözleşmem', 'Maaşın, kalan süren, forma payın ve tüm maddeler Profil’de tek ekranda.'),
+      it('🧤', 'Uzatmada kaleci', 'Kupa maçı uzatmaya giderse kaleci olarak rakibin şutlarını artık sen karşılıyorsun.'),
+      it('⏩', 'Hızlı ilerleme milli maçta durur', 'Hazırlık maçları dahil her milli maç artık sana bırakılıyor.'),
+      it('🔧', 'Düzeltmeler', 'Altyapıdan sonra takılan kariyerler kurtarıldı, kaleye giden şutu arkadaşın artık kesmiyor, forma numaraları çakışmıyor.'),
+    ].join('');
     const v30 = [
       it('✨', 'Yeni animasyonlar ve efektler', 'Menülerde akıcı geçişler, maç kartında geri sayım; şutta top izi, golde flaş ve konfeti. Ayarlar’dan kapatabilirsin.'),
       it('🏠', 'Klasik ana ekran', 'Eski ana ekranı mı seviyorsun? Ayarlar > Genel > Klasik ana ekran.'),
@@ -701,11 +708,11 @@ const WhatsNew = {
     Game.modal(`<div class="wn"><div class="ev-tag">Güncelleme geçmişi</div>
       <h2>Yenilikler 🚀</h2>
       <div class="wn-v"><b>${WN_VER}</b><small>Bu güncelleme</small></div>
-      <ul class="wn-l">${v30}</ul>
-      <div class="wn-v old"><b>1.0.29</b><small>Önceki güncelleme</small></div>
+      <ul class="wn-l">${v31}</ul>
+      <div class="wn-v old"><b>1.0.30</b><small>Önceki güncelleme</small></div>
+      <ul class="wn-l old">${v30}</ul>
+      <div class="wn-v old"><b>1.0.29</b></div>
       <ul class="wn-l old">${v29}</ul>
-      <div class="wn-v old"><b>1.0.28</b></div>
-      <ul class="wn-l old">${v28}</ul>
       <p class="wn-note ok">Diamond’a eklenenlerin hiçbiri maçta güç vermez; ücretsiz oyunda hiçbir şey değişmedi.</p>
       <p class="wn-note">Teknik Direktör modu yepyeni bir fikir ve her güncellemede gelişmeye devam edecek. Fikirlerini bekliyoruz!</p></div>`, btns, { wide: true });
     if (typeof Premium !== 'undefined') Premium.track('whatsnew_view', { ver: WN_VER, premium: has ? 1 : 0 });

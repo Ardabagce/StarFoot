@@ -1,0 +1,8 @@
+11577|Des centaines de nouveaux messages
+11578|Ta famille, ta compagne, tes amis, ton entraîneur et ton agent t'écrivent sur le quotidien ; chaque réponse a sa propre conséquence.
+11579|Ton salaire, la durée restante, ta part sur les maillots et toutes les clauses sur un seul écran dans Profil.
+11580|Gardien en prolongation
+11581|Si un match de coupe va en prolongation, en tant que gardien tu affrontes désormais toi-même les tirs adverses.
+11582|L'avance rapide s'arrête aux matchs de sélection
+11583|Chaque match de sélection, amicaux compris, est désormais à jouer par toi.
+11584|Les carrières bloquées après le centre de formation sont débloquées, tes coéquipiers ne bloquent plus tes tirs cadrés et les numéros de maillot ne se répètent plus.

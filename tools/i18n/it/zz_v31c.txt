@@ -1,0 +1,8 @@
+11577|Centinaia di nuovi messaggi
+11578|Famiglia, partner, amici, allenatore e agente ti scrivono della vita di tutti i giorni; ogni risposta ha la sua conseguenza.
+11579|Stipendio, durata residua, quota sulle maglie e tutte le clausole in un'unica schermata nel Profilo.
+11580|Portiere ai supplementari
+11581|Se una partita di coppa va ai supplementari, da portiere ora affronti tu i tiri avversari.
+11582|L'avanzamento rapido si ferma alle partite della nazionale
+11583|Ogni partita della nazionale, amichevoli comprese, ora la giochi tu.
+11584|Le carriere bloccate dopo il settore giovanile sono state sbloccate, i compagni non bloccano più i tuoi tiri in porta e i numeri di maglia non si ripetono più.
