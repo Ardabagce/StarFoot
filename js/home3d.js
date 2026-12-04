@@ -600,8 +600,8 @@ const Home3D = (() => {
     const cam = R.cam, fr = R.focus != null ? R.rooms[R.focus] : null;
     const W = fr ? Math.max(fr.w, fr.d) + 1 : R.N, cx = fr ? fr.x + fr.w / 2 : R.N / 2 - 0.2, cz = fr ? fr.y + fr.d / 2 : R.N / 2 - 0.2;
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-    const fit = Math.max((W * 1.44) / 2 / Math.tan(hf / 2), (W * 0.95 + 1.4) / 2 / Math.tan(vf / 2));
-    const zoom = R.zoom || 1, follow = fr ? 0.15 : zoom < 0.95 ? 0.7 : 0.2;
+    const fit = Math.max((W * 1.5 + 0.8) / 2 / Math.tan(hf / 2), (W * 0.95 + 1.6) / 2 / Math.tan(vf / 2));
+    const zoom = R.zoom || 1, follow = fr ? 0.1 : zoom < 0.95 ? 0.7 : 0.06;
     R.dist = R.dist == null ? fit * zoom : R.dist + (Math.max(5, fit * zoom) - R.dist) * t;
     const tx = cx + ((R.pl.x + 0.5) - cx) * follow, tz = cz + ((R.pl.y + 0.5) - cz) * follow;
     R.camAt.x += (tx - R.camAt.x) * t; R.camAt.z += (tz - R.camAt.z) * t;
