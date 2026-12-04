@@ -80,7 +80,7 @@ const Hub = {
   },
   // kutucuk renkleri: aynı palet, konuya göre farklı ton
   PAL: { gold: '#ffcf3f', sky: '#4fb3ff', grass: '#34d27f', violet: '#b394ff', coral: '#ff8a5b', teal: '#2dd4bf', pink: '#f472b6', red: '#ff5a6a' },
-  COL: { table: 'sky', fix: 'grass', kings: 'coral', cups: 'gold', nat: 'red', world: 'teal', '@card': 'gold', '@career': 'violet', '@plan': 'grass', '@contract': 'teal' },
+  COL: { table: 'sky', fix: 'grass', kings: 'coral', cups: 'gold', nat: 'red', world: 'teal', '@card': 'gold', '@career': 'violet', '@plan': 'grass', '@contract': 'teal', '@home3d': 'coral' },
   color(key, i) {
     const k = String(key);
     let c = Hub.COL[k];
@@ -203,7 +203,7 @@ const Hub = {
     const meter = (l, v, c) => `<div class="hp-m"><span>${l}</span><b>${Math.round(v)}</b><i><em style="width:${U.clamp(v, 0, 100)}%;background:${c}"></em></i></div>`;
     const top = STATS.slice().sort((a, b) => p.stats[b.k] - p.stats[a.k]).slice(0, 3);
     const secs = Hub.frag(UI.player()).filter((e) => !e.classList.contains('pc'));
-    const list = [{ key: '@card', title: 'Özellikler', icon: Icon('star'), sub: `Güç ${ovr}` }, { key: '@career', title: 'Kariyer', icon: Icon('career'), sub: `${p.totals.goals} gol` }].concat(typeof Contract !== 'undefined' && !Game.isYouth() && !Game.inStreet() ? [{ key: '@contract', title: 'Sözleşmem', icon: Icon('contract'), sub: `${s.contract.years || 0} yıl` }] : []).concat(Hub.items(secs));
+    const list = [{ key: '@card', title: 'Özellikler', icon: Icon('star'), sub: `Güç ${ovr}` }, { key: '@career', title: 'Kariyer', icon: Icon('career'), sub: `${p.totals.goals} gol` }].concat(typeof Home3D !== 'undefined' ? [{ key: '@home3d', title: 'Evim', icon: Icon('home'), sub: '3D' }] : []).concat(typeof Contract !== 'undefined' && !Game.isYouth() && !Game.inStreet() ? [{ key: '@contract', title: 'Sözleşmem', icon: Icon('contract'), sub: `${s.contract.years || 0} yıl` }] : []).concat(Hub.items(secs));
     return `<div class="hub hub-prof">
       <section class="hub-hero hp-hero" style="--c1:${club.c1};--c2:${club.c2}">
         <canvas class="pc-fig hp-fig" aria-hidden="true"></canvas>
@@ -265,6 +265,7 @@ const Hub = {
   },
   open(tab, key, title) {
     if (key === '@contract') { if (typeof Contract !== 'undefined') Contract.open(); return; }
+    if (key === '@home3d') { if (typeof Home3D !== 'undefined') Home3D.open(); return; }
     const html = Hub.content(tab, key);
     if (html == null) return;
     Hub.build();
