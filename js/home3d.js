@@ -950,7 +950,13 @@ const Home3D = (() => {
     Game.save();
     Game.render();
   }
-  return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources };
+  // diğer 3D mekânlar (js/places.js) için ortak araçlar; evin kendi durumuna (R) dokunmaz
+  function kit() {
+    T = window.THREE;
+    if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, lite, lerpAng, usedNow, weekKey, priceOf };
+  }
+  return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
 
 // telefona "Evim" uygulaması

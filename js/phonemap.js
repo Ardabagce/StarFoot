@@ -1,5 +1,5 @@
 // Telefonda "Harita" uygulaması: koddan çizilen, telifsiz bir gece modu şehir haritası.
-// Şimdilik yalnız "Ev" gidilebilir yer; diğer yerler "Yakında" olarak işaretli.
+// Gidilebilir yerler: Ev, Restoran, Sahil, Ailenin evi (js/places.js); diğerleri "Yakında".
 (function () {
   if (typeof Phone === 'undefined') return;
   const W = 400, H = 720;
@@ -11,15 +11,19 @@
   function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
   function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
-  // yakında açılacak yerler (yalnız gösterim)
+  // haritadaki yerler; go: açılan 3D mekân (Places), go yoksa "Yakında"
+  // (sıra değişmesin: konumlar bu sırayla dağıtılır, yeni yer en sona eklenir)
   const SOON = [
     { k: 'stadium', n: 'Stadyum', c: '#e0663a' },
     { k: 'train', n: 'Antrenman tesisi', c: '#2fae6b' },
     { k: 'mall', n: 'Alışveriş merkezi', c: '#9b6bff' },
-    { k: 'beach', n: 'Sahil', c: '#2e9bd6' },
-    { k: 'food', n: 'Restoran', c: '#f2a93b' },
+    { k: 'beach', n: 'Sahil', c: '#2e9bd6', go: 'beach' },
+    { k: 'food', n: 'Restoran', c: '#f2a93b', go: 'rest' },
     { k: 'club', n: 'Gece kulübü', c: '#e04f8a' },
+    { k: 'family', n: 'Ailenin evi', c: '#46c08f', go: 'family' },
   ];
+  const isOpen = (p) => !!(p && p.go && typeof Places !== 'undefined' && Places.DEFS && Places.DEFS[p.go]);
+  function placeSub(p) { try { return Places.DEFS[p.go].sub; } catch (e) { return ''; } }
   const ICO = {
     home: '<path d="M-5 0l5-4.5L5 0"/><path d="M-3.6-1v4.6h7.2V-1"/>',
     stadium: '<ellipse cx="0" cy="0" rx="4.6" ry="3.2"/><ellipse cx="0" cy="0" rx="2" ry="1.2"/>',
@@ -28,6 +32,7 @@
     beach: '<path d="M-5 3c1.6-1 3.4-1 5 0s3.4 1 5 0"/><circle cx="1.5" cy="-2" r="2"/>',
     food: '<path d="M-2.5-4.5v9M-4-4.5v3a1.5 1.5 0 0 0 3 0v-3"/><path d="M2.6 4.5v-9c1.6.6 2 2.6 2 4.5h-2"/>',
     club: '<path d="M-1.5 3.2V-3.6l4.5-1v6.3"/><circle cx="-2.8" cy="3.2" r="1.4"/><circle cx="1.7" cy="2.2" r="1.4"/>',
+    family: '<path d="M0 4.2S-4.8 1-4.8-1.6A2.5 2.5 0 0 1 0-3.1a2.5 2.5 0 0 1 4.8 1.5C4.8 1 0 4.2 0 4.2z"/>',
     lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
   };
 
@@ -100,9 +105,18 @@
   }
 
   // ---------- rota: önce yatay sonra dikey, yollar boyunca ----------
-  function route(c) {
-    const [ai, aj] = c.me, [bi, bj] = c.home;
+  function route(c, sel) {
+    const [ai, aj] = c.me;
+    const sp = sel && sel !== 'home' ? c.spots.find((x) => x.k === sel) : null;
+    let bi = c.home[0], bj = c.home[1];
+    if (sp) {
+      // yerin bloğunun bana en yakın köşesi, oradan iğneye kısa yürüyüş
+      const cs = [[sp.b.i, sp.b.j], [sp.b.i + 1, sp.b.j], [sp.b.i, sp.b.j + 1], [sp.b.i + 1, sp.b.j + 1]];
+      cs.sort((u, v) => (Math.abs(u[0] - ai) + Math.abs(u[1] - aj)) - (Math.abs(v[0] - ai) + Math.abs(v[1] - aj)));
+      bi = cs[0][0]; bj = cs[0][1];
+    }
     const pts = [[c.xs[ai], c.ys[aj]], [c.xs[bi], c.ys[aj]], [c.xs[bi], c.ys[bj]]];
+    if (sp) pts.push([sp.x, sp.y]);
     let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
     return { pts, len };
   }
@@ -117,7 +131,7 @@
 
   // ---------- çizim ----------
   function mapSvg(c) {
-    const r = st.sel === 'home' ? route(c) : null;
+    const sp0 = c.spots.find((x) => x.k === st.sel), r = st.sel === 'home' || isOpen(sp0) ? route(c, st.sel) : null;
     let s = `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="#1b2230"/>`;
     // nehir
     let rp = ''; for (let x = -60; x <= W + 60; x += 10) rp += `${x === -60 ? 'M' : 'L'}${x},${c.riverY(x).toFixed(1)} `;
@@ -139,6 +153,7 @@
     // yakında yerler
     c.spots.forEach((p) => {
       const on = st.sel === p.k;
+      if (isOpen(p)) { s += `<g class="pm-pin open${on ? ' on' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 15 : 13}" fill="${p.c}" stroke="#fff" stroke-width="2.2"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g></g>`; return; }
       s += `<g class="pm-pin soon${on ? ' on' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 13 : 11}" fill="#3b4558" stroke="${on ? '#fff' : '#1b2230'}" stroke-width="2"/><g stroke="#b8c2d6" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g><g transform="translate(8,-8) scale(.8)"><circle r="5.5" fill="#1b2230"/><g stroke="#ffd34d" stroke-width="1.3" fill="none">${ICO.lock}</g></g></g>`;
     });
     // ev
@@ -172,6 +187,15 @@
         <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('Eve git'))}</span></button></div>`;
     }
     const sp = c.spots.find((x) => x.k === st.sel);
+    const dic = (p) => `<span class="pm-dic" style="background:${p.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</svg></span>`;
+    if (sp && isOpen(sp)) {
+      const r = route(c, sp.k), e = eta(r.len), best = e.modes[0];
+      return `<div class="pm-sheet"><i class="pm-grab"></i>
+        <div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
+        <div class="pm-modes">${e.modes.map((m, i) => `<span class="pm-mode${i ? '' : ' on'}">${svgI(m.k)}<b>${m.m} ${esc(tr('dk'))}</b></span>`).join('')}</div>
+        <p class="pm-meta"><b>${best.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(best.n))}</p>
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('Yola çık'))}</span></button></div>`;
+    }
     if (sp) {
       return `<div class="pm-sheet"><i class="pm-grab"></i>
         <div class="pm-dest"><span class="pm-dic" style="background:${sp.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[sp.k]}</svg></span><div><b>${esc(tr(sp.n))}</b><small>${esc(tr('Yakında açılacak'))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
@@ -180,15 +204,16 @@
     const r = route(c), e = eta(r.len);
     return `<div class="pm-sheet"><i class="pm-grab"></i><div class="pm-h">${esc(tr('Kayıtlı yerler'))}</div>
       <button type="button" class="pm-row" data-pm="home"><span class="pm-dic home">${svgI('pin', '#fff')}</span><span><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}</small></span><em>${e.modes[0].m} ${esc(tr('dk'))}</em></button>
+      ${c.spots.filter(isOpen).map((p) => `<button type="button" class="pm-row" data-pm="${p.k}">${dic(p)}<span><b>${esc(tr(p.n))}</b><small>${esc(tr(placeSub(p)))}</small></span><em>${eta(route(c, p.k).len).modes[0].m} ${esc(tr('dk'))}</em></button>`).join('')}
       <div class="pm-h">${esc(tr('Yakında'))}</div>
-      <div class="pm-soonl">${c.spots.map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div></div>`;
+      <div class="pm-soonl">${c.spots.filter((p) => !isOpen(p)).map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div></div>`;
   }
 
   function view() {
     const c = city();
     return `<div class="ph-appv pm">${mapSvg(c)}
       <div class="pm-top"><button class="pm-back" data-ph-back type="button" aria-label="←">${svgI('back')}</button><div class="pm-search">${svgI('pin')}<span>${esc(tr('Nereye gidiyorsun?'))}</span></div></div>
-      <div class="pm-chips"><button type="button" class="pm-chip${st.sel === 'home' ? ' on' : ''}" data-pm="home"><i style="background:#ff8a3d"></i>${esc(tr('Ev'))}</button>${c.spots.slice(0, 3).map((p) => `<button type="button" class="pm-chip dim" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div>
+      <div class="pm-chips"><button type="button" class="pm-chip${st.sel === 'home' ? ' on' : ''}" data-pm="home"><i style="background:#ff8a3d"></i>${esc(tr('Ev'))}</button>${c.spots.slice().sort((a, b) => isOpen(b) - isOpen(a)).map((p) => `<button type="button" class="pm-chip${isOpen(p) ? (st.sel === p.k ? ' on' : '') : ' dim'}" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div>
       <button type="button" class="pm-loc" data-pm="loc" aria-label="⌖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
       ${sheet(c)}<div class="ph-body pm-body"></div></div>`;
   }
@@ -196,8 +221,8 @@
   // ---------- eve git: mavi nokta rota boyunca kayar, sonra 3D ev açılır ----------
   function go() {
     if (st.going) return;
-    const c = city(), r = route(c), el = Phone.el && Phone.el.querySelector('.pm');
-    if (!el) return;
+    const c = city(), sel = st.sel, sp = c.spots.find((x) => x.k === sel), r = route(c, sel), el = Phone.el && Phone.el.querySelector('.pm');
+    if (!el || (sel !== 'home' && !isOpen(sp))) return;
     st.going = true;
     const car = el.querySelector('.pm-car'), me = el.querySelector('.pm-me'), btn = el.querySelector('.pm-go');
     if (btn) { btn.disabled = true; btn.classList.add('busy'); }
@@ -216,7 +241,7 @@
       else setTimeout(() => {
         st.going = false; st.sel = null;
         try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e2) { /* yok */ }
-        if (typeof Home3D !== 'undefined') Home3D.open();
+        if (sp) { if (typeof Places !== 'undefined') Places.open(sp.go); } else if (typeof Home3D !== 'undefined') Home3D.open();
       }, 180);
     };
     requestAnimationFrame(step);
@@ -257,8 +282,9 @@
     else {
       st.sel = st.sel === k ? null : k;
       // seçilen yeri (ev için rotanın tamamını) haritanın görünen ortasına getir
-      if (st.sel === 'home') { const r = route(c), xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]); st.pan = focus((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2); }
-      else if (st.sel) { const sp = c.spots.find((q) => q.k === st.sel); if (sp) st.pan = focus(sp.x, sp.y); }
+      const spS = c.spots.find((q) => q.k === st.sel);
+      if (st.sel === 'home' || isOpen(spS)) { const r = route(c, st.sel), xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]); st.pan = focus((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2); }
+      else if (spS) st.pan = focus(spS.x, spS.y);
     }
     Phone.render();
   });
