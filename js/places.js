@@ -602,8 +602,8 @@ const Places = (() => {
     K = Home3D.kit(); T = K.T;
     const el = document.createElement('div');
     el.className = 'h3 pl3';
-    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">⚡ <span class="h3-ap">0</span> ${esc(T2('aksiyon'))}</span></div>
-      <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button></div><div class="h3-load"><div class="h3-ld"><svg viewBox="0 0 64 64" class="h3-house"><path d="M32 58s-16-15-16-30a16 16 0 0 1 32 0c0 15-16 30-16 30z"/><circle class="h3-door" cx="32" cy="28" r="6"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
+    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">⚡ <span class="h3-ap">${Game.state.ap}</span> ${esc(T2('aksiyon'))}</span></div>
+      <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
@@ -632,7 +632,7 @@ const Places = (() => {
   function start() {
     const d = P.def, lt = P.lite;
     const ren = new T.WebGLRenderer({ canvas: P.cv, antialias: !lt, powerPreference: 'low-power' });
-    ren.setPixelRatio(lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
+    ren.setPixelRatio(K.pixelRatio ? K.pixelRatio(lt) : lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = d.outdoor ? 1.0 : 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene();
@@ -660,35 +660,48 @@ const Places = (() => {
     if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
     Object.assign(P, { ren, scene, cam, ray: new T.Raycaster(), camAt: new T.Vector3(d.W / 2 - 0.3, 0.55, d.D / 2 - 0.3) });
     const room = new T.Group(); P.room = room; scene.add(room);
-    room.add(ground(d));
-    d.items.forEach((it) => room.add(buildItem(it)));
-    if (d.neon) {
-      // gece kulübü: renkli, nabız gibi atan ışıklar
-      P.neon = [['#ff3fa4', 3, 3], ['#3fa9ff', 9, 4], ['#9b5bff', 6, 7]].map((q) => { const L = new T.PointLight(q[0], 1.1, 9, 1.4); L.position.set(q[1], 2.4, q[2]); room.add(L); return L; });
-      const df = P.objs.floor; P.floorMats = (df && df.model && df.model.userData && df.model.userData.mats) || [];
-    } else if (d.night) {
-      [[4, 5], [6, 5], [3.5, 8]].forEach((q) => { const L = new T.PointLight('#ffcf9a', 0.55, 6, 1.6); L.position.set(q[0], 2.2, q[1]); room.add(L); });
-      [[3.5, 5], [6, 5], [9, 5], [1, 4], [1, 7]].forEach((q) => pendant(room, q[0], q[1]));
-    } else if (!d.outdoor) {
-      const L = new T.PointLight('#ffe2b8', 0.35, 12, 1.6); L.position.set(d.W / 2, 2.5, d.D / 2); room.add(L);
-    }
+    // sahne parça parça kurulur: her karede ~12 ms iş, arada ekran ve dokunmalar yanıt verir (ANR/donma olmasın)
+    const tasks = [() => room.add(ground(d))];
+    d.items.forEach((it) => tasks.push(() => room.add(buildItem(it))));
+    tasks.push(() => {
+      if (d.neon) {
+        // gece kulübü: renkli, nabız gibi atan ışıklar
+        P.neon = [['#ff3fa4', 3, 3], ['#3fa9ff', 9, 4], ['#9b5bff', 6, 7]].map((q) => { const L = new T.PointLight(q[0], 1.1, 9, 1.4); L.position.set(q[1], 2.4, q[2]); room.add(L); return L; });
+        const df = P.objs.floor; P.floorMats = (df && df.model && df.model.userData && df.model.userData.mats) || [];
+      } else if (d.night) {
+        [[4, 5], [6, 5], [3.5, 8]].forEach((q) => { const L = new T.PointLight('#ffcf9a', 0.55, 6, 1.6); L.position.set(q[0], 2.2, q[1]); room.add(L); });
+        [[3.5, 5], [6, 5], [9, 5], [1, 4], [1, 7]].forEach((q) => pendant(room, q[0], q[1]));
+      } else if (!d.outdoor) {
+        const L = new T.PointLight('#ffe2b8', 0.35, 12, 1.6); L.position.set(d.W / 2, 2.5, d.D / 2); room.add(L);
+      }
+    });
     // NPC'ler: hafif modda kalabalığı azalt
     const list = lt ? d.npcs.filter((n, i) => n.kind || i < 3) : d.npcs;
     P.npcs = list.map((n) => Object.assign({}, n));
-    P.npcs.forEach((n) => { try { placeNpc(n); } catch (e) { n.ch = null; } });
-    buildGrid();
-    P.char = playerChar(d.outfit || (d.k === 'beach' ? 'swim' : 'casual'));
-    scene.add(P.char.g);
-    P.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
-    if (P.ro) P.ro.observe(P.cv); else window.addEventListener('resize', resize);
-    resize(); placeCam(1);
-    P.pan = { x: 0, z: 0 };
-    K.gesture(P.cv, P, () => Math.max(P.def.W, P.def.D), onTap);
-    prog(100);
-    const l = P.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
-    renderBar();
-    const h = S(); h.visits = (h.visits || 0) + 1;
-    P.raf = requestAnimationFrame(loop);
+    P.npcs.forEach((n) => tasks.push(() => { try { placeNpc(n); } catch (e) { n.ch = null; } }));
+    tasks.push(() => { buildGrid(); P.char = playerChar(d.outfit || (d.k === 'beach' ? 'swim' : 'casual')); scene.add(P.char.g); });
+    tasks.push(() => { try { if (ren.compile) ren.compile(scene, cam); } catch (e) { /* yok */ } }); // gölgelendiriciler önceden derlensin, ilk karede takılmasın
+    tasks.push(() => {
+      P.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+      if (P.ro) P.ro.observe(P.cv); else window.addEventListener('resize', resize);
+      resize(); placeCam(1);
+      P.pan = { x: 0, z: 0 };
+      K.gesture(P.cv, P, () => Math.max(P.def.W, P.def.D), onTap);
+      prog(100);
+      const l = P.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
+      renderBar();
+      const h = S(); h.visits = (h.visits || 0) + 1;
+      P.cap = lt ? 30 : 60; P.last = performance.now();
+      P.raf = requestAnimationFrame(loop);
+    });
+    let i = 0;
+    const step = () => {
+      if (!P || !P.alive || P.ren !== ren) return;
+      const t0 = performance.now();
+      while (i < tasks.length && performance.now() - t0 < 12) { try { tasks[i++](); } catch (e) { fail(e); return; } }
+      if (i < tasks.length) { prog(60 + 38 * i / tasks.length); setTimeout(step, 0); }
+    };
+    step();
   }
   function resize() { if (!P || !P.ren) return; const w = P.cv.clientWidth, h = P.cv.clientHeight; if (!w || !h) return; P.ren.setSize(w, h, false); P.cam.aspect = w / h; P.cam.updateProjectionMatrix(); }
   function placeCam(t) {
@@ -731,6 +744,8 @@ const Places = (() => {
   const lerpAng = (a, b, t) => { const d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; };
   function loop(now) {
     if (!P || !P.alive) return;
+    // kare hızı sınırı (hafif modda 30): pil ve ısınma, düşük cihazda takılma olmasın
+    if (P.cap && now - P.last < 1000 / P.cap - 2) { P.raf = requestAnimationFrame(loop); return; }
     const dt = Math.min(0.05, (now - P.last) / 1000); P.last = now;
     const pl = P.pl, moving = pl.path.length > 0, ch = P.char;
     if (moving) {

@@ -150,7 +150,7 @@
     B(g, W * .92, .2, D * .88, 0, .32, .04, '#f3f0ea', { r: .9, rd: .07 });
     var dz = D * .17, dd = D * .58;
     B(g, W * .95, .08, dd, 0, .49, dz, col, { r: .95, rd: .035 });
-    B(g, W * .955, .085, .16, 0, .5, dz - dd / 2 + .08, '#ffffff', { r: .95, rd: .035 });
+    B(g, W * .955, .085, .16, 0, .5, dz - dd / 2 + .076, '#ffffff', { r: .95, rd: .035 });
     B(g, W * .955, .083, .12, 0, .495, dz + dd / 2 - .3, sh(col, .7), { r: .95, rd: .035 });
     for (var s = -1; s <= 1; s += 2) B(g, W * .36, .13, .34, s * W * .22, .52, -hz + .36, '#ffffff', { r: .95, rd: .06 });
     if (t >= 2) { var p = B(g, .34, .26, .1, 0, .55, -hz + .5, t === 3 ? '#c9a24a' : sh(col, 1.3), { r: .95, rd: .05 }); p.rotation.x = -.35; }
@@ -183,7 +183,7 @@
       g2.fillStyle = 'rgba(46,111,208,.9)'; g2.fillRect(0, 0, w, 10); g2.fillRect(0, h - 10, w, 10);
     }, 1, 2);
     B(g, W * .88, .07, D * .6, 0, .42, D * .15, '#fff', { mat: k.texMat('ballduvetM', tex, { roughness: .95 }), rd: .03 });
-    B(g, W * .885, .075, .14, 0, .425, D * .15 - D * .3 + .07, '#ffffff', { r: .95, rd: .03 });
+    B(g, W * .885, .075, .14, 0, .425, D * .15 - D * .3 + .066, '#ffffff', { r: .95, rd: .03 });
     B(g, W * .55, .11, .3, 0, .44, -hz + .3, '#ffffff', { r: .95, rd: .05 });
     B(g, W * .92, .78, .08, 0, 0, -hz + .05, frame, { r: .5 });
     var st = k.ctex('kidstar', 128, 128, function (g2, w, h) {
@@ -269,7 +269,7 @@
     var kx = -W * .49 + uw * 4.5, kz = -hz + .3, kc = t >= 2 ? '#c9ced4' : '#e84a3c';
     Cy(g, .07, .085, .2, kx, ty, kz, kc, t >= 2 ? CH : { r: .35 });
     Cy(g, .03, .06, .04, kx, ty + .2, kz, '#222', { r: .4, seg: 12 });
-    B(g, .03, .14, .1, kx, ty + .06, kz - .1, '#222', { r: .4 });
+    B(g, .03, .135, .1, kx, ty + .06, kz - .1, '#222', { r: .4 });
     k.rc(g, .012, .02, .1, kx, ty + .14, kz + .1, kc, CH, -.7, 0, 0);
     /* utensil jar */
     Cy(g, .05, .05, .14, -W * .49 + uw * .5, ty, -hz + .2, '#f4f1ea', { r: .4, seg: 12 });
@@ -435,7 +435,7 @@
     var wm = k.wood(wood);
     for (var s = -1; s <= 1; s += 2) B(g, .045, 1.98, .38, s * (iw / 2 + .022), 0, sz, sh(wood, .9), { mat: wm });
     B(g, iw + .09, .045, .4, 0, 1.98, sz, sh(wood, .85), { mat: wm });
-    B(g, iw, 1.94, .02, 0, .02, -hz + .02, sh(wood, .7), { r: .7, sharp: true });
+    B(g, iw - .004, 1.94, .02, 0, .02, -hz + .02, sh(wood, .7), { r: .7, sharp: true });
     var lv = [.05, .52, .99, 1.46];
     var pal = ['#c0392b', '#2e6fd0', '#f2c14e', '#16a085', '#8e44ad', '#ecf0f1', '#d35400', '#2c3e50', '#e84393'];
     lv.forEach(function (y, li) {
@@ -588,7 +588,7 @@
     k.tube(g, [-.24, .45, -.1], [.24, .45, -.1], .015, wood, { mat: wm });
     var p = new k.T.Group(); p.position.set(0, 0, .02); p.rotation.x = -.13; g.add(p);
     B(p, .74, .04, .14, 0, .48, .05, wood, { mat: wm });
-    B(p, .74, .03, .02, 0, .5, .115, wood, { mat: wm });
+    B(p, .744, .03, .02, 0, .5, .115, wood, { mat: wm });
     var fr = pick([null, '#8a5a3b', '#1b1b1f', GOLDC], t);
     var cw = .66, chh = .82;
     if (fr) B(p, cw + .1, chh + .1, .05, 0, .5, .0, fr, t === 3 ? GOLD : { r: .5 });
@@ -682,7 +682,7 @@
     B(bk, .14, .6, .01, 0, .1, .062, acc, { r: .8, sharp: true });
     B(bk, .28, .11, .07, 0, .66, .08, acc, { r: .9, rd: .035 });
     B(bk, .24, .1, .07, 0, .16, .08, blk, { r: .9, rd: .035 });
-    if (t >= 1) B(bk, .1, .1, .006, 0, .45, .064, '#000', { mat: t === 3 ? k.H.mat(GOLDC, .25, .9) : k.emis('#111', acc, .9), sharp: true });
+    if (t >= 1) B(bk, .1, .1, .006, 0, .45, .067, '#000', { mat: t === 3 ? k.H.mat(GOLDC, .25, .9) : k.emis('#111', acc, .9), sharp: true });
     if (t >= 2) B(g, .5, .015, .02, 0, .3, .29, '#000', { mat: k.emis('#000', t === 3 ? '#f2c14e' : '#3fd2c7', 1.4), sharp: true });
   };
 
@@ -809,7 +809,7 @@
       B(g, cw - .12, .01, .02, 0, shelves[i] - .03, cz + .13, '#000', { mat: lightM, sharp: true });
     }
     var gl = k.pane(g, cw - .1, ch - .16, .012, 0, .15, cz + d / 2 - .006, k.glass()); gl.renderOrder = 2;
-    B(g, .02, ch - .16, .02, 0, .15, cz + d / 2 - .005, trim, to);
+    B(g, .02, ch - .164, .02, 0, .15, cz + d / 2 - .005, trim, to);
     for (s = -1; s <= 1; s += 2) B(g, .018, .14, .025, s * .04, .95, cz + d / 2 + .01, trim, to);
     B(g, cw, .03, .02, 0, .11, cz + d / 2 + .0, trim, to);
     var n = Math.max(0, Math.min(12, (o.cups | 0)));
@@ -929,14 +929,14 @@
     var fg = lum(col) > .6 ? '#141414' : '#ffffff';
     var ntex = k.H.textTex(String(num), col, fg, 128, 128, { fs: 92 });
     ntex.userData.cached = false;
-    var np = k.H.mesh(new T.PlaneGeometry(.2, .2), new T.MeshStandardMaterial({ map: ntex, roughness: .85 }), 0, cy - .05, cz + .002); np.castShadow = false; g.add(np);
+    var np = k.H.mesh(new T.PlaneGeometry(.2, .2), new T.MeshStandardMaterial({ map: ntex, roughness: .85 }), 0, cy - .05, cz + .004); np.castShadow = false; g.add(np);
     B(g, .08, .02, .006, 0, cy + .265, cz + .002, fg === '#ffffff' ? '#f4f4f4' : '#141414', { sharp: true }).castShadow = false;
     for (s = -1; s <= 1; s += 2) { var cf = B(g, .09, .02, .006, s * .26, cy + .105, cz + .002, fg === '#ffffff' ? '#f4f4f4' : '#141414', { sharp: true }); cf.rotation.z = s * .98; cf.castShadow = false; }
     k.pane(g, fw - .08, fh - .08, .006, 0, y0 + .04, zf + .045, k.glass());
     var pl = k.texMat('jerseyPlaque' + t, k.ctex('jplaque' + t, 256, 48, function (g2, w, h) {
       g2.fillStyle = t === 3 ? '#d4a73a' : '#c0c4ca'; g2.fillRect(0, 0, w, h); g2.fillStyle = '#1b1b1f'; g2.font = '700 26px sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('MATCH WORN', w / 2, h / 2 + 1);
     }), { roughness: .3, metalness: .6 });
-    B(g, .26, .05, .006, 0, y0 + .015, zf + .028, '#fff', { mat: pl, sharp: true });
+    B(g, .26, .05, .006, 0, y0 + .015, zf + .031, '#fff', { mat: pl, sharp: true });
   };
 
   /* ---------- pool table 3x2 ---------- */
@@ -1105,8 +1105,8 @@
     B(g, W * .9, .05, .62, 0, 0, -hz + .31, k.sh(stone, .75), { r: .6 });
     for (var s = -1; s <= 1; s += 2) B(g, .3, .78, .32, s * .6, .05, sz, stone, { r: r });
     B(g, 1.5, .26, .32, 0, .83, sz, stone, { r: r });
-    B(g, .9, .78, .04, 0, .05, -hz + .03, '#1b1512', { r: 1 });
-    B(g, .9, .02, .3, 0, .05, sz, '#151110', { r: 1 });
+    B(g, .91, .78, .04, 0, .05, -hz + .03, '#1b1512', { r: 1 });
+    B(g, .914, .02, .3, 0, .05, sz, '#151110', { r: 1 });
     B(g, 1.7, .06, .4, 0, 1.09, -hz + .2, t === 3 ? '#f2efe8' : '#5a3a22', { r: .5 });
     if (t === 3) { B(g, 1.72, .025, .42, 0, 1.08, -hz + .2, GOLDC, GOLD); B(g, .92, .025, .03, 0, .8, sz + .17, GOLDC, GOLD); }
     B(g, 1.3, 1.1, .2, 0, 1.15, -hz + .1, k.sh(stone, .92), { r: r });
@@ -1115,7 +1115,7 @@
     var f1 = k.emis('#ff7a1a', '#ff6a00', 1.8), f2 = k.emis('#ffd24a', '#ffc21a', 1.8);
     [[-.2, .28], [-.05, .38], [.1, .32], [.24, .24]].forEach(function (p) {
       Cy(g, 0, .07, p[1], p[0], .14, sz, '#000', { mat: f1, seg: 8 }).castShadow = false;
-      Cy(g, 0, .04, p[1] * .6, p[0], .14, sz + .03, '#000', { mat: f2, seg: 8 }).castShadow = false;
+      var f2m = Cy(g, 0, .04, p[1] * .6, p[0], .14, sz + .03, '#000', { mat: f2, seg: 8 }); f2m.castShadow = false; f2m.rotation.y = PI / 8;
     });
     var my = 1.15;
     for (s = -1; s <= 1; s += 2) {
@@ -1178,7 +1178,7 @@
     var bowl = k.Cy(g, .19, .14, .13, 0, .27, z0 + .04, '#fff', { mat: en, seg: 20 }); bowl.scale.set(1, 1, 1.28);
     var seat = k.Cy(g, .195, .195, .03, 0, .4, z0 + .04, t === 2 ? '#2b2b30' : '#fbfbfb', { r: .3, seg: 20 }); seat.scale.set(1, 1, 1.28);
     var lid = k.Cy(g, .19, .19, .02, 0, .43, z0 + .04, t === 2 ? '#2b2b30' : '#fbfbfb', { r: .3, seg: 20 }); lid.scale.set(1, 1, 1.26);
-    B(g, .2, .06, .1, 0, .37, z0 - .21, '#fff', { mat: en });
+    B(g, .2, .055, .1, 0, .37, z0 - .21, '#fff', { mat: en, rd: .0132 });
     B(g, .4, .36, .17, 0, .42, -.38, '#fff', { mat: en, rd: .04 });
     B(g, .42, .03, .19, 0, .78, -.38, '#fff', { mat: en, rd: .012 });
     k.Cy(g, .035, .035, .012, 0, .81, -.38, tc, to);
@@ -1202,7 +1202,7 @@
     B(g, .78, .04, .5, 0, .84, cz + .01, t >= 2 ? '#f2efe8' : '#e8e4dc', { r: t >= 2 ? .12 : .3 });
     var en = enamel(k);
     k.Cy(g, .17, .12, .12, 0, .88, cz + .03, '#fff', { mat: en, seg: 20 });
-    k.Cy(g, .145, .145, .004, 0, .996, cz + .03, '#dfe6ea', { r: .2, seg: 18 });
+    k.Cy(g, .145, .145, .006, 0, .997, cz + .03, '#dfe6ea', { r: .2, seg: 18 });
     chromeTap(k, g, 0, .88, cz - .18, .12, tc, to);
     k.Cy(g, .028, .03, .12, .27, .88, cz - .1, '#7ec8e3', { r: .2, seg: 10 });
     k.Cy(g, .01, .01, .04, .27, 1.0, cz - .1, '#f4f4f4', { seg: 6 });
@@ -1227,11 +1227,11 @@
     B(g, .9, h, .03, 0, .06, -e + .005, '#fff', { mat: tm, sharp: true });
     B(g, .03, h, .87, -e + .005, .06, .015, '#fff', { mat: tm, sharp: true });
     var gm = k.glass();
-    k.pane(g, .86, h - .05, .01, .0, .06, e - .005, gm).renderOrder = 2;
-    k.pane(g, .01, h - .05, .86, e - .005, .06, .0, gm).renderOrder = 2;
-    B(g, .03, h - .04, .03, e - .015, .06, e - .015, tc, to);
-    B(g, .9, .025, .025, 0, h, e - .012, tc, to);
-    B(g, .025, .025, .9, e - .012, h, 0, tc, to);
+    k.pane(g, .86, h - .05, .01, .0, .06, e - .009, gm).renderOrder = 2;
+    k.pane(g, .01, h - .05, .86, e - .009, .06, .0, gm).renderOrder = 2;
+    B(g, .03, h - .04, .03, e - .0165, .06, e - .0165, tc, to);
+    B(g, .894, .025, .025, .003, h, e - .0125, tc, to);
+    B(g, .025, .025, .894, e - .0125, h, .003, tc, to);
     B(g, .02, .3, .02, .05, .95, e + .002, tc, to);
     k.tube(g, [-.2, 1.9, -e + .02], [-.2, 1.95, -e + .22], .012, tc, to);
     k.Cy(g, .1, .1, .015, -.2, 1.9, -e + .24, tc, to);
@@ -1290,7 +1290,7 @@
     var wm = k.wood(col), dark = k.sh(col, .75);
     var pw = W * .92, slats = 14, sw = pw / slats;
     for (var i = 0; i < slats; i++) B(g, sw * .7, 2.0, .025, -pw / 2 + sw * (i + .5), 0, -hz + .02, col, { mat: wm, sharp: true });
-    B(g, pw, 2.0, .01, 0, 0, -hz + .004, '#1b1b1f', { r: .9, sharp: true });
+    B(g, pw, 1.995, .01, 0, 0, -hz + .006, '#1b1b1f', { r: .9, sharp: true });
     var sbz = -hz + .24;
     B(g, W * .9, .36, .4, 0, .16, sbz, dark, { mat: k.wood(dark) });
     for (i = 0; i < 3; i++) B(g, W * .29, .32, .012, -W * .3 + i * W * .3, .18, sbz + .206, col, { mat: wm, sharp: true });

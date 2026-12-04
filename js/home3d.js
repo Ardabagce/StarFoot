@@ -481,7 +481,20 @@ const Home3D = (() => {
   function comfort() { return objsOf().reduce((a, o) => a + ((R.src[o.id] && R.src[o.id].c) || 0), 0) + Math.round(R.info.m2 / 40); }
 
   // ---------- sahne ----------
-  function lite() { try { return typeof FX !== 'undefined' && FX.lite && FX.lite(); } catch (e) { return false; } }
+  // hafif mod: oyunun hafif efekt ayarı ya da zayıf Android cihaz (≤4 çekirdek veya ≤4 GB bellek)
+  let LITE = null;
+  function lite() {
+    try { if (typeof FX !== 'undefined' && FX.lite && FX.lite()) return true; } catch (e) { /* yok */ }
+    if (LITE == null) {
+      try {
+        const ua = navigator.userAgent || '', dm = navigator.deviceMemory || 0, hc = navigator.hardwareConcurrency || 0;
+        LITE = /Android/i.test(ua) && ((dm && dm <= 4) || (hc && hc <= 4));
+      } catch (e) { LITE = false; }
+    }
+    return LITE;
+  }
+  // çözünürlük: hafifte 1; Android'de en fazla 1.5, diğerlerinde 2
+  function pixelRatio(lt) { const dpr = window.devicePixelRatio || 1; if (lt) return 1; return Math.min(/Android/i.test(navigator.userAgent || '') ? 1.5 : 2, dpr); }
   function buildModel(o) {
     const s = R.src[o.id], g = new T.Group();
     const sw = o.r % 2 === 1, w = sw ? s.d : s.w, d = sw ? s.w : s.d;
@@ -648,6 +661,7 @@ const Home3D = (() => {
   function lerpAng(a, b, t) { const d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; }
   function loop(now) {
     if (!R || !R.alive) return;
+    if (R.cap && now - R.last < 1000 / R.cap - 2) { R.raf = requestAnimationFrame(loop); return; } // kare hızı sınırı
     const dt = Math.min(0.05, (now - R.last) / 1000); R.last = now;
     const pl = R.pl, moving = pl.path.length > 0;
     if (moving) {
@@ -894,6 +908,10 @@ const Home3D = (() => {
 .h3-zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}.h3-zm button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,14,30,.75);color:#fff;font-size:20px;font-weight:700}
 .h3-load{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c2550,#0d1020 70%);z-index:3;transition:opacity .35s}
 .h3-load.out{opacity:0;pointer-events:none}.h3-ld{display:flex;flex-direction:column;align-items:center;gap:12px}
+.sf-ldlogo{font-family:var(--display,inherit);font-weight:800;font-style:italic;font-size:34px;letter-spacing:-.01em;line-height:1;color:#fff}.sf-ldlogo span{color:var(--flood,#ffcf3f)}
+.sf-ball{width:30px;height:30px;animation:sfball .55s cubic-bezier(.5,0,.5,1) infinite alternate;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+@keyframes sfball{from{transform:translateY(-16px) rotate(0)}to{transform:translateY(4px) rotate(140deg)}}
+@media (max-width:900px){.h3{bottom:calc(var(--tabbar,64px) + env(safe-area-inset-bottom,0px))}.h3 .h3-bar{padding-bottom:10px}}
 .h3-house{width:72px;height:72px;fill:none;stroke:#ffcf3f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;animation:h3draw 1.6s ease-in-out infinite alternate}
 .h3-door{fill:rgba(255,207,63,.25)}@keyframes h3draw{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
 .h3-lt{font-size:14px;opacity:.9}.h3-pb{width:160px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.h3-pb i{display:block;height:100%;width:0;background:#ffcf3f;border-radius:3px;transition:width .3s}
@@ -930,8 +948,8 @@ const Home3D = (() => {
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     const el = document.createElement('div');
     el.className = 'h3';
-    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-h3="close" aria-label="Kapat">←</button><span class="h3-tt"><b>Evim</b><span class="h3-sub"></span></span><span class="h3-apb">⚡ <span class="h3-ap">0</span> aksiyon</span></div>
-      <div class="h3-view"><canvas></canvas><div class="h3-rooms"></div><div class="h3-zm"><button type="button" data-h3="zin" aria-label="Yakınlaştır">+</button><button type="button" data-h3="zout" aria-label="Uzaklaştır">−</button></div><div class="h3-load"><div class="h3-ld"><svg viewBox="0 0 64 64" class="h3-house"><path d="M8 30 32 10l24 20" /><path d="M14 26v26h36V26" /><path class="h3-door" d="M27 52V38h10v14" /></svg><b class="h3-lt">Evin hazırlanıyor…</b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div><div class="h3-shop" hidden></div></div>
+    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-h3="close" aria-label="Kapat">←</button><span class="h3-tt"><b>Evim</b><span class="h3-sub"></span></span><span class="h3-apb">⚡ <span class="h3-ap">${Game.state.ap}</span> aksiyon</span></div>
+      <div class="h3-view"><canvas></canvas><div class="h3-rooms"></div><div class="h3-zm"><button type="button" data-h3="zin" aria-label="Yakınlaştır">+</button><button type="button" data-h3="zout" aria-label="Uzaklaştır">−</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt">Evin hazırlanıyor…</b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div><div class="h3-shop" hidden></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
@@ -961,7 +979,7 @@ const Home3D = (() => {
     syncLayout(info);
     const lt = lite();
     const ren = new T.WebGLRenderer({ canvas: R.cv, antialias: !lt, powerPreference: 'low-power' });
-    ren.setPixelRatio(lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
+    ren.setPixelRatio(pixelRatio(lt));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene(); scene.background = new T.Color('#0d1020');
@@ -982,6 +1000,8 @@ const Home3D = (() => {
     prog(100);
     const l = R.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
     renderBar();
+    R.cap = lt ? 30 : 60;
+    try { if (ren.compile) ren.compile(scene, cam); } catch (e) { /* yok */ }
     R.raf = requestAnimationFrame(loop);
     const newOnes = R.lay.filter((o) => !o.placed).length;
     if (newOnes) toast(`${newOnes} eşya depoda bekliyor · Evi düzenle`, '');
@@ -1011,10 +1031,18 @@ const Home3D = (() => {
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone, pixelRatio };
   }
   return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
+
+// alttaki sekmelere (Merkez, Lig, Kadro, Profil, Telefon) dokununca açık 3D görünüm kapanır
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('#tabs button');
+  if (!b) return;
+  try { if (typeof Places !== 'undefined' && Places.isOpen && Places.isOpen()) Places.close(); } catch (x) { /* yok */ }
+  try { if (Home3D.isOpen()) Home3D.close(); } catch (x) { /* yok */ }
+}, true);
 
 // telefona "Evim" uygulaması
 (function () {

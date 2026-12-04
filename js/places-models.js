@@ -732,12 +732,12 @@
       a.push(P.box(1.82, .1, .08, 0, 2.15, .28)); a.push(P.box(1.82, .1, .08, 0, 2.15, -.88));
       return a;
     });
-    B(g, 1.66, 2.1, .04, 0, .08, -.9, '#fff', { mat: k.texMat('deckM', deck, { roughness: .9 }) });
+    B(g, 1.66, 2.1, .04, 0, .08, -.895, '#fff', { mat: k.texMat('deckM', deck, { roughness: .9 }) });
     var bam = k.ctex('bamboo', 256, 64, function (g2, w, h) {
       g2.fillStyle = '#c9a463'; g2.fillRect(0, 0, w, h);
       for (var i = 0; i < 16; i++) { g2.fillStyle = 'rgba(90,60,20,.4)'; g2.fillRect(i * 16, 0, 2, h); g2.fillStyle = 'rgba(255,240,200,.25)'; g2.fillRect(i * 16 + 5, 0, 4, h); g2.fillStyle = 'rgba(90,60,20,.35)'; g2.fillRect(i * 16, (i * 23) % 40 + 10, 16, 2); }
     });
-    B(g, 1.7, .98, .36, 0, .08, .16, '#fff', { mat: k.texMat('bambooM', bam, { roughness: .8 }) });
+    B(g, 1.7, .92, .36, 0, .08, .16, '#fff', { mat: k.texMat('bambooM', bam, { roughness: .8 }) });
     B(g, 1.9, .06, .52, 0, 1.0, .22, '#7a5230', { mat: k.wood('#7a5230', .6) });
     /* back shelf + bottles */
     B(g, 1.3, .04, .2, 0, 1.45, -.78, pine, { mat: k.wood(pine, .8) });
@@ -820,7 +820,7 @@
         [0, 1, 2, 0, 2, 3, 0, 3, 4, 1, 5, 2]);
     }
     var net = k.add(g, GEOS.bgoalNet, '#fff', { mat: netMat(k, 'netW') }); net.castShadow = true;
-    k.B(g, 2.9, .006, .06, 0, 0, fz + .12, '#2e6fd0', { r: .9, sharp: true });
+    k.B(g, 2.9, .009, .06, 0, 0, fz + .12, '#2e6fd0', { r: .9, sharp: true });
     k.Sp(g, .11, .7, .11, .36, '#fff', { mat: k.ballMat(), seg: 16 });
     k.mm(g, 'bgoalPads', k.mat('#f2c14e', .7), function () { return [P.cy(.065, .065, .5, -hx, 0, fz, '#fff', 12), P.cy(.065, .065, .5, hx, 0, fz, '#fff', 12)]; });
   };
@@ -892,7 +892,7 @@
     });
     k.torus(g, .17, .045, .63, py + .3, .2, RED, { r: .5, seg: 16 }, 0, PI / 2, 0);
     k.mm(g, 'lgFlag', k.vc(.6), function () {
-      return [P.cy(.015, .015, .9, .65, py + 1.1, -.55, '#d9dde1', 6), P.box(.004, .26, .38, .65, py + 1.7, -.36, RED), P.box(.006, .09, .38, .65, py + 1.79, -.36, '#f2c14e')];
+      return [P.cy(.015, .015, .9, .65, py + 1.1, -.55, '#d9dde1', 6), P.box(.004, .26, .38, .65, py + 1.7, -.36, RED), P.box(.01, .09, .388, .65, py + 1.79, -.36, '#f2c14e')];
     });
     k.Cy(g, .02, .02, .14, -.3, py + .08, -.3, '#1a1a1a', { r: .3, seg: 8 }).rotation.z = 1.2;
   };
@@ -1106,7 +1106,7 @@
       return [P.box(.05, .95, .36, -cw / 2 + .05, .92, cz - .03), P.box(.05, .95, .36, cw / 2 - .05, .92, cz - .03),
         P.box(cw, .12, .4, 0, 1.87, cz - .02), P.box(cw + .08, .04, .44, 0, 1.99, cz - .02), P.box(.04, .95, .03, 0, .92, cz + .14)];
     });
-    B(g, cw - .1, .95, .02, 0, .92, cz - .2, '#e8dcc6', { r: .9 });
+    B(g, cw - .1, .95, .02, 0, .92, cz - .195, '#e8dcc6', { r: .9 });
     k.mm(g, 'cabShelves', k.glass(), function () { return [P.box(cw - .1, .015, .3, 0, 1.22, cz - .04), P.box(cw - .1, .015, .3, 0, 1.53, cz - .04)]; }).castShadow = false;
     var gp = k.mm(g, 'cabPanes', k.glass(), function () { return [P.box(cw / 2 - .1, .92, .01, -cw / 4 + .01, .93, cz + .15), P.box(cw / 2 - .1, .92, .01, cw / 4 - .01, .93, cz + .15)]; });
     gp.castShadow = false; gp.renderOrder = 3;
@@ -1393,8 +1393,8 @@
     k.mm(g, 'conesSet', k.vc(.6), function () {
       var a = [];
       for (var i = 0; i < 6; i++) a.push(P.geo(sc, i % 2 ? .45 : -.45, 0, -.8 + i * .32, i % 2 ? '#ffc400' : '#ff4d00'));
-      a.push(P.cy(.12, .12, .006, -.3, 0, .82, '#ff4d00', 16));
-      a.push(P.cy(.12, .12, .006, .3, 0, .82, '#ffc400', 16));
+      a.push(P.cy(.12, .12, .009, -.3, 0, .82, '#ff4d00', 16));
+      a.push(P.cy(.12, .12, .009, .3, 0, .82, '#ffc400', 16));
       return a;
     });
     k.Sp(g, .11, -.62, .11, .78, '#fff', { mat: k.ballMat(), seg: 16 });
@@ -1552,7 +1552,7 @@
     k.B(bg, .9, .025, .07, 0, -.35, .04, '#c9ced4', { r: .3, m: .6 });
     k.mm(bg, 'tbdMarkers', k.vc(.4), function () {
       return [P.cy(.009, .009, .12, -.3, -.315, .045, '#1f4fbf', 8, [0, 0, PI / 2]), P.cy(.009, .009, .12, -.12, -.315, .05, '#c0392b', 8, [0, 0, PI / 2]),
-        P.box(.1, .04, .03, .28, -.325, .045, '#2b2b2e'), P.box(.1, .015, .03, .28, -.29, .045, '#e9e4d6')];
+        P.box(.1, .04, .03, .28, -.325, .045, '#2b2b2e'), P.box(.104, .015, .034, .28, -.29, .045, '#e9e4d6')];
     });
     k.mm(g, 'tbdMagnets', k.vc(.5), function () { return [P.cy(.012, .012, .01, -.36, 1.43, .1, '#f2c414', 10, [PI / 2 - .12, 0, 0]), P.cy(.012, .012, .01, .38, 1.41, .1, '#2e8b57', 10, [PI / 2 - .12, 0, 0])]; });
   };
@@ -1657,7 +1657,7 @@
     k.Cy(g, .055, .055, .004, 0, top, -.74, '#0f3c40', { r: .9, seg: 16 }).scale.set(1, 1, 1.5);
     B(g, .52, .004, 1.42, 0, top, .2, '#fbfbf6', { r: .95, sharp: true });
     k.rx(g, .05, .5, 0, .5, .86, '#fbfbf6', { r: .95, seg: 14 });
-    k.mm(g, 'tbdRollBr', k.mat('#9aa0a6', .3, .6), function () { return [P.box(.02, .1, .06, -.27, .48, .86), P.box(.02, .1, .06, .27, .48, .86)]; });
+    k.mm(g, 'tbdRollBr', k.mat('#9aa0a6', .3, .6), function () { return [P.box(.02, .1, .06, -.275, .48, .86), P.box(.02, .1, .06, .275, .48, .86)]; });
     k.B(g, .5, .02, .12, 0, top, .9, '#fbfbf6', { r: .95, sharp: true }).rotation.x = .5;
     g.userData.seats = [[0, 0, 0]]; g.userData.lieH = top;
   };
@@ -1817,7 +1817,7 @@
   M.foamrack = function (k, g, W, D, o) {
     var P = k.P, B = k.B, T = k.T, hz = D / 2, cz = -hz + .2;
     B(g, 1.86, 1.2, .02, 0, .5, -hz + .01, '#f4f6f6', { r: .6 });
-    B(g, 1.86, .06, .025, 0, 1.64, -hz + .012, TEAL, { r: .5 });
+    B(g, 1.87, .065, .025, 0, 1.64, -hz + .0135, TEAL, { r: .5 });
     k.mm(g, 'frFrame', k.mat('#3a3d42', .4, .5), function () {
       var a = [];
       [-.9, .9].forEach(function (x) { a.push(P.box(.04, 1.62, .04, x, 0, cz - .17)); a.push(P.box(.04, 1.62, .04, x, 0, cz + .17)); a.push(P.box(.04, .04, .38, x, 1.58, cz)); });
@@ -1925,7 +1925,7 @@
     var scr = B(g, .32, .2, .003, 0, ty + .035, dz + .062, '#000', { mat: k.emis('#10202e', '#4a7fb0', .7), sharp: true }); scr.rotation.x = .22;
     k.mm(g, 'edDocs', k.vc(.8), function () {
       return [P.box(.24, .03, .32, .62, ty, dz - .05, '#f6f3ea', [0, .12, 0]), P.box(.24, .012, .32, .64, ty + .03, dz - .04, '#5a1e16', [0, -.06, 0]),
-        P.box(.21, .004, .3, -.42, ty, dz - .08, '#f6f3ea', [0, -.2, 0]), P.box(.12, .03, .2, .3, ty, dz + .2, '#1d1d20'), P.box(.1, .02, .05, .3, ty + .03, dz + .17, '#2b2b2e', [-.3, 0, 0])];
+        P.box(.21, .004, .3, -.42, ty + .004, dz - .08, '#f6f3ea', [0, -.2, 0]), P.box(.12, .03, .2, .3, ty, dz + .2, '#1d1d20'), P.box(.1, .02, .05, .3, ty + .03, dz + .17, '#2b2b2e', [-.3, 0, 0])];
     });
     k.mm(g, 'edPens', k.vc(.35, .3), function () {
       return [P.cy(.035, .035, .1, -.66, ty, dz + .12, '#2b2b2e', 12), P.cy(.004, .004, .14, -.67, ty + .03, dz + .11, BRS, 6, [.2, 0, .15]), P.cy(.004, .004, .14, -.65, ty + .03, dz + .13, '#1d1d20', 6, [-.15, 0, -.1]),
@@ -2093,7 +2093,7 @@
       return [P.box(ww, .06, .1, 0, 0, z0), P.box(ww, .06, .1, 0, wh - .06, z0), P.box(.06, wh, .1, -ww / 2 + .03, 0, z0), P.box(.06, wh, .1, ww / 2 - .03, 0, z0),
         P.box(.04, wh, .08, -.48, 0, z0), P.box(.04, wh, .08, .48, 0, z0), P.box(ww, .04, .08, 0, .38, z0)];
     });
-    B(g, ww, .04, .2, 0, .0, z0 + .1, '#d8d4cc', { r: .3 });
+    B(g, ww - .01, .04, .2, 0, .0, z0 + .1, '#d8d4cc', { r: .3 });
   };
 
   /* ---------- watercooler 1x1 ---------- */
@@ -2116,7 +2116,7 @@
   M.plant2 = function (k, g, W, D, o) {
     var P = k.P;
     k.add(g, k.lathe('pot2', [[0, 0], [.16, 0], [.18, .02], [.2, .42], [.205, .44], [.18, .44], [.175, .4], [0, .4]], 18), o.col || '#e8e6e1', { r: .7 });
-    k.Cy(g, .18, .18, .02, 0, .38, 0, '#3b2a1e', { r: 1, seg: 18 });
+    k.Cy(g, .18, .18, .02, 0, .386, 0, '#3b2a1e', { r: 1, seg: 18 });
     k.mm(g, 'figTrunk', k.mat('#6d5a48', .9), function () {
       return [P.tube([0, .38, 0], [.03, 1.02, .01], .026, '#fff', 8, .02), P.tube([.03, 1.0, .01], [-.02, 1.72, .03], .02, '#fff', 7, .012),
         P.tube([.03, .98, .01], [.15, 1.36, -.06], .014, '#fff', 6, .008), P.tube([-.0, 1.28, .02], [-.14, 1.52, .07], .012, '#fff', 6, .007)];
@@ -2208,7 +2208,7 @@
   M.lockers = function (k, g, W, D, o) {
     var P = k.P, B = k.B, hz = D / 2, bz = -hz, dep = .5, cz = bz + dep / 2, Ht = 2.1, n = 4, cw = 2.88 / n, x0 = -1.44;
     var col = o.col || '#c8102e', wood = '#9a6a42', nums = [7, 9, 10, 11];
-    B(g, 2.88, Ht, .03, 0, 0, bz + .015, k.sh(col, .42), { r: .85 });
+    B(g, 2.87, Ht, .03, 0, 0, bz + .02, k.sh(col, .42), { r: .85 });
     k.mm(g, 'lkFrame', k.wood(wood, .5), function () {
       var a = [];
       for (var i = 0; i <= n; i++) a.push(P.box(.04, Ht, dep, x0 + i * cw + (i === 0 ? .02 : (i === n ? -.02 : 0)), 0, cz));
@@ -2330,10 +2330,10 @@
   /* ---------- showcase 2x1: lit glass trophy cabinet (cups + medals), against the back wall ---------- */
   M.showcase = function (k, g, W, D, o) {
     var P = k.P, B = k.B, hz = D / 2, cd = .5, cz = -hz + cd / 2 + .02, cw = 1.84, by = .55, gh = 1.25, lit = !!o.lit, DK = '#1c1d22';
-    B(g, cw, by, cd, 0, 0, cz, DK, { r: .45 });
+    B(g, cw, by - .01, cd, 0, 0, cz, DK, { r: .45 });
     B(g, cw + .02, .025, cd + .02, 0, by - .025, cz, BRS, BR);
     B(g, cw - .1, .08, .006, 0, .22, cz + cd / 2, '#fff', { mat: k.texMat('scPlateM', signTex(k, 'scPlateT', 256, 24, '#c9a24a', '#2b1d16', ['HALL OF HONOURS'], 'Georgia, serif'), { roughness: .3, metalness: .6 }), sharp: true });
-    B(g, cw - .04, gh, .02, 0, by, cz - cd / 2 + .02, '#fff', { mat: lit ? k.emis('#14213d', '#1b3568', .55, .9) : k.mat('#14213d', .95) });
+    B(g, cw - .07, gh, .02, 0, by, cz - cd / 2 + .02, '#fff', { mat: lit ? k.emis('#14213d', '#1b3568', .55, .9) : k.mat('#14213d', .95) });
     k.mm(g, 'scPosts', k.mat(DK, .35, .5), function () {
       var a = []; legs4(k, null, cw / 2 - .015, cd / 2 - .015, function (x, z) { a.push(P.box(.03, gh, .03, x, by, cz + z)); }); return a;
     });
@@ -2341,7 +2341,7 @@
     var lp = B(g, cw - .12, .01, cd - .12, 0, by + gh - .011, cz, '#fff', { mat: lit ? k.emis('#fff7e0', '#fff1c8', 2.2) : k.mat('#e8e4dc', .4), sharp: true }); lp.castShadow = false;
     k.mm(g, 'scShelf', k.glass(), function () { return [P.box(cw - .06, .015, cd - .08, 0, by + .62, cz)]; }).castShadow = false;
     var gp = k.mm(g, 'scPanes', k.glass(), function () {
-      return [P.box(cw - .03, gh, .01, 0, by, cz + cd / 2 - .006), P.box(.01, gh, cd - .03, -cw / 2 + .006, by, cz), P.box(.01, gh, cd - .03, cw / 2 - .006, by, cz)];
+      return [P.box(cw - .03, gh - .004, .01, 0, by + .002, cz + cd / 2 - .009), P.box(.01, gh - .004, cd - .03, -cw / 2 + .009, by + .002, cz), P.box(.01, gh - .004, cd - .03, cw / 2 - .009, by + .002, cz)];
     }); gp.castShadow = false; gp.renderOrder = 3;
     var cup = k.lathe('bigCup', BIGCUP, 18), cupA = k.lathe('cupA', LATHE.cupA, 14), y1 = by + .635;
     k.mm(g, 'scGold', goldMat(k), function () {
@@ -2410,15 +2410,15 @@
       for (var i = 1; i < 5; i++) { var t = i / 5; c.beginPath(); c.moveTo(t * (vx - gw / 2), h - t * (h - vy - gh / 2)); c.lineTo(w - t * (w - vx - gw / 2), h - t * (h - vy - gh / 2)); c.stroke(); }
       c.fillStyle = 'rgba(255,240,200,.5)'; for (i = 1; i < 5; i++) { var tt = i / 5; c.fillRect(vx - 10, tt * (vy - gh / 2) - 3, 20, 4); }
     });
-    B(g, 2 * ow, oy + ow, .01, 0, 0, bz + .005, '#fff', { mat: glowMat(k, 'tunInnerM', it, .6, { roughness: .9 }), sharp: true }).castShadow = false;
+    B(g, 2 * ow, oy + ow, .01, 0, 0, bz + .01, '#fff', { mat: glowMat(k, 'tunInnerM', it, .6, { roughness: .9 }), sharp: true }).castShadow = false;
     k.mm(g, 'tunTrim', k.mat('#c9ced4', .25, .8), function () {
-      return [P.tor(ow + .05, .05, 0, oy, fz + .01, '#fff', [0, 0, 0], PI, 18), P.box(.1, oy, .1, -ow - .05, 0, fz), P.box(.1, oy, .1, ow + .05, 0, fz), P.box(2.9, .06, .06, 0, FT - .06, fz)];
+      return [P.tor(ow + .05, .05, 0, oy, fz + .01, '#fff', [0, 0, 0], PI, 18), P.box(.104, oy, .1, -ow - .048, 0, fz), P.box(.104, oy, .1, ow + .048, 0, fz), P.box(2.89, .055, .06, 0, FT - .06, fz)];
     });
     k.mm(g, 'tunPads', k.mat(col, .8), function () {
       return [P.rb(.34, 2.3, .08, .03, -1.18, .15, fz + .04), P.rb(.34, 2.3, .08, .03, 1.18, .15, fz + .04)];
     });
     k.mm(g, 'tunPadLines', k.mat('#f4f4f2', .7), function () {
-      var a = []; for (var i = 0; i < 4; i++) { a.push(P.box(.34, .012, .086, -1.18, .6 + i * .5, fz + .04)); a.push(P.box(.34, .012, .086, 1.18, .6 + i * .5, fz + .04)); } return a;
+      var a = []; for (var i = 0; i < 4; i++) { a.push(P.box(.346, .012, .086, -1.18, .6 + i * .5, fz + .04)); a.push(P.box(.346, .012, .086, 1.18, .6 + i * .5, fz + .04)); } return a;
     });
     k.mm(g, 'tunLampBox', k.mat('#1d1d20', .4, .4), function () { return [P.rb(.26, .16, .1, .03, -1.18, 2.58, fz + .05), P.rb(.26, .16, .1, .03, 1.18, 2.58, fz + .05), P.rb(1.5, .46, .1, .03, 0, 2.86, fz + .05)]; });
     k.mm(g, 'tunLamps', k.emis('#fffbe8', '#fff1c8', 2.4), function () { return [P.box(.2, .1, .01, -1.18, 2.61, fz + .1), P.box(.2, .1, .01, 1.18, 2.61, fz + .1)]; }).castShadow = false;
@@ -2490,7 +2490,7 @@
   function sneakerParts(P, a, x, y, z, up, sole, acc, yaw) {
     var r = [0, yaw || 0, 0];
     a.push(P.rb(.1, .075, .26, .035, x, y + .02, z, up, r)); a.push(P.rb(.105, .025, .27, .01, x, y, z, sole, r));
-    a.push(P.box(.104, .02, .06, x - Math.sin(yaw || 0) * .1, y + .06, z - Math.cos(yaw || 0) * .1, acc, r));
+    a.push(P.box(.108, .02, .06, x - Math.sin(yaw || 0) * .1, y + .06, z - Math.cos(yaw || 0) * .1, acc, r));
   }
 
   /* ---------- storefront 3x1: shop front against the back wall; opts.kind = fashion | tech | shoes | jewel ---------- */
@@ -2502,10 +2502,10 @@
     B(g, ww, py, .38, wc, 0, bz + .21, kind === 'tech' || kind === 'jewel' ? '#14161c' : '#f4f2ee', { r: .5 });
     k.mm(g, 'sfFrame', k.mat(dk, .35, .6), function () {
       return [P.box(.06, top + .6, .1, -1.42, 0, gz), P.box(.1, top, .1, wx1 + .05, 0, gz), P.box(.06, top + .6, .1, 1.42, 0, gz), P.box(2.9, .08, .1, 0, top, gz),
-        P.box(ww, .05, .1, wc, py - .05, gz), P.box(2.9, .1, .12, 0, top + .5, gz + .01), P.box(.04, top - .04, .06, 1.34, 0, gz + .01)];
+        P.box(ww, .05, .1, wc, py - .05, gz), P.box(2.9, .1, .12, 0, top + .5, gz + .01), P.box(.04, top - .035, .06, 1.34, 0, gz + .005)];
     });
     k.mm(g, 'sfBulk', k.mat('#e8e6e1', .5), function () { return [P.box(ww - .06, py - .05, .03, wc, 0, gz + .01)]; });
-    var gl = k.mm(g, 'sfGlass', k.glass(), function () { return [P.box(ww - .06, top - py, .012, wc, py, gz), P.box(.76, top - .06, .012, dx, .02, gz + .02)]; });
+    var gl = k.mm(g, 'sfGlass', k.glass(), function () { return [P.box(ww - .06, top - py, .012, wc, py, gz), P.box(.76, top - .065, .012, dx, .02, gz + .02)]; });
     gl.castShadow = false; gl.renderOrder = 3;
     k.mm(g, 'sfDoorBits', k.mat('#c9ced4', .2, .85), function () {
       return [P.box(.78, .05, .04, dx, 0, gz + .02), P.box(.78, .05, .04, dx, top - .09, gz + .02), P.box(.04, top - .06, .04, dx - .37, .02, gz + .02), P.box(.04, top - .06, .04, dx + .37, .02, gz + .02),
@@ -2628,7 +2628,7 @@
       return a;
     });
     k.mm(g, 'mbSteel', k.mat('#2b2d31', .35, .6), function () {
-      return [P.box(.04, .54, .04, -.7, .4, -.3, '#fff', [-.18, 0, 0]), P.box(.04, .54, .04, .7, .4, -.3, '#fff', [-.18, 0, 0]), P.box(.04, .04, .48, -.7, .38, .02), P.box(.04, .04, .48, .7, .38, .02)];
+      return [P.box(.04, .54, .04, -.7, .4, -.305, '#fff', [-.18, 0, 0]), P.box(.04, .54, .04, .7, .4, -.305, '#fff', [-.18, 0, 0]), P.box(.04, .04, .48, -.7, .38, .02), P.box(.04, .04, .48, .7, .38, .02)];
     });
     k.mm(g, 'mbBag', k.vc(.8), function () { return [P.rb(.22, .26, .1, .02, .8, .45, .02, '#e8436f', [0, -.3, 0]), P.tor(.06, .007, .8, .71, .02, '#1d1d20', [0, -.3, 0], PI)]; });
     g.userData.seats = [[-.45, .04, 0], [.45, .04, 0]]; g.userData.seatH = .45;
@@ -2645,8 +2645,8 @@
         var ty = (i + 1) * dy, h = Math.min(.32, ty), zc = zb - (i + .5) * dz;
         a.push(P.box(.94, h, dz, 0, ty - h, zc, '#4a4d53')); a.push(P.box(.94, .006, .025, 0, ty, zb - i * dz - .013, '#f2c414'));
       }
-      a.push(P.box(1.0, .02, .5, 0, 0, zb + .27, '#8d9399')); a.push(P.box(1.0, .022, .03, 0, 0, zb + .03, '#f2c414'));
-      a.push(P.box(1.0, .02, .3, 0, Hs, zt - .16, '#8d9399')); a.push(P.box(1.0, .022, .03, 0, Hs, zt - .02, '#f2c414'));
+      a.push(P.box(1.0, .02, .5, 0, 0, zb + .27, '#8d9399')); a.push(P.box(.99, .025, .03, 0, 0, zb + .03, '#f2c414'));
+      a.push(P.box(1.0, .02, .3, 0, Hs, zt - .16, '#8d9399')); a.push(P.box(.99, .025, .03, 0, Hs, zt - .02, '#f2c414'));
       return a;
     });
     var skM = k.tmat('escSkirt', function () { return new T.MeshStandardMaterial({ color: '#b8bec4', roughness: .3, metalness: .7, side: T.DoubleSide }); });
@@ -2759,7 +2759,7 @@
       c.fillStyle = '#1f3a6b'; c.fillRect(0, h - 22, w, 22); c.fillStyle = '#fff'; c.font = '700 12px Arial, sans-serif'; c.textAlign = 'center'; c.fillText('LEVEL 1', w / 2, h - 10);
     });
     B(g, .54, .95, .006, 0, .78, .102, '#fff', { mat: glowMat(k, 'dirMapM', tx, .85), sharp: true }).castShadow = false;
-    B(g, .64, .26, .21, 0, 1.82, 0, '#1f3a6b', { r: .4 });
+    B(g, .65, .265, .21, 0, 1.82, 0, '#1f3a6b', { r: .4 });
     var it = k.ctex('dirIconsT', 256, 96, function (c, w, h) {
       c.fillStyle = '#1f3a6b'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.fillStyle = '#fff'; c.lineWidth = 5;
       c.beginPath(); c.arc(50, 48, 26, 0, 7); c.stroke(); c.font = '900 30px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('i', 50, 50);
@@ -3070,7 +3070,7 @@
     k.mm(g, 'vipIce', k.mat('#eef9ff', .1, 0, '#9fdcf0', .25), function () { var a = [], r = rng(3); for (var i = 0; i < 7; i++) { var an = i * .9; a.push(P.box(.035, .03, .035, .02 + Math.cos(an) * .06, ty + .14, tz - .06 + Math.sin(an) * .06, '#fff', [r(), r(), r()])); } return a; });
     var bg = new T.Group(); bg.position.set(.02, ty + .04, tz - .06); bg.rotation.set(.25, 0, .12); g.add(bg);
     k.add(bg, k.lathe('bottle', LATHE.bottle, 10), '#14361f', { r: .15, m: .2 });
-    k.Cy(bg, .015, .015, .075, 0, .23, 0, GOLD, { r: .3, m: .8, seg: 8 });
+    k.Cy(bg, .015, .015, .079, 0, .23, 0, GOLD, { r: .3, m: .8, seg: 8 });
     var fl = k.lathe('flute', [[0, 0], [.03, 0], [.03, .004], [.004, .01], [.004, .1], [.02, .12], [.024, .2], [.021, .2], [.017, .125], [0, .115]], 12);
     var fg = k.mm(g, 'vipFlutes', k.glass(), function () { return [P.geo(fl, -.18, ty, tz + .1), P.geo(fl, .2, ty, tz + .12)]; }); fg.castShadow = false; fg.renderOrder = 2;
     k.mm(g, 'vipFizz', k.mat('#f2d98a', .1, 0, '#a88a2a', .4), function () { return [P.cy(.019, .015, .06, -.18, ty + .125, tz + .1, '#fff', 10), P.cy(.019, .015, .06, .2, ty + .125, tz + .12, '#fff', 10)]; });
@@ -3310,7 +3310,7 @@
     var P = k.P, T = k.T;
     k.mm(g, 'psEasel', k.wood('#a87c52', .6), function () {
       return [P.tube([-.32, 0, .18], [-.26, 1.72, -.02], .02, '#fff', 6), P.tube([.32, 0, .18], [.26, 1.72, -.02], .02, '#fff', 6), P.tube([0, 0, -.38], [0, 1.6, -.06], .018, '#fff', 6),
-        P.box(.76, .03, .07, 0, .66, .1)];
+        P.box(.77, .03, .07, 0, .66, .1)];
     });
     var tx = k.ctex('posterT', 256, 352, function (c, w, h) {
       var gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1f6fd1'); gr.addColorStop(1, '#22b5c9'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
@@ -3332,8 +3332,8 @@
   M.checkin = function (k, g, W, D, o) {
     var P = k.P, B = k.B, T = k.T, acc = o.col || '#1f5fa8', cz = -.08, ch = 1.05, xs = [-.92, .92];
     k.mm(g, 'ciBody', k.mat('#eef0f2', .35), function () { return xs.map(function (x) { return P.box(.98, ch, .56, x, 0, cz); }); });
-    k.mm(g, 'ciTops', k.mat('#2a2c31', .25, .4), function () { var a = []; xs.forEach(function (x) { a.push(P.box(1.02, .04, .64, x, ch, cz + .02)); a.push(P.box(.98, .04, .4, x, .76, cz - .08)); }); return a; });
-    k.mm(g, 'ciAcc' + acc, k.mat(acc, .4), function () { return xs.map(function (x) { return P.box(.98, .14, .012, x, .72, cz + .285); }); });
+    k.mm(g, 'ciTops', k.mat('#2a2c31', .25, .4), function () { var a = []; xs.forEach(function (x) { a.push(P.box(1.02, .04, .64, x, ch, cz + .02)); a.push(P.box(.97, .04, .39, x, .76, cz - .075)); }); return a; });
+    k.mm(g, 'ciAcc' + acc, k.mat(acc, .4), function () { return xs.map(function (x) { return P.box(.97, .14, .012, x, .72, cz + .285); }); });
     k.mm(g, 'ciScale', k.vc(.5, .3), function () {
       var a = [P.box(.62, .26, .88, 0, 0, -.02, '#c9ced4'), P.box(.56, .025, .86, 0, .26, -.02, '#141416'), P.box(.04, .08, .9, -.31, .26, -.02, '#9aa0a6'), P.box(.04, .08, .9, .31, .26, -.02, '#9aa0a6'),
         P.box(.66, .7, .06, 0, 0, -.45, '#9aa0a6'), P.box(.66, .06, .14, 0, .66, -.42, '#9aa0a6')];
@@ -3437,7 +3437,7 @@
       [-.97, 0, .97].forEach(function (x) { a.push(P.box(.05, wh, .08, x, 0, z0)); });
       return a;
     });
-    B(g, ww, .05, .24, 0, 0, z0 + .14, '#c9ced4', { r: .3, m: .6 });
+    B(g, ww - .01, .05, .24, 0, 0, z0 + .14, '#c9ced4', { r: .3, m: .6 });
   };
 
   /* ---------- luggage 1x1: upright trolley case (handle extended) + one lying on its side ---------- */
@@ -3465,7 +3465,7 @@
   /* ---------- cafecart 2x1: airport café counter, pastry display + coffee machine, menu board (front +z) ---------- */
   M.cafecart = function (k, g, W, D, o) {
     var P = k.P, B = k.B, T = k.T, acc = o.col || '#2f6b4f', cz = -.1, ty = 1.0, dep = .6;
-    k.mm(g, 'ccBody', k.wood('#8a5a36', .5), function () { return [P.box(1.9, ty - .05, dep, 0, .05, cz)]; });
+    k.mm(g, 'ccBody', k.wood('#8a5a36', .5), function () { return [P.box(1.9, ty - .1, dep, 0, .05, cz)]; });
     B(g, 1.92, .05, dep + .06, 0, 0, cz, '#2a2c31', { r: .5 });
     var ft = k.ctex('cafeFront' + acc, 512, 128, function (c, w, h) {
       c.fillStyle = acc; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.1)'; for (var i = 0; i < w; i += 32) c.fillRect(i, 0, 14, h);
