@@ -51,9 +51,23 @@
     lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
   };
 
-  function hasCar() {
-    try { const own = (Game.p.mall && Game.p.mall.own) || {}; return Object.values(own).some((x) => x && x.t === 'car'); } catch (e) { return false; }
+  // sahip olunan araçlar: Alışveriş (mall), Arabalar uygulaması (items), lüks araçlar (lux) — hepsi garajda görünenlerle aynı
+  function rides() {
+    const p = Game.p, out = { car: null, light: null };
+    try {
+      const own = (p.mall && p.mall.own) || {};
+      if (Object.values(own).some((x) => x && typeof x === 'object' && (x.t === 'car' || x.cat === 'auto'))) out.car = 'Araba';
+      const items = (p.items || []).map((id) => (typeof ITEMS !== 'undefined' ? ITEMS.find((q) => q.id === id) : null)).filter(Boolean);
+      if (!out.car && items.some((it) => it.art === 'car')) out.car = 'Araba';
+      if (!out.car && (p.lux || []).some((id) => ['suv', 'sport', 'hyper'].indexOf(id) >= 0)) out.car = 'Araba';
+      if (!out.car && items.some((it) => it.art === 'moto')) out.car = 'Motosiklet';
+      if (items.some((it) => it.art === 'bike')) out.light = 'Bisiklet';
+      else if (items.some((it) => it.art === 'scooter')) out.light = 'Scooter';
+    } catch (e) { /* yok */ }
+    return out;
   }
+  function hasCar() { return !!rides().car; }
+  Phone.rides = rides;
   function homeName() {
     try { if (typeof Home3D !== 'undefined' && Home3D.homeInfo) { const i = Home3D.homeInfo(); return { n: i.name, m2: i.m2 }; } } catch (e) { /* yok */ }
     return { n: 'Ev', m2: 0 };
@@ -154,7 +168,9 @@
   function eta(len) {
     const km = Math.max(0.6, len * 0.012);
     const out = [];
-    if (hasCar()) out.push({ k: 'car', n: 'Araba', m: Math.max(3, Math.round(km / 28 * 60 + 2)) });
+    const rd = rides();
+    if (rd.car) out.push({ k: 'car', n: rd.car, m: Math.max(3, Math.round(km / 28 * 60 + 2)) });
+    if (rd.light) out.push({ k: 'bike', n: rd.light, m: Math.max(4, Math.round(km / 14 * 60 + 1)), en: 1 });
     out.push({ k: 'bus', n: 'Toplu taşıma', m: Math.max(5, Math.round(km / 16 * 60 + 6)) });
     const wm = Math.max(6, Math.round(km / 5 * 60));
     out.push({ k: 'walk', n: 'Yürüyüş', m: wm, en: Math.max(2, Math.min(8, Math.round(wm / 8))) });
@@ -165,7 +181,7 @@
   function costTxt(m) {
     const money = (v) => (typeof U !== 'undefined' && U.money ? U.money(v) : String(v));
     if (m.k === 'bus') return `${tr('Bilet')} ${money(fare())}`;
-    if (m.k === 'walk') return `${tr('Enerji')} -${m.en}`;
+    if (m.k === 'walk' || m.k === 'bike') return `${tr('Enerji')} -${m.en}`;
     return tr('Ücretsiz');
   }
 
@@ -213,6 +229,7 @@
   const MI = {
     car: '<path d="M5 16h14M6 16l1.5-5h9L18 16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
     bus: '<rect x="6" y="4" width="12" height="13" rx="2"/><path d="M6 11h12M9 20v-3M15 20v-3"/>',
+    bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7h-3M14 6h2"/>',
     walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-2.5-3 1-4 3 3h3M10.5 12L8 14"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
@@ -323,7 +340,7 @@
     const r = route(c, sel), m = modeOf(eta(r.len)), p = Game.p;
     // yol masrafı: toplu taşıma bilet, yürüyüş enerji
     if (m.k === 'bus') { const f = fare(); if (p.money < f) { if (Game.toast) Game.toast(tr('Yeterli paran yok'), 'bad'); return; } p.money -= f; }
-    if (m.k === 'walk') { if (p.energy < m.en + 5) { if (Game.toast) Game.toast(tr('Enerjin yetersiz'), 'bad'); return; } Player.addEnergy(p, -m.en); }
+    if (m.k === 'walk' || m.k === 'bike') { if (p.energy < m.en + 5) { if (Game.toast) Game.toast(tr('Enerjin yetersiz'), 'bad'); return; } Player.addEnergy(p, -m.en); }
     try { Game.save(); } catch (e3) { /* yok */ }
     st.going = true;
     const car = el.querySelector('.pm-car'), me = el.querySelector('.pm-me'), btn = el.querySelector('.pm-go');
@@ -332,7 +349,7 @@
     if (car) car.style.display = '';
     const seg = []; let tot = 0;
     for (let k = 1; k < r.pts.length; k++) { const l = Math.hypot(r.pts[k][0] - r.pts[k - 1][0], r.pts[k][1] - r.pts[k - 1][1]); seg.push(l); tot += l; }
-    const dur = m.k === 'car' ? 1000 : m.k === 'walk' ? 1900 : 1400, t0 = performance.now();
+    const dur = m.k === 'car' ? 1000 : m.k === 'walk' ? 1900 : m.k === 'bike' ? 1300 : 1400, t0 = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       let d = e * tot, k = 0;

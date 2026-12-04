@@ -32,7 +32,7 @@ const Places = (() => {
   const gf = () => life().gf || null;
   const pro = () => { try { return !Game.inStreet() && !Game.isYouth(); } catch (e) { return false; } };
   const adult = () => (Game.p.age || 0) >= 18;
-  const hasCar = () => { try { const own = (Game.p.mall && Game.p.mall.own) || {}; return Object.values(own).some((x) => x && x.t === 'car'); } catch (e) { return false; } };
+  const hasCar = () => { try { if (typeof Phone !== 'undefined' && Phone.rides) return Phone.rides().car === 'Araba'; const own = (Game.p.mall && Game.p.mall.own) || {}; return Object.values(own).some((x) => x && x.t === 'car'); } catch (e) { return false; } };
   // gece hayatı riski: magazine düşebilir, profesyonelse hocayla ilişki zedelenir
   function risk(r, ch) {
     const p = Game.p, L = life();
