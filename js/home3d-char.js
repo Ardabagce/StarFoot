@@ -34,7 +34,7 @@
   function make(look, opts, T) {
     T = T || window.THREE;
     look = look || {}; opts = opts || {};
-    var kid = !!opts.kid, K = kid ? 0.82 : 1;
+    var kid = !!opts.kid, K = opts.scale > 0.4 && opts.scale <= 1.2 ? +opts.scale : kid ? 0.82 : 1;
     var style = look.bald ? 'bald' : (look.style || 'short');
     var geos = [], mats = [], texs = [];
     var col = function (h) { return new T.Color(h); };
@@ -127,7 +127,7 @@
     var spine = G(pelvis, 0, 0.08, 0);
     var neck = G(spine, 0, 0.44, 0);
     var head = G(neck, 0, 0.066, 0);
-    head.scale.setScalar(kid ? 1.17 : 1.05);
+    head.scale.setScalar(opts.head > 0.8 && opts.head < 1.5 ? +opts.head : kid ? 1.17 : 1.05);
     var sh = [], el = [], wr = [], hp = [], kn = [], an = [];
     var SHX = 0.178, SHY = 0.398, L1 = 0.29, L2 = 0.26;
 

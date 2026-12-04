@@ -298,9 +298,12 @@ const Home3D = (() => {
     const p = Game.p, L = (typeof Sprites !== 'undefined' && Sprites.me) ? Sprites.me(p) : { skin: '#dda67d', hair: '#2b1d14' };
     let shirt = '#c8102e', shirt2 = '#ffffff';
     try { const c = Game.inStreet() ? null : Game.club(); if (c && c.c1) { shirt = c.c1; shirt2 = c.c2 || shirt2; } } catch (e) { /* yok */ }
-    const kid = p.age <= 13;
+    // yaşa göre boy: 8 yaş ≈ %68, 13 yaş ≈ %82, 18+ tam boy; çocukken baş biraz daha iri
+    const age = Math.max(8, Math.min(18, +p.age || 18)), kid = age <= 13;
+    const scale = age >= 18 ? 1 : age <= 13 ? 0.68 + (age - 8) * 0.028 : 0.82 + (age - 13) * 0.036;
+    const headS = age >= 18 ? 1.05 : age <= 13 ? 1.24 - (age - 8) * 0.014 : 1.17 - (age - 13) * 0.024;
     if (typeof HomeChar !== 'undefined' && HomeChar.make) {
-      try { const hc = HomeChar.make(L, { shirt, shirt2, number: p.shirt || 10, kid }, T); hc.hc = true; return hc; } catch (e) { /* eski karaktere düş */ }
+      try { const hc = HomeChar.make(L, { shirt, shirt2, number: p.shirt || 10, kid, scale, head: headS }, T); hc.hc = true; return hc; } catch (e) { /* eski karaktere düş */ }
     }
     const g = new T.Group(), skin = mat(L.skin, 0.55), top = mat(shirt, 0.8), bot = mat('#22252d', 0.85), hair = mat(L.hair || '#2b1d14', 0.5), shoe = mat('#f2f2f2', 0.45);
     const legs = [], arms = [];
@@ -327,7 +330,7 @@ const Home3D = (() => {
       if (L.style === 'mohawk') B(g, 0.05, 0.08, 0.26, 0, 1.78, -0.01, L.hair, { r: 0.5 });
     }
     if (L.beard) { const bd = mesh(new T.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), hair, 0, 1.64, 0.02); bd.scale.set(1.15, 1, 1.15); g.add(bd); }
-    if (kid) g.scale.setScalar(0.82);
+    if (scale < 1) g.scale.setScalar(scale);
     g.add(blob(0.75, 0.75, 0.7));
     return { g, legs, arms };
   }
