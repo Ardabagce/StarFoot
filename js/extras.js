@@ -268,14 +268,14 @@ const Loot = {
 };
 
 // ---------- Mağaza puanı ----------
-// iPhone'da Apple'ın kendi "Bu oyunu değerlendir" penceresi, yalnız mutlu anlarda (kupa, hat-trick, Altın Yıldız) istenir.
+// iPhone'da Apple'ın, Android'de Google Play'in kendi "Bu oyunu değerlendir" penceresi, yalnız mutlu anlarda (kupa, hat-trick, Altın Yıldız) istenir.
 // Apple pencereyi yılda en fazla 3 kez gösterir; biz ilk 30 dakikayı ve son istekten sonraki 30 günü atlarız.
 // (Reklamla gelen yeni oyuncu en heyecanlı olduğu ilk gün de sorulabilsin diye bekleme bir gün değil yarım saat.)
 const Review = {
   KEY: 'sf_review',
   plugin() {
     const C = window.Capacitor;
-    if (!C || !C.isNativePlatform || !C.isNativePlatform() || C.getPlatform() !== 'ios') return null;
+    if (!C || !C.isNativePlatform || !C.isNativePlatform() || !['ios', 'android'].includes(C.getPlatform())) return null;
     try { return C.registerPlugin ? C.registerPlugin('StarfootReview') : C.Plugins.StarfootReview; } catch (e) { return null; }
   },
   maybe(delay = 1800) {
