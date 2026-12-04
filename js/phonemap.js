@@ -1,0 +1,328 @@
+// Telefonda "Harita" uygulaması: koddan çizilen, telifsiz bir gece modu şehir haritası.
+// Şimdilik yalnız "Ev" gidilebilir yer; diğer yerler "Yakında" olarak işaretli.
+(function () {
+  if (typeof Phone === 'undefined') return;
+  const W = 400, H = 720;
+  const st = { sel: null, pan: [0, 0], going: false };
+  const esc = (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t));
+  const tr = (t) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(t) : t);
+
+  // oyuncuya göre sabit tohum: harita her açılışta aynı kalsın
+  function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  // yakında açılacak yerler (yalnız gösterim)
+  const SOON = [
+    { k: 'stadium', n: 'Stadyum', c: '#e0663a' },
+    { k: 'train', n: 'Antrenman tesisi', c: '#2fae6b' },
+    { k: 'mall', n: 'Alışveriş merkezi', c: '#9b6bff' },
+    { k: 'beach', n: 'Sahil', c: '#2e9bd6' },
+    { k: 'food', n: 'Restoran', c: '#f2a93b' },
+    { k: 'club', n: 'Gece kulübü', c: '#e04f8a' },
+  ];
+  const ICO = {
+    home: '<path d="M-5 0l5-4.5L5 0"/><path d="M-3.6-1v4.6h7.2V-1"/>',
+    stadium: '<ellipse cx="0" cy="0" rx="4.6" ry="3.2"/><ellipse cx="0" cy="0" rx="2" ry="1.2"/>',
+    train: '<rect x="-4.6" y="-3.2" width="9.2" height="6.4" rx=".6"/><path d="M0-3.2v6.4"/><circle cx="0" cy="0" r="1.3"/>',
+    mall: '<path d="M-4-1.5h8l-.8 5h-6.4z"/><path d="M-2-1.5a2 2 0 0 1 4 0"/>',
+    beach: '<path d="M-5 3c1.6-1 3.4-1 5 0s3.4 1 5 0"/><circle cx="1.5" cy="-2" r="2"/>',
+    food: '<path d="M-2.5-4.5v9M-4-4.5v3a1.5 1.5 0 0 0 3 0v-3"/><path d="M2.6 4.5v-9c1.6.6 2 2.6 2 4.5h-2"/>',
+    club: '<path d="M-1.5 3.2V-3.6l4.5-1v6.3"/><circle cx="-2.8" cy="3.2" r="1.4"/><circle cx="1.7" cy="2.2" r="1.4"/>',
+    lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
+  };
+
+  function hasCar() {
+    try { const own = (Game.p.mall && Game.p.mall.own) || {}; return Object.values(own).some((x) => x && x.t === 'car'); } catch (e) { return false; }
+  }
+  function homeName() {
+    try { if (typeof Home3D !== 'undefined' && Home3D.homeInfo) { const i = Home3D.homeInfo(); return { n: i.name, m2: i.m2 }; } } catch (e) { /* yok */ }
+    return { n: 'Ev', m2: 0 };
+  }
+
+  // ---------- şehir üretimi ----------
+  let CITY = null;
+  function city() {
+    const p = Game.p, key = (p.name || '') + (p.surname || '') + '|' + (p.shirt || 0);
+    if (CITY && CITY.key === key) return CITY;
+    const R = rng(hash(key));
+    // yollar
+    const xs = [-20], ys = [-20];
+    while (xs[xs.length - 1] < W + 20) xs.push(xs[xs.length - 1] + 54 + Math.floor(R() * 26));
+    while (ys[ys.length - 1] < H + 20) ys.push(ys[ys.length - 1] + 62 + Math.floor(R() * 30));
+    const mainX = 2 + Math.floor(R() * (xs.length - 4)), mainY = 2 + Math.floor(R() * (ys.length - 4));
+    // nehir: haritayı yatay kesen kıvrımlı şerit
+    const ry = H * (0.66 + R() * 0.1), amp = 16 + R() * 14, ph = R() * 6;
+    const riverY = (x) => ry + Math.sin(x / 70 + ph) * amp;
+    // bloklar
+    const blocks = [];
+    for (let i = 0; i < xs.length - 1; i++) {
+      for (let j = 0; j < ys.length - 1; j++) {
+        const x0 = xs[i] + 6, x1 = xs[i + 1] - 6, y0 = ys[j] + 6, y1 = ys[j + 1] - 6;
+        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        if (Math.abs(cy - riverY(cx)) < 34) continue; // nehrin üstü
+        const park = R() < 0.13;
+        const bld = [];
+        if (!park) {
+          const n = 2 + Math.floor(R() * 4);
+          for (let b = 0; b < n; b++) {
+            const bw = 10 + R() * ((x1 - x0) * 0.42), bh = 10 + R() * ((y1 - y0) * 0.42);
+            bld.push([x0 + 3 + R() * Math.max(1, x1 - x0 - bw - 6), y0 + 3 + R() * Math.max(1, y1 - y0 - bh - 6), bw, bh]);
+          }
+        }
+        blocks.push({ i, j, x0, x1, y0, y1, park, bld });
+      }
+    }
+    // konum ve ev: yol kavşakları (nehrin aynı yakasında, kenarlardan uzak)
+    const okI = (i) => i >= 1 && i <= xs.length - 2, okJ = (j) => j >= 1 && j <= ys.length - 2 && xs[0] < W;
+    const side = (j) => ys[j] < riverY(W / 2);
+    let me = [Math.floor(xs.length / 2), 2], home = null;
+    if (!side(me[1])) me[1] = 1;
+    for (let t = 0; t < 60 && !home; t++) {
+      const i = 1 + Math.floor(R() * (xs.length - 2)), j = 1 + Math.floor(R() * (ys.length - 2));
+      const d = Math.abs(i - me[0]) + Math.abs(j - me[1]);
+      if (okI(i) && okJ(j) && d >= 4 && d <= 7 && side(j) === side(me[1]) && xs[i] > 60 && xs[i] < W - 60 && ys[j] > 170 && ys[j] < H - 220) home = [i, j];
+    }
+    if (!home) home = [Math.max(1, me[0] - 2), Math.min(ys.length - 3, me[1] + 3)];
+    // yakında yerleri: kalan bloklara dağıt
+    const used = new Set([me.join(','), home.join(',')]);
+    const spots = [];
+    SOON.forEach((s, k) => {
+      for (let t = 0; t < 40; t++) {
+        const b = blocks[Math.floor(R() * blocks.length)];
+        const id = b.i + ',' + b.j;
+        if (used.has(id) || b.x0 < 24 || b.x1 > W - 24 || b.y0 < 150 || b.y1 > H - 170) continue;
+        if (s.k === 'beach' && Math.abs((b.y0 + b.y1) / 2 - riverY((b.x0 + b.x1) / 2)) > 110) continue;
+        used.add(id); spots.push(Object.assign({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, b }, s)); return;
+      }
+    });
+    CITY = { key, xs, ys, mainX, mainY, riverY, blocks, me, home, spots };
+    return CITY;
+  }
+
+  // ---------- rota: önce yatay sonra dikey, yollar boyunca ----------
+  function route(c) {
+    const [ai, aj] = c.me, [bi, bj] = c.home;
+    const pts = [[c.xs[ai], c.ys[aj]], [c.xs[bi], c.ys[aj]], [c.xs[bi], c.ys[bj]]];
+    let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+    return { pts, len };
+  }
+  function eta(len) {
+    const km = Math.max(0.6, len * 0.012);
+    const out = [];
+    if (hasCar()) out.push({ k: 'car', n: 'Araba', m: Math.max(3, Math.round(km / 28 * 60 + 2)) });
+    out.push({ k: 'bus', n: 'Toplu taşıma', m: Math.max(5, Math.round(km / 16 * 60 + 6)) });
+    out.push({ k: 'walk', n: 'Yürüyüş', m: Math.max(6, Math.round(km / 5 * 60)) });
+    return { km: Math.round(km * 10) / 10, modes: out };
+  }
+
+  // ---------- çizim ----------
+  function mapSvg(c) {
+    const r = st.sel === 'home' ? route(c) : null;
+    let s = `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="#1b2230"/>`;
+    // nehir
+    let rp = ''; for (let x = -60; x <= W + 60; x += 10) rp += `${x === -60 ? 'M' : 'L'}${x},${c.riverY(x).toFixed(1)} `;
+    s += `<path d="${rp}" stroke="#14304b" stroke-width="58" fill="none"/><path d="${rp}" stroke="#173a5a" stroke-width="44" fill="none"/>`;
+    // bloklar
+    c.blocks.forEach((b) => {
+      s += `<rect x="${b.x0}" y="${b.y0}" width="${b.x1 - b.x0}" height="${b.y1 - b.y0}" rx="4" fill="${b.park ? '#1d3a2c' : '#232c3c'}"/>`;
+      if (b.park) s += `<circle cx="${(b.x0 + b.x1) / 2 - 8}" cy="${(b.y0 + b.y1) / 2}" r="5" fill="#24503a"/><circle cx="${(b.x0 + b.x1) / 2 + 9}" cy="${(b.y0 + b.y1) / 2 + 6}" r="4" fill="#24503a"/>`;
+      else b.bld.forEach((q) => { s += `<rect x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" width="${q[2].toFixed(1)}" height="${q[3].toFixed(1)}" rx="1.5" fill="#2a3447"/>`; });
+    });
+    // yollar (köprüler nehrin üstünden geçer)
+    c.xs.forEach((x, i) => { const m = i === c.mainX; s += `<line x1="${x}" y1="-60" x2="${x}" y2="${H + 60}" stroke="${m ? '#6b5a32' : '#364257'}" stroke-width="${m ? 9 : 6}"/>`; if (m) s += `<line x1="${x}" y1="-60" x2="${x}" y2="${H + 60}" stroke="#a7863f" stroke-width="5"/>`; });
+    c.ys.forEach((y, j) => { const m = j === c.mainY; s += `<line x1="-60" y1="${y}" x2="${W + 60}" y2="${y}" stroke="${m ? '#6b5a32' : '#364257'}" stroke-width="${m ? 9 : 6}"/>`; if (m) s += `<line x1="-60" y1="${y}" x2="${W + 60}" y2="${y}" stroke="#a7863f" stroke-width="5"/>`; });
+    // rota
+    if (r) {
+      const d = r.pts.map((p, k) => `${k ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
+      s += `<path d="${d}" stroke="#0b3f8a" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path class="pm-route" d="${d}" stroke="#4a9bff" stroke-width="6.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }
+    // yakında yerler
+    c.spots.forEach((p) => {
+      const on = st.sel === p.k;
+      s += `<g class="pm-pin soon${on ? ' on' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 13 : 11}" fill="#3b4558" stroke="${on ? '#fff' : '#1b2230'}" stroke-width="2"/><g stroke="#b8c2d6" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g><g transform="translate(8,-8) scale(.8)"><circle r="5.5" fill="#1b2230"/><g stroke="#ffd34d" stroke-width="1.3" fill="none">${ICO.lock}</g></g></g>`;
+    });
+    // ev
+    const hx = c.xs[c.home[0]], hy = c.ys[c.home[1]], on = st.sel === 'home';
+    s += `<g class="pm-pin home${on ? ' on' : ''}" data-pm="home" transform="translate(${hx},${hy})"><path d="M0 4 C -12 -8 -14 -14 -14 -20 a14 14 0 0 1 28 0 c0 6 -2 12 -14 24z" transform="translate(0,-6)" fill="#ff8a3d" stroke="#fff" stroke-width="2.2"/><g transform="translate(0,-26)" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO.home}</g></g>`;
+    // konumun
+    const mx = c.xs[c.me[0]], my = c.ys[c.me[1]];
+    s += `<g class="pm-me" transform="translate(${mx},${my})"><circle class="pm-pulse" r="10" fill="#4a9bff" opacity=".35"/><circle r="8" fill="#fff"/><circle r="5.5" fill="#2f7dff"/></g>`;
+    s += `<g class="pm-car" style="display:none"><circle r="8" fill="#fff"/><circle r="5.5" fill="#2f7dff"/></g>`;
+    return `<svg class="pm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><g class="pm-pan" transform="translate(${st.pan[0]},${st.pan[1]})">${s}</g></svg>`;
+  }
+
+  const MI = {
+    car: '<path d="M5 16h14M6 16l1.5-5h9L18 16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/>',
+    bus: '<rect x="6" y="4" width="12" height="13" rx="2"/><path d="M6 11h12M9 20v-3M15 20v-3"/>',
+    walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-2.5-3 1-4 3 3h3M10.5 12L8 14"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+    go: '<path d="M5 12h12M13 6l6 6-6 6"/>',
+  };
+  const svgI = (k, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
+
+  function sheet(c) {
+    const hn = homeName();
+    if (st.sel === 'home') {
+      const r = route(c), e = eta(r.len), best = e.modes[0];
+      return `<div class="pm-sheet"><i class="pm-grab"></i>
+        <div class="pm-dest"><span class="pm-dic home">${svgI('pin', '#fff')}</span><div><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}${hn.m2 ? ` · ${hn.m2} m²` : ''}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
+        <div class="pm-modes">${e.modes.map((m, i) => `<span class="pm-mode${i ? '' : ' on'}">${svgI(m.k)}<b>${m.m} ${esc(tr('dk'))}</b></span>`).join('')}</div>
+        <p class="pm-meta"><b>${best.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(best.n))}</p>
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('Eve git'))}</span></button></div>`;
+    }
+    const sp = c.spots.find((x) => x.k === st.sel);
+    if (sp) {
+      return `<div class="pm-sheet"><i class="pm-grab"></i>
+        <div class="pm-dest"><span class="pm-dic" style="background:${sp.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[sp.k]}</svg></span><div><b>${esc(tr(sp.n))}</b><small>${esc(tr('Yakında açılacak'))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
+        <p class="pm-soon">${esc(tr('Bu mekân yakında haritaya eklenecek.'))}</p></div>`;
+    }
+    const r = route(c), e = eta(r.len);
+    return `<div class="pm-sheet"><i class="pm-grab"></i><div class="pm-h">${esc(tr('Kayıtlı yerler'))}</div>
+      <button type="button" class="pm-row" data-pm="home"><span class="pm-dic home">${svgI('pin', '#fff')}</span><span><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}</small></span><em>${e.modes[0].m} ${esc(tr('dk'))}</em></button>
+      <div class="pm-h">${esc(tr('Yakında'))}</div>
+      <div class="pm-soonl">${c.spots.map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div></div>`;
+  }
+
+  function view() {
+    const c = city();
+    return `<div class="ph-appv pm">${mapSvg(c)}
+      <div class="pm-top"><button class="pm-back" data-ph-back type="button" aria-label="←">${svgI('back')}</button><div class="pm-search">${svgI('pin')}<span>${esc(tr('Nereye gidiyorsun?'))}</span></div></div>
+      <div class="pm-chips"><button type="button" class="pm-chip${st.sel === 'home' ? ' on' : ''}" data-pm="home"><i style="background:#ff8a3d"></i>${esc(tr('Ev'))}</button>${c.spots.slice(0, 3).map((p) => `<button type="button" class="pm-chip dim" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div>
+      <button type="button" class="pm-loc" data-pm="loc" aria-label="⌖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      ${sheet(c)}<div class="ph-body pm-body"></div></div>`;
+  }
+
+  // ---------- eve git: mavi nokta rota boyunca kayar, sonra 3D ev açılır ----------
+  function go() {
+    if (st.going) return;
+    const c = city(), r = route(c), el = Phone.el && Phone.el.querySelector('.pm');
+    if (!el) return;
+    st.going = true;
+    const car = el.querySelector('.pm-car'), me = el.querySelector('.pm-me'), btn = el.querySelector('.pm-go');
+    if (btn) { btn.disabled = true; btn.classList.add('busy'); }
+    if (me) me.style.display = 'none';
+    if (car) car.style.display = '';
+    const seg = []; let tot = 0;
+    for (let k = 1; k < r.pts.length; k++) { const l = Math.hypot(r.pts[k][0] - r.pts[k - 1][0], r.pts[k][1] - r.pts[k - 1][1]); seg.push(l); tot += l; }
+    const dur = 1300, t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      let d = e * tot, k = 0;
+      while (k < seg.length - 1 && d > seg[k]) { d -= seg[k]; k++; }
+      const a = r.pts[k], b = r.pts[k + 1], f = seg[k] ? Math.min(1, d / seg[k]) : 1;
+      if (car) car.setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * f).toFixed(1)},${(a[1] + (b[1] - a[1]) * f).toFixed(1)})`);
+      if (t < 1) requestAnimationFrame(step);
+      else setTimeout(() => {
+        st.going = false; st.sel = null;
+        try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e2) { /* yok */ }
+        if (typeof Home3D !== 'undefined') Home3D.open();
+      }, 180);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // görünen alanın ortası: üstte arama çubuğu, altta bilgi kartı var
+  function focus(x, y) { return clampPan(W / 2 - x, H * 0.4 - y); }
+
+  // ---------- sürükleyerek gezinme ----------
+  let drag = null;
+  const clampPan = (x, y) => [Math.max(-90, Math.min(90, x)), Math.max(-140, Math.min(140, y))];
+  document.addEventListener('pointerdown', (e) => {
+    const svg = e.target.closest && e.target.closest('.pm-svg');
+    if (!svg || st.going) return;
+    const r = svg.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, p0: st.pan.slice(), k: W / Math.max(1, r.width), moved: false, svg };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    drag.moved = true;
+    st.pan = clampPan(drag.p0[0] + dx * drag.k, drag.p0[1] + dy * drag.k);
+    const g = drag.svg.querySelector('.pm-pan'); if (g) g.setAttribute('transform', `translate(${st.pan[0].toFixed(1)},${st.pan[1].toFixed(1)})`);
+  });
+  document.addEventListener('pointerup', () => { if (drag && drag.moved) drag.justMoved = Date.now(); setTimeout(() => { drag = null; }, 0); });
+  document.addEventListener('pointercancel', () => { drag = null; });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-pm]');
+    if (!b || !Phone.open || Phone.app !== 'map' || st.going) return;
+    if (drag && drag.justMoved && Date.now() - drag.justMoved < 300) return;
+    const k = b.getAttribute('data-pm');
+    if (k === 'go') return go();
+    const c = city();
+    if (k === 'x') st.sel = null;
+    else if (k === 'loc') st.pan = focus(c.xs[c.me[0]], c.ys[c.me[1]]);
+    else {
+      st.sel = st.sel === k ? null : k;
+      // seçilen yeri (ev için rotanın tamamını) haritanın görünen ortasına getir
+      if (st.sel === 'home') { const r = route(c), xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]); st.pan = focus((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2); }
+      else if (st.sel) { const sp = c.spots.find((q) => q.k === st.sel); if (sp) st.pan = focus(sp.x, sp.y); }
+    }
+    Phone.render();
+  });
+
+  // ---------- stil ----------
+  if (!document.getElementById('pmcss')) {
+    const css = document.createElement('style'); css.id = 'pmcss';
+    css.textContent = `
+.ph-appv.pm{position:relative;overflow:hidden;background:#1b2230;height:100%}
+.pm .pm-body{display:none}
+.pm-svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.pm-pin{cursor:pointer}
+.pm-pin.home{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.pm-pin.home.on path:first-child{fill:#ff6a1a}
+.pm-pulse{animation:pmPulse 1.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pmPulse{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.4);opacity:0}}
+.pm-route{stroke-dasharray:10 7;animation:pmDash 1s linear infinite}
+@keyframes pmDash{to{stroke-dashoffset:-17}}
+.pm-top{position:absolute;left:10px;right:10px;top:42px;display:flex;gap:8px;align-items:center;z-index:2}
+.pm-back{width:40px;height:40px;border-radius:50%;border:0;background:#232c3e;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:none}
+.pm-back svg{width:20px;height:20px}
+.pm-search{flex:1;height:40px;border-radius:20px;background:#232c3e;color:#9aa6bd;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.pm-search svg{width:18px;height:18px;color:#ff8a3d;flex:none}
+.pm-chips{position:absolute;left:0;right:0;top:90px;display:flex;gap:6px;padding:0 10px;overflow-x:auto;scrollbar-width:none;z-index:2}
+.pm-chips::-webkit-scrollbar{display:none}
+.pm-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;border:0;background:#232c3e;color:#e9edf5;font-size:12.5px;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.pm-chip i{width:8px;height:8px;border-radius:50%}
+.pm-chip.on{background:#ff8a3d;color:#fff}.pm-chip.on i{background:#fff!important}
+.pm-chip.dim{color:#8e99ae}
+.pm-loc{position:absolute;right:12px;bottom:calc(var(--pmh,170px) + 12px);width:42px;height:42px;border-radius:50%;border:0;background:#232c3e;color:#4a9bff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+.pm-loc svg{width:20px;height:20px}
+.pm-sheet{position:absolute;left:0;right:0;bottom:0;background:#141a26;border-radius:20px 20px 0 0;padding:8px 16px 74px;box-shadow:0 -8px 24px rgba(0,0,0,.4);z-index:3;color:#e9edf5;animation:pmUp .25s ease-out}
+@keyframes pmUp{from{transform:translateY(30%);opacity:.4}}
+.pm-grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a4458;margin:0 auto 10px}
+.pm-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7f8aa1;margin:6px 0 8px;font-weight:700}
+.pm-row{width:100%;display:flex;align-items:center;gap:12px;background:#1d2534;border:0;border-radius:14px;padding:10px 12px;color:inherit;text-align:left}
+.pm-row span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.pm-row b,.pm-dest b{font-size:15px}
+.pm-row small,.pm-dest small{color:#8e99ae;font-size:12px}
+.pm-row em{font-style:normal;color:#4a9bff;font-weight:700;font-size:13px}
+.pm-dic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:#3b4558}
+.pm-dic.home{background:#ff8a3d}
+.pm-dic svg{width:20px;height:20px}
+.pm-soonl{display:flex;flex-wrap:wrap;gap:6px}
+.pm-soonl .pm-chip{box-shadow:none;background:#1d2534;color:#8e99ae}
+.pm-dest{display:flex;align-items:center;gap:12px}
+.pm-dest>div{flex:1;display:flex;flex-direction:column}
+.pm-x{width:32px;height:32px;border-radius:50%;border:0;background:#232c3e;color:#c5cddc;font-size:20px;line-height:1}
+.pm-modes{display:flex;gap:6px;margin:14px 0 8px}
+.pm-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:12px;background:#1d2534;color:#9aa6bd;font-size:12.5px}
+.pm-mode svg{width:18px;height:18px}
+.pm-mode.on{background:#16335e;color:#8cc0ff}
+.pm-meta{margin:6px 2px 12px;color:#9aa6bd;font-size:13px}.pm-meta b{color:#2fd17a;font-size:16px}
+.pm-go{width:100%;height:48px;border:0;border-radius:24px;background:#2f7dff;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(47,125,255,.4)}
+.pm-go svg{width:20px;height:20px}
+.pm-go.busy{opacity:.7}
+.pm-soon{color:#9aa6bd;font-size:13px;margin:12px 2px 0}
+`;
+    document.head.appendChild(css);
+  }
+
+  Phone.ext = Phone.ext || [];
+  Phone.views = Phone.views || {};
+  const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
+  Phone.ext.unshift({ k: 'map', n: 'Harita', bg: 'linear-gradient(145deg,#4a9bff,#1f5fd6 60%,#2fae6b)', ic, on: () => !!(Game.state && Game.state.player) });
+  Phone.views.map = view;
+})();
