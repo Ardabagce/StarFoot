@@ -161,3 +161,8 @@
 11745|Zurück zur Karte
 11746|Losfahren
 11747|Ort verlassen
+11748|3D-Zuhause
+11749|Dein Zuhause ist jetzt in 3D: Stell gekaufte Möbel in die Zimmer, lauf mit deiner Figur herum, schlafe, trainiere und erhol dich.
+11750|Mit der Karte auf deinem Handy bekommst du Wegbeschreibungen nach Hause, zum Restaurant, zum Strand oder zu deinen Eltern.
+11751|Neue Orte
+11752|Abendessen mit deinem Schatz im Restaurant, Laufen und Sonne am Strand, Hausmannskost bei der Familie: Jeder Ort hat wöchentliche Aktivitäten.

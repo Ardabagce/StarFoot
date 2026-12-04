@@ -161,3 +161,8 @@
 11745|Retour à la carte
 11746|Partir
 11747|Quitter le lieu
+11748|Maison 3D
+11749|Ta maison passe en 3D : place les meubles achetés dans les pièces, promène-toi avec ton personnage, dors, entraîne-toi et repose-toi.
+11750|Avec la Carte de ton téléphone, obtiens l'itinéraire et va chez toi, au restaurant, à la plage ou chez tes parents.
+11751|Nouveaux lieux
+11752|Dîner en amoureux au restaurant, course et soleil à la plage, cuisine maison en famille : chaque lieu propose des activités hebdomadaires.

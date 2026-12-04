@@ -644,6 +644,9 @@ const WhatsNew = {
   show(done) {
     const it = (ic, t, d) => `<li><i data-emo>${ic}</i><span><b>${t}</b><small>${d}</small></span></li>`;
     const v31 = [
+      it('🏠', '3D Evim', 'Evin artık 3D: aldığın mobilyaları odalara yerleştir, karakterinle gez, uyu, antrenman yap ve dinlen.'),
+      it('🗺️', 'Harita', 'Telefondaki Harita ile eve, restorana, sahile ve ailenin evine yol tarifi al ve git.'),
+      it('🍽️', 'Yeni mekânlar', 'Restoranda sevgilinle yemek, sahilde koşu ve güneş, ailenle ev yemeği: her mekânda haftalık aktiviteler var.'),
       it('💬', 'Yüzlerce yeni mesaj', 'Ailen, sevgilin, arkadaşların, hocan ve menajerin gündelik hayattan yazıyor; her cevabın kendi sonucu var.'),
       it('📄', 'Sözleşmem', 'Maaşın, kalan süren, forma payın ve tüm maddeler Profil’de tek ekranda.'),
       it('🧤', 'Uzatmada kaleci', 'Kupa maçı uzatmaya giderse kaleci olarak rakibin şutlarını artık sen karşılıyorsun.'),

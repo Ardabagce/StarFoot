@@ -161,3 +161,8 @@
 11745|Voltar ao mapa
 11746|Partir
 11747|Sair do local
+11748|Casa 3D
+11749|Sua casa agora é 3D: coloque os móveis que comprar nos cômodos, ande com seu personagem, durma, treine e descanse.
+11750|Use o Mapa do celular para ir para casa, ao restaurante, à praia ou à casa dos seus pais.
+11751|Novos locais
+11752|Jantar com seu amor no restaurante, corrida e sol na praia, comida caseira com a família: cada local tem atividades semanais.

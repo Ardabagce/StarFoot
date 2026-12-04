@@ -136692,7 +136692,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phonemap.js"
+"phonemap.js",
+"star.js"
 ],
 "Alışveriş merkezi": [
 "lang-ar.js",
@@ -136824,18 +136825,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Dinner time": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Sevgilinle akşam yemeği": [
 "lang-ar.js",
 "lang-de.js",
@@ -136848,18 +136837,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Dinner with your partner": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "İlişki +5 · Moral +4": [
 "lang-ar.js",
@@ -136874,18 +136851,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Relationship +5 · Morale +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Takım arkadaşlarınla yemek": [
 "lang-ar.js",
 "lang-de.js",
@@ -136898,18 +136863,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Dinner with teammates": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Takım +3 · Moral +3": [
 "lang-ar.js",
@@ -136924,18 +136877,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Team +3 · Morale +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Ailenle yemek": [
 "lang-ar.js",
 "lang-de.js",
@@ -136948,18 +136889,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Dinner with family": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Aile +4 · Moral +2": [
 "lang-ar.js",
@@ -136974,18 +136903,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Family +4 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Şefin sağlıklı menüsü": [
 "lang-ar.js",
 "lang-de.js",
@@ -136998,18 +136915,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Chef's healthy menu": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Enerji +7": [
 "lang-ar.js",
@@ -137024,18 +136929,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Energy +7": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Barda kahve iç": [
 "lang-ar.js",
 "lang-de.js",
@@ -137048,18 +136941,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Coffee at the bar": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Enerji +3 · Moral +1": [
 "lang-ar.js",
@@ -137074,18 +136955,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Energy +3 · Morale +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Güneşli bir gün": [
 "lang-ar.js",
 "lang-de.js",
@@ -137098,18 +136967,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"A sunny day": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Sahilde koş": [
 "lang-ar.js",
@@ -137124,18 +136981,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Run on the beach": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Güneşlen": [
 "lang-ar.js",
 "lang-de.js",
@@ -137148,18 +136993,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Sunbathe": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Enerji +5 · Moral +2": [
 "lang-ar.js",
@@ -137174,18 +137007,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Energy +5 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Plaj futbolu": [
 "lang-ar.js",
 "lang-de.js",
@@ -137198,18 +137019,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Beach football": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Fotoğraf çek ve paylaş": [
 "lang-ar.js",
@@ -137224,18 +137033,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Take a photo and share": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Ün +0.3 · Moral +1": [
 "lang-ar.js",
 "lang-de.js",
@@ -137248,18 +137045,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Fame +0.3 · Morale +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Sahilde güzel bir gün.": [
 "lang-ar.js",
@@ -137274,18 +137059,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"A great day at the beach.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Biraz deniz, biraz güneş.": [
 "lang-ar.js",
 "lang-de.js",
@@ -137298,18 +137071,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"A bit of sea, a bit of sun.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Meyve suyu iç": [
 "lang-ar.js",
@@ -137324,18 +137085,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Have a juice": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Enerji +3": [
 "lang-ar.js",
 "lang-de.js",
@@ -137348,18 +137097,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Energy +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Ailenin evi": [
 "lang-ar.js",
@@ -137375,18 +137112,6 @@
 "phonemap.js",
 "places.js"
 ],
-"Parents' house": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Annenle babanın evi": [
 "lang-ar.js",
 "lang-de.js",
@@ -137399,18 +137124,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Your mum and dad's house": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Annenle sohbet et": [
 "lang-ar.js",
@@ -137425,18 +137138,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Chat with your mum": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Aile +3 · Moral +2": [
 "lang-ar.js",
 "lang-de.js",
@@ -137449,18 +137150,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Family +3 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Babanla maç izle": [
 "lang-ar.js",
@@ -137475,18 +137164,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Watch a match with your dad": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Ev yemeği": [
 "lang-ar.js",
 "lang-de.js",
@@ -137499,18 +137176,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Home cooking": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Enerji +6 · Aile +2": [
 "lang-ar.js",
@@ -137525,18 +137190,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Energy +6 · Family +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Çocukluk kupalarına bak": [
 "lang-ar.js",
 "lang-de.js",
@@ -137549,18 +137202,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Look at your childhood trophies": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Ailene harçlık ver": [
 "lang-ar.js",
@@ -137575,18 +137216,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Give your family some money": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Aile +5 · Moral +2": [
 "lang-ar.js",
 "lang-de.js",
@@ -137599,18 +137228,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Family +5 · Morale +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Masan hazırlanıyor…": [
 "lang-ar.js",
@@ -137625,18 +137242,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Getting your table ready…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Sahile gidiyorsun…": [
 "lang-ar.js",
 "lang-de.js",
@@ -137649,18 +137254,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Heading to the beach…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Ailenin evine gidiyorsun…": [
 "lang-ar.js",
@@ -137675,18 +137268,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"Heading to your parents' house…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Bu cihazda 3D mekân açılamadı.": [
 "lang-ar.js",
 "lang-de.js",
@@ -137700,18 +137281,6 @@
 "lang-zh.js",
 "places.js"
 ],
-"The 3D place couldn't open on this device.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Haritaya dön": [
 "lang-ar.js",
 "lang-de.js",
@@ -137724,18 +137293,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
-],
-"Back to map": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Mekândan çık": [
 "lang-ar.js",
@@ -137762,18 +137319,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "phonemap.js"
-],
-"Set off": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -223330,31 +222875,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"DINNER TIME": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SEVGİLİNLE AKŞAM YEMEĞİ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"DINNER WITH YOUR PARTNER": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223378,31 +222899,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"RELATIONSHIP +5 · MORALE +4": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "TAKIM ARKADAŞLARINLA YEMEK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"DINNER WITH TEAMMATES": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223426,31 +222923,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TEAM +3 · MORALE +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "AİLENLE YEMEK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"DINNER WITH FAMILY": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223474,31 +222947,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"FAMILY +4 · MORALE +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ŞEFİN SAĞLIKLI MENÜSÜ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"CHEF'S HEALTHY MENU": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223522,31 +222971,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +7": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BARDA KAHVE İÇ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"COFFEE AT THE BAR": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223570,31 +222995,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +3 · MORALE +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "GÜNEŞLİ BİR GÜN": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"A SUNNY DAY": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223618,31 +223019,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"RUN ON THE BEACH": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "GÜNEŞLEN": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"SUNBATHE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223666,31 +223043,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +5 · MORALE +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "PLAJ FUTBOLU": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BEACH FOOTBALL": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223714,31 +223067,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TAKE A PHOTO AND SHARE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ÜN +0.3 · MORAL +1": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FAME +0.3 · MORALE +1": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223762,31 +223091,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"A GREAT DAY AT THE BEACH.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BİRAZ DENİZ, BİRAZ GÜNEŞ.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"A BIT OF SEA, A BIT OF SUN.": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223810,31 +223115,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"HAVE A JUICE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ENERJİ +3": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"ENERGY +3": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223858,31 +223139,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PARENTS' HOUSE": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ANNENLE BABANIN EVİ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"YOUR MUM AND DAD'S HOUSE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223906,31 +223163,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"CHAT WITH YOUR MUM": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "AİLE +3 · MORAL +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FAMILY +3 · MORALE +2": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -223954,31 +223187,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"WATCH A MATCH WITH YOUR DAD": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EV YEMEĞİ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"HOME COOKING": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224002,31 +223211,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ENERGY +6 · FAMILY +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "ÇOCUKLUK KUPALARINA BAK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"LOOK AT YOUR CHILDHOOD TROPHIES": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224050,31 +223235,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"GIVE YOUR FAMILY SOME MONEY": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "AİLE +5 · MORAL +2": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FAMILY +5 · MORALE +2": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224098,31 +223259,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"GETTING YOUR TABLE READY…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SAHİLE GİDİYORSUN…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"HEADING TO THE BEACH…": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224146,18 +223283,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"HEADING TO YOUR PARENTS' HOUSE…": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BU CİHAZDA 3D MEKÂN AÇILAMADI.": [
 "lang-ar.js",
 "lang-de.js",
@@ -224170,31 +223295,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"THE 3D PLACE COULDN'T OPEN ON THIS DEVICE.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "HARİTAYA DÖN": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BACK TO MAP": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -224219,18 +223320,6 @@
 "lang-zh.js"
 ],
 "YOLA ÇIK": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"SET OFF": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -290263,6 +289352,120 @@
 "Dieser Ort wird bald zur Karte hinzugefügt.": [
 "lang-de.js"
 ],
+"Zeit fürs Abendessen": [
+"lang-de.js"
+],
+"Abendessen mit deinem Schatz": [
+"lang-de.js"
+],
+"Beziehung +5 · Moral +4": [
+"lang-de.js"
+],
+"Essen mit Teamkollegen": [
+"lang-de.js"
+],
+"Team +3 · Moral +3": [
+"lang-de.js"
+],
+"Essen mit der Familie": [
+"lang-de.js"
+],
+"Familie +4 · Moral +2": [
+"lang-de.js"
+],
+"Gesundes Menü vom Chef": [
+"lang-de.js"
+],
+"Energie +7": [
+"lang-de.js"
+],
+"Kaffee an der Bar": [
+"lang-de.js"
+],
+"Energie +3 · Moral +1": [
+"lang-de.js"
+],
+"Ein sonniger Tag": [
+"lang-de.js"
+],
+"Am Strand laufen": [
+"lang-de.js"
+],
+"Sonnenbaden": [
+"lang-de.js"
+],
+"Energie +5 · Moral +2": [
+"lang-de.js"
+],
+"Beachsoccer": [
+"lang-de.js"
+],
+"Foto machen und teilen": [
+"lang-de.js"
+],
+"Ruhm +0.3 · Moral +1": [
+"lang-de.js"
+],
+"Ein schöner Tag am Strand.": [
+"lang-de.js"
+],
+"Ein bisschen Meer, ein bisschen Sonne.": [
+"lang-de.js"
+],
+"Saft trinken": [
+"lang-de.js"
+],
+"Energie +3": [
+"lang-de.js"
+],
+"Das Haus von Mama und Papa": [
+"lang-de.js"
+],
+"Mit Mama plaudern": [
+"lang-de.js"
+],
+"Familie +3 · Moral +2": [
+"lang-de.js"
+],
+"Mit Papa ein Spiel schauen": [
+"lang-de.js"
+],
+"Hausmannskost": [
+"lang-de.js"
+],
+"Energie +6 · Familie +2": [
+"lang-de.js"
+],
+"Kindheitstrophäen ansehen": [
+"lang-de.js"
+],
+"Der Familie Geld geben": [
+"lang-de.js"
+],
+"Familie +5 · Moral +2": [
+"lang-de.js"
+],
+"Dein Tisch wird vorbereitet…": [
+"lang-de.js"
+],
+"Auf zum Strand…": [
+"lang-de.js"
+],
+"Auf zu deinen Eltern…": [
+"lang-de.js"
+],
+"Der 3D-Ort konnte auf diesem Gerät nicht geöffnet werden.": [
+"lang-de.js"
+],
+"Zurück zur Karte": [
+"lang-de.js"
+],
+"Ort verlassen": [
+"lang-de.js"
+],
+"Losfahren": [
+"lang-de.js"
+],
 "Aktionen": [
 "lang-de.js"
 ],
@@ -307981,7 +307184,118 @@
 "DIESER ORT WIRD BALD ZUR KARTE HINZUGEFÜGT.": [
 "lang-de.js"
 ],
-"VERLASSEN": [
+"ZEIT FÜRS ABENDESSEN": [
+"lang-de.js"
+],
+"ABENDESSEN MIT DEINEM SCHATZ": [
+"lang-de.js"
+],
+"BEZIEHUNG +5 · MORAL +4": [
+"lang-de.js"
+],
+"ESSEN MIT TEAMKOLLEGEN": [
+"lang-de.js"
+],
+"TEAM +3 · MORAL +3": [
+"lang-de.js"
+],
+"ESSEN MIT DER FAMILIE": [
+"lang-de.js"
+],
+"FAMILIE +4 · MORAL +2": [
+"lang-de.js"
+],
+"GESUNDES MENÜ VOM CHEF": [
+"lang-de.js"
+],
+"ENERGIE +7": [
+"lang-de.js"
+],
+"KAFFEE AN DER BAR": [
+"lang-de.js"
+],
+"ENERGIE +3 · MORAL +1": [
+"lang-de.js"
+],
+"EIN SONNIGER TAG": [
+"lang-de.js"
+],
+"AM STRAND LAUFEN": [
+"lang-de.js"
+],
+"SONNENBADEN": [
+"lang-de.js"
+],
+"ENERGIE +5 · MORAL +2": [
+"lang-de.js"
+],
+"BEACHSOCCER": [
+"lang-de.js"
+],
+"FOTO MACHEN UND TEILEN": [
+"lang-de.js"
+],
+"RUHM +0.3 · MORAL +1": [
+"lang-de.js"
+],
+"EIN SCHÖNER TAG AM STRAND.": [
+"lang-de.js"
+],
+"EIN BISSCHEN MEER, EIN BISSCHEN SONNE.": [
+"lang-de.js"
+],
+"SAFT TRINKEN": [
+"lang-de.js"
+],
+"ENERGIE +3": [
+"lang-de.js"
+],
+"DAS HAUS VON MAMA UND PAPA": [
+"lang-de.js"
+],
+"MIT MAMA PLAUDERN": [
+"lang-de.js"
+],
+"FAMILIE +3 · MORAL +2": [
+"lang-de.js"
+],
+"MIT PAPA EIN SPIEL SCHAUEN": [
+"lang-de.js"
+],
+"HAUSMANNSKOST": [
+"lang-de.js"
+],
+"ENERGIE +6 · FAMILIE +2": [
+"lang-de.js"
+],
+"KINDHEITSTROPHÄEN ANSEHEN": [
+"lang-de.js"
+],
+"DER FAMILIE GELD GEBEN": [
+"lang-de.js"
+],
+"FAMILIE +5 · MORAL +2": [
+"lang-de.js"
+],
+"DEIN TISCH WIRD VORBEREITET…": [
+"lang-de.js"
+],
+"AUF ZUM STRAND…": [
+"lang-de.js"
+],
+"AUF ZU DEINEN ELTERN…": [
+"lang-de.js"
+],
+"DER 3D-ORT KONNTE AUF DIESEM GERÄT NICHT GEÖFFNET WERDEN.": [
+"lang-de.js"
+],
+"ZURÜCK ZUR KARTE": [
+"lang-de.js"
+],
+"ORT VERLASSEN": [
+"lang-de.js"
+],
+"LOSFAHREN": [
 "lang-de.js"
 ],
 "AKTIONEN": [
@@ -308365,6 +307679,9 @@
 "lang-de.js"
 ],
 "DU HAST SCHON EINEN SPONSOR DIESER ART.": [
+"lang-de.js"
+],
+"VERLASSEN": [
 "lang-de.js"
 ],
 "ASERBAIDSCHAN": [
@@ -332908,6 +332225,123 @@
 "This place will be added to the map soon.": [
 "lang-en.js"
 ],
+"Dinner time": [
+"lang-en.js"
+],
+"Dinner with your partner": [
+"lang-en.js"
+],
+"Relationship +5 · Morale +4": [
+"lang-en.js"
+],
+"Dinner with teammates": [
+"lang-en.js"
+],
+"Team +3 · Morale +3": [
+"lang-en.js"
+],
+"Dinner with family": [
+"lang-en.js"
+],
+"Family +4 · Morale +2": [
+"lang-en.js"
+],
+"Chef's healthy menu": [
+"lang-en.js"
+],
+"Energy +7": [
+"lang-en.js"
+],
+"Coffee at the bar": [
+"lang-en.js"
+],
+"Energy +3 · Morale +1": [
+"lang-en.js"
+],
+"A sunny day": [
+"lang-en.js"
+],
+"Run on the beach": [
+"lang-en.js"
+],
+"Sunbathe": [
+"lang-en.js"
+],
+"Energy +5 · Morale +2": [
+"lang-en.js"
+],
+"Beach football": [
+"lang-en.js"
+],
+"Take a photo and share": [
+"lang-en.js"
+],
+"Fame +0.3 · Morale +1": [
+"lang-en.js"
+],
+"A great day at the beach.": [
+"lang-en.js"
+],
+"A bit of sea, a bit of sun.": [
+"lang-en.js"
+],
+"Have a juice": [
+"lang-en.js"
+],
+"Energy +3": [
+"lang-en.js"
+],
+"Parents' house": [
+"lang-en.js"
+],
+"Your mum and dad's house": [
+"lang-en.js"
+],
+"Chat with your mum": [
+"lang-en.js"
+],
+"Family +3 · Morale +2": [
+"lang-en.js"
+],
+"Watch a match with your dad": [
+"lang-en.js"
+],
+"Home cooking": [
+"lang-en.js"
+],
+"Energy +6 · Family +2": [
+"lang-en.js"
+],
+"Look at your childhood trophies": [
+"lang-en.js"
+],
+"Give your family some money": [
+"lang-en.js"
+],
+"Family +5 · Morale +2": [
+"lang-en.js"
+],
+"Getting your table ready…": [
+"lang-en.js"
+],
+"Heading to the beach…": [
+"lang-en.js"
+],
+"Heading to your parents' house…": [
+"lang-en.js"
+],
+"The 3D place couldn't open on this device.": [
+"lang-en.js"
+],
+"Back to map": [
+"lang-en.js"
+],
+"Exit venue": [
+"lang-en.js"
+],
+"Set off": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -349872,7 +349306,121 @@
 "THIS PLACE WILL BE ADDED TO THE MAP SOON.": [
 "lang-en.js"
 ],
-"LEAVE": [
+"DINNER TIME": [
+"lang-en.js"
+],
+"DINNER WITH YOUR PARTNER": [
+"lang-en.js"
+],
+"RELATIONSHIP +5 · MORALE +4": [
+"lang-en.js"
+],
+"DINNER WITH TEAMMATES": [
+"lang-en.js"
+],
+"TEAM +3 · MORALE +3": [
+"lang-en.js"
+],
+"DINNER WITH FAMILY": [
+"lang-en.js"
+],
+"FAMILY +4 · MORALE +2": [
+"lang-en.js"
+],
+"CHEF'S HEALTHY MENU": [
+"lang-en.js"
+],
+"ENERGY +7": [
+"lang-en.js"
+],
+"COFFEE AT THE BAR": [
+"lang-en.js"
+],
+"ENERGY +3 · MORALE +1": [
+"lang-en.js"
+],
+"A SUNNY DAY": [
+"lang-en.js"
+],
+"RUN ON THE BEACH": [
+"lang-en.js"
+],
+"SUNBATHE": [
+"lang-en.js"
+],
+"ENERGY +5 · MORALE +2": [
+"lang-en.js"
+],
+"BEACH FOOTBALL": [
+"lang-en.js"
+],
+"TAKE A PHOTO AND SHARE": [
+"lang-en.js"
+],
+"FAME +0.3 · MORALE +1": [
+"lang-en.js"
+],
+"A GREAT DAY AT THE BEACH.": [
+"lang-en.js"
+],
+"A BIT OF SEA, A BIT OF SUN.": [
+"lang-en.js"
+],
+"HAVE A JUICE": [
+"lang-en.js"
+],
+"ENERGY +3": [
+"lang-en.js"
+],
+"PARENTS' HOUSE": [
+"lang-en.js"
+],
+"YOUR MUM AND DAD'S HOUSE": [
+"lang-en.js"
+],
+"CHAT WITH YOUR MUM": [
+"lang-en.js"
+],
+"FAMILY +3 · MORALE +2": [
+"lang-en.js"
+],
+"WATCH A MATCH WITH YOUR DAD": [
+"lang-en.js"
+],
+"HOME COOKING": [
+"lang-en.js"
+],
+"ENERGY +6 · FAMILY +2": [
+"lang-en.js"
+],
+"LOOK AT YOUR CHILDHOOD TROPHIES": [
+"lang-en.js"
+],
+"GIVE YOUR FAMILY SOME MONEY": [
+"lang-en.js"
+],
+"FAMILY +5 · MORALE +2": [
+"lang-en.js"
+],
+"GETTING YOUR TABLE READY…": [
+"lang-en.js"
+],
+"HEADING TO THE BEACH…": [
+"lang-en.js"
+],
+"HEADING TO YOUR PARENTS' HOUSE…": [
+"lang-en.js"
+],
+"THE 3D PLACE COULDN'T OPEN ON THIS DEVICE.": [
+"lang-en.js"
+],
+"BACK TO MAP": [
+"lang-en.js"
+],
+"EXIT VENUE": [
+"lang-en.js"
+],
+"SET OFF": [
 "lang-en.js"
 ],
 "ACTIONS": [
@@ -350242,6 +349790,9 @@
 "lang-en.js"
 ],
 "YOU ALREADY HAVE A SPONSOR OF THAT TYPE.": [
+"lang-en.js"
+],
+"LEAVE": [
 "lang-en.js"
 ],
 "AZERBAIJAN": [
@@ -374928,6 +374479,124 @@
 "Este lugar se añadirá pronto al mapa.": [
 "lang-es.js"
 ],
+"Hora de cenar": [
+"lang-es.js"
+],
+"Cena con tu pareja": [
+"lang-es.js"
+],
+"Relación +5 · Moral +4": [
+"lang-es.js"
+],
+"Comida con compañeros": [
+"lang-es.js"
+],
+"Equipo +3 · Moral +3": [
+"lang-es.js"
+],
+"Comida en familia": [
+"lang-es.js"
+],
+"Familia +4 · Moral +2": [
+"lang-es.js"
+],
+"Menú saludable del chef": [
+"lang-es.js"
+],
+"Energía +7": [
+"lang-es.js"
+],
+"Café en la barra": [
+"lang-es.js"
+],
+"Energía +3 · Moral +1": [
+"lang-es.js"
+],
+"Un día soleado": [
+"lang-es.js"
+],
+"Correr por la playa": [
+"lang-es.js"
+],
+"Tomar el sol": [
+"lang-es.js"
+],
+"Energía +5 · Moral +2": [
+"lang-es.js"
+],
+"Fútbol playa": [
+"lang-es.js"
+],
+"Hacer una foto y compartirla": [
+"lang-es.js"
+],
+"Fama +0.3 · Moral +1": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Un gran día de playa.": [
+"lang-es.js"
+],
+"Un poco de mar, un poco de sol.": [
+"lang-es.js"
+],
+"Tomar un zumo": [
+"lang-es.js"
+],
+"Energía +3": [
+"lang-es.js"
+],
+"Casa de tus padres": [
+"lang-es.js"
+],
+"La casa de mamá y papá": [
+"lang-es.js"
+],
+"Charlar con tu madre": [
+"lang-es.js"
+],
+"Familia +3 · Moral +2": [
+"lang-es.js"
+],
+"Ver un partido con tu padre": [
+"lang-es.js"
+],
+"Comida casera": [
+"lang-es.js"
+],
+"Energía +6 · Familia +2": [
+"lang-es.js"
+],
+"Ver tus trofeos de infancia": [
+"lang-es.js"
+],
+"Dar dinero a tu familia": [
+"lang-es.js"
+],
+"Familia +5 · Moral +2": [
+"lang-es.js"
+],
+"Preparando tu mesa…": [
+"lang-es.js"
+],
+"Vas a la playa…": [
+"lang-es.js"
+],
+"Vas a casa de tus padres…": [
+"lang-es.js"
+],
+"No se pudo abrir el lugar 3D en este dispositivo.": [
+"lang-es.js"
+],
+"Volver al mapa": [
+"lang-es.js"
+],
+"Salir del lugar": [
+"lang-es.js"
+],
+"Ponerse en marcha": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -391988,6 +391657,124 @@
 "ESTE LUGAR SE AÑADIRÁ PRONTO AL MAPA.": [
 "lang-es.js"
 ],
+"HORA DE CENAR": [
+"lang-es.js"
+],
+"CENA CON TU PAREJA": [
+"lang-es.js"
+],
+"RELACIÓN +5 · MORAL +4": [
+"lang-es.js"
+],
+"COMIDA CON COMPAÑEROS": [
+"lang-es.js"
+],
+"EQUIPO +3 · MORAL +3": [
+"lang-es.js"
+],
+"COMIDA EN FAMILIA": [
+"lang-es.js"
+],
+"FAMILIA +4 · MORAL +2": [
+"lang-es.js"
+],
+"MENÚ SALUDABLE DEL CHEF": [
+"lang-es.js"
+],
+"ENERGÍA +7": [
+"lang-es.js"
+],
+"CAFÉ EN LA BARRA": [
+"lang-es.js"
+],
+"ENERGÍA +3 · MORAL +1": [
+"lang-es.js"
+],
+"UN DÍA SOLEADO": [
+"lang-es.js"
+],
+"CORRER POR LA PLAYA": [
+"lang-es.js"
+],
+"TOMAR EL SOL": [
+"lang-es.js"
+],
+"ENERGÍA +5 · MORAL +2": [
+"lang-es.js"
+],
+"FÚTBOL PLAYA": [
+"lang-es.js"
+],
+"HACER UNA FOTO Y COMPARTIRLA": [
+"lang-es.js"
+],
+"FAMA +0.3 · MORAL +1": [
+"lang-es.js",
+"lang-pt.js"
+],
+"UN GRAN DÍA DE PLAYA.": [
+"lang-es.js"
+],
+"UN POCO DE MAR, UN POCO DE SOL.": [
+"lang-es.js"
+],
+"TOMAR UN ZUMO": [
+"lang-es.js"
+],
+"ENERGÍA +3": [
+"lang-es.js"
+],
+"CASA DE TUS PADRES": [
+"lang-es.js"
+],
+"LA CASA DE MAMÁ Y PAPÁ": [
+"lang-es.js"
+],
+"CHARLAR CON TU MADRE": [
+"lang-es.js"
+],
+"FAMILIA +3 · MORAL +2": [
+"lang-es.js"
+],
+"VER UN PARTIDO CON TU PADRE": [
+"lang-es.js"
+],
+"COMIDA CASERA": [
+"lang-es.js"
+],
+"ENERGÍA +6 · FAMILIA +2": [
+"lang-es.js"
+],
+"VER TUS TROFEOS DE INFANCIA": [
+"lang-es.js"
+],
+"DAR DINERO A TU FAMILIA": [
+"lang-es.js"
+],
+"FAMILIA +5 · MORAL +2": [
+"lang-es.js"
+],
+"PREPARANDO TU MESA…": [
+"lang-es.js"
+],
+"VAS A LA PLAYA…": [
+"lang-es.js"
+],
+"VAS A CASA DE TUS PADRES…": [
+"lang-es.js"
+],
+"NO SE PUDO ABRIR EL LUGAR 3D EN ESTE DISPOSITIVO.": [
+"lang-es.js"
+],
+"VOLVER AL MAPA": [
+"lang-es.js"
+],
+"SALIR DEL LUGAR": [
+"lang-es.js"
+],
+"PONERSE EN MARCHA": [
+"lang-es.js"
+],
 "ACCIONES": [
 "lang-es.js"
 ],
@@ -400702,7 +400489,8 @@
 "lang-fr.js"
 ],
 "Parti": [
-"lang-fr.js"
+"lang-fr.js",
+"lang-it.js"
 ],
 "Droite": [
 "lang-fr.js"
@@ -416640,6 +416428,125 @@
 "Ce lieu sera bientôt ajouté à la carte.": [
 "lang-fr.js"
 ],
+"C'est l'heure du dîner": [
+"lang-fr.js"
+],
+"Dîner en amoureux": [
+"lang-fr.js"
+],
+"Relation +5 · Moral +4": [
+"lang-fr.js"
+],
+"Repas entre coéquipiers": [
+"lang-fr.js"
+],
+"Équipe +3 · Moral +3": [
+"lang-fr.js"
+],
+"Repas en famille": [
+"lang-fr.js"
+],
+"Famille +4 · Moral +2": [
+"lang-fr.js"
+],
+"Menu santé du chef": [
+"lang-fr.js"
+],
+"Énergie +7": [
+"lang-fr.js"
+],
+"Café au comptoir": [
+"lang-fr.js"
+],
+"Énergie +3 · Moral +1": [
+"lang-fr.js"
+],
+"Une journée ensoleillée": [
+"lang-fr.js"
+],
+"Courir sur la plage": [
+"lang-fr.js"
+],
+"Bronzer": [
+"lang-fr.js"
+],
+"Énergie +5 · Moral +2": [
+"lang-fr.js"
+],
+"Beach soccer": [
+"lang-fr.js",
+"lang-it.js"
+],
+"Prendre une photo et la partager": [
+"lang-fr.js"
+],
+"Célébrité +0.3 · Moral +1": [
+"lang-fr.js"
+],
+"Une belle journée à la plage.": [
+"lang-fr.js"
+],
+"Un peu de mer, un peu de soleil.": [
+"lang-fr.js"
+],
+"Boire un jus": [
+"lang-fr.js"
+],
+"Énergie +3": [
+"lang-fr.js"
+],
+"Chez tes parents": [
+"lang-fr.js"
+],
+"La maison de papa et maman": [
+"lang-fr.js"
+],
+"Discuter avec ta mère": [
+"lang-fr.js"
+],
+"Famille +3 · Moral +2": [
+"lang-fr.js"
+],
+"Regarder un match avec ton père": [
+"lang-fr.js"
+],
+"Cuisine maison": [
+"lang-fr.js"
+],
+"Énergie +6 · Famille +2": [
+"lang-fr.js"
+],
+"Revoir tes trophées d'enfance": [
+"lang-fr.js"
+],
+"Donner de l'argent à ta famille": [
+"lang-fr.js"
+],
+"Famille +5 · Moral +2": [
+"lang-fr.js"
+],
+"Préparation de ta table…": [
+"lang-fr.js"
+],
+"En route pour la plage…": [
+"lang-fr.js"
+],
+"En route chez tes parents…": [
+"lang-fr.js"
+],
+"Impossible d'ouvrir le lieu 3D sur cet appareil.": [
+"lang-fr.js"
+],
+"Retour à la carte": [
+"lang-fr.js"
+],
+"Quitter le lieu": [
+"lang-fr.js"
+],
+"Partir": [
+"lang-fr.js",
+"lang-pt.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -421371,7 +421278,8 @@
 "lang-fr.js"
 ],
 "PARTI": [
-"lang-fr.js"
+"lang-fr.js",
+"lang-it.js"
 ],
 "DROITE": [
 "lang-fr.js"
@@ -433180,8 +433088,124 @@
 "CE LIEU SERA BIENTÔT AJOUTÉ À LA CARTE.": [
 "lang-fr.js"
 ],
-"QUITTER": [
+"C'EST L'HEURE DU DÎNER": [
 "lang-fr.js"
+],
+"DÎNER EN AMOUREUX": [
+"lang-fr.js"
+],
+"RELATION +5 · MORAL +4": [
+"lang-fr.js"
+],
+"REPAS ENTRE COÉQUIPIERS": [
+"lang-fr.js"
+],
+"ÉQUIPE +3 · MORAL +3": [
+"lang-fr.js"
+],
+"REPAS EN FAMILLE": [
+"lang-fr.js"
+],
+"FAMILLE +4 · MORAL +2": [
+"lang-fr.js"
+],
+"MENU SANTÉ DU CHEF": [
+"lang-fr.js"
+],
+"ÉNERGIE +7": [
+"lang-fr.js"
+],
+"CAFÉ AU COMPTOIR": [
+"lang-fr.js"
+],
+"ÉNERGIE +3 · MORAL +1": [
+"lang-fr.js"
+],
+"UNE JOURNÉE ENSOLEILLÉE": [
+"lang-fr.js"
+],
+"COURIR SUR LA PLAGE": [
+"lang-fr.js"
+],
+"BRONZER": [
+"lang-fr.js"
+],
+"ÉNERGIE +5 · MORAL +2": [
+"lang-fr.js"
+],
+"BEACH SOCCER": [
+"lang-fr.js",
+"lang-it.js"
+],
+"PRENDRE UNE PHOTO ET LA PARTAGER": [
+"lang-fr.js"
+],
+"CÉLÉBRITÉ +0.3 · MORAL +1": [
+"lang-fr.js"
+],
+"UNE BELLE JOURNÉE À LA PLAGE.": [
+"lang-fr.js"
+],
+"UN PEU DE MER, UN PEU DE SOLEIL.": [
+"lang-fr.js"
+],
+"BOIRE UN JUS": [
+"lang-fr.js"
+],
+"ÉNERGIE +3": [
+"lang-fr.js"
+],
+"CHEZ TES PARENTS": [
+"lang-fr.js"
+],
+"LA MAISON DE PAPA ET MAMAN": [
+"lang-fr.js"
+],
+"DISCUTER AVEC TA MÈRE": [
+"lang-fr.js"
+],
+"FAMILLE +3 · MORAL +2": [
+"lang-fr.js"
+],
+"REGARDER UN MATCH AVEC TON PÈRE": [
+"lang-fr.js"
+],
+"CUISINE MAISON": [
+"lang-fr.js"
+],
+"ÉNERGIE +6 · FAMILLE +2": [
+"lang-fr.js"
+],
+"REVOIR TES TROPHÉES D'ENFANCE": [
+"lang-fr.js"
+],
+"DONNER DE L'ARGENT À TA FAMILLE": [
+"lang-fr.js"
+],
+"FAMILLE +5 · MORAL +2": [
+"lang-fr.js"
+],
+"PRÉPARATION DE TA TABLE…": [
+"lang-fr.js"
+],
+"EN ROUTE POUR LA PLAGE…": [
+"lang-fr.js"
+],
+"EN ROUTE CHEZ TES PARENTS…": [
+"lang-fr.js"
+],
+"IMPOSSIBLE D'OUVRIR LE LIEU 3D SUR CET APPAREIL.": [
+"lang-fr.js"
+],
+"RETOUR À LA CARTE": [
+"lang-fr.js"
+],
+"QUITTER LE LIEU": [
+"lang-fr.js"
+],
+"PARTIR": [
+"lang-fr.js",
+"lang-pt.js"
 ],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
@@ -433526,6 +433550,9 @@
 "lang-fr.js"
 ],
 "TU AS DÉJÀ UN SPONSOR DE CE TYPE.": [
+"lang-fr.js"
+],
+"QUITTER": [
 "lang-fr.js"
 ],
 "AZERBAÏDJAN": [
@@ -457345,6 +457372,123 @@
 "Tempat ini akan segera ditambahkan ke peta.": [
 "lang-id.js"
 ],
+"Waktunya makan malam": [
+"lang-id.js"
+],
+"Makan malam dengan pasangan": [
+"lang-id.js"
+],
+"Hubungan +5 · Moral +4": [
+"lang-id.js"
+],
+"Makan dengan rekan setim": [
+"lang-id.js"
+],
+"Tim +3 · Moral +3": [
+"lang-id.js"
+],
+"Makan bersama keluarga": [
+"lang-id.js"
+],
+"Keluarga +4 · Moral +2": [
+"lang-id.js"
+],
+"Menu sehat koki": [
+"lang-id.js"
+],
+"Energi +7": [
+"lang-id.js"
+],
+"Ngopi di bar": [
+"lang-id.js"
+],
+"Energi +3 · Moral +1": [
+"lang-id.js"
+],
+"Hari yang cerah": [
+"lang-id.js"
+],
+"Lari di pantai": [
+"lang-id.js"
+],
+"Berjemur": [
+"lang-id.js"
+],
+"Energi +5 · Moral +2": [
+"lang-id.js"
+],
+"Sepak bola pantai": [
+"lang-id.js"
+],
+"Foto dan bagikan": [
+"lang-id.js"
+],
+"Ketenaran +0.3 · Moral +1": [
+"lang-id.js"
+],
+"Hari yang indah di pantai.": [
+"lang-id.js"
+],
+"Sedikit laut, sedikit matahari.": [
+"lang-id.js"
+],
+"Minum jus": [
+"lang-id.js"
+],
+"Energi +3": [
+"lang-id.js"
+],
+"Rumah orang tua": [
+"lang-id.js"
+],
+"Rumah ibu dan ayahmu": [
+"lang-id.js"
+],
+"Ngobrol dengan ibu": [
+"lang-id.js"
+],
+"Keluarga +3 · Moral +2": [
+"lang-id.js"
+],
+"Nonton bola dengan ayah": [
+"lang-id.js"
+],
+"Masakan rumah": [
+"lang-id.js"
+],
+"Energi +6 · Keluarga +2": [
+"lang-id.js"
+],
+"Lihat trofi masa kecil": [
+"lang-id.js"
+],
+"Beri uang untuk keluarga": [
+"lang-id.js"
+],
+"Keluarga +5 · Moral +2": [
+"lang-id.js"
+],
+"Menyiapkan mejamu…": [
+"lang-id.js"
+],
+"Menuju pantai…": [
+"lang-id.js"
+],
+"Menuju rumah orang tuamu…": [
+"lang-id.js"
+],
+"Tempat 3D tidak bisa dibuka di perangkat ini.": [
+"lang-id.js"
+],
+"Kembali ke peta": [
+"lang-id.js"
+],
+"Keluar dari tempat": [
+"lang-id.js"
+],
+"Berangkat": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -473628,6 +473772,123 @@
 "lang-id.js"
 ],
 "TEMPAT INI AKAN SEGERA DITAMBAHKAN KE PETA.": [
+"lang-id.js"
+],
+"WAKTUNYA MAKAN MALAM": [
+"lang-id.js"
+],
+"MAKAN MALAM DENGAN PASANGAN": [
+"lang-id.js"
+],
+"HUBUNGAN +5 · MORAL +4": [
+"lang-id.js"
+],
+"MAKAN DENGAN REKAN SETIM": [
+"lang-id.js"
+],
+"TIM +3 · MORAL +3": [
+"lang-id.js"
+],
+"MAKAN BERSAMA KELUARGA": [
+"lang-id.js"
+],
+"KELUARGA +4 · MORAL +2": [
+"lang-id.js"
+],
+"MENU SEHAT KOKI": [
+"lang-id.js"
+],
+"ENERGI +7": [
+"lang-id.js"
+],
+"NGOPI DI BAR": [
+"lang-id.js"
+],
+"ENERGI +3 · MORAL +1": [
+"lang-id.js"
+],
+"HARI YANG CERAH": [
+"lang-id.js"
+],
+"LARI DI PANTAI": [
+"lang-id.js"
+],
+"BERJEMUR": [
+"lang-id.js"
+],
+"ENERGI +5 · MORAL +2": [
+"lang-id.js"
+],
+"SEPAK BOLA PANTAI": [
+"lang-id.js"
+],
+"FOTO DAN BAGIKAN": [
+"lang-id.js"
+],
+"KETENARAN +0.3 · MORAL +1": [
+"lang-id.js"
+],
+"HARI YANG INDAH DI PANTAI.": [
+"lang-id.js"
+],
+"SEDIKIT LAUT, SEDIKIT MATAHARI.": [
+"lang-id.js"
+],
+"MINUM JUS": [
+"lang-id.js"
+],
+"ENERGI +3": [
+"lang-id.js"
+],
+"RUMAH ORANG TUA": [
+"lang-id.js"
+],
+"RUMAH IBU DAN AYAHMU": [
+"lang-id.js"
+],
+"NGOBROL DENGAN IBU": [
+"lang-id.js"
+],
+"KELUARGA +3 · MORAL +2": [
+"lang-id.js"
+],
+"NONTON BOLA DENGAN AYAH": [
+"lang-id.js"
+],
+"MASAKAN RUMAH": [
+"lang-id.js"
+],
+"ENERGI +6 · KELUARGA +2": [
+"lang-id.js"
+],
+"LIHAT TROFI MASA KECIL": [
+"lang-id.js"
+],
+"BERI UANG UNTUK KELUARGA": [
+"lang-id.js"
+],
+"KELUARGA +5 · MORAL +2": [
+"lang-id.js"
+],
+"MENYIAPKAN MEJAMU…": [
+"lang-id.js"
+],
+"MENUJU PANTAI…": [
+"lang-id.js"
+],
+"MENUJU RUMAH ORANG TUAMU…": [
+"lang-id.js"
+],
+"TEMPAT 3D TIDAK BISA DIBUKA DI PERANGKAT INI.": [
+"lang-id.js"
+],
+"KEMBALI KE PETA": [
+"lang-id.js"
+],
+"KELUAR DARI TEMPAT": [
+"lang-id.js"
+],
+"BERANGKAT": [
 "lang-id.js"
 ],
 "AKSI": [
@@ -497801,6 +498062,119 @@
 "Questo luogo verrà aggiunto presto alla mappa.": [
 "lang-it.js"
 ],
+"Ora di cena": [
+"lang-it.js"
+],
+"Cena con il partner": [
+"lang-it.js"
+],
+"Rapporto +5 · Morale +4": [
+"lang-it.js"
+],
+"Cena con i compagni": [
+"lang-it.js"
+],
+"Squadra +3 · Morale +3": [
+"lang-it.js"
+],
+"Cena in famiglia": [
+"lang-it.js"
+],
+"Famiglia +4 · Morale +2": [
+"lang-it.js"
+],
+"Menù sano dello chef": [
+"lang-it.js"
+],
+"Energia +7": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Caffè al bancone": [
+"lang-it.js"
+],
+"Energia +3 · Morale +1": [
+"lang-it.js"
+],
+"Una giornata di sole": [
+"lang-it.js"
+],
+"Corri sulla spiaggia": [
+"lang-it.js"
+],
+"Prendi il sole": [
+"lang-it.js"
+],
+"Energia +5 · Morale +2": [
+"lang-it.js"
+],
+"Scatta una foto e condividila": [
+"lang-it.js"
+],
+"Fama +0.3 · Morale +1": [
+"lang-it.js"
+],
+"Una bella giornata al mare.": [
+"lang-it.js"
+],
+"Un po' di mare, un po' di sole.": [
+"lang-it.js"
+],
+"Bevi un succo": [
+"lang-it.js"
+],
+"Energia +3": [
+"lang-it.js",
+"lang-pt.js"
+],
+"Casa dei genitori": [
+"lang-it.js"
+],
+"La casa di mamma e papà": [
+"lang-it.js"
+],
+"Chiacchiera con la mamma": [
+"lang-it.js"
+],
+"Famiglia +3 · Morale +2": [
+"lang-it.js"
+],
+"Guarda una partita con papà": [
+"lang-it.js"
+],
+"Cucina di casa": [
+"lang-it.js"
+],
+"Energia +6 · Famiglia +2": [
+"lang-it.js"
+],
+"Guarda i trofei d'infanzia": [
+"lang-it.js"
+],
+"Dai una mano economica alla famiglia": [
+"lang-it.js"
+],
+"Famiglia +5 · Morale +2": [
+"lang-it.js"
+],
+"Preparo il tuo tavolo…": [
+"lang-it.js"
+],
+"Si va al mare…": [
+"lang-it.js"
+],
+"Si va dai tuoi genitori…": [
+"lang-it.js"
+],
+"Impossibile aprire il luogo 3D su questo dispositivo.": [
+"lang-it.js"
+],
+"Torna alla mappa": [
+"lang-it.js"
+],
+"Esci dal locale": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -514106,6 +514480,119 @@
 "lang-it.js"
 ],
 "QUESTO LUOGO VERRÀ AGGIUNTO PRESTO ALLA MAPPA.": [
+"lang-it.js"
+],
+"ORA DI CENA": [
+"lang-it.js"
+],
+"CENA CON IL PARTNER": [
+"lang-it.js"
+],
+"RAPPORTO +5 · MORALE +4": [
+"lang-it.js"
+],
+"CENA CON I COMPAGNI": [
+"lang-it.js"
+],
+"SQUADRA +3 · MORALE +3": [
+"lang-it.js"
+],
+"CENA IN FAMIGLIA": [
+"lang-it.js"
+],
+"FAMIGLIA +4 · MORALE +2": [
+"lang-it.js"
+],
+"MENÙ SANO DELLO CHEF": [
+"lang-it.js"
+],
+"ENERGIA +7": [
+"lang-it.js",
+"lang-pt.js"
+],
+"CAFFÈ AL BANCONE": [
+"lang-it.js"
+],
+"ENERGIA +3 · MORALE +1": [
+"lang-it.js"
+],
+"UNA GIORNATA DI SOLE": [
+"lang-it.js"
+],
+"CORRI SULLA SPIAGGIA": [
+"lang-it.js"
+],
+"PRENDI IL SOLE": [
+"lang-it.js"
+],
+"ENERGIA +5 · MORALE +2": [
+"lang-it.js"
+],
+"SCATTA UNA FOTO E CONDIVIDILA": [
+"lang-it.js"
+],
+"FAMA +0.3 · MORALE +1": [
+"lang-it.js"
+],
+"UNA BELLA GIORNATA AL MARE.": [
+"lang-it.js"
+],
+"UN PO' DI MARE, UN PO' DI SOLE.": [
+"lang-it.js"
+],
+"BEVI UN SUCCO": [
+"lang-it.js"
+],
+"ENERGIA +3": [
+"lang-it.js",
+"lang-pt.js"
+],
+"CASA DEI GENITORI": [
+"lang-it.js"
+],
+"LA CASA DI MAMMA E PAPÀ": [
+"lang-it.js"
+],
+"CHIACCHIERA CON LA MAMMA": [
+"lang-it.js"
+],
+"FAMIGLIA +3 · MORALE +2": [
+"lang-it.js"
+],
+"GUARDA UNA PARTITA CON PAPÀ": [
+"lang-it.js"
+],
+"CUCINA DI CASA": [
+"lang-it.js"
+],
+"ENERGIA +6 · FAMIGLIA +2": [
+"lang-it.js"
+],
+"GUARDA I TROFEI D'INFANZIA": [
+"lang-it.js"
+],
+"DAI UNA MANO ECONOMICA ALLA FAMIGLIA": [
+"lang-it.js"
+],
+"FAMIGLIA +5 · MORALE +2": [
+"lang-it.js"
+],
+"PREPARO IL TUO TAVOLO…": [
+"lang-it.js"
+],
+"SI VA AL MARE…": [
+"lang-it.js"
+],
+"SI VA DAI TUOI GENITORI…": [
+"lang-it.js"
+],
+"IMPOSSIBILE APRIRE IL LUOGO 3D SU QUESTO DISPOSITIVO.": [
+"lang-it.js"
+],
+"TORNA ALLA MAPPA": [
+"lang-it.js"
+],
+"ESCI DAL LOCALE": [
 "lang-it.js"
 ],
 "AZIONI": [
@@ -539160,6 +539647,111 @@
 "Este lugar será adicionado ao mapa em breve.": [
 "lang-pt.js"
 ],
+"Hora do jantar": [
+"lang-pt.js"
+],
+"Jantar com seu amor": [
+"lang-pt.js"
+],
+"Relacionamento +5 · Moral +4": [
+"lang-pt.js"
+],
+"Jantar com os colegas": [
+"lang-pt.js"
+],
+"Time +3 · Moral +3": [
+"lang-pt.js"
+],
+"Jantar em família": [
+"lang-pt.js"
+],
+"Família +4 · Moral +2": [
+"lang-pt.js"
+],
+"Menu saudável do chef": [
+"lang-pt.js"
+],
+"Café no balcão": [
+"lang-pt.js"
+],
+"Energia +3 · Moral +1": [
+"lang-pt.js"
+],
+"Um dia de sol": [
+"lang-pt.js"
+],
+"Correr na praia": [
+"lang-pt.js"
+],
+"Tomar sol": [
+"lang-pt.js"
+],
+"Energia +5 · Moral +2": [
+"lang-pt.js"
+],
+"Futebol de areia": [
+"lang-pt.js"
+],
+"Tirar foto e postar": [
+"lang-pt.js"
+],
+"Um ótimo dia na praia.": [
+"lang-pt.js"
+],
+"Um pouco de mar, um pouco de sol.": [
+"lang-pt.js"
+],
+"Tomar um suco": [
+"lang-pt.js"
+],
+"Casa dos pais": [
+"lang-pt.js"
+],
+"A casa da mãe e do pai": [
+"lang-pt.js"
+],
+"Conversar com sua mãe": [
+"lang-pt.js"
+],
+"Família +3 · Moral +2": [
+"lang-pt.js"
+],
+"Ver um jogo com seu pai": [
+"lang-pt.js"
+],
+"Comida caseira": [
+"lang-pt.js"
+],
+"Energia +6 · Família +2": [
+"lang-pt.js"
+],
+"Ver seus troféus de infância": [
+"lang-pt.js"
+],
+"Dar uma ajuda à família": [
+"lang-pt.js"
+],
+"Família +5 · Moral +2": [
+"lang-pt.js"
+],
+"Preparando sua mesa…": [
+"lang-pt.js"
+],
+"Indo para a praia…": [
+"lang-pt.js"
+],
+"Indo para a casa dos seus pais…": [
+"lang-pt.js"
+],
+"Não foi possível abrir o local 3D neste dispositivo.": [
+"lang-pt.js"
+],
+"Voltar ao mapa": [
+"lang-pt.js"
+],
+"Sair do local": [
+"lang-pt.js"
+],
 "ações": [
 "lang-pt.js"
 ],
@@ -555130,6 +555722,111 @@
 "lang-pt.js"
 ],
 "ESTE LUGAR SERÁ ADICIONADO AO MAPA EM BREVE.": [
+"lang-pt.js"
+],
+"HORA DO JANTAR": [
+"lang-pt.js"
+],
+"JANTAR COM SEU AMOR": [
+"lang-pt.js"
+],
+"RELACIONAMENTO +5 · MORAL +4": [
+"lang-pt.js"
+],
+"JANTAR COM OS COLEGAS": [
+"lang-pt.js"
+],
+"TIME +3 · MORAL +3": [
+"lang-pt.js"
+],
+"JANTAR EM FAMÍLIA": [
+"lang-pt.js"
+],
+"FAMÍLIA +4 · MORAL +2": [
+"lang-pt.js"
+],
+"MENU SAUDÁVEL DO CHEF": [
+"lang-pt.js"
+],
+"CAFÉ NO BALCÃO": [
+"lang-pt.js"
+],
+"ENERGIA +3 · MORAL +1": [
+"lang-pt.js"
+],
+"UM DIA DE SOL": [
+"lang-pt.js"
+],
+"CORRER NA PRAIA": [
+"lang-pt.js"
+],
+"TOMAR SOL": [
+"lang-pt.js"
+],
+"ENERGIA +5 · MORAL +2": [
+"lang-pt.js"
+],
+"FUTEBOL DE AREIA": [
+"lang-pt.js"
+],
+"TIRAR FOTO E POSTAR": [
+"lang-pt.js"
+],
+"UM ÓTIMO DIA NA PRAIA.": [
+"lang-pt.js"
+],
+"UM POUCO DE MAR, UM POUCO DE SOL.": [
+"lang-pt.js"
+],
+"TOMAR UM SUCO": [
+"lang-pt.js"
+],
+"CASA DOS PAIS": [
+"lang-pt.js"
+],
+"A CASA DA MÃE E DO PAI": [
+"lang-pt.js"
+],
+"CONVERSAR COM SUA MÃE": [
+"lang-pt.js"
+],
+"FAMÍLIA +3 · MORAL +2": [
+"lang-pt.js"
+],
+"VER UM JOGO COM SEU PAI": [
+"lang-pt.js"
+],
+"COMIDA CASEIRA": [
+"lang-pt.js"
+],
+"ENERGIA +6 · FAMÍLIA +2": [
+"lang-pt.js"
+],
+"VER SEUS TROFÉUS DE INFÂNCIA": [
+"lang-pt.js"
+],
+"DAR UMA AJUDA À FAMÍLIA": [
+"lang-pt.js"
+],
+"FAMÍLIA +5 · MORAL +2": [
+"lang-pt.js"
+],
+"PREPARANDO SUA MESA…": [
+"lang-pt.js"
+],
+"INDO PARA A PRAIA…": [
+"lang-pt.js"
+],
+"INDO PARA A CASA DOS SEUS PAIS…": [
+"lang-pt.js"
+],
+"NÃO FOI POSSÍVEL ABRIR O LOCAL 3D NESTE DISPOSITIVO.": [
+"lang-pt.js"
+],
+"VOLTAR AO MAPA": [
+"lang-pt.js"
+],
+"SAIR DO LOCAL": [
 "lang-pt.js"
 ],
 "AÇÕES": [
@@ -581646,6 +582343,21 @@
 "star.js"
 ],
 "{} Lüks Yaşam Vitrini": [
+"star.js"
+],
+"3D Evim": [
+"star.js"
+],
+"Evin artık 3D: aldığın mobilyaları odalara yerleştir, karakterinle gez, uyu, antrenman yap ve dinlen.": [
+"star.js"
+],
+"Telefondaki Harita ile eve, restorana, sahile ve ailenin evine yol tarifi al ve git.": [
+"star.js"
+],
+"Yeni mekânlar": [
+"star.js"
+],
+"Restoranda sevgilinle yemek, sahilde koşu ve güneş, ailenle ev yemeği: her mekânda haftalık aktiviteler var.": [
 "star.js"
 ],
 "Attığın golü ağır çekimde yeniden izle. \"Geç\" ile atla ya da Ayarlar’dan kapat.": [

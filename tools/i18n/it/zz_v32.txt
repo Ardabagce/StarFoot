@@ -160,4 +160,9 @@
 11744|Impossibile aprire il luogo 3D su questo dispositivo.
 11745|Torna alla mappa
 11746|Parti
-11747|Esci dal locale
+11747|Esci da qui
+11748|Casa 3D
+11749|La tua casa ora è in 3D: sistema i mobili che compri nelle stanze, gira con il tuo personaggio, dormi, allenati e riposa.
+11750|Con la Mappa del telefono ottieni le indicazioni e vai a casa, al ristorante, in spiaggia o dai tuoi genitori.
+11751|Nuovi luoghi
+11752|Cena con il partner al ristorante, corsa e sole in spiaggia, cucina di casa con la famiglia: ogni luogo ha attività settimanali.

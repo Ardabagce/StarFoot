@@ -161,3 +161,8 @@
 11745|Kembali ke peta
 11746|Berangkat
 11747|Keluar dari tempat
+11748|Rumah 3D
+11749|Rumahmu kini 3D: taruh furnitur yang kamu beli di kamar, jalan-jalan dengan karaktermu, tidur, latihan, dan istirahat.
+11750|Pakai Peta di ponselmu untuk petunjuk arah ke rumah, restoran, pantai, atau rumah orang tuamu.
+11751|Tempat baru
+11752|Makan malam dengan pasangan di restoran, lari dan berjemur di pantai, masakan rumah bersama keluarga: setiap tempat punya aktivitas mingguan.
