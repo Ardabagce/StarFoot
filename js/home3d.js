@@ -417,7 +417,27 @@ const Home3D = (() => {
     Object.assign(o, old);
     return ok;
   }
+  function pairPlace(o) {
+    const m = R.src[o.id].m;
+    if (m !== 'sofa' && m !== 'coffeetable' && m !== 'armchair') return false;
+    const tv = objsOf().find((x) => x.id !== o.id && R.src[x.id] && (R.src[x.id].m === 'tv' || R.src[x.id].m === 'tvwall') && x.r === 0);
+    if (!tv) return false;
+    const tf = fp(tv), rm = R.rooms[roomOf(tf.x, tf.y)];
+    const s = R.src[o.id], cx = tf.x + tf.w / 2;
+    const dists = m === 'coffeetable' ? [2, 1] : m === 'sofa' ? [3, 4, 2] : [3, 2];
+    for (const dd of dists) {
+      const gy = tf.y + tf.d + dd - (m === 'coffeetable' ? 0 : 0);
+      const xs = m === 'armchair' ? [Math.round(cx + s.w / 2 + 1), Math.round(cx - s.w / 2 - 2)] : [Math.round(cx - s.w / 2)];
+      for (const gx of xs) {
+        if (gy + s.d > rm.y + rm.d) continue;
+        const r = m === 'armchair' ? (gx > cx ? 3 : 1) : m === 'coffeetable' ? 0 : 2;
+        if (fits(o, gx, gy, r)) { Object.assign(o, { gx, gy, r, placed: true }); return true; }
+      }
+    }
+    return false;
+  }
   function autoPlace(o, onlyRoom) {
+    if (onlyRoom == null && pairPlace(o)) return true;
     const m = R.src[o.id].m, pref = PREF[m] || 'living';
     const order = R.rooms.map((r, i) => i).sort((a, b) => {
       const sc = (i) => (R.rooms[i].k === pref ? 0 : R.rooms[i].k === 'living' || R.rooms[i].k === 'room' ? 1 : 2);
@@ -446,8 +466,9 @@ const Home3D = (() => {
     R.lay = lay; R.N = info.n; setRooms(info);
     // eski kayıtlarda oda planı değiştiyse duvarı aşan eşyalar yeniden yerleşir
     lay.forEach((o) => { if (o.placed && R.src[o.id] && !fits(o, o.gx, o.gy, o.r)) autoPlace(o); });
-    // yeni gelenler: temel eşyalar ve mağazadan alınanlar kendiliğinden yerleşir
-    list.forEach((x) => {
+    // yeni gelenler: temel eşyalar ve mağazadan alınanlar kendiliğinden yerleşir (önce TV, sonra koltuk ve sehpa)
+    const ORD = { bed: 0, bedKid: 0, kitchen: 0, bathtub: 0, tv: 1, tvwall: 1, sofa: 2, armchair: 3, coffeetable: 4 };
+    list.slice().sort((a, b) => (ORD[a.m] == null ? 5 : ORD[a.m]) - (ORD[b.m] == null ? 5 : ORD[b.m])).forEach((x) => {
       if (lay.some((o) => o.id === x.id)) return;
       const o = { id: x.id, gx: 0, gy: 0, r: 0, placed: false };
       lay.push(o);
@@ -579,7 +600,7 @@ const Home3D = (() => {
     const cam = R.cam, fr = R.focus != null ? R.rooms[R.focus] : null;
     const W = fr ? Math.max(fr.w, fr.d) + 1 : R.N, cx = fr ? fr.x + fr.w / 2 : R.N / 2 - 0.2, cz = fr ? fr.y + fr.d / 2 : R.N / 2 - 0.2;
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-    const fit = Math.max((W * 1.5) / 2 / Math.tan(hf / 2), (W * 1.05 + 1.6) / 2 / Math.tan(vf / 2));
+    const fit = Math.max((W * 1.44) / 2 / Math.tan(hf / 2), (W * 0.95 + 1.4) / 2 / Math.tan(vf / 2));
     const zoom = R.zoom || 1, follow = fr ? 0.15 : zoom < 0.95 ? 0.7 : 0.2;
     R.dist = R.dist == null ? fit * zoom : R.dist + (Math.max(5, fit * zoom) - R.dist) * t;
     const tx = cx + ((R.pl.x + 0.5) - cx) * follow, tz = cz + ((R.pl.y + 0.5) - cz) * follow;
