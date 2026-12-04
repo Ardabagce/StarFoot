@@ -8,7 +8,7 @@ const AD_CONFIG = {
   // YENİ "Ödüllü" (Rewarded) birim — ANDROID. AdMob'da Android uygulamasına "Ödüllü" biçimli yeni birim oluştur
   // ve kimliğini (ca-app-pub-.../...) buraya yapıştır. Doluyken Android'de bu birim 'rewarded' biçimiyle kullanılır
   // (Unity Ads vb. ağlar da teklif verir); yüklenemezse yukarıdaki eski birime düşer. Boşken eski davranış aynen sürer.
-  rewardedUnit: '',
+  rewardedUnit: 'ca-app-pub-7675764460364294/6020898573', // AndroidOdulluV2 (Ödüllü)
   interstitial: 'ca-app-pub-7675764460364294/9140416356', // Android geçiş reklamı birimi
   testing: false,          // true: Google'ın test reklamları (geliştirme sırasında)
   interstitialEvery: 0,    // Maç sonu geçiş reklamı kapalı (0); yerine sezonda en fazla 2 kez gösterilir:
@@ -21,7 +21,7 @@ const AD_CONFIG = {
     rewardedFormat: 'rewardedInterstitial',
     // YENİ "Ödüllü" (Rewarded) birim — iOS. AdMob'da iOS uygulamasına "Ödüllü" biçimli yeni birim oluştur ve
     // kimliğini buraya yapıştır. Boşken iOS'ta eski Ödüllü geçiş birimi aynen kullanılır.
-    rewardedUnit: '',
+    rewardedUnit: 'ca-app-pub-7675764460364294/9744521164', // IosOdulluV2 (Ödüllü)
     interstitial: 'ca-app-pub-7675764460364294/5663669377', // Geçiş
   },
 };
