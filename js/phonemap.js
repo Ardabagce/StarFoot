@@ -14,17 +14,25 @@
   // haritadaki yerler; go: açılan 3D mekân (Places), go yoksa "Yakında"
   // (sıra değişmesin: konumlar bu sırayla dağıtılır, yeni yer en sona eklenir)
   const SOON = [
-    { k: 'stadium', n: 'Stadyum', c: '#e0663a' },
+    { k: 'stadium', n: 'Stadyum', c: '#e0663a', go: 'stadium' },
     { k: 'train', n: 'Antrenman tesisi', c: '#2fae6b', go: 'train' },
-    { k: 'mall', n: 'Alışveriş merkezi', c: '#9b6bff' },
+    { k: 'mall', n: 'Alışveriş merkezi', c: '#9b6bff', go: 'mall' },
     { k: 'beach', n: 'Sahil', c: '#2e9bd6', go: 'beach' },
     { k: 'food', n: 'Restoran', c: '#f2a93b', go: 'rest' },
-    { k: 'club', n: 'Gece kulübü', c: '#e04f8a' },
+    { k: 'club', n: 'Gece kulübü', c: '#e04f8a', go: 'club' },
     { k: 'family', n: 'Ailenin evi', c: '#46c08f', go: 'family' },
     { k: 'physio', n: 'Fizyoterapi merkezi', c: '#3fb6c9', go: 'physio' },
     { k: 'agent', n: 'Menajer ofisi', c: '#c9a227', go: 'agent' },
+    { k: 'cars', n: 'Araba galerisi', c: '#d9452f', go: 'cars' },
+    { k: 'school', n: 'Okul', c: '#5b7fe0', go: 'school' },
+    { k: 'airport', n: 'Havalimanı', c: '#7d8fa8', go: 'airport' },
   ];
   const isOpen = (p) => !!(p && p.go && typeof Places !== 'undefined' && Places.DEFS && Places.DEFS[p.go]);
+  // girilemeyen mekân (yaş, okul, kulüp...): Places.DEFS[go].deny() mesajı, yoksa null
+  function denied(p) {
+    if (!isOpen(p)) return null;
+    try { const d = Places.DEFS[p.go]; return (d.deny && d.deny()) || null; } catch (e) { return null; }
+  }
   function placeSub(p) { try { return Places.DEFS[p.go].sub; } catch (e) { return ''; } }
   const ICO = {
     home: '<path d="M-5 0l5-4.5L5 0"/><path d="M-3.6-1v4.6h7.2V-1"/>',
@@ -37,6 +45,9 @@
     family: '<path d="M0 4.2S-4.8 1-4.8-1.6A2.5 2.5 0 0 1 0-3.1a2.5 2.5 0 0 1 4.8 1.5C4.8 1 0 4.2 0 4.2z"/>',
     physio: '<path d="M-1.6-4.4h3.2v2.8h2.8v3.2h-2.8v2.8h-3.2v-2.8h-2.8v-3.2h2.8z"/>',
     agent: '<rect x="-4.6" y="-2" width="9.2" height="6" rx=".8"/><path d="M-1.8-2v-1.6h3.6V-2M-4.6 1h9.2"/>',
+    cars: '<path d="M-4.8 2h9.6V-.2l-1.4-.6-1.4-2.4h-4L-3.4-.8l-1.4.6z"/><circle cx="-2.6" cy="2.4" r="1.1"/><circle cx="2.6" cy="2.4" r="1.1"/>',
+    school: '<path d="M-5-1.4L0-4l5 2.6L0 1.2z"/><path d="M-2.8-.2v2.6c1.6 1.2 4 1.2 5.6 0V-.2M5-1.4v3.4"/>',
+    airport: '<path d="M0-5c.8 0 1 .8 1 1.6v2.2l4 2.4v1.2l-4-1.2v2.4l1.4 1.1v1L0 5l-2.4.7v-1l1.4-1.1V1.2l-4 1.2V1.2l4-2.4v-2.2C-1-4.2-.8-5 0-5z"/>',
     lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
   };
 
@@ -51,7 +62,10 @@
   // ---------- şehir üretimi ----------
   let CITY = null;
   function city() {
-    const p = Game.p, key = (p.name || '') + (p.surname || '') + '|' + (p.shirt || 0);
+    // kulüp değişince (transfer) şehir de değişir; sokak futbolunda kulüp yok
+    let club = '';
+    try { club = Game.inStreet && Game.inStreet() ? '' : String(Game.state.clubId || ''); } catch (e) { club = ''; }
+    const p = Game.p, key = (p.name || '') + (p.surname || '') + '|' + (p.shirt || 0) + '|' + club;
     if (CITY && CITY.key === key) return CITY;
     const R = rng(hash(key));
     // yollar
@@ -103,6 +117,12 @@
         if (s.k === 'beach' && Math.abs((b.y0 + b.y1) / 2 - riverY((b.x0 + b.x1) / 2)) > 110) continue;
         used.add(id); spots.push(Object.assign({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, b }, s)); return;
       }
+      // rastgele yer bulunamadı: boş bir bloğa yerleştir (sahil nehre en yakın olana); tohum tüketmez
+      const ok = blocks.filter((b) => !used.has(b.i + ',' + b.j) && b.x0 >= 24 && b.x1 <= W - 24 && b.y0 >= 150 && b.y1 <= H - 170);
+      const rd = (b) => Math.abs((b.y0 + b.y1) / 2 - riverY((b.x0 + b.x1) / 2));
+      if (s.k === 'beach') ok.sort((u, v) => rd(u) - rd(v));
+      const b = ok[s.k === 'beach' ? 0 : (k * 7) % Math.max(1, ok.length)];
+      if (b) { used.add(b.i + ',' + b.j); spots.push(Object.assign({ x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, b }, s)); }
     });
     CITY = { key, xs, ys, mainX, mainY, riverY, blocks, me, home, spots };
     return CITY;
@@ -151,7 +171,7 @@
 
   // ---------- çizim ----------
   function mapSvg(c) {
-    const sp0 = c.spots.find((x) => x.k === st.sel), r = st.sel && st.sel !== loc() && (st.sel === 'home' || isOpen(sp0)) ? route(c, st.sel) : null;
+    const sp0 = c.spots.find((x) => x.k === st.sel), r = st.sel && st.sel !== loc() && (st.sel === 'home' || (isOpen(sp0) && !denied(sp0))) ? route(c, st.sel) : null;
     let s = `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="#1b2230"/>`;
     // nehir
     let rp = ''; for (let x = -60; x <= W + 60; x += 10) rp += `${x === -60 ? 'M' : 'L'}${x},${c.riverY(x).toFixed(1)} `;
@@ -173,7 +193,11 @@
     // yakında yerler
     c.spots.forEach((p) => {
       const on = st.sel === p.k;
-      if (isOpen(p)) { s += `<g class="pm-pin open${on ? ' on' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 15 : 13}" fill="${p.c}" stroke="#fff" stroke-width="2.2"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g></g>`; return; }
+      if (isOpen(p)) {
+        const no = denied(p);
+        s += `<g class="pm-pin open${on ? ' on' : ''}${no ? ' deny' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 15 : 13}" fill="${p.c}" stroke="#fff" stroke-width="2.2"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g>${no ? `<g transform="translate(10,-10) scale(.8)"><circle r="5.5" fill="#1b2230"/><g stroke="#ff6b6b" stroke-width="1.3" fill="none">${ICO.lock}</g></g>` : ''}</g>`;
+        return;
+      }
       s += `<g class="pm-pin soon${on ? ' on' : ''}" data-pm="${p.k}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="${on ? 13 : 11}" fill="#3b4558" stroke="${on ? '#fff' : '#1b2230'}" stroke-width="2"/><g stroke="#b8c2d6" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</g><g transform="translate(8,-8) scale(.8)"><circle r="5.5" fill="#1b2230"/><g stroke="#ffd34d" stroke-width="1.3" fill="none">${ICO.lock}</g></g></g>`;
     });
     // ev
@@ -196,49 +220,91 @@
   };
   const svgI = (k, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
 
+  // alt kart: üstte tutamak + başlık (sürüklenir), altta kayan içerik
+  const wrap = (head, body) => `<div class="pm-shh"><i class="pm-grab"></i>${head}</div><div class="pm-shb">${body}</div>`;
+  const xBtn = '<button type="button" class="pm-x" data-pm="x" aria-label="×">×</button>';
   // yol tarifi kartı: ulaşım seçenekleri dokunarak seçilir; bulunduğun yerse "Buradasın"
   function travel(c, key, destHtml, goLbl) {
     if (key === loc()) {
-      return `<div class="pm-sheet"><i class="pm-grab"></i>${destHtml}
-        <p class="pm-meta"><b class="pm-here">${esc(tr('Buradasın'))}</b></p>
-        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('İçeri gir'))}</span></button></div>`;
+      return wrap(destHtml, `<p class="pm-meta"><b class="pm-here">${esc(tr('Buradasın'))}</b></p>
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr('İçeri gir'))}</span></button>`);
     }
     const r = route(c, key), e = eta(r.len), m = modeOf(e);
-    return `<div class="pm-sheet"><i class="pm-grab"></i>${destHtml}
-        <div class="pm-modes">${e.modes.map((x) => `<button type="button" class="pm-mode${x.k === m.k ? ' on' : ''}" data-pm="mode:${x.k}">${svgI(x.k)}<b>${x.m} ${esc(tr('dk'))}</b></button>`).join('')}</div>
+    return wrap(destHtml, `<div class="pm-modes">${e.modes.map((x) => `<button type="button" class="pm-mode${x.k === m.k ? ' on' : ''}" data-pm="mode:${x.k}">${svgI(x.k)}<b>${x.m} ${esc(tr('dk'))}</b></button>`).join('')}</div>
         <p class="pm-meta"><b>${m.m} ${esc(tr('dk'))}</b> · ${e.km} km · ${esc(tr(m.n))} · <span class="pm-cost">${esc(costTxt(m))}</span></p>
-        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr(goLbl))}</span></button></div>`;
+        <button type="button" class="pm-go" data-pm="go">${svgI('go')}<span>${esc(tr(goLbl))}</span></button>`);
   }
   function sheet(c) {
     const hn = homeName();
     if (st.sel === 'home') {
-      return travel(c, 'home', `<div class="pm-dest"><span class="pm-dic home">${svgI('pin', '#fff')}</span><div><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}${hn.m2 ? ` · ${hn.m2} m²` : ''}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>`, 'Eve git');
+      return travel(c, 'home', `<div class="pm-dest"><span class="pm-dic home">${svgI('pin', '#fff')}</span><div><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}${hn.m2 ? ` · ${hn.m2} m²` : ''}</small></div>${xBtn}</div>`, 'Eve git');
     }
     const sp = c.spots.find((x) => x.k === st.sel);
     const dic = (p) => `<span class="pm-dic" style="background:${p.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[p.k]}</svg></span>`;
+    if (sp && isOpen(sp) && denied(sp)) {
+      return wrap(`<div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div>${xBtn}</div>`,
+        `<p class="pm-deny"><svg viewBox="-8 -8 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO.lock}</svg><span>${esc(tr(denied(sp)))}</span></p>
+        <button type="button" class="pm-go off" disabled aria-disabled="true">${svgI('go')}<span>${esc(tr('Giremezsin'))}</span></button>`);
+    }
     if (sp && isOpen(sp)) {
-      return travel(c, sp.k, `<div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>`, 'Yola çık');
+      return travel(c, sp.k, `<div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr(placeSub(sp)))}</small></div>${xBtn}</div>`, 'Yola çık');
     }
     if (sp) {
-      return `<div class="pm-sheet"><i class="pm-grab"></i>
-        <div class="pm-dest"><span class="pm-dic" style="background:${sp.c}"><svg viewBox="-8 -8 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[sp.k]}</svg></span><div><b>${esc(tr(sp.n))}</b><small>${esc(tr('Yakında açılacak'))}</small></div><button type="button" class="pm-x" data-pm="x" aria-label="×">×</button></div>
-        <p class="pm-soon">${esc(tr('Bu mekân yakında haritaya eklenecek.'))}</p></div>`;
+      return wrap(`<div class="pm-dest">${dic(sp)}<div><b>${esc(tr(sp.n))}</b><small>${esc(tr('Yakında açılacak'))}</small></div>${xBtn}</div>`,
+        `<p class="pm-soon">${esc(tr('Bu mekân yakında haritaya eklenecek.'))}</p>`);
     }
     const r = route(c, 'home'), e = eta(r.len);
-    return `<div class="pm-sheet"><i class="pm-grab"></i><div class="pm-h">${esc(tr('Kayıtlı yerler'))}</div>
+    return wrap(`<div class="pm-h">${esc(tr('Kayıtlı yerler'))}</div>`, `
       <button type="button" class="pm-row" data-pm="home"><span class="pm-dic home">${svgI('pin', '#fff')}</span><span><b>${esc(tr('Ev'))}</b><small>${esc(tr(hn.n))}</small></span><em>${loc() === 'home' ? esc(tr('Buradasın')) : `${modeOf(e).m} ${esc(tr('dk'))}`}</em></button>
-      ${c.spots.filter(isOpen).map((p) => `<button type="button" class="pm-row" data-pm="${p.k}">${dic(p)}<span><b>${esc(tr(p.n))}</b><small>${esc(tr(placeSub(p)))}</small></span><em>${loc() === p.k ? esc(tr('Buradasın')) : `${modeOf(eta(route(c, p.k).len)).m} ${esc(tr('dk'))}`}</em></button>`).join('')}
-      <div class="pm-h">${esc(tr('Yakında'))}</div>
-      <div class="pm-soonl">${c.spots.filter((p) => !isOpen(p)).map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div></div>`;
+      ${c.spots.filter(isOpen).map((p) => { const no = denied(p); return `<button type="button" class="pm-row${no ? ' deny' : ''}" data-pm="${p.k}">${dic(p)}<span><b>${esc(tr(p.n))}</b><small>${esc(tr(no || placeSub(p)))}</small></span><em>${no ? `<svg class="pm-lk" viewBox="-8 -8 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO.lock}</svg>` : loc() === p.k ? esc(tr('Buradasın')) : `${modeOf(eta(route(c, p.k).len)).m} ${esc(tr('dk'))}`}</em></button>`; }).join('')}
+      ${c.spots.some((p) => !isOpen(p)) ? `<div class="pm-h">${esc(tr('Yakında'))}</div>
+      <div class="pm-soonl">${c.spots.filter((p) => !isOpen(p)).map((p) => `<button type="button" class="pm-chip" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div>` : ''}`);
+  }
+
+  // ---------- alt kart yüksekliği: peek (yalnız başlık) / half / full ----------
+  const SNAPS = ['peek', 'half', 'full'];
+  const PMH = { peek: 'calc(100px + env(safe-area-inset-bottom, 0px))', half: '42%', full: '82%' };
+  // seçili yerin rota kartı (ulaşım + "Yola çık") yarım durumda kaydırmadan sığsın: küçük ekranda biraz uzar
+  const HALF_SEL = 'max(42%, calc(286px + env(safe-area-inset-bottom, 0px)))';
+  const pmh = (s) => (s === 'half' && st.sel ? HALF_SEL : PMH[s]);
+  let listSheet = 'peek'; // liste için kullanıcının son seçtiği yükseklik
+  function sheetState() { return SNAPS.indexOf(st.sheet) >= 0 ? st.sheet : (st.sel ? 'half' : listSheet); }
+  function setSheet(s, manual) { st.sheet = s; if (manual && !st.sel) listSheet = s; }
+  // durumların piksel yükseklikleri (harita uygulamasının o anki boyuna göre)
+  function snapPx(pm) {
+    const h = pm.clientHeight || 720, out = {};
+    const pr = document.createElement('div'); pm.appendChild(pr);
+    SNAPS.forEach((s) => { pr.style.cssText = `position:absolute;visibility:hidden;height:${pmh(s)}`; out[s] = pr.offsetHeight; });
+    pm.removeChild(pr);
+    if (!out.peek) out.peek = 100;
+    out.half = Math.max(out.peek, out.half || Math.round(h * 0.42)); out.full = Math.max(out.half, out.full || Math.round(h * 0.82));
+    return out;
+  }
+  // haritanın görünen orta noktası (SVG oranı olarak): üstte arama+çipler, altta kart
+  function visMid(s) {
+    const pm = Phone.el && Phone.el.querySelector('.pm');
+    const h = (pm && pm.clientHeight) || 720, top = 128;
+    const sh = pm ? snapPx(pm)[s] : { peek: 100, half: h * 0.42, full: h * 0.82 }[s];
+    return Math.max(top + 30, (top + h - sh) / 2) / h;
   }
 
   function view() {
-    const c = city();
-    return `<div class="ph-appv pm">${mapSvg(c)}
+    const c = city(), s = sheetState(), prev = st.shown;
+    st.sheet = s; st.shown = s;
+    // yükseklik değiştiyse eski yükseklikten yenisine kayarak geçsin (her çizimde tekrar oynamasın)
+    if (prev && prev !== s) {
+      requestAnimationFrame(() => {
+        const sh = Phone.el && Phone.el.querySelector('.pm-sheet'), pm = sh && sh.closest('.pm');
+        if (!sh || !sh.classList.contains('s-' + prev)) return;
+        void sh.offsetHeight; sh.classList.remove('s-' + prev); sh.classList.add('s-' + s); pm.style.setProperty('--pmh', pmh(s)); pm.classList.toggle('pm-full', s === 'full');
+      });
+    }
+    const s0 = prev && prev !== s ? prev : s;
+    return `<div class="ph-appv pm${s0 === 'full' ? ' pm-full' : ''}" style="--pmh:${pmh(s0)}">${mapSvg(c)}
       <div class="pm-top"><button class="pm-back" data-ph-back type="button" aria-label="←">${svgI('back')}</button><div class="pm-search">${svgI('pin')}<span>${esc(tr('Nereye gidiyorsun?'))}</span></div></div>
-      <div class="pm-chips"><button type="button" class="pm-chip${st.sel === 'home' ? ' on' : ''}" data-pm="home"><i style="background:#ff8a3d"></i>${esc(tr('Ev'))}</button>${c.spots.slice().sort((a, b) => isOpen(b) - isOpen(a)).map((p) => `<button type="button" class="pm-chip${isOpen(p) ? (st.sel === p.k ? ' on' : '') : ' dim'}" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}</button>`).join('')}</div>
+      <div class="pm-chips"><button type="button" class="pm-chip${st.sel === 'home' ? ' on' : ''}" data-pm="home"><i style="background:#ff8a3d"></i>${esc(tr('Ev'))}</button>${c.spots.map((p, i) => ({ p, i, r: isOpen(p) ? (denied(p) ? 1 : 2) : 0 })).sort((a, b) => (b.r - a.r) || (a.i - b.i)).map(({ p, r }) => `<button type="button" class="pm-chip${r ? (st.sel === p.k ? ' on' : '') : ' dim'}${r === 1 ? ' deny' : ''}" data-pm="${p.k}"><i style="background:${p.c}"></i>${esc(tr(p.n))}${r === 1 ? `<svg class="pm-lk" viewBox="-8 -8 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO.lock}</svg>` : ''}</button>`).join('')}</div>
       <button type="button" class="pm-loc" data-pm="loc" aria-label="⌖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
-      ${sheet(c)}<div class="ph-body pm-body"></div></div>`;
+      <div class="pm-sheet s-${s0}${st.sel ? ' sel' : ''}">${sheet(c)}</div><div class="ph-body pm-body"></div></div>`;
   }
 
   // ---------- eve git: mavi nokta rota boyunca kayar, sonra 3D ev açılır ----------
@@ -246,8 +312,10 @@
     if (st.going) return;
     const c = city(), sel = st.sel, sp = c.spots.find((x) => x.k === sel), el = Phone.el && Phone.el.querySelector('.pm');
     if (!el || (sel !== 'home' && !isOpen(sp))) return;
+    const no = sel !== 'home' && denied(sp);
+    if (no) { if (Game.toast) Game.toast(tr(no), 'bad'); Phone.render(); return; }
     const arrive = () => {
-      st.going = false; st.sel = null;
+      st.going = false; st.sel = null; st.sheet = listSheet;
       try { Phone.app = null; if (Phone.close) Phone.close(); } catch (e2) { /* yok */ }
       if (sp) { if (typeof Places !== 'undefined') Places.open(sp.go); } else if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' });
     };
@@ -277,8 +345,78 @@
     requestAnimationFrame(step);
   }
 
-  // görünen alanın ortası: üstte arama çubuğu, altta bilgi kartı var
-  function focus(x, y) { return clampPan(W / 2 - x, H * 0.4 - y); }
+  // görünen alanın ortası: üstte arama çubuğu, altta bilgi kartı var (kartın o anki yüksekliğine göre)
+  function focus(x, y) { return clampPan(W / 2 - x, H * visMid(sheetState()) - y); }
+  function panTo(g) { if (g) g.setAttribute('transform', `translate(${st.pan[0].toFixed(1)},${st.pan[1].toFixed(1)})`); }
+  // seçili rotayı / konumu yeniden ortala (kart yüksekliği değişince)
+  function refocus(c) {
+    if (st.sel === 'home' || (st.sel && isOpen(c.spots.find((q) => q.k === st.sel)) && !denied(c.spots.find((q) => q.k === st.sel)))) {
+      const r = route(c, st.sel), xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]);
+      st.pan = focus((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+      return true;
+    }
+    const spS = st.sel && c.spots.find((q) => q.k === st.sel);
+    if (spS) { st.pan = focus(spS.x, spS.y); return true; }
+    return false;
+  }
+
+  // ---------- alt kartı sürükleme: yalnız tutamak/başlık alanından; içerik kendi kayar ----------
+  let sd = null, sheetTapAt = 0;
+  function applySheet(sh, s) {
+    const pm = sh.closest('.pm');
+    SNAPS.forEach((x) => sh.classList.remove('s-' + x));
+    sh.classList.add('s-' + s); sh.style.height = '';
+    if (pm) { pm.style.setProperty('--pmh', pmh(s)); pm.classList.toggle('pm-full', s === 'full'); }
+    st.shown = s;
+    if (st.sel && pm && refocus(city())) panTo(pm.querySelector('.pm-pan'));
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const hd = e.target.closest && e.target.closest('.pm-shh');
+    if (!hd || st.going || !Phone.open || Phone.app !== 'map') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const sh = hd.closest('.pm-sheet'), pm = sh.closest('.pm');
+    e.stopPropagation();
+    sd = { y: e.clientY, h0: sh.offsetHeight, sh, hd, pm, snaps: snapPx(pm), s0: sheetState(), moved: false, pts: [[e.timeStamp, e.clientY]], btn: !!e.target.closest('button'), id: e.pointerId };
+  }, true);
+  document.addEventListener('pointermove', (e) => {
+    if (!sd || e.pointerId !== sd.id) return;
+    const dy = e.clientY - sd.y;
+    if (!sd.moved && Math.abs(dy) < 6) return;
+    // yakalama yalnız sürükleme başlayınca: dokunuşta düğmelerin (×) tıklaması bozulmasın
+    if (!sd.moved) { sd.moved = true; sd.sh.classList.add('drag'); try { sd.hd.setPointerCapture(sd.id); } catch (e2) { /* yok */ } }
+    e.preventDefault();
+    const mn = sd.snaps.peek - 20, mx = sd.snaps.full + 20;
+    const h = Math.max(mn, Math.min(mx, sd.h0 - dy));
+    sd.sh.style.height = h + 'px'; sd.pm.style.setProperty('--pmh', h + 'px');
+    sd.pts.push([e.timeStamp, e.clientY]); if (sd.pts.length > 6) sd.pts.shift();
+  }, { passive: false });
+  function sheetEnd(e) {
+    if (!sd || (e && e.pointerId !== sd.id)) return;
+    const d = sd; sd = null;
+    d.sh.classList.remove('drag');
+    let s;
+    if (!d.moved) {
+      if (d.btn || (e && e.type === 'pointercancel')) return; // düğmeye dokunuş: normal tıklama
+      s = SNAPS[(SNAPS.indexOf(d.s0) + 1) % SNAPS.length]; // tutamağa dokunuş: sıradaki yükseklik
+    } else {
+      sheetTapAt = Date.now();
+      const h = d.sh.offsetHeight, a = d.pts[0], b = d.pts[d.pts.length - 1];
+      const v = (b[0] - a[0]) > 0 ? (b[1] - a[1]) / (b[0] - a[0]) : 0; // px/ms, + aşağı
+      const i0 = SNAPS.indexOf(d.s0);
+      if (Math.abs(v) > 0.45) {
+        // hızlı fiske: bulunduğu yükseklikten o yöndeki sonraki duruma
+        const cur = SNAPS.reduce((m, x) => (Math.abs(d.snaps[x] - h) < Math.abs(d.snaps[m] - h) ? x : m), d.s0);
+        let ic = SNAPS.indexOf(cur);
+        if (v < 0) ic = Math.max(ic, d.snaps[cur] <= h ? ic + 1 : ic); else ic = Math.min(ic, d.snaps[cur] >= h ? ic - 1 : ic);
+        if (ic === i0 && Math.abs(h - d.h0) > 10) ic += v < 0 ? 1 : -1;
+        s = SNAPS[Math.max(0, Math.min(2, ic))];
+      } else s = SNAPS.reduce((m, x) => (Math.abs(d.snaps[x] - h) < Math.abs(d.snaps[m] - h) ? x : m), 'peek');
+    }
+    setSheet(s, true);
+    applySheet(d.sh, s);
+  }
+  document.addEventListener('pointerup', sheetEnd, true);
+  document.addEventListener('pointercancel', sheetEnd, true);
 
   // ---------- sürükleyerek gezinme ----------
   let drag = null;
@@ -304,18 +442,19 @@
     const b = e.target.closest && e.target.closest('[data-pm]');
     if (!b || !Phone.open || Phone.app !== 'map' || st.going) return;
     if (drag && drag.justMoved && Date.now() - drag.justMoved < 300) return;
+    if (Date.now() - sheetTapAt < 300 && b.closest('.pm-sheet')) return; // kart sürüklendi, tıklama sayılmaz
     const k = b.getAttribute('data-pm');
     if (k === 'go') return go();
     const c = city();
     if (k.indexOf('mode:') === 0) { st.mode = k.slice(5); Phone.render(); return; }
-    if (k === 'x') st.sel = null;
+    if (k === 'x') { st.sel = null; st.sheet = listSheet; }
     else if (k === 'loc') { const lp = node(c, loc()).xy; st.pan = focus(lp[0], lp[1]); }
     else {
       st.sel = st.sel === k ? null : k;
+      // seçilince kart yarım açılır (rota kartı tam görünsün); seçim kalkınca listenin son yüksekliği
+      st.sheet = st.sel ? 'half' : listSheet;
       // seçilen yeri (ev için rotanın tamamını) haritanın görünen ortasına getir
-      const spS = c.spots.find((q) => q.k === st.sel);
-      if (st.sel === 'home' || isOpen(spS)) { const r = route(c, st.sel), xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]); st.pan = focus((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2); }
-      else if (spS) st.pan = focus(spS.x, spS.y);
+      refocus(c);
     }
     Phone.render();
   });
@@ -345,11 +484,17 @@
 .pm-chip i{width:8px;height:8px;border-radius:50%}
 .pm-chip.on{background:#ff8a3d;color:#fff}.pm-chip.on i{background:#fff!important}
 .pm-chip.dim{color:#8e99ae}
-.pm-loc{position:absolute;right:12px;bottom:calc(var(--pmh,170px) + 12px);width:42px;height:42px;border-radius:50%;border:0;background:#232c3e;color:#4a9bff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+.pm-loc{position:absolute;right:12px;bottom:calc(var(--pmh,170px) + 12px);transition:bottom .28s cubic-bezier(.2,.8,.2,1),opacity .2s;width:42px;height:42px;border-radius:50%;border:0;background:#232c3e;color:#4a9bff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
 .pm-loc svg{width:20px;height:20px}
-.pm-sheet{position:absolute;left:0;right:0;bottom:0;background:#141a26;border-radius:20px 20px 0 0;padding:8px 16px 74px;box-shadow:0 -8px 24px rgba(0,0,0,.4);z-index:3;color:#e9edf5;animation:pmUp .25s ease-out}
-@keyframes pmUp{from{transform:translateY(30%);opacity:.4}}
-.pm-grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a4458;margin:0 auto 10px}
+.pm-full .pm-loc{opacity:0;pointer-events:none}
+.pm-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:#141a26;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.4);z-index:3;color:#e9edf5;overflow:hidden;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+.pm-sheet.s-peek{height:calc(100px + env(safe-area-inset-bottom, 0px))}.pm-sheet.s-half{height:42%}.pm-sheet.s-half.sel{height:${HALF_SEL}}.pm-sheet.s-full{height:82%}
+.pm-sheet.drag{transition:none}
+.pm-shh{flex:none;padding:8px 16px 4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pm-sheet.drag .pm-shh{cursor:grabbing}
+.pm-shb{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 16px calc(66px + env(safe-area-inset-bottom, 0px))}
+.pm-shb>.pm-row+.pm-row{margin-top:6px}
+.pm-grab{display:block;width:38px;height:4px;border-radius:2px;background:#3a4458;margin:0 auto 10px;box-sizing:content-box;padding:6px 40px;margin:-6px auto 4px;background-clip:content-box}
 .pm-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7f8aa1;margin:6px 0 8px;font-weight:700}
 .pm-row{width:100%;display:flex;align-items:center;gap:12px;background:#1d2534;border:0;border-radius:14px;padding:10px 12px;color:inherit;text-align:left}
 .pm-row span:nth-child(2){flex:1;display:flex;flex-direction:column}
@@ -373,6 +518,13 @@
 .pm-go svg{width:20px;height:20px}
 .pm-go.busy{opacity:.7}
 .pm-soon{color:#9aa6bd;font-size:13px;margin:12px 2px 0}
+.pm-pin.deny>circle{opacity:.55}
+.pm-deny{display:flex;align-items:center;gap:8px;margin:14px 2px 12px;padding:10px 12px;border-radius:12px;background:#2a1d24;color:#ff8f8f;font-size:13.5px;font-weight:600}
+.pm-deny svg{width:18px;height:18px;flex:none}
+.pm-go.off{background:#2a3346;color:#7f8aa1;box-shadow:none;cursor:not-allowed}
+.pm-row.deny{opacity:.6}.pm-row.deny small{color:#ff8f8f}.pm-row.deny em{color:#ff8f8f}
+.pm-lk{width:16px;height:16px;display:block}
+.pm-chip.deny{color:#8e99ae}.pm-chip .pm-lk{width:13px;height:13px;color:#ff8f8f}.pm-chip.on .pm-lk{color:#fff}
 `;
     document.head.appendChild(css);
   }
