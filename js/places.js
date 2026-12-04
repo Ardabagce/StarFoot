@@ -32,6 +32,16 @@ const Places = (() => {
   const gf = () => life().gf || null;
   const pro = () => { try { return !Game.inStreet() && !Game.isYouth(); } catch (e) { return false; } };
   const adult = () => (Game.p.age || 0) >= 18;
+  const hasCar = () => { try { const own = (Game.p.mall && Game.p.mall.own) || {}; return Object.values(own).some((x) => x && x.t === 'car'); } catch (e) { return false; } };
+  // gece hayatı riski: magazine düşebilir, profesyonelse hocayla ilişki zedelenir
+  function risk(r, ch) {
+    const p = Game.p, L = life();
+    try { L.nights = (L.nights || 0) + 1; } catch (e) { /* yok */ }
+    if (Math.random() >= ch) return;
+    try { if (typeof Game.news === 'function') Game.news(`Magazin: ${Player.fullName(p)} gece kulübünde görüntülendi.`, 'world'); } catch (e) { /* yok */ }
+    if (pro()) { Player.addRel(p, 'coach', -3); r.push(`${T2('Hoca')} -3`); }
+    r.push(T2('Magazine düştün'));
+  }
   function cost(usd, wk) {
     let c = Home3D.priceOf(usd);
     try { c = Math.max(c, Math.round(Game.weeklyIncome() * (wk || 0))); } catch (e) { /* yok */ }
@@ -80,6 +90,7 @@ const Places = (() => {
     if (kind === 'mom') return mkChar(parentLook('mom'), { female: true, old: true, outfit: 'apron', shirt: '#b5543c', number: null });
     if (kind === 'dad') return mkChar(parentLook('dad'), { old: true, glasses: true, outfit: 'shirt', shirt: '#6f8fae', number: null });
     if (kind === 'gf') return mkChar(gfLook(), { female: true, outfit: P && P.def.k === 'beach' ? 'swim' : 'dress', shirt: P && P.def.k === 'beach' ? '#e04f8a' : '#7a2e4a', number: null });
+    if (kind === 'kid') return mkChar(randLook(r, r() < 0.5), { kid: true, scale: 0.8 + r() * 0.06, head: 1.15, outfit: 'casual', shirt: pick(r, SHIRTS), number: null });
     if (kind === 'coach') return mkChar({ skin: pick(r, SKINS), hair: '#3a3a3a', style: 'short', beard: true }, { old: true, outfit: 'casual', shirt: cc[0], pants: '#1d2028', number: null });
     if (kind === 'matekit') return mkChar(randLook(r, false), { outfit: 'kit', shirt: cc[0], shirt2: cc[1], number: 2 + (i % 20) });
     if (kind === 'mate') return mkChar(randLook(r, false), { outfit: P && P.def.k === 'beach' ? 'swim' : 'casual', shirt: i % 2 ? cc[0] : pick(r, SHIRTS), number: null });
@@ -254,6 +265,146 @@ const Places = (() => {
         { id: 'find', t: 'Menajer bul', ic: '🔎', at: 'v1', pose: 'talk', ok: () => !life().manager, open: () => Phone.show('agent'), d: () => 'Menajer uygulamasını açar' },
       ],
     },
+    stadium: {
+      // stadyumun içi: soyunma odası (sol), oyuncu tüneli (orta), kupa müzesi (sağ)
+      k: 'stadium', mk: 'stadium', n: 'Stadyum', sub: 'Soyunma odası ve kupa müzesi', W: 14, D: 10, spawn: [12, 9],
+      deny: () => (Game.inStreet() ? 'Önce bir kulübe katılmalısın' : null),
+      floor: ['marble', '#e6e2da'], wall: '#e9e4da', wain: '#3a3f4a', win: [],
+      zones: [{ x: 0, y: 0, w: 7, d: 10, floor: ['rubber', '#2c3038'] }],
+      items: [
+        { id: 'lock1', m: 'lockers', x: 0, y: 0, club: true }, { id: 'lock2', m: 'lockers', x: 3, y: 0, club: true }, { id: 'tunnel', m: 'tunnel', x: 7, y: 0 },
+        { id: 'case1', m: 'showcase', x: 10, y: 0 }, { id: 'shirt', m: 'shirtframe', x: 12, y: 0 }, { id: 'photos', m: 'photowall', x: 0, y: 6, r: 1 },
+        { id: 'bench1', m: 'lbench', x: 0, y: 2 }, { id: 'bench2', m: 'lbench', x: 3, y: 2 }, { id: 'tact', m: 'tactwall', x: 0, y: 4, r: 1 },
+        { id: 'cup', m: 'bigcup', x: 11, y: 4 }, { id: 'case2', m: 'showcase', x: 12, y: 7, r: 3 }, { id: 'bed', m: 'treatbed', x: 4, y: 7, r: 1 },
+      ],
+      npcs: [
+        { id: 'tm1', kind: 'matekit', seed: 201, on: 'bench1', seat: 0, pose: 'sit' }, { id: 'tm2', kind: 'matekit', seed: 202, on: 'bench2', seat: 2, pose: 'sittalk' },
+        { id: 'coach', kind: 'coach', x: 2, y: 5, face: -Math.PI / 2, pose: 'talk' },
+        { id: 'fan', seed: 203, opts: { outfit: 'casual' }, x: 10, y: 3, face: Math.PI * 0.85, pose: 'idle' },
+      ],
+      acts: [
+        { id: 'prep', t: 'Soyunma odasında hazırlan', ic: '👕', at: 'bench1', seat: 1, pose: 'sit', ok: pro, d: () => 'Moral +3 · Takım +2', run: (r) => { r.mo(3); Player.addRel(Game.p, 'team', 2); r.push(`${T2('Takım')} +2`); } },
+        { id: 'tact', t: 'Taktik tahtasını incele', ic: '📋', at: 'tact', pose: 'talk', ok: pro, d: () => 'Hocanla ilişki +2', run: (r) => { Player.addRel(Game.p, 'coach', 2); r.push(`${T2('Hoca')} +2`); } },
+        { id: 'tunnel', t: 'Tünelden sahaya bak', ic: '🏟️', at: [8, 1], face: Math.PI, pose: 'cheer', d: () => 'Moral +4', run: (r) => { r.mo(4); } },
+        { id: 'museum', t: 'Kupa müzesini gez', ic: '🏆', at: 'cup', pose: 'cheer', d: () => 'Moral +3', run: (r) => { r.mo(3); const n = (Game.p.trophies || []).length; r.push(`${T2('Kupaların')}: ${n}`); } },
+        { id: 'sign', t: 'Taraftarlara imza dağıt', ic: '✍️', at: 'npc:fan', pose: 'wave', ok: pro, d: () => 'Taraftar +3 · Ün +0.3', run: (r) => { Player.addRel(Game.p, 'fans', 3); r.push(`${T2('Taraftar')} +3`); try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); } },
+      ],
+    },
+    mall: {
+      // alışveriş merkezi: vitrinler, fıskiye, banklar, kahve büfesi
+      k: 'mall', mk: 'mall', n: 'Alışveriş merkezi', sub: 'Vitrinler ve kafeler', W: 16, D: 12, spawn: [8, 11],
+      floor: ['marble', '#ebe7df'], wall: '#f1eee8', wain: '#c9c1b2', win: [],
+      items: [
+        { id: 'f1', m: 'storefront', x: 0, y: 0, kind: 'fashion' }, { id: 'f2', m: 'storefront', x: 3, y: 0, kind: 'tech' }, { id: 'f3', m: 'storefront', x: 6, y: 0, kind: 'shoes' },
+        { id: 'f4', m: 'storefront', x: 9, y: 0, kind: 'jewel' }, { id: 'esc', m: 'escalator', x: 13, y: 0 }, { id: 'f5', m: 'storefront', x: 0, y: 4, r: 1, kind: 'shoes' },
+        { id: 'fount', m: 'fountain', x: 7, y: 5 }, { id: 'b1', m: 'mbench', x: 4, y: 8 }, { id: 'b2', m: 'mbench', x: 10, y: 8 },
+        { id: 'p1', m: 'planter', x: 4, y: 4 }, { id: 'p2', m: 'planter', x: 11, y: 4 }, { id: 'kiosk', m: 'mkiosk', x: 13, y: 9 }, { id: 'dir', m: 'directory', x: 14, y: 5 },
+      ],
+      npcs: [
+        { id: 's1', seed: 301, female: true, opts: { outfit: 'dress' }, x: 5, y: 2, face: Math.PI, pose: 'idle' },
+        { id: 's2', seed: 302, opts: { outfit: 'casual' }, x: 10, y: 2, face: Math.PI, pose: 'talk' },
+        { id: 's3', seed: 303, female: true, opts: { outfit: 'casual' }, on: 'b2', seat: 0, pose: 'sittalk' },
+        { id: 'bar', seed: 304, opts: { outfit: 'apron', shirt: '#2fae6b' }, x: 14, y: 9, face: -Math.PI / 2, pose: 'idle' },
+      ],
+      acts: [
+        { id: 'shop', t: 'Mağazalarda alışveriş', ic: '🛍️', at: 'f1', pose: 'idle', open: () => Phone.show('shop'), d: () => 'Alışveriş uygulamasını açar' },
+        { id: 'sport', t: 'Spor mağazası', ic: '👟', at: 'f3', pose: 'idle', open: () => Phone.show('sport'), d: () => 'Spor Mağazası uygulamasını açar' },
+        { id: 'window', t: 'Vitrinleri gez', ic: '👀', at: [7, 2], face: Math.PI, pose: 'idle', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'coffee', t: 'Kahve molası', ic: '☕', at: 'kiosk', pose: 'drink', usd: 5, d: () => 'Enerji +3', run: (r) => { r.en(3); } },
+        { id: 'fans', t: 'Taraftarlarla karşılaş', ic: '🤳', at: 'fount', pose: 'wave', ok: () => (Game.p.fame || 0) >= 10, d: () => 'Taraftar +2 · Ün +0.3', run: (r) => { Player.addRel(Game.p, 'fans', 2); r.push(`${T2('Taraftar')} +2`); try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); } },
+      ],
+    },
+    cars: {
+      // araba galerisi: sergilenen arabalar, satış masası
+      k: 'cars', mk: 'cars', n: 'Araba galerisi', sub: 'Yeni modeller burada', W: 14, D: 10, spawn: [7, 9],
+      floor: ['marble', '#dfe2e6'], wall: '#eceff2', wain: '#2b2f36', win: [['z', 5, 2.2]],
+      items: [
+        { id: 'tires', m: 'tirerack', x: 0, y: 0 }, { id: 'sign', m: 'carsign', x: 5, y: 0 }, { id: 'pl', m: 'planter', x: 13, y: 0 },
+        { id: 'c1', m: 'showcar', x: 1, y: 2, col: '#c8322b', style: 'sport' }, { id: 'c2', m: 'showcar', x: 5, y: 4, col: '#1d1f24', style: 'suv' }, { id: 'c3', m: 'showcar', x: 9, y: 2, col: '#2e6fd0', style: 'sedan' },
+        { id: 'desk', m: 'salesdesk', x: 11, y: 7, r: 2 }, { id: 'keys', m: 'keybox', x: 8, y: 7 },
+      ],
+      npcs: [
+        { id: 'sales', seed: 401, opts: { outfit: 'shirt', shirt: '#1f2a44', pants: '#1d2028' }, on: 'desk', seat: 0, pose: 'sittalk' },
+        { id: 'cust', seed: 402, female: true, opts: { outfit: 'casual' }, x: 4, y: 3, face: Math.PI / 2, pose: 'idle' },
+      ],
+      acts: [
+        { id: 'browse', t: 'Arabalara bak', ic: '🚗', at: 'c1', pose: 'idle', open: () => Phone.show('cars'), d: () => 'Araba uygulamasını açar' },
+        { id: 'test', t: 'Test sürüşü', ic: '🏁', at: 'c2', pose: 'cheer', ok: adult, d: () => 'Moral +3', run: (r) => { r.mo(3); } },
+        { id: 'service', t: 'Arabanı bakıma ver', ic: '🔧', at: 'desk', pose: 'talk', ok: () => hasCar(), usd: 120, wk: 0.03, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+      ],
+    },
+    club: {
+      // gece kulübü: dans pisti, DJ, bar, VIP; moral verir ama risklidir
+      k: 'club', mk: 'club', n: 'Gece kulübü', sub: 'Gece hayatı · 18+', W: 12, D: 10, night: true, neon: true, spawn: [10, 9],
+      deny: () => ((Game.p.age || 0) < 18 ? '18 yaşından küçükler giremez' : null),
+      floor: ['tile', '#16121d', 'rgba(255,255,255,.05)'], wall: '#1b1726', wain: '#2b1f3d', win: [],
+      items: [
+        { id: 'floor', m: 'dancefloor', x: 4, y: 3, walk: true }, { id: 'dj', m: 'djbooth', x: 5, y: 1 }, { id: 'sp1', m: 'speakers', x: 3, y: 0 }, { id: 'sp2', m: 'speakers', x: 8, y: 0 },
+        { id: 'bar', m: 'clubbar', x: 1, y: 4, r: 1 }, { id: 'vip', m: 'vipbooth', x: 9, y: 5 }, { id: 'truss', m: 'truss', x: 10, y: 0 },
+      ],
+      npcs: [
+        { id: 'djp', seed: 501, opts: { outfit: 'casual', shirt: '#1d1f24' }, x: 6, y: 0, face: 0, pose: 'dance' },
+        { id: 'd1', seed: 502, female: true, opts: { outfit: 'dress', shirt: '#e04f8a' }, x: 4, y: 4, face: 0.6, pose: 'dance' },
+        { id: 'd2', seed: 503, opts: { outfit: 'shirt', shirt: '#2e6fd0' }, x: 6, y: 5, face: -2.4, pose: 'dance' },
+        { id: 'd3', seed: 504, female: true, opts: { outfit: 'dress', shirt: '#9b6bff' }, x: 7, y: 3, face: 2.2, pose: 'dance' },
+        { id: 'bt', seed: 505, opts: { outfit: 'waiter' }, x: 0, y: 5, face: Math.PI / 2, pose: 'idle' },
+        { id: 'v1', seed: 506, female: true, opts: { outfit: 'dress', shirt: '#f2d24b' }, on: 'vip', seat: 1, pose: 'sittalk' },
+      ],
+      acts: [
+        { id: 'dance', t: 'Dans et', ic: '💃', at: [5, 5], pose: 'dance', d: () => 'Moral +5 · Enerji -8 · Riskli', run: (r) => { r.mo(5); Player.addEnergy(Game.p, -8); r.push(`${T2('Enerji')} -8`); risk(r, 0.25); } },
+        { id: 'vip', t: 'VIP masası', ic: '🍾', at: 'vip', seat: 0, pose: 'sittalk', usd: 300, wk: 0.15, d: () => 'Moral +4 · Ün +0.3 · Riskli', run: (r) => { r.mo(4); try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); risk(r, 0.35); } },
+        { id: 'bar', t: 'Barda takıl', ic: '🍹', at: 'bar', seat: 1, pose: 'drink', seatH: 0.75, usd: 20, d: () => 'Moral +2 · Enerji -3', run: (r) => { r.mo(2); Player.addEnergy(Game.p, -3); r.push(`${T2('Enerji')} -3`); risk(r, 0.1); } },
+        { id: 'gf', t: 'Sevgilinle dans et', ic: '💞', at: [6, 4], pose: 'dance', ok: () => !!gf(), d: () => 'İlişki +4 · Moral +3', run: (r) => { const g = gf(); g.rel = Math.min(100, (g.rel || 0) + 4); r.push(`${T2('İlişki')} +4`); r.mo(3); } },
+      ],
+    },
+    school: {
+      // okul: sınıf, kara tahta, sıralar; yalnız okul çağında
+      k: 'school', mk: 'school', n: 'Okul', sub: 'Ders ve teneffüs', W: 11, D: 9, spawn: [9, 8],
+      deny: () => (typeof School !== 'undefined' && School.on && !School.on() ? 'Okulu bitirdin' : null),
+      floor: ['wood', '#c79b6a'], wall: '#f3ead8', wain: '#5f8fbf', win: [['z', 4.5, 2.4]],
+      items: [
+        { id: 'lockers', m: 'slockers', x: 0, y: 0 }, { id: 'board', m: 'blackboard', x: 4, y: 0 }, { id: 'poster', m: 'poster', x: 8, y: 0 }, { id: 'balls', m: 'ballbin', x: 10, y: 0 },
+        { id: 'tdesk', m: 'tdesk', x: 4, y: 2 },
+        { id: 'sd1', m: 'sdesk', x: 2, y: 4 }, { id: 'sd2', m: 'sdesk', x: 4, y: 4 }, { id: 'sd3', m: 'sdesk', x: 6, y: 4 }, { id: 'sd4', m: 'sdesk', x: 8, y: 4 },
+        { id: 'sd5', m: 'sdesk', x: 2, y: 6 }, { id: 'sd6', m: 'sdesk', x: 4, y: 6 }, { id: 'sd7', m: 'sdesk', x: 6, y: 6 }, { id: 'sd8', m: 'sdesk', x: 8, y: 6 },
+        { id: 'plant', m: 'plant', lib: 'H', x: 0, y: 8 },
+      ],
+      npcs: [
+        { id: 'teacher', seed: 601, female: true, opts: { outfit: 'shirt', shirt: '#7a2e4a', glasses: true }, x: 7, y: 1, face: 0, pose: 'talk' },
+        { id: 'k1', kind: 'kid', seed: 602, on: 'sd1', seat: 0, pose: 'sit' }, { id: 'k2', kind: 'kid', seed: 603, on: 'sd3', seat: 0, pose: 'sit' },
+        { id: 'k3', kind: 'kid', seed: 604, on: 'sd6', seat: 0, pose: 'sittalk' }, { id: 'k4', kind: 'kid', seed: 605, x: 9, y: 2, face: Math.PI, pose: 'idle' },
+      ],
+      acts: [
+        { id: 'lesson', t: 'Derse katıl', ic: '📚', at: 'sd2', seat: 0, pose: 'sit', d: () => 'Zeka +1.5 · Moral +1', run: (r) => { try { School.addIq(Game.p, 1.5); } catch (e) { /* yok */ } r.push(`${T2('Zeka')} +1.5`); r.mo(1); } },
+        { id: 'hw', t: 'Ödev yap', ic: '✏️', at: 'sd7', seat: 0, pose: 'sit', d: () => 'Zeka +1', run: (r) => { try { School.addIq(Game.p, 1); } catch (e) { /* yok */ } r.push(`${T2('Zeka')} +1`); } },
+        { id: 'yard', t: 'Teneffüste top oyna', ic: '⚽', at: 'balls', pose: 'kick', d: () => 'Moral +3', run: (r) => { r.mo(3); } },
+        { id: 'friends', t: 'Arkadaşlarınla sohbet et', ic: '💬', at: 'npc:k4', pose: 'talk', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'app', t: 'Okul uygulaması', ic: '🎒', at: 'tdesk', pose: 'talk', open: () => Phone.show('school'), d: () => 'Okul uygulamasını açar' },
+      ],
+    },
+    airport: {
+      // havalimanı terminali: check-in, kalkış tablosu, bekleme salonu, kafe
+      k: 'airport', mk: 'airport', n: 'Havalimanı', sub: 'Kalkışlar ve seyahat', W: 16, D: 10, spawn: [14, 9],
+      floor: ['marble', '#dfe3e8'], wall: '#eef1f4', wain: '#9aa4b2', win: [],
+      items: [
+        { id: 'dep', m: 'departures', x: 3, y: 0 }, { id: 'win1', m: 'planewindow', x: 6, y: 0 }, { id: 'win2', m: 'planewindow', x: 10, y: 0 }, { id: 'pl', m: 'planter', x: 15, y: 0 },
+        { id: 'check', m: 'checkin', x: 1, y: 3, r: 1 },
+        { id: 'g1', m: 'gateseats', x: 6, y: 3, r: 2 }, { id: 'g2', m: 'gateseats', x: 10, y: 3, r: 2 }, { id: 'g3', m: 'gateseats', x: 6, y: 6, r: 2 }, { id: 'g4', m: 'gateseats', x: 10, y: 6, r: 2 },
+        { id: 'cafe', m: 'cafecart', x: 13, y: 7, r: 3 }, { id: 'lug1', m: 'luggage', x: 4, y: 7 }, { id: 'lug2', m: 'luggage', x: 9, y: 9 },
+      ],
+      npcs: [
+        { id: 'agent', seed: 701, female: true, opts: { outfit: 'shirt', shirt: '#2b3f6b' }, x: 0, y: 4, face: Math.PI / 2, pose: 'idle' },
+        { id: 't1', seed: 702, opts: { outfit: 'casual' }, on: 'g1', seat: 1, pose: 'sit' }, { id: 't2', seed: 703, female: true, opts: { outfit: 'casual' }, on: 'g2', seat: 2, pose: 'sittalk' },
+        { id: 't3', seed: 704, opts: { outfit: 'shirt', shirt: '#dfe7ef' }, x: 4, y: 8, face: -0.6, pose: 'idle' },
+        { id: 'fan', seed: 705, opts: { outfit: 'casual' }, x: 9, y: 8, face: 2.4, pose: 'wave' },
+      ],
+      acts: [
+        { id: 'travel', t: 'Seyahat planla', ic: '✈️', at: 'dep', pose: 'idle', open: () => Phone.show('travel'), d: () => 'Seyahat uygulamasını açar' },
+        { id: 'rest', t: 'Bekleme salonunda dinlen', ic: '💺', at: 'g3', seat: 1, pose: 'sit', d: () => 'Enerji +4', run: (r) => { r.en(4); } },
+        { id: 'coffee', t: 'Kafede kahve', ic: '☕', at: 'cafe', pose: 'drink', usd: 6, d: () => 'Enerji +3', run: (r) => { r.en(3); } },
+        { id: 'fans', t: 'Taraftarlarla fotoğraf', ic: '🤳', at: 'npc:fan', pose: 'selfie', ok: () => (Game.p.fame || 0) >= 10, d: () => 'Ün +0.3 · Moral +2', run: (r) => { try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); r.mo(2); } },
+      ],
+    },
   };
 
   // ---------- 3D sahne ----------
@@ -326,6 +477,8 @@ const Places = (() => {
       P.sea = { geo: seaG, base: seaG.attributes.position.array.slice(), foam, shallow, wl };
       return g;
     }
+    // bölge zeminleri (ör. stadyumda soyunma odası kauçuk, müze mermer)
+    (def.zones || []).forEach((z) => { const zm = new T.Mesh(new T.PlaneGeometry(z.w, z.d), K.floorMat(z.floor[0], z.floor[1], z.floor[2], z.w, z.d)); zm.rotation.x = -Math.PI / 2; zm.position.set(z.x + z.w / 2, 0.003, z.y + z.d / 2); zm.receiveShadow = true; zm.userData.floor = true; g.add(zm); });
     const fm = K.floorMat(def.floor[0], def.floor[1], def.floor[2], W, D);
     const fl = new T.Mesh(new T.PlaneGeometry(W, D), fm); fl.rotation.x = -Math.PI / 2; fl.position.set(W / 2, 0, D / 2); fl.receiveShadow = true; fl.userData.floor = true; g.add(fl);
     const base = K.B(g, W + 0.2, 0.12, D + 0.2, W / 2, -0.14, D / 2, '#3b3530', { r: 0.9 }); base.castShadow = false; // zeminle aynı yükseklikte olunca zemine gölge düşürüyordu
@@ -363,7 +516,7 @@ const Places = (() => {
     const L = libOf(it), f = fpOf(it), g = new T.Group();
     const sz = (L && L.sizes && L.sizes[it.m]) || [1, 1];
     let model = null;
-    try { model = L ? L.build(it.m, sz[0], sz[1], { col: it.col, tier: 2, lit: P.def.night, wide: !!it.wide }, K.H()) : null; } catch (e) { model = null; }
+    try { model = L ? L.build(it.m, sz[0], sz[1], { col: it.club ? clubCols()[0] : it.col, tier: 2, lit: !!P.def.night || !!it.lit, wide: !!it.wide, kind: it.kind, style: it.style }, K.H()) : null; } catch (e) { model = null; }
     if (!model) { model = new T.Group(); K.B(model, sz[0] * 0.8, 0.6, sz[1] * 0.8, 0, 0, 0, '#8a7a6a'); }
     model.rotation.y = (it.r || 0) * Math.PI / 2;
     if (!it.walk) g.add(K.blob(f.w * 1.05 + 0.25, f.d * 1.05 + 0.25, 0.4));
@@ -439,10 +592,11 @@ const Places = (() => {
   function setPose(ch, p) { if (!ch || ch.cur === p) return; ch.cur = p; if (ch.setPose) ch.setPose(p); }
 
   // ---------- aç ----------
-  const LOADT = { rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
+  const LOADT = { stadium: 'Stadyuma gidiyorsun…', mall: 'Alışveriş merkezine gidiyorsun…', cars: 'Galeriye gidiyorsun…', club: 'Gece kulübüne gidiyorsun…', school: 'Okula gidiyorsun…', airport: 'Havalimanına gidiyorsun…', rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
   function open(k) {
     const def = DEFS[k];
     if (P || !def || !Game.state || !Game.state.player || typeof Home3D === 'undefined' || !Home3D.kit) return;
+    const no = def.deny && def.deny(); if (no) { if (Game.toast) Game.toast(T2(no), 'bad'); return; }
     if (Home3D.isOpen && Home3D.isOpen()) Home3D.close();
     try { S().loc = def.mk || k; } catch (x) { /* yok */ }
     K = Home3D.kit(); T = K.T;
@@ -489,6 +643,10 @@ const Places = (() => {
       scene.background = new T.Color('#9fd6f5'); scene.fog = new T.Fog('#bfe6fa', 26, 60);
       scene.add(new T.HemisphereLight('#d9f0ff', '#e6cf9a', 0.75));
       sun = new T.DirectionalLight('#fff4de', 1.6); sun.position.set(d.W / 2 + 7, 14, d.D / 2 + 5);
+    } else if (d.neon) {
+      scene.background = new T.Color('#07060c');
+      scene.add(new T.HemisphereLight('#b9a6ff', '#1a1026', 0.32));
+      sun = new T.DirectionalLight('#c9b8ff', 0.35); sun.position.set(d.W / 2 + 6, 11, d.D / 2 + 4);
     } else if (d.night) {
       scene.background = new T.Color('#0d1020');
       scene.add(new T.HemisphereLight('#ffe9cf', '#4a3424', 0.42));
@@ -504,7 +662,11 @@ const Places = (() => {
     const room = new T.Group(); P.room = room; scene.add(room);
     room.add(ground(d));
     d.items.forEach((it) => room.add(buildItem(it)));
-    if (d.night) {
+    if (d.neon) {
+      // gece kulübü: renkli, nabız gibi atan ışıklar
+      P.neon = [['#ff3fa4', 3, 3], ['#3fa9ff', 9, 4], ['#9b5bff', 6, 7]].map((q) => { const L = new T.PointLight(q[0], 1.1, 9, 1.4); L.position.set(q[1], 2.4, q[2]); room.add(L); return L; });
+      const df = P.objs.floor; P.floorMats = (df && df.model && df.model.userData && df.model.userData.mats) || [];
+    } else if (d.night) {
       [[4, 5], [6, 5], [3.5, 8]].forEach((q) => { const L = new T.PointLight('#ffcf9a', 0.55, 6, 1.6); L.position.set(q[0], 2.2, q[1]); room.add(L); });
       [[3.5, 5], [6, 5], [9, 5], [1, 4], [1, 7]].forEach((q) => pendant(room, q[0], q[1]));
     } else if (!d.outdoor) {
@@ -597,6 +759,11 @@ const Places = (() => {
       a.needsUpdate = true;
       const w = Math.sin(t * 0.9) * 0.18;
       P.sea.foam.position.z = P.sea.wl + w; P.sea.foam.material.opacity = 0.55 + Math.sin(t * 0.9 + 1) * 0.25; P.sea.shallow.position.z = P.sea.wl - 0.8 + w * 0.6;
+    }
+    if (P.neon) {
+      const t = now / 1000;
+      P.neon.forEach((L, i) => { L.intensity = 0.7 + 0.6 * Math.max(0, Math.sin(t * 2.2 + i * 2.1)); });
+      P.floorMats.forEach((m, i) => { if (m && m.emissiveIntensity != null) m.emissiveIntensity = 0.4 + 0.8 * Math.max(0, Math.sin(t * 3 + i * 1.3)); });
     }
     placeCam(Math.min(1, dt * 3));
     P.ren.render(P.scene, P.cam);
