@@ -1268,6 +1268,22 @@ const Game = {
     Game.save();
     return Promise.resolve(A.interstitial()).catch(() => false);
   },
+  // Geçiş reklamı yakında gösterilebilir mi? (js/admob.js reklamı yalnız bu durumda önceden yükler; kuralları seasonAd ile aynı)
+  // Sezon ortası: ortadan 3 hafta önce; sezon başı: sezonun son 3 haftasından ya da sezon sonu ekranından itibaren.
+  seasonAdSoon() {
+    try {
+      const s = Game.state;
+      const at = (typeof AD_CONFIG !== 'undefined' && AD_CONFIG.interstitialAt) || {};
+      if (!s || !s.season || Game.inStreet()) return false;
+      if (typeof Premium !== 'undefined' && Premium.active) return false;
+      const r = s.season.round, n = Game.rounds(), mid = Math.floor(n / 2);
+      const seen = s.adSeen && s.adSeen.y === s.season.year ? s.adSeen : {};
+      const first = !at.firstSeason && s.season.year === (s.startYear || s.season.year);
+      if (at.midSeason && !first && !seen.midSeason && r >= mid - 3 && r <= mid) return true;
+      if (at.seasonStart && (r >= n - 3 || (s.seasonEnd && s.seasonEnd.year === s.season.year))) return true;
+      return false;
+    } catch (e) { return false; }
+  },
 
   retire() {
     const s = Game.state, p = s.player;

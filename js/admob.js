@@ -14,18 +14,97 @@
     : { rewarded: rwi ? 'ca-app-pub-3940256099942544/5354046379' : 'ca-app-pub-3940256099942544/5224354917', interstitial: 'ca-app-pub-3940256099942544/1033173712' };
   // Test modunda Google'ın test birimleri; gerçek modda boş birim kapalıdır
   const unit = (k) => (testing ? TEST[k] : cfg[k] || '');
-  const st = { ready: false, canAds: false, privacy: false, rw: false, it: false, matches: 0, lastIt: 0 };
+  // Yeni "Ödüllü" (Rewarded) birim: ads-config.js › rewardedUnit (Android) / ios.rewardedUnit (iOS).
+  // Yalnız o platformun kendi alanı okunur (Android kimliği iOS'a geçmez); geçerli bir kimlik değilse yok sayılır.
+  const newRw = String((ios ? (base.ios || {}).rewardedUnit : base.rewardedUnit) || '').trim();
+  const hasNewRw = /^ca-app-pub-\d+\/\d+$/.test(newRw);
+  const TEST_RV = ios ? 'ca-app-pub-3940256099942544/1712485313' : 'ca-app-pub-3940256099942544/5224354917';
+  // Denenecek ödüllü birimler (sırayla): yeni birim doluysa önce o ('rewarded' biçimi), yüklenemezse eski birim.
+  // Yeni birim boşken liste yalnız eski birimdir: davranış önceki sürümle aynıdır.
+  const rwUnits = [];
+  if (hasNewRw) rwUnits.push({ id: testing ? TEST_RV : newRw, rwi: false });
+  if (unit('rewarded')) rwUnits.push({ id: unit('rewarded'), rwi });
+  const st = { ready: false, canAds: false, privacy: false, rw: false, it: false, matches: 0, lastIt: 0, rwi, rwAt: 0, itAt: 0, showAt: 0, rwFail: 0, itFail: 0 };
+  // AdMob'da yüklenmiş reklam ~1 saat sonra geçersiz olur: 50 dakikadan eski reklam yeniden yüklenir
+  const MAX_AGE = 50 * 60 * 1000;
+  let rwP = null, itP = null; // süren yükleme (aynı anda ikinci istek gönderilmez)
+  // bir reklam ekrandayken yeni reklam yüklenmez (eklenti gösterilen reklamı bozmasın); 3 dk sonra kendiliğinden düşer
+  const busy = () => !!st.showAt && Date.now() - st.showAt < 180000;
+  const premium = () => typeof Premium !== 'undefined' && !!Premium.active;
 
   const prepRewarded = () => {
-    if (!st.canAds || st.rw || !unit('rewarded')) return Promise.resolve(st.rw);
-    const prep = rwi ? AdMob.prepareRewardInterstitialAd : AdMob.prepareRewardVideoAd;
-    return prep.call(AdMob, { adId: unit('rewarded'), isTesting: testing }).then(() => (st.rw = true)).catch(() => (st.rw = false));
+    if (st.rw && Date.now() - st.rwAt > MAX_AGE) st.rw = false;
+    if (!st.canAds || st.rw || busy() || !rwUnits.length) return Promise.resolve(st.rw);
+    if (rwP && Date.now() - rwP.t < 60000) return rwP.p;
+    const tryAt = (i) => {
+      const u = rwUnits[i];
+      const prep = u.rwi ? AdMob.prepareRewardInterstitialAd : AdMob.prepareRewardVideoAd;
+      return prep.call(AdMob, { adId: u.id, isTesting: testing })
+        .then(() => { st.rw = true; st.rwi = u.rwi; st.rwAt = Date.now(); return true; })
+        .catch(() => { if (i + 1 < rwUnits.length) return tryAt(i + 1); st.rwFail = Date.now(); return (st.rw = false); });
+    };
+    const me = { t: Date.now() };
+    me.p = tryAt(0).then((r) => { if (rwP === me) rwP = null; return r; });
+    rwP = me;
+    return me.p;
   };
   const prepInter = () => {
-    if (!st.canAds || st.it || !unit('interstitial')) return Promise.resolve(st.it);
-    return AdMob.prepareInterstitial({ adId: unit('interstitial'), isTesting: testing }).then(() => (st.it = true)).catch(() => (st.it = false));
+    if (st.it && Date.now() - st.itAt > MAX_AGE) st.it = false;
+    if (!st.canAds || st.it || busy() || !unit('interstitial')) return Promise.resolve(st.it);
+    if (itP && Date.now() - itP.t < 60000) return itP.p;
+    const me = { t: Date.now() };
+    me.p = AdMob.prepareInterstitial({ adId: unit('interstitial'), isTesting: testing })
+      .then(() => { st.it = true; st.itAt = Date.now(); return true; })
+      .catch(() => { st.itFail = Date.now(); return (st.it = false); })
+      .then((r) => { if (itP === me) itP = null; return r; });
+    itP = me;
+    return me.p;
   };
   const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(false), ms))]);
+
+  // Reklamlar açılışta değil, gösterilmesi yakınken yüklenir (boşa yüklenen reklam gösterim oranını düşürüyordu):
+  // - ödüllü: ekranda ödüllü reklam düğmesi/teklifi varken (Ana sayfa +1 hak / +enerji / sakatlık, maç primi x2,
+  //   maçta "tekrar dene", Ek İş uygulaması, hediye paketi, 3D mekânda aksiyon hakkı bitince ve reklam kartı)
+  // - geçiş: sezon ortası / sezon başı geçiş reklamı yaklaşırken (Game.seasonAdSoon)
+  // Yüklenen reklam gösterilene ya da süresi dolana kadar saklanır. Premium'da hiç yüklenmez.
+  const RW_SEL = '[data-adreward],[data-adenergy],[data-bonusx2],[data-retry="1"],[data-sl^="job:"]:not([disabled]),[data-p3="ad"],.gift';
+  const wantRw = () => {
+    if (document.querySelector(RW_SEL)) return true;
+    try { return !!document.querySelector('[data-p3act]') && typeof Game !== 'undefined' && !!Game.state && Game.state.ap <= 0; } catch (e) { return false; }
+  };
+  const wantIt = () => {
+    if (cfg.interstitialEvery) return true; // maç sonu geçiş reklamı açıksa (şu an kapalı) her zaman hazır tutulur
+    try { return typeof Game !== 'undefined' && typeof Game.seasonAdSoon === 'function' && !!Game.seasonAdSoon(); } catch (e) { return false; }
+  };
+  const scan = () => {
+    if (!st.ready || !st.canAds || busy() || premium()) return;
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    // yüklenemediyse (reklam yok) ekran değiştikçe üst üste istek gönderilmez: 30 sn bekle (dokunulunca yine hemen denenir)
+    const now = Date.now();
+    if (now - st.rwFail > 30000 && wantRw()) prepRewarded();
+    if (now - st.itFail > 30000 && wantIt()) prepInter();
+  };
+  let scanT = 0;
+  const later = (ms) => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, ms); };
+  const watch = () => {
+    try {
+      const mo = new MutationObserver(() => later(400));
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (e) { /* yok */ }
+    document.addEventListener('visibilitychange', () => later(400));
+  };
+  // Oyuncu reklam hazır olmadan dokunursa kısa "Yükleniyor…" ekranı (süre sınırı ve eski geri dönüşler aynen)
+  const loadingOv = () => {
+    try {
+      const el = document.createElement('div');
+      el.className = 'ad-ov';
+      el.style.zIndex = '10000'; // 3D mekân/ev görünümünün (z-index 9000) de üstünde
+      const t = typeof I18N !== 'undefined' && I18N.t ? I18N.t('Yükleniyor…') : 'Yükleniyor…';
+      el.innerHTML = `<div class="ad-box"><div class="ad-cnt">${t}</div></div>`;
+      document.body.appendChild(el);
+      return () => el.remove();
+    } catch (e) { return () => {}; }
+  };
 
   // iOS: Apple'ın izleme izni (App Tracking Transparency) penceresi.
   // Reklam SDK'sı başlamadan ve hiçbir veri toplanmadan ÖNCE, uygulama ekranda ve etkinken istenir.
@@ -69,9 +148,9 @@
       st.canAds = true; // onay hizmetine ulaşılamadı: SDK kendi kurallarıyla devam eder
     }
     st.ready = true;
-    // reklamlar sırayla yüklenir (ikisi aynı anda ana iş parçacığını yormasın)
-    prepRewarded();
-    setTimeout(prepInter, ios ? 0 : 6000);
+    // açılışta reklam yüklenmez; ekranda reklam teklifi varsa ya da geçiş reklamı yakınsa şimdi yüklenir
+    watch();
+    scan();
   };
 
   window.StarfootAds = {
@@ -79,22 +158,29 @@
     // Ödüllü reklam: izlenip ödül kazanılırsa true döner
     async show() {
       start();
-      if (!st.ready) await withTimeout(new Promise((r) => { const iv = setInterval(() => { if (st.ready) { clearInterval(iv); r(true); } }, 200); }), 6000);
-      if (!st.canAds) return false;
-      if (!st.rw) await withTimeout(prepRewarded(), 8000);
+      if (st.rw && Date.now() - st.rwAt > MAX_AGE) st.rw = false; // süresi dolmuş reklam gösterilmez
+      const done = !st.ready || !st.rw ? loadingOv() : () => {};
+      try {
+        if (!st.ready) await withTimeout(new Promise((r) => { const iv = setInterval(() => { if (st.ready) { clearInterval(iv); r(true); } }, 200); }), 6000);
+        if (!st.canAds) return false;
+        if (!st.rw) await withTimeout(prepRewarded(), 8000);
+      } finally { done(); }
       if (!st.rw) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
       st.rw = false;
+      st.showAt = Date.now();
       // bazı reklam ağları ödül sinyalini göndermiyor: reklam ekranda en az 15 sn kaldıysa izlenmiş sayılır
       // (yoksa oyuncu aynı ödül için reklamları baştan izliyordu)
       const t0 = Date.now();
       const watched = () => Date.now() - t0 >= 15000;
       try {
-        const item = await (rwi ? AdMob.showRewardInterstitialAd() : AdMob.showRewardVideoAd());
+        const item = await (st.rwi ? AdMob.showRewardInterstitialAd() : AdMob.showRewardVideoAd());
         return !!item || watched();
       } catch (e) {
         return watched();
       } finally {
-        prepRewarded();
+        st.showAt = 0;
+        // ekranda hâlâ ödüllü reklam teklifi varsa (ör. Ek İş'te sıradaki reklam) yenisi yüklenir
+        later(800);
       }
     },
     // Maç sonu geçiş reklamı (sıklık sınırlı)
@@ -104,9 +190,13 @@
       st.matches++;
       const now = Date.now() / 1000;
       if (st.matches % cfg.interstitialEvery !== 0 || now - st.lastIt < (cfg.interstitialGapSec || 0)) return;
+      if (st.it && Date.now() - st.itAt > MAX_AGE) st.it = false;
       if (!st.it) { prepInter(); return; }
+      if (busy()) return;
       st.it = false;
+      st.showAt = Date.now();
       try { await AdMob.showInterstitial(); st.lastIt = Date.now() / 1000; } catch (e) { /* gösterilemedi */ }
+      st.showAt = 0;
       prepInter();
     },
     // Sezon başı / sezon ortası geçiş reklamı (oyun Game.seasonAd ile en fazla sezonda 2 kez çağırır)
@@ -114,10 +204,13 @@
       if (typeof Premium !== 'undefined' && Premium.active) return false; // Premium: geçiş reklamı yok
       if (!st.ready || !st.canAds || !unit('interstitial')) return false;
       if (Date.now() / 1000 - st.lastIt < (cfg.interstitialGapSec || 0)) return false;
+      if (st.it && Date.now() - st.itAt > MAX_AGE) st.it = false;
       if (!st.it) await withTimeout(prepInter(), 4000);
-      if (!st.it) return false;
+      if (!st.it || busy()) return false;
       st.it = false;
-      try { await AdMob.showInterstitial(); st.lastIt = Date.now() / 1000; return true; } catch (e) { return false; } finally { prepInter(); }
+      st.showAt = Date.now();
+      // gösterildikten sonra hemen yeniden yüklenmez (sezonda en fazla 2 kez); sıradaki an yaklaşınca yüklenir
+      try { await AdMob.showInterstitial(); st.lastIt = Date.now() / 1000; return true; } catch (e) { return false; } finally { st.showAt = 0; later(800); }
     },
     // Ayarlarda "Reklam gizlilik seçenekleri" düğmesi gerekiyor mu?
     privacyRequired: () => st.privacy,
