@@ -132,14 +132,14 @@
         { id: 'sofa', m: 'leathersofa', x: 0, y: 6, r: 1 }, { id: 'table', m: 'glasstable', x: 1, y: 6 }, { id: 'plantC', m: 'pplant', x: 10, y: 4 },
       ],
       npcs: [
-        { id: 'ar', seed: 931, look: { skin: '#e0ac7e', hair: '#1d140e', style: 'undercut', beard: 'full' }, opts: { wear: { o: 'tee', c: '#141518' }, acc: { cap: '#1d1f24' } }, x: 3, y: 3, face: -PI / 2, pose: 'idle' },
+        { id: 'ar', seed: 931, look: { skin: '#e0ac7e', hair: '#1d140e', style: 'undercut', beard: 'full', tat: { arm: 'tribal', arm2: 'rose', up: 'lion', neck: 'star' } }, opts: { wear: { o: 'tee', c: '#141518' }, acc: { cap: '#1d1f24' } }, x: 3, y: 3, face: -PI / 2, pose: 'idle' },
         { id: 'ar2', seed: 932, female: true, look: { skin: '#f1c8a4', hair: '#6a3aa0', style: 'long' }, opts: { wear: { o: 'street', c: '#141518' } }, x: 7, y: 3, face: -PI / 2, pose: 'cook' },
         { id: 'cl', seed: 933, opts: { wear: { o: 'tee', c: '#eeeeea' } }, on: 'ch2', seat: 0, pose: 'sit' },
         { id: 'rc', seed: 934, female: true, look: { skin: '#c68b5e', hair: '#1d140e', style: 'bun' }, opts: { outfit: 'shirt', shirt: '#2b2e36' }, on: 'desk', seat: 0, pose: 'sittalk' },
         { id: 'w1', seed: 935, opts: { wear: { o: 'leather', c: '#1c1a1a' } }, on: 'sofa', seat: 1, pose: 'sit' },
       ],
       acts: [
-        { id: 'ink', t: 'Dövme yaptır', ic: '🖋️', at: 'ch1', seat: 0, pose: 'sit', usd: 150, wk: 0.01, d: () => 'Moral +4 · Ün +0.2',
+        { id: 'ink', t: 'Dövme yaptır', ic: '🖋️', at: 'ch1', seat: 0, pose: 'sit', ui: 'tattoo', npc: 'ar', npcPose: 'cook', usd: 150, wk: 0.01, d: () => 'Yer ve desen seç · Moral +4 · Ün +0.2',
           run: (r) => { r.mo(4); fame(r, 0.2); post('daily', ['Yeni dövmem hazır. Anlamı bende saklı.', 'Mürekkep ve sabır: yeni dövme!', 'Bir hikâye daha tenimde.'], 1.3); } },
         { id: 'designs', t: 'Desen kataloğuna bak', ic: '📖', at: 'flash', pose: 'idle', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
         { id: 'chat', t: 'Dövme sanatçısıyla sohbet et', ic: '💬', at: 'npc:ar', pose: 'talk', d: () => 'Moral +2', run: (r) => { r.mo(2); } },

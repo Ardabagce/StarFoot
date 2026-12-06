@@ -195,7 +195,9 @@ const Places = (() => {
     p = p || Game.p; over = over || {};
     const L = over.look || ((typeof Sprites !== 'undefined' && Sprites.me) ? Sprites.me(p) : { skin: '#dda67d', hair: '#2b1d14' });
     let w = null; try { w = WD(p); } catch (e) { w = { wear: null, acc: {} }; }
-    return { look: look3(L), wear: cleanWear(over.wear !== undefined ? over.wear : w.wear), acc: cleanAcc(over.acc !== undefined ? over.acc : w.acc) };
+    const lk = look3(L);
+    if (lk.fs == null && p && p.name) lk.fs = String(p.name) + ' ' + String(p.surname || ''); // 3D yüz tohumu: saç / kıyafet değişse de yüz aynı kalır
+    return { look: lk, wear: cleanWear(over.wear !== undefined ? over.wear : w.wear), acc: cleanAcc(over.acc !== undefined ? over.acc : w.acc) };
   }
   const usdOf = (k) => (OUT[k] ? OUT[k][1] : ACCS[k] ? ACCS[k][1] : 0);
   const itemPrice = (k) => cost(usdOf(k), 0);
@@ -1224,6 +1226,7 @@ const Places = (() => {
     P.focus = { x: sw.x, y: stand ? h + 1.3 : h + 0.62, z: sw.z, dx: fx / fl * 2.7, dz: fz / fl * 2.7 };
     if (a.npc) { const n = P.npcs.find((x) => x.id === a.npc); if (n && n.ch) { P.uiNpc = { n, face: n.face, pose: n.pose }; n.face = Math.atan2(sw.x - n.x, sw.z - n.z); n.pose = a.npcPose || 'talk'; } }
     if (a.ui === 'barber') { const c = barberCur(); P.ui = { k: 'barber', act: a, tab: 'hair', o: c, d: Object.assign({}, c) }; }
+    else if (a.ui === 'tattoo') { const c = tatCur(); P.ui = { k: 'tattoo', act: a, slot: 'arm', o: c, d: Object.assign({}, c) }; queuePreview(tatOver(c)); }
     else {
       const u = { k: 'ward', act: a };
       u.st = wardOpen('tailor', { preview: (over) => queuePreview(over), done: (saved) => closeUI(saved), tok: (cb) => uiTok(u, cb), say: (m, t) => toast(m, t), redraw: () => { if (P && P.ui === u) renderBar(); } });
@@ -1260,7 +1263,7 @@ const Places = (() => {
     const usd = (d.style !== o.style ? 25 : 0) + (d.hair !== o.hair ? 35 : 0) + (d.tips !== o.tips ? (d.tips ? 30 : 10) : 0) + (d.beard !== o.beard ? 12 : 0);
     return usd ? cost(usd, 0.004) : 0;
   }
-  function barberLook(d) { const L = meLook(); return { skin: L.skin, hair: d.hair, style: d.style, bald: d.style === 'bald', beard: d.beard === '0' ? false : d.beard, tips: d.tips || undefined }; }
+  function barberLook(d) { const L = meLook(); return { skin: L.skin, hair: d.hair, style: d.style, bald: d.style === 'bald', beard: d.beard === '0' ? false : d.beard, tips: d.tips || undefined, tat: L.tat }; }
   function barberHTML(u) {
     const p = Game.p, d = u.d, c = barberPrice(u), changed = !sameJ(u.d, u.o);
     const chip = (key, on, label) => `<button type="button" class="p3-chip${on ? ' on' : ''}" data-p3ui="${key}">${esc(T2(label))}</button>`;
@@ -1318,6 +1321,75 @@ const Places = (() => {
     Game.save();
     closeUI(true);
   }
+  // ----- dövme stüdyosu: yer + desen seç, karakterde canlı önizleme; p.look.tat'ta saklanır -----
+  const TATS = [['', 'Yok'], ['rose', 'Gül'], ['lion', 'Aslan'], ['script', 'Yazı'], ['roman', 'Roma rakamı'], ['tribal', 'Tribal'], ['star', 'Yıldız'], ['ball', 'Futbol topu'], ['crown', 'Taç'], ['anchor', 'Çapa']];
+  const TSLOTS = [['arm', 'Sağ ön kol'], ['arm2', 'Sol ön kol'], ['up', 'Üst kol'], ['neck', 'Boyun'], ['chest', 'Göğüs']];
+  function tatCur() {
+    const t = (Game.p.look && Game.p.look.tat) || {}, o = {};
+    TSLOTS.forEach(([k]) => { o[k] = TATS.some((d) => d[0] && d[0] === t[k]) ? t[k] : ''; });
+    return o;
+  }
+  function tatClean(d) { const o = {}; TSLOTS.forEach(([k]) => { if (d[k]) o[k] = d[k]; }); return o; }
+  // önizlemede kollar görünsün: uzun kollu kıyafet giyiliyse geçici olarak kulüp tişörtü
+  function tatOver(d) {
+    const over = { look: Object.assign({}, meLook(), { tat: tatClean(d) }) };
+    try { const w = WD(Game.p).wear, F = w && typeof HomeChar !== 'undefined' && HomeChar.FASH ? HomeChar.FASH[w.o] : null; if (F && F.ls) over.wear = null; } catch (e) { /* yok */ }
+    return over;
+  }
+  function tatPrice(u) {
+    let usd = 0;
+    TSLOTS.forEach(([k]) => { if (u.d[k] !== u.o[k]) usd += u.d[k] ? (u.act.usd || 150) : 60; });
+    return usd ? cost(usd, u.act.wk || 0.01) : 0;
+  }
+  function tatHTML(u) {
+    const p = Game.p, d = u.d, c = tatPrice(u), changed = !sameJ(u.d, u.o);
+    const chip = (key, on, label) => `<button type="button" class="p3-chip${on ? ' on' : ''}" data-p3ui="${key}">${esc(T2(label))}</button>`;
+    const tag = canDo() ? `1 ⭐ ${T2('token')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
+    const tabs = TSLOTS.map(([k, n]) => `<button type="button" class="${u.slot === k ? 'on' : ''}" data-p3ui="ts:${k}">${esc(T2(n))}${d[k] ? ' •' : ''}</button>`).join('');
+    const note = changed ? `${esc(T2('Yeni dövme'))}: ${esc(tag)} · ${esc(money(c))}${used()[P.def.k + '.' + u.act.id] ? '' : ' · ' + esc(T2('Moral +4'))}`
+      : esc(T2('Bir yer ve desen seç; önizleme karakterinde görünür.'));
+    const hint = u.slot === 'chest' ? `<small class="p3-note">${esc(T2('Göğüs dövmesi yalnız üstün çıplakken (sahil, havuz) görünür.'))}</small>` : '';
+    return `<div class="p3-ui"><div class="p3-uh"><b>🖋️ ${esc(T2('Dövme koltuğu'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
+      <div class="p3-tabs">${tabs}</div>
+      <div class="p3-chips">${TATS.map((t) => chip('td:' + t[0], d[u.slot] === t[0], t[1])).join('')}</div>${hint}
+      <p class="p3-note">${note}</p>
+      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3ui="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-p3ui="ok" ${changed && p.money >= c ? '' : 'disabled'}>${esc(T2('Uygula'))}</button></div></div>`;
+  }
+  function tatClick(v) {
+    const u = P && P.ui; if (!u || u.k !== 'tattoo') return;
+    const i = v.indexOf(':'), cmd = i < 0 ? v : v.slice(0, i), val = i < 0 ? '' : v.slice(i + 1);
+    if (cmd === 'ts' && TSLOTS.some((x) => x[0] === val)) { u.slot = val; renderBar(); return; }
+    if (cmd === 'cancel') { closeUI(false); return; }
+    if (cmd === 'ok') { tatApply(); return; }
+    if (cmd !== 'td' || !TATS.some((t) => t[0] === val)) return;
+    u.d[u.slot] = val;
+    queuePreview(tatOver(u.d));
+    renderBar();
+  }
+  function tatApply() {
+    const u = P && P.ui; if (!u || u.k !== 'tattoo' || sameJ(u.d, u.o)) return;
+    const p = Game.p, c = tatPrice(u);
+    if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
+    if (!canDo()) { if (TK()) Tokens.ask(() => { if (P && P.ui === u) tatApply(); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
+    const res = []; P.curAct = u.act.id;
+    if (!spend(res)) return;
+    if (c) { p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(P.def.n), -c, T2(u.act.t)); } catch (e) { /* yok */ } }
+    const L = Object.assign({}, p.look || ((typeof Sprites !== 'undefined' && Sprites.look) ? Sprites.look(7) : {}));
+    const t = tatClean(u.d);
+    if (Object.keys(t).length) L.tat = t; else delete L.tat;
+    p.look = L;
+    const key = P.def.k + '.' + u.act.id, wk = used();
+    const added = TSLOTS.some(([k]) => u.d[k] && u.d[k] !== u.o[k]);
+    if (!wk[key] && added) {
+      wk[key] = 1;
+      res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
+      try { if (u.act.run) u.act.run(res); } catch (e) { console.error(e); }
+    }
+    u.o = Object.assign({}, u.d);
+    toast(`${T2(u.act.t)}: ${res.join(' · ')}`, 'good');
+    Game.save();
+    closeUI(true);
+  }
   // ---------- arayüz ----------
   function toast(msg, type) {
     if (!P) return;
@@ -1359,7 +1431,7 @@ const Places = (() => {
     const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = TK() ? Tokens.left() : st.ap;
     const bar = P.el.querySelector('.h3-bar');
     bar.classList.toggle('p3-uibar', !!P.ui);
-    if (P.ui) { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : wardHTML(P.ui.st); return; }
+    if (P.ui) { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : P.ui.k === 'tattoo' ? tatHTML(P.ui) : wardHTML(P.ui.st); return; }
     const acts = actsNow().map((a) => {
       const done = !a.open && !a.ui && !!u[P.def.k + '.' + a.id], c = actCost(a);
       const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
@@ -1391,7 +1463,7 @@ const Places = (() => {
     const t = e.target.closest && e.target.closest('[data-p3],[data-p3act],[data-p3ui],[data-wd]');
     if (!t || !P) return;
     if (t.dataset.wd != null) { if (P.ui && P.ui.k === 'ward' && wardClick(P.ui.st, t.dataset.wd) && P && P.ui) renderBar(); return; }
-    if (t.dataset.p3ui != null) { barberClick(t.dataset.p3ui); return; }
+    if (t.dataset.p3ui != null) { if (P.ui && P.ui.k === 'tattoo') tatClick(t.dataset.p3ui); else barberClick(t.dataset.p3ui); return; }
     if (t.dataset.p3act) { const a = actsNow().find((x) => x.id === t.dataset.p3act); if (a && P.ren) useAct(a); return; }
     const k = t.dataset.p3;
     if (k === 'ad') return watchAd();
