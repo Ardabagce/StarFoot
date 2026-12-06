@@ -835,7 +835,7 @@ const Home3D = (() => {
     const seen = new Set();
     const acts = objsOf().filter((o) => { const a = ACTS[R.src[o.id].m]; if (!a || seen.has(a.k)) return false; seen.add(a.k); return true; });
     const inv = R.lay.filter((o) => !o.placed).length;
-    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b><small>${used[a.k] ? 'Bu hafta yapıldı' : `<span>${typeof Tokens !== 'undefined' ? '1 ⭐ token' : '1 aksiyon'}</span> · <span>${esc(a.d)}</span>`}</small></button>`; }).join('')}</div>
+    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b>${used[a.k] ? '<small>Bu hafta yapıldı</small>' : `<small class="h3-cost">${typeof Tokens !== 'undefined' ? '1 ⭐ token' : '1 aksiyon'}</small><small>${esc(a.d)}</small>`}</button>`; }).join('')}</div>
       <div class="h3-tools"><button type="button" class="h3-btn ghost" data-h3="deco"><span>Evi düzenle</span>${inv ? ` <i class="h3-n">${inv}</i>` : ''}</button><button type="button" class="h3-btn ghost" data-h3="shop">Mobilya mağazası</button></div>`;
   }
   function shopView() {
@@ -967,10 +967,10 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
 .h3-t.good{border-color:#3ddc84}.h3-t.bad{border-color:#ff5a5f}
 @keyframes h3t{0%{opacity:0;transform:translateY(-6px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
 .h3-bar{padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px);background:#121732;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow-y:auto}
-.h3-acts{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:minmax(150px,46%);gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}.h3-acts::-webkit-scrollbar{display:none}.h3-acts .h3-act{scroll-snap-align:start}
+.h3-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.h3-acts::-webkit-scrollbar{display:none}.h3-acts .h3-act{scroll-snap-align:start}
 .h3-act{text-align:left;background:#1b2246;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:7px 9px;color:#fff;min-width:0}
-.h3-act{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px;align-items:center}.h3-act i{grid-row:span 2;font-style:normal;font-size:20px;text-align:center}
-.h3-act b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h3-act small{display:block;font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h3-act{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:7px;row-gap:1px;align-items:center;align-content:center;min-height:58px}.h3-act i{grid-row:span 3;font-style:normal;font-size:20px;text-align:center}
+.h3-act b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.2;overflow-wrap:anywhere}.h3-act small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.25;opacity:.75;overflow-wrap:anywhere}.h3-act small.h3-cost{opacity:1;color:#ffd76a;-webkit-line-clamp:1}
 .h3-act.done{opacity:.45}
 .h3-tools{display:flex;gap:6px;flex-wrap:wrap}.h3-btn{flex:1;background:#ffcf3f;color:#1b1400;border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;min-width:0}
 .h3-btn.ghost{background:rgba(255,255,255,.1);color:#fff}.h3-btn[disabled]{opacity:.4}

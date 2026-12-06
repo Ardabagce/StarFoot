@@ -1363,8 +1363,8 @@ const Places = (() => {
     const acts = actsNow().map((a) => {
       const done = !a.open && !a.ui && !!u[P.def.k + '.' + a.id], c = actCost(a);
       const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
-      const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(tag)} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
-      return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
+      const sub = a.open ? `<small>${esc(T2(a.d()))}</small>` : done ? `<small>${esc(T2('Bu hafta yapıldı'))}</small>` : `<small class="h3-cost">${esc(tag)}${c ? ' · ' + esc(money(c)) : ''}</small><small>${esc(T2(a.d()))}</small>`;
+      return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b>${sub}</button>`;
     }).join('');
     bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;
   }
