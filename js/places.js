@@ -4,6 +4,8 @@
 // Her mekân ayrı bir veri tanımıdır; motor yürüme, oturma, NPC ve aktiviteleri ortak çalıştırır.
 const Places = (() => {
   const SRCP = 'js/places-models.js';
+  // ek model paketleri (yeni mekân dosyaları Places.addPack ile ekler; PlaceModels.extend ile kayıt olur)
+  const PACKS = [], PACK_OK = {};
   let K = null, T = null, P = null, loadingP = null; // K: Home3D.kit(), P: açık mekânın durumu
   const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
   const FACES = [[0, 1], [1, 0], [0, -1], [-1, 0]];
@@ -12,9 +14,10 @@ const Places = (() => {
     return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = () => rej(new Error(src + ' yüklenemedi')); document.head.appendChild(s); });
   }
   function load() {
-    if (window.PlaceModels && window.THREE && window.HomeModels) return Promise.resolve();
+    if (window.PlaceModels && window.THREE && window.HomeModels && PACKS.every((src) => PACK_OK[src])) return Promise.resolve();
     if (!loadingP) {
-      loadingP = Home3D.kit().load().then(() => (window.PlaceModels ? null : addScript(SRCP)));
+      loadingP = Home3D.kit().load().then(() => (window.PlaceModels ? null : addScript(SRCP)))
+        .then(() => Promise.all(PACKS.filter((src) => !PACK_OK[src]).map((src) => addScript(src).then(() => { PACK_OK[src] = 1; }))));
       loadingP.catch(() => { loadingP = null; });
     }
     return loadingP;
@@ -1460,9 +1463,18 @@ const Places = (() => {
     });
     return out;
   }
-  return {
+  // yeni mekân dosyaları (js/places-*.js) için: tanım, yükleme yazısı ve model paketi kaydı
+  const util = { T2, S, life, gf, pro, adult, hasCar, risk, cost, money, esc: (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t)) };
+  function addDefs(defs, loadt) {
+    Object.keys(defs || {}).forEach((k) => { if (DEFS[k]) return; DEFS[k] = defs[k]; if (API.keys.indexOf(k) < 0) API.keys.push(k); });
+    Object.assign(LOADT, loadt || {});
+  }
+  function addPack(src) { if (PACKS.indexOf(src) < 0) { PACKS.push(src); loadingP = null; } }
+  const API = {
+    addDefs, addPack, util,
     open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)
     charExtras, look3, wardOpen, wardHTML, wardClick, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
   };
+  return API;
 })();

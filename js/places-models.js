@@ -4139,6 +4139,13 @@
     }
   };
 
+  // ek model paketleri: PlaceModels.extend({ key: [W, D] }, { key: function (k, g, W, D, o) {...} })
+  // k: ortak model araçları (kit), g: THREE.Group; var olan anahtarlar değiştirilmez
+  PlaceModels.extend = function (sizes, builders) {
+    var n;
+    for (n in (sizes || {})) { if (!Object.prototype.hasOwnProperty.call(SIZES, n)) { SIZES[n] = sizes[n]; if (KEYS.indexOf(n) < 0) KEYS.push(n); } }
+    for (n in (builders || {})) { if (!Object.prototype.hasOwnProperty.call(M, n)) M[n] = builders[n]; }
+  };
   if (typeof window !== 'undefined') window.PlaceModels = PlaceModels;
   if (typeof module !== 'undefined' && module.exports) module.exports = PlaceModels;
 })();
