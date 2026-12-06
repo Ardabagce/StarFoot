@@ -1,0 +1,19 @@
+12175|Fauteuil de tatouage
+12176|Avant-bras droit
+12177|Avant-bras gauche
+12178|Bras
+12179|Cou
+12180|Torse
+12181|Rose
+12182|Écriture
+12183|Chiffre romain
+12184|Tribal
+12185|Ballon de foot
+12186|Couronne
+12187|Ancre
+12188|Nouveau tatouage
+12189|Choisis un emplacement et un motif ; l'aperçu s'affiche sur ton personnage.
+12190|Un tatouage sur le torse ne se voit que torse nu (plage, piscine).
+12191|Choisis l'emplacement et le motif · Moral +4 · Célébrité +0.2
+12192|Tête de lion
+12193|Étoile

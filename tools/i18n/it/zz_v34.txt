@@ -1,0 +1,19 @@
+12175|Poltrona del tatuatore
+12176|Avambraccio destro
+12177|Avambraccio sinistro
+12178|Braccio
+12179|Collo
+12180|Petto
+12181|Rosa
+12182|Scritta
+12183|Numero romano
+12184|Tribale
+12185|Pallone
+12186|Corona
+12187|Ancora
+12188|Nuovo tatuaggio
+12189|Scegli una zona e un disegno: l'anteprima appare sul tuo personaggio.
+12190|Il tatuaggio sul petto si vede solo a torso nudo (spiaggia, piscina).
+12191|Scegli zona e disegno · Morale +4 · Fama +0.2
+12192|Testa di leone
+12193|Stella

@@ -1,0 +1,19 @@
+12175|Cadeira de tatuagem
+12176|Antebraço direito
+12177|Antebraço esquerdo
+12178|Braço
+12179|Pescoço
+12180|Peito
+12181|Rosa
+12182|Letras
+12183|Número romano
+12184|Tribal
+12185|Bola de futebol
+12186|Coroa
+12187|Âncora
+12188|Nova tatuagem
+12189|Escolha um local e um desenho; a prévia aparece no seu personagem.
+12190|A tatuagem no peito só aparece sem camisa (praia, piscina).
+12191|Escolha local e desenho · Moral +4 · Fama +0.2
+12192|Cabeça de leão
+12193|Estrela

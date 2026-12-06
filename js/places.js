@@ -1322,7 +1322,7 @@ const Places = (() => {
     closeUI(true);
   }
   // ----- dövme stüdyosu: yer + desen seç, karakterde canlı önizleme; p.look.tat'ta saklanır -----
-  const TATS = [['', 'Yok'], ['rose', 'Gül'], ['lion', 'Aslan'], ['script', 'Yazı'], ['roman', 'Roma rakamı'], ['tribal', 'Tribal'], ['star', 'Yıldız'], ['ball', 'Futbol topu'], ['crown', 'Taç'], ['anchor', 'Çapa']];
+  const TATS = [['', 'Yok'], ['rose', 'Gül'], ['lion', 'Aslan başı'], ['script', 'Yazı'], ['roman', 'Roma rakamı'], ['tribal', 'Tribal'], ['star', 'Yıldız deseni'], ['ball', 'Futbol topu'], ['crown', 'Taç'], ['anchor', 'Çapa']];
   const TSLOTS = [['arm', 'Sağ ön kol'], ['arm2', 'Sol ön kol'], ['up', 'Üst kol'], ['neck', 'Boyun'], ['chest', 'Göğüs']];
   function tatCur() {
     const t = (Game.p.look && Game.p.look.tat) || {}, o = {};

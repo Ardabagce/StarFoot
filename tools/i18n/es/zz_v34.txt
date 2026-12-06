@@ -1,0 +1,19 @@
+12175|Silla de tatuaje
+12176|Antebrazo derecho
+12177|Antebrazo izquierdo
+12178|Brazo
+12179|Cuello
+12180|Pecho
+12181|Rosa
+12182|Letras
+12183|Número romano
+12184|Tribal
+12185|Balón
+12186|Corona
+12187|Ancla
+12188|Nuevo tatuaje
+12189|Elige una zona y un diseño; la vista previa aparece en tu personaje.
+12190|El tatuaje del pecho solo se ve sin camiseta (playa, piscina).
+12191|Elige zona y diseño · Moral +4 · Fama +0.2
+12192|Cabeza de león
+12193|Estrella

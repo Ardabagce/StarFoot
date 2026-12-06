@@ -1,0 +1,19 @@
+12175|Kursi tato
+12176|Lengan bawah kanan
+12177|Lengan bawah kiri
+12178|Lengan atas
+12179|Leher
+12180|Dada
+12181|Mawar
+12182|Tulisan
+12183|Angka Romawi
+12184|Tribal
+12185|Bola sepak
+12186|Mahkota
+12187|Jangkar
+12188|Tato baru
+12189|Pilih lokasi dan desain; pratinjau muncul pada karaktermu.
+12190|Tato dada hanya terlihat saat tidak memakai baju (pantai, kolam).
+12191|Pilih lokasi dan desain · Moral +4 · Ketenaran +0.2
+12192|Kepala singa
+12193|Bintang

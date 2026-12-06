@@ -1,0 +1,19 @@
+12175|Tattoo-Stuhl
+12176|Rechter Unterarm
+12177|Linker Unterarm
+12178|Oberarm
+12179|Hals
+12180|Brust
+12181|Rose
+12182|Schriftzug
+12183|Römische Zahl
+12184|Tribal
+12185|Fußball
+12186|Krone
+12187|Anker
+12188|Neues Tattoo
+12189|Wähle eine Stelle und ein Motiv – die Vorschau erscheint an deiner Figur.
+12190|Ein Brust-Tattoo ist nur ohne Oberteil sichtbar (Strand, Pool).
+12191|Stelle und Motiv wählen · Moral +4 · Ruhm +0.2
+12192|Löwenkopf
+12193|Stern
