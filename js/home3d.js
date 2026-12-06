@@ -294,8 +294,11 @@ const Home3D = (() => {
   }
 
   // ---------- karakter ----------
-  function makeChar() {
+  // over: gardırop önizlemesi ({ wear, acc }); görünüm / kıyafet / aksesuar Places.charExtras'tan (yoksa eskisi gibi kulüp forması)
+  function makeChar(over) {
     const p = Game.p, L = (typeof Sprites !== 'undefined' && Sprites.me) ? Sprites.me(p) : { skin: '#dda67d', hair: '#2b1d14' };
+    let ex = null;
+    try { if (typeof Places !== 'undefined' && Places.charExtras) ex = Places.charExtras(p, over); } catch (e) { ex = null; }
     let shirt = '#c8102e', shirt2 = '#ffffff';
     try { const c = Game.inStreet() ? null : Game.club(); if (c && c.c1) { shirt = c.c1; shirt2 = c.c2 || shirt2; } } catch (e) { /* yok */ }
     // yaşa göre boy: 8 yaş ≈ %68, 13 yaş ≈ %82, 18+ tam boy; çocukken baş biraz daha iri
@@ -303,7 +306,7 @@ const Home3D = (() => {
     const scale = age >= 18 ? 1 : age <= 13 ? 0.68 + (age - 8) * 0.028 : 0.82 + (age - 13) * 0.036;
     const headS = age >= 18 ? 1.05 : age <= 13 ? 1.24 - (age - 8) * 0.014 : 1.17 - (age - 13) * 0.024;
     if (typeof HomeChar !== 'undefined' && HomeChar.make) {
-      try { const hc = HomeChar.make(L, { shirt, shirt2, number: p.shirt || 10, kid, scale, head: headS }, T); hc.hc = true; return hc; } catch (e) { /* eski karaktere düş */ }
+      try { const hc = HomeChar.make(ex ? ex.look : L, { shirt, shirt2, number: p.shirt || 10, kid, scale, head: headS, wear: ex ? ex.wear : null, acc: ex ? ex.acc : null }, T); hc.hc = true; return hc; } catch (e) { /* eski karaktere düş */ }
     }
     const g = new T.Group(), skin = mat(L.skin, 0.55), top = mat(shirt, 0.8), bot = mat('#22252d', 0.85), hair = mat(L.hair || '#2b1d14', 0.5), shoe = mat('#f2f2f2', 0.45);
     const legs = [], arms = [];
@@ -706,8 +709,10 @@ const Home3D = (() => {
     const s = R.src[o.id], a = ACTS[s.m];
     if (!a) return;
     const used = usedNow(), p = Game.p, st = Game.state;
-    if (used[a.k]) return toast('Bunu bu hafta zaten yaptın', 'bad');
     const TK = typeof Tokens !== 'undefined';
+    // gardırop: kıyafet değiştirmek ücretsiz; 'Şık giyin' bu hafta yapıldıysa ya da token yoksa yalnız gardırop açılır
+    if (a.k === 'dress' && (used[a.k] || (TK ? !Tokens.has() : st.ap <= 0))) { openWard(); return; }
+    if (used[a.k]) return toast('Bunu bu hafta zaten yaptın', 'bad');
     // her aktivite 1 Yıldız Token harcar (js/tokens.js); bitince bedava oyuncuya reklamla +1
     if (TK ? !Tokens.has() : st.ap <= 0) { if (TK) Tokens.ask(() => { if (R && R.src[o.id]) doAct(o); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
     if (a.ap && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
@@ -752,6 +757,25 @@ const Home3D = (() => {
     toast(`${T2(a.t)}: ${res.join(' · ')}`, 'good');
     Game.save();
     renderBar();
+    if (a.k === 'dress') openWard();
+  }
+  // ---------- gardırop (Places.ward*): sahip olunan kıyafet ve aksesuarlar, canlı önizleme ----------
+  function openWard() {
+    if (!R || R.ward || typeof Places === 'undefined' || !Places.wardOpen) return;
+    R.ward = Places.wardOpen('home', {
+      preview: (over) => { if (!R) return; clearTimeout(R.pvT); R.pvT = setTimeout(() => { if (R && R.ward) swapChar(over); }, 60); },
+      done: () => { if (!R) return; R.ward = null; clearTimeout(R.pvT); swapChar(); renderBar(); },
+      say: (m, t) => toast(m, t),
+    });
+    renderBar();
+  }
+  function swapChar(over) {
+    if (!R || !R.char || !R.scene) return;
+    const old = R.char, nc = makeChar(over);
+    if (!nc || !nc.g) return;
+    nc.g.position.copy(old.g.position); nc.g.rotation.y = old.g.rotation.y;
+    R.scene.add(nc.g); R.char = nc; R.scene.remove(old.g);
+    try { if (old.dispose) old.dispose(); else disposeTree(old.g); } catch (e) { /* yok */ }
   }
   // karakteri eşyaya yerleştir (koltuğa oturur, yatağa uzanır, koşu bandına çıkar); yeni karakter yoksa önünde durur
   function poseAt(o, k) {
@@ -799,6 +823,8 @@ const Home3D = (() => {
     const bar = R.el.querySelector('.h3-bar'), used = usedNow();
     R.el.querySelector('.h3-sub').textContent = `${R.info.name} · ${R.info.m2} m² · ${(typeof I18N !== 'undefined' && I18N.t ? I18N.t('Konfor') : 'Konfor')} ${comfort()}`;
     R.el.querySelector('.h3-ap').textContent = typeof Tokens !== 'undefined' ? Tokens.left() : Game.state.ap;
+    bar.classList.toggle('p3-uibar', !!R.ward);
+    if (R.ward) { bar.innerHTML = Places.wardHTML(R.ward); return; }
     if (R.deco.on) {
       const inv = R.lay.filter((o) => !o.placed), sel = R.lay.find((o) => o.id === R.deco.sel);
       bar.innerHTML = `<div class="h3-hint">${sel ? `<b>${esc(label(sel))}</b> <span>Taşımak için boş zemine dokun.</span>` : 'Taşımak istediğin eşyaya dokun, sonra boş zemine dokun.'}</div>
@@ -875,7 +901,7 @@ const Home3D = (() => {
     return () => { cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); cv.removeEventListener('wheel', wheel); };
   }
   function onTap(e) {
-    if (!R || R.el.querySelector('.h3-shop').hidden === false) return;
+    if (!R || R.ward || R.el.querySelector('.h3-shop').hidden === false) return;
     const b = R.cv.getBoundingClientRect();
     const v2 = new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
     R.ray.setFromCamera(v2, R.cam);
@@ -892,8 +918,10 @@ const Home3D = (() => {
     }
   }
   function onClick(e) {
-    const t = e.target.closest && e.target.closest('[data-h3],[data-h3use],[data-h3pl],[data-h3buy],[data-h3room]');
+    const t = e.target.closest && e.target.closest('[data-h3],[data-h3use],[data-h3pl],[data-h3buy],[data-h3room],[data-wd]');
     if (!t || !R) return;
+    if (t.dataset.wd != null) { if (R.ward && Places.wardClick(R.ward, t.dataset.wd) && R && R.ward) renderBar(); return; }
+    if (R.ward && t.dataset.h3 !== 'close' && t.dataset.h3 !== 'zin' && t.dataset.h3 !== 'zout') return;
     if (t.dataset.h3use) { const o = R.lay.find((x) => x.id === t.dataset.h3use); if (o) useObj(o); return; }
     if (t.dataset.h3buy) return buy(+t.dataset.h3buy);
     if (t.dataset.h3room != null) { const i = +t.dataset.h3room; R.focus = i < 0 ? null : i; R.zoom = 1; renderRooms(); return; }
@@ -1027,6 +1055,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
   function close() {
     if (!R) return;
     R.alive = false;
+    clearTimeout(R.pvT);
     if (R.raf) cancelAnimationFrame(R.raf);
     try { if (R.ro) R.ro.disconnect(); else window.removeEventListener('resize', resize); } catch (e) { /* yok */ }
     try {

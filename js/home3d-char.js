@@ -1,10 +1,12 @@
 /* StarFoot – animated 3D player character for the 3D apartment (three.js r149, global THREE).
  *
  * HomeChar.make(look, opts, T) -> controller
- *   look: { skin, hair, style: 'short'|'buzz'|'side'|'long'|'pony'|'curly'|'mohawk'|'bun'|'bald', bald, beard }
+ *   look: { skin, hair, style: HomeChar.HAIR (28 modeller; bilinmeyen -> 'short'), bald, beard: true|HomeChar.BEARDS, tips:'#hex' (boyalı uçlar) }
  *   opts: { shirt:'#hex', shirt2:'#hex' (trim/number), number:int, kid:bool, female:bool, scale, head,
  *           outfit:'kit'|'casual'|'shirt'|'dress'|'waiter'|'swim'|'apron', pants:'#hex', old:bool, glasses:bool,
- *           seatH (default 0.45), lieH (default 0.55) }
+ *           seatH (default 0.45), lieH (default 0.55),
+ *           wear: { o: HomeChar.OUTFITS anahtarı, c: '#hex' } (verilirse outfit'in yerine geçer),
+ *           acc: { sunglasses|glasses|cap|beanie|headband|chain|watch|earrings: '#hex' } }
  *   T   : THREE namespace (defaults to window.THREE)
  * controller: { g, setPose(name), update(dt), dispose(), setSpeed(walkHz), pose(), setSeatHeight(h), setLieHeight(h) }
  *   g: THREE.Group, origin = feet centre on the floor, character faces +z. ~1.8 m tall (kid ~1.48 m).
@@ -34,6 +36,43 @@
   var KEYS = ['rpx', 'rpy', 'rpz', 'rrx', 'rry', 'rrz', 'px', 'py', 'pz', 'sx', 'sy', 'sz', 'nx', 'ny', 'nz', 'hx', 'hy', 'hz', 'gtr', 'ball', 'fork', 'cup', 'phone'];
   var OUTFITS = { kit: 1, casual: 1, shirt: 1, dress: 1, waiter: 1, swim: 1, apron: 1 };
   var MALE_ONLY = { short: 1, buzz: 1, side: 1, mohawk: 1, bald: 1 };
+  // 3D saç modelleri (2D'dekiler de dahil; bilinmeyen -> short)
+  var HAIR3 = ['short', 'buzz', 'crew', 'fade', 'undercut', 'quiff', 'pompadour', 'slick', 'side', 'crop', 'curly', 'curltop', 'afro', 'dreads', 'braids',
+    'bun', 'topknot', 'long', 'pony', 'mohawk', 'fauxhawk', 'spiky', 'mullet', 'bowl', 'wavy', 'flattop', 'design', 'bald'];
+  var HAIRSET = {}; HAIR3.forEach(function (k) { HAIRSET[k] = 1; });
+  // sakal: true/1/'1' = full; '0'/false/null = yok
+  var BEARD3 = ['stubble', 'full', 'short', 'long', 'goatee', 'vandyke', 'mustache', 'handlebar', 'chinstrap', 'chops', 'circle', 'soul'];
+  var BEARDSET = {}; BEARD3.forEach(function (k) { BEARDSET[k] = 1; });
+  function beardOf(b) { if (b === true || b === 1 || b === '1') return 'full'; return typeof b === 'string' && BEARDSET[b] ? b : null; }
+  // kıyafetler (opts.wear = { o: anahtar, c: '#renk' }): ls uzun kol, lp uzun pantolon, tex gövde deseni, col yaka,
+  // c varsayılan renk, p pantolon (yoksa üstle aynı), in iç gömlek, tie kravat, bow papyon, sl kol rengi, c2 ikinci renk, shoe ayakkabı
+  var FASH = {
+    suit: { ls: 1, lp: 1, tex: 'suit', col: 'lapel', c: '#1f2a44', in: '#f4f4f2', tie: '#7a1f2b', shoe: 'dress' },
+    tux: { ls: 1, lp: 1, tex: 'tux', col: 'lapel', c: '#15161a', in: '#fafaf8', bow: '#0b0b0d', shoe: 'dress' },
+    vest: { ls: 1, lp: 1, tex: 'vest', col: 'shirt', c: '#3b3f4a', sl: '#f2f2ee', in: '#f2f2ee', tie: '#2b4a7a', shoe: 'dress' },
+    blazer: { ls: 1, lp: 1, tex: 'blazer', col: 'lapel', c: '#7a2e2e', in: '#f1efe9', p: '#3b5a86', shoe: 'loafer' },
+    leather: { ls: 1, lp: 1, tex: 'leather', col: 'lapel', c: '#1c1a1a', in: '#d9d5cc', p: '#22252e', shoe: 'boot', rough: 0.42 },
+    bomber: { ls: 1, lp: 1, tex: 'bomber', col: 'rib', c: '#4a5a3a', p: '#1f2128', shoe: 'sneaker' },
+    denimjk: { ls: 1, lp: 1, tex: 'denim', col: 'shirt', c: '#3f6496', in: '#f4f4f0', p: '#26282e', shoe: 'sneaker' },
+    hoodie: { ls: 1, lp: 1, tex: 'hoodie', col: 'hood', c: '#5a5f6b', p: '#2b2e36', shoe: 'sneaker' },
+    track: { ls: 1, lp: 1, tex: 'track', col: 'rib', c: '#1d2b55', c2: '#ffffff', stripe: 1, shoe: 'sneaker' },
+    polo: { ls: 0, lp: 1, tex: 'polo', col: 'polo', c: '#2e6fd0', p: '#c9b48a', shoe: 'loafer' },
+    tee: { ls: 0, lp: 1, tex: 'tee', col: 'crew', c: '#f4f4f2', p: '#3b5a86', shoe: 'sneaker' },
+    street: { ls: 0, lp: 1, tex: 'graphic', col: 'crew', c: '#141518', p: '#5b5a44', shoe: 'sneaker' },
+    turtle: { ls: 1, lp: 1, tex: 'knit', col: 'turtle', c: '#2a2c33', p: '#3a3d45', shoe: 'dress' },
+    sweater: { ls: 1, lp: 1, tex: 'sweater', col: 'crew', c: '#8a3b2e', p: '#3b5a86', shoe: 'boot' },
+    cardigan: { ls: 1, lp: 1, tex: 'cardigan', col: 'crew', c: '#6b5a48', in: '#efe9dc', p: '#2e3440', shoe: 'loafer' },
+    shirt: { ls: 1, lp: 1, tex: 'oxford', col: 'shirt', c: '#a9c6e8', p: '#2d3a55', shoe: 'loafer' },
+    linen: { ls: 0, lp: 0, tex: 'linen', col: 'shirt', c: '#efe6d2', p: '#d9cdb4', shoe: 'sandal' },
+    floral: { ls: 0, lp: 0, tex: 'floral', col: 'shirt', c: '#2f8f8a', p: '#e9dfc8', shoe: 'sandal' },
+    coat: { ls: 1, lp: 1, tex: 'coat', col: 'lapel', c: '#2b2f3a', in: '#3a3d45', p: '#22252e', shoe: 'dress', coat: 1 },
+    trench: { ls: 1, lp: 1, tex: 'trench', col: 'lapel', c: '#b89b6e', in: '#2a2c33', p: '#2a2c33', shoe: 'boot', coat: 1 },
+    puffer: { ls: 1, lp: 1, tex: 'puffer', col: 'rib', c: '#c8322b', p: '#22252e', shoe: 'boot', puff: 1 },
+    varsity: { ls: 1, lp: 1, tex: 'varsity', col: 'rib', c: '#7a1f2b', c2: '#f1efe9', p: '#2b2e36', shoe: 'sneaker' },
+  };
+  var SHOES = { sneaker: ['#efeee9', '#c9c8c2'], dress: ['#141416', '#2a1d16'], loafer: ['#5a3b26', '#1d1a18'], boot: ['#4a3423', '#1b1714'], sandal: ['', '#6b4a32'] };
+  // aksesuarlar (opts.acc = { anahtar: '#renk' })
+  var ACC3 = ['sunglasses', 'glasses', 'cap', 'beanie', 'headband', 'chain', 'watch', 'earrings'];
   ['ax', 'ay', 'az', 'ex', 'wx', 'wz', 'lx', 'ly', 'lz', 'kx', 'fx'].forEach(function (k) { KEYS.push(k + '0', k + '1'); });
 
   function make(look, opts, T) {
@@ -41,11 +80,15 @@
     look = look || {}; opts = opts || {};
     var kid = !!opts.kid, K = opts.scale > 0.4 && opts.scale <= 1.2 ? +opts.scale : kid ? 0.82 : 1;
     var female = !!opts.female, old = !!opts.old;
-    var outfit = OUTFITS[opts.outfit] ? opts.outfit : 'kit';
+    var WR = opts.wear && FASH[opts.wear.o] ? opts.wear : null, F = WR ? FASH[WR.o] : null;
+    var outfit = F ? (F.ls ? 'shirt' : 'casual') : OUTFITS[opts.outfit] ? opts.outfit : 'kit';
     if (outfit === 'dress' && !female) outfit = 'casual';
-    var style = look.bald ? 'bald' : (look.style || 'short');
+    var style = look.bald ? 'bald' : HAIRSET[look.style] ? look.style : 'short';
     if (female && MALE_ONLY[style]) style = 'long';
-    var beard = !!look.beard && !female;
+    var beard = female || kid ? null : beardOf(look.beard);
+    var acc = {};
+    if (opts.acc) ACC3.forEach(function (k) { if (opts.acc[k] && typeof opts.acc[k] === 'string') acc[k] = opts.acc[k]; });
+    var hat = !!(acc.cap || acc.beanie);
     var seatH = opts.seatH > 0.1 && opts.seatH < 1.2 ? +opts.seatH : 0.45;
     var lieH = opts.lieH > 0.05 && opts.lieH < 1.5 ? +opts.lieH : 0.55;
     var geos = [], mats = [], texs = [];
@@ -108,13 +151,16 @@
     if (old) hairC = mix(hairC, '#c9c9c9', 0.72);
     var shirtC = opts.shirt || (outfit === 'waiter' ? '#ffffff' : '#c8102e');
     if (outfit === 'waiter') shirtC = '#f4f4f2';
+    if (F) shirtC = WR.c || F.c;
+    var c2C = F ? (WR.c2 || F.c2 || '#ffffff') : '#ffffff', inC = F ? F.in || '#f4f4f2' : '#ffffff';
     var trimC = opts.shirt2 || (lum(shirtC) > 0.62 ? '#1c2233' : '#ffffff');
     if (Math.abs(lum(trimC) - lum(shirtC)) < 0.18) trimC = lum(shirtC) > 0.5 ? '#151a26' : '#ffffff';
     var num = outfit === 'kit' && opts.number != null ? String(opts.number) : '';
-    var pantsC = opts.pants || (outfit === 'shirt' ? '#b39a72' : outfit === 'waiter' ? '#17181c' : '#2d3a55');
-    var longPants = outfit === 'casual' || outfit === 'shirt' || outfit === 'waiter' || outfit === 'apron';
-    var longSleeves = outfit === 'shirt' || outfit === 'waiter';
-    var bareArms = outfit === 'swim' || outfit === 'dress';
+    var pantsC = F ? (F.p || shirtC) : opts.pants || (outfit === 'shirt' ? '#b39a72' : outfit === 'waiter' ? '#17181c' : '#2d3a55');
+    var longPants = F ? !!F.lp : outfit === 'casual' || outfit === 'shirt' || outfit === 'waiter' || outfit === 'apron';
+    var longSleeves = F ? !!F.ls : outfit === 'shirt' || outfit === 'waiter';
+    var bareArms = !F && (outfit === 'swim' || outfit === 'dress');
+    var bareFeet = outfit === 'swim' || (F && F.shoe === 'sandal');
     var vestC = '#15161a', apronC = outfit === 'waiter' ? '#fbfbf8' : '#efe9dc';
     var mSkin = MAT(skinC, 0.55);
     var mLip = MAT(female ? mix(shade(skinC, 0.78), '#b8434f', 0.5) : mix(shade(skinC, 0.72), '#a0443c', 0.35), 0.5);
@@ -122,20 +168,25 @@
     var mBuzz = MAT(mix(hairC, skinC, 0.38), 0.95, { side: T.DoubleSide });
     var mBrow = MAT(look.bald && !beard ? shade(skinC, 0.55) : shade(hairC, old ? 0.95 : 0.85), 0.8);
     var mEye = MAT('#f3efe9', 0.3), mIris = MAT('#2a1c14', 0.25);
-    var mSleeve = bareArms ? mSkin : MAT(shirtC, 0.85), mTrim = MAT(outfit === 'kit' ? trimC : shade(shirtC, 0.9), 0.85);
-    var mShorts = MAT(outfit === 'kit' ? '#22252d' : outfit === 'swim' ? (female ? shirtC : shirtC) : outfit === 'dress' ? shirtC : pantsC, 0.85);
+    var mSleeve = bareArms ? mSkin : MAT(F ? (F.sl || (F.tex === 'varsity' ? c2C : shirtC)) : shirtC, F && F.rough ? F.rough : 0.85);
+    var mTrim = MAT(outfit === 'kit' ? trimC : F && F.tex === 'varsity' ? c2C : shade(shirtC, 0.9), 0.85);
+    var mShorts = F && F.stripe ? MAT('#ffffff', 0.8, { map: ctex(128, 64, function (c, w, h) { // eşofman altı: yan şeritler (u = .25 / .75)
+      c.fillStyle = pantsC; c.fillRect(0, 0, w, h); c.fillStyle = c2C; c.fillRect(w * 0.25 - 4, 0, 3, h); c.fillRect(w * 0.25 + 1, 0, 3, h); c.fillRect(w * 0.75 - 4, 0, 3, h); c.fillRect(w * 0.75 + 1, 0, 3, h);
+    }) }) : MAT(outfit === 'kit' ? '#22252d' : outfit === 'swim' ? (female ? shirtC : shirtC) : outfit === 'dress' ? shirtC : pantsC, 0.85);
     var mThigh = outfit === 'dress' || (outfit === 'swim' && female) ? mSkin : mShorts;
     var mShin = longPants ? mShorts : mSkin;
     var mSock = MAT('#f1f1ee', 0.85);
     var shoeC = outfit === 'swim' ? skinC : outfit === 'dress' ? shade(shirtC, 0.55) : outfit === 'waiter' ? '#101012' : outfit === 'shirt' ? '#5a3b26' : lum(shirtC) > 0.6 ? '#2b2f3a' : '#30343f';
     var soleC = outfit === 'swim' ? '#2f7fd0' : outfit === 'waiter' || outfit === 'shirt' ? '#1d1a18' : outfit === 'dress' ? shade(shirtC, 0.4) : '#f7f7f4';
+    if (F) { var SH = SHOES[F.shoe] || SHOES.sneaker; shoeC = F.shoe === 'sandal' ? skinC : SH[0]; soleC = SH[1]; }
     var mShoe = MAT(shoeC, 0.55), mSole = MAT(soleC, 0.6);
     var TY0 = -0.14, TY1 = 0.468;
     function cyOf(y, h) { return (1 - (y - TY0) / (TY1 - TY0)) * h; }
     var shirtTex = ctex(512, 256, function (c, w, h) {
       function front(hw, y0, y1, col) { c.fillStyle = col; c.fillRect(0, cyOf(y1, h), hw, cyOf(y0, h) - cyOf(y1, h)); c.fillRect(w - hw, cyOf(y1, h), hw, cyOf(y0, h) - cyOf(y1, h)); }
       function dots(x, ys, r, col) { c.fillStyle = col; ys.forEach(function (y) { c.beginPath(); c.arc(x, cyOf(y, h), r, 0, 2 * PI); c.fill(); }); }
-      if (outfit === 'kit') {
+      if (F) paintFashion(c, w, h);
+      else if (outfit === 'kit') {
         c.fillStyle = shirtC; c.fillRect(0, 0, w, h);
         c.fillStyle = 'rgba(0,0,0,0.07)'; c.fillRect(w * 0.2, 0, w * 0.06, h); c.fillRect(w * 0.74, 0, w * 0.06, h);
         c.fillStyle = trimC; c.fillRect(0, 0, w, 10);
@@ -184,7 +235,88 @@
         }
       }
     });
-    var mShirt = MAT('#ffffff', 0.85, { map: shirtTex });
+    var mShirt = MAT('#ffffff', F && F.rough ? F.rough : 0.85, { map: shirtTex });
+
+    // kıyafet deseni: ön dikiş u = 0 (tuvalde x = 0 ve x = w), sırt ortası x = w/2
+    function paintFashion(c, w, h) {
+      var t = F.tex, base = shirtC, dk = shade(base, 0.7), lt = mix(base, '#ffffff', 0.22);
+      var cy = function (y) { return cyOf(y, h); };
+      function both(fn) { fn(0, 1); fn(w, -1); }
+      function poly(pts, col, one) { (one ? function (fn) { fn(0, 1); } : both)(function (x0, d) { c.fillStyle = col; c.beginPath(); pts.forEach(function (q, i) { var x = x0 + d * q[0], y = cy(q[1]); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); c.fill(); }); }
+      function line(x, y0, x2, y1, col, lw) { both(function (x0, d) { c.strokeStyle = col; c.lineWidth = lw || 2; c.beginPath(); c.moveTo(x0 + d * x, cy(y0)); c.lineTo(x0 + d * x2, cy(y1)); c.stroke(); }); }
+      function dots(x, ys, r, col) { both(function (x0, d) { c.fillStyle = col; ys.forEach(function (y) { c.beginPath(); c.arc(x0 + d * x, cy(y), r, 0, 2 * PI); c.fill(); }); }); }
+      function band(y0, y1, col) { c.fillStyle = col; c.fillRect(0, cy(y1), w, cy(y0) - cy(y1)); }
+      function zip() { poly([[0, -0.14], [2.5, -0.14], [2.5, 0.47], [0, 0.47]], '#b9bcc2'); }
+      function ribs(a) { c.fillStyle = 'rgba(0,0,0,' + a + ')'; for (var x = 3; x < w; x += 7) c.fillRect(x, 0, 2, h); }
+      c.fillStyle = base; c.fillRect(0, 0, w, h);
+      if (t === 'suit' || t === 'tux' || t === 'blazer' || t === 'coat' || t === 'trench' || t === 'leather' || t === 'cardigan') {
+        var vy = t === 'tux' ? 0.06 : t === 'suit' ? 0.11 : t === 'cardigan' ? 0.14 : 0.18;
+        if (t === 'cardigan') ribs(0.06);
+        if (t !== 'cardigan') poly([[48, 0.47], [66, 0.47], [12, vy + 0.07], [0, vy]], t === 'tux' ? '#2e3036' : dk); // yaka (revers)
+        poly([[0, 0.47], [48, 0.47], [0, vy]], inC); // iç gömlek / tişört
+        if (F.tie) poly([[0, 0.455], [9, 0.455], [7, 0.42], [12, 0.13], [0, 0.09]], F.tie);
+        if (t === 'suit' || t === 'tux' || t === 'blazer') {
+          dots(3.5, t === 'tux' ? [0.02] : [0.06, -0.03], 3.2, dk);
+          line(52, -0.02, 92, -0.02, dk, 3); // cep kapağı
+          line(64, 0.3, 88, 0.31, dk, 2);
+          if (t === 'suit') poly([[66, 0.31], [82, 0.31], [80, 0.335], [68, 0.34]], '#f4f4f2', true); // mendil
+        }
+        if (t === 'coat' || t === 'trench') { dots(20, [0.17, 0.07, -0.03], 3.6, t === 'trench' ? '#4a3a26' : '#111216'); line(70, 0.1, 96, -0.06, dk, 3); }
+        if (t === 'trench') { band(-0.005, 0.03, shade(base, 0.8)); poly([[0, -0.01], [9, -0.01], [9, 0.035], [0, 0.035]], '#3a2c1c'); }
+        if (t === 'cardigan') dots(5, [0.1, 0.03, -0.04, -0.11], 3, shade(base, 0.55));
+        if (t === 'leather') { line(26, 0.2, 18, -0.14, '#9aa0a8', 2.5); line(60, 0.06, 86, 0.06, '#9aa0a8', 2); }
+      } else if (t === 'vest') {
+        c.fillStyle = inC; [w * 0.25, w * 0.75].forEach(function (x) { c.beginPath(); c.ellipse(x, cy(0.4), 46, cy(0.3) - cy(0.47), 0, 0, 2 * PI); c.fill(); });
+        c.fillStyle = mix(base, '#9aa0a8', 0.3); c.fillRect(w * 0.34, cy(0.3), w * 0.32, h - cy(0.3)); // sırt astarı
+        poly([[0, 0.47], [40, 0.47], [0, 0.18]], inC);
+        poly([[0, 0.455], [8, 0.455], [6, 0.42], [10, 0.2], [0, 0.17]], F.tie || '#2b4a7a');
+        dots(3.5, [0.13, 0.07, 0.01, -0.05], 2.8, dk);
+      } else if (t === 'bomber' || t === 'track' || t === 'puffer' || t === 'varsity') {
+        if (t === 'puffer') { [0.34, 0.22, 0.1, -0.02].forEach(function (y) { band(y - 0.006, y + 0.006, dk); }); band(0.36, 0.47, lt); }
+        if (t === 'track') { c.fillStyle = c2C; [w * 0.25, w * 0.75].forEach(function (x) { c.fillRect(x - 7, 0, 5, h); c.fillRect(x + 2, 0, 5, h); }); }
+        if (t === 'varsity') { band(-0.14, -0.1, c2C); band(-0.095, -0.085, c2C); poly([[30, 0.33], [48, 0.36], [62, 0.31], [56, 0.24], [36, 0.24]], c2C, true); }
+        else band(-0.14, -0.105, dk);
+        zip();
+        if (t === 'bomber') line(40, 0.24, 70, 0.3, '#b9bcc2', 2.5);
+      } else if (t === 'denim') {
+        poly([[0, 0.47], [24, 0.47], [0, 0.37]], inC);
+        poly([[26, 0.33], [70, 0.33], [70, 0.25], [48, 0.23], [26, 0.25]], dk);
+        line(14, 0.47, 14, -0.14, shade(base, 0.85), 3); line(0, 0.2, 110, 0.2, shade(base, 0.85), 2);
+        dots(7, [0.38, 0.27, 0.16, 0.05, -0.06], 2.8, '#c9a24a'); dots(48, [0.29], 2.4, '#c9a24a');
+        band(-0.14, -0.1, shade(base, 0.85));
+      } else if (t === 'hoodie') {
+        poly([[0, 0.12], [58, 0.12], [76, -0.1], [0, -0.1]], shade(base, 0.86));
+        poly([[8, 0.43], [11, 0.43], [11, 0.27], [8, 0.27]], '#e9e6df'); band(-0.14, -0.105, shade(base, 0.8));
+      } else if (t === 'polo') {
+        poly([[0, 0.47], [7, 0.47], [7, 0.31], [0, 0.31]], shade(base, 0.88)); dots(3.5, [0.43, 0.36], 2.4, '#f4f4f2');
+        poly([[58, 0.32], [70, 0.32], [70, 0.3], [58, 0.3]], lum(base) > 0.5 ? '#1c2233' : '#f4f4f2', true);
+        band(-0.14, -0.12, shade(base, 0.9));
+      } else if (t === 'tee' || t === 'graphic') {
+        band(-0.14, -0.125, 'rgba(0,0,0,0.12)');
+        var ac = lum(base) > 0.55 ? '#20242e' : '#f2f1ec';
+        if (t === 'tee') poly([[56, 0.33], [66, 0.35], [72, 0.3], [62, 0.28]], ac, true);
+        else {
+          both(function (x0) {
+            c.strokeStyle = ac; c.lineWidth = 7; c.beginPath(); c.arc(x0, cy(0.2), 44, 0, 2 * PI); c.stroke();
+            c.fillStyle = '#f2b134'; c.beginPath(); c.moveTo(x0 - 12, cy(0.32)); c.lineTo(x0 + 10, cy(0.32)); c.lineTo(x0 - 2, cy(0.21)); c.lineTo(x0 + 14, cy(0.21)); c.lineTo(x0 - 14, cy(0.06)); c.lineTo(x0 - 4, cy(0.18)); c.lineTo(x0 - 18, cy(0.18)); c.closePath(); c.fill();
+          });
+        }
+      } else if (t === 'knit' || t === 'sweater') {
+        ribs(0.07);
+        if (t === 'sweater') { band(0.2, 0.3, lt); c.fillStyle = dk; for (var x = 0; x < w; x += 18) { c.beginPath(); c.moveTo(x, cy(0.25)); c.lineTo(x + 9, cy(0.29)); c.lineTo(x + 18, cy(0.25)); c.lineTo(x + 9, cy(0.21)); c.fill(); } }
+        band(-0.14, -0.11, shade(base, 0.85));
+      } else if (t === 'oxford' || t === 'linen' || t === 'floral') {
+        if (t === 'floral') {
+          var r0 = 7;
+          for (var i = 0; i < 90; i++) { r0 = (r0 * 16807) % 2147483647; var fx = r0 % w; r0 = (r0 * 16807) % 2147483647; var fy = r0 % h; c.fillStyle = ['#f2d24b', '#f4f1ea', '#e0663a'][i % 3]; for (var kk = 0; kk < 5; kk++) { c.beginPath(); c.arc(fx + Math.cos(kk * 1.26) * 5, fy + Math.sin(kk * 1.26) * 5, 3.6, 0, 2 * PI); c.fill(); } }
+        }
+        if (t === 'linen') { c.fillStyle = 'rgba(0,0,0,0.04)'; for (var yy = 0; yy < h; yy += 5) c.fillRect(0, yy, w, 1); }
+        if (t !== 'oxford') poly([[0, 0.47], [26, 0.47], [0, 0.31]], skinC);
+        line(8, t === 'oxford' ? 0.47 : 0.31, 8, -0.14, 'rgba(0,0,0,0.14)', 2);
+        dots(3, t === 'oxford' ? [0.38, 0.28, 0.18, 0.08, -0.02, -0.11] : [0.24, 0.14, 0.04, -0.06], 2.6, 'rgba(255,255,255,0.85)');
+        if (t === 'oxford') { c.strokeStyle = 'rgba(0,0,0,0.18)'; c.lineWidth = 2; c.strokeRect(24, cy(0.33), 36, cy(0.25) - cy(0.33)); }
+      }
+    }
 
     // ---------- rig ----------
     var g = new T.Group(); g.name = 'HomeChar';
@@ -233,9 +365,27 @@
       : [[0, -0.14], [0.19, -0.14], [0.175, -0.09], [0.154, -0.02], [0.150, 0.06], [0.158, 0.15], [0.172, 0.23],
       [0.183, 0.30], [0.186, 0.355], [0.176, 0.40], [0.145, 0.436], [0.085, 0.458], [0, 0.468]], 16, TY0, TY1);
     if (female) { bulge(torsoGeo, 0.27, 0.055, 0.045); weld(torsoGeo); } else if (old) { bulge(torsoGeo, 0.04, 0.1, 0.05); weld(torsoGeo); }
-    M(torsoGeo, mShirt, spine, 0, 0, 0, 1, 1, 0.68);
+    var puff = F && F.puff ? 1.07 : 1;
+    M(torsoGeo, mShirt, spine, 0, 0, 0, puff, puff > 1 ? 1.01 : 1, puff > 1 ? 0.75 : 0.68);
     // collar
-    if (outfit === 'shirt' || outfit === 'waiter') {
+    if (F) {
+      var fc = F.col;
+      if (fc === 'shirt' || fc === 'polo' || fc === 'lapel') {
+        var fcl = M(new T.CylinderGeometry(fc === 'polo' ? 0.064 : 0.062, fc === 'polo' ? 0.08 : 0.075, 0.045, 16, 1, true), MAT(fc === 'lapel' ? inC : F.sl || shirtC, 0.8, { side: T.DoubleSide }), spine, 0, 0.452, 0.004);
+        fcl.rotation.x = 0.28;
+        if (fc === 'lapel') { // ceketin yakası ensede
+          var jcl = M(new T.CylinderGeometry(0.074, 0.094, 0.055, 16, 1, true, PI - 1.7, 3.4), MAT(shirtC, 0.75, { side: T.DoubleSide }), spine, 0, 0.445, -0.004);
+          jcl.rotation.x = 0.3;
+        }
+      } else if (fc === 'turtle') {
+        M(new T.CylinderGeometry(0.058, 0.066, 0.085, 16, 1, true), MAT(shirtC, 0.9, { side: T.DoubleSide }), spine, 0, 0.472, 0.002);
+      } else {
+        var fco = M(new T.TorusGeometry(0.06, fc === 'rib' ? 0.018 : 0.014, 6, 16), mTrim, spine, 0, 0.45, 0.006, 1.1, 0.92, 1);
+        fco.rotation.x = PI / 2 + 0.28;
+        if (fc === 'hood') { var hd = M(new T.SphereGeometry(0.11, 12, 8, 0, 2 * PI, 0, PI * 0.55), MAT(shirtC, 0.85, { side: T.DoubleSide }), spine, 0, 0.43, -0.1, 1.05, 0.55, 0.75); hd.rotation.x = -0.6; }
+      }
+      if (F.bow) M(merge([[new T.SphereGeometry(1, 8, 6), mtx(-0.022, 0, 0, 0, 0, 0, 0.024, 0.016, 0.009)], [new T.SphereGeometry(1, 8, 6), mtx(0.022, 0, 0, 0, 0, 0, 0.024, 0.016, 0.009)]]), MAT(F.bow, 0.5), spine, 0, 0.434, 0.1);
+    } else if (outfit === 'shirt' || outfit === 'waiter') {
       var cl = M(new T.CylinderGeometry(0.062, 0.075, 0.045, 16, 1, true), MAT(shirtC, 0.8, { side: T.DoubleSide }), spine, 0, 0.452, 0.004);
       cl.rotation.x = 0.28;
       if (outfit === 'waiter') M(merge([[new T.SphereGeometry(1, 8, 6), mtx(-0.022, 0, 0, 0, 0, 0, 0.024, 0.016, 0.009)], [new T.SphereGeometry(1, 8, 6), mtx(0.022, 0, 0, 0, 0, 0, 0.024, 0.016, 0.009)]]), MAT('#101014', 0.6), spine, 0, 0.432, 0.09);
@@ -250,6 +400,10 @@
     if (outfit === 'dress') {
       skirt = G(pelvis, 0, 0.04, 0);
       M(lathe([[0.146, 0.07], [0.16, 0.0], [0.19, -0.08], [0.212, -0.19], [0.24, -0.37], [0.255, -0.47]], 16), MAT(shirtC, 0.8, { side: T.DoubleSide }), skirt, 0, 0, 0, 1, 1, 0.78);
+    } else if (F && F.coat) { // palto / trençkot etekleri: önü açık
+      skirt = G(pelvis, 0, 0.05, 0);
+      M(new T.LatheGeometry([[0.168, 0.05], [0.172, 0.0], [0.184, -0.1], [0.196, -0.24], [0.206, -0.4]].map(function (q) { return new T.Vector2(q[0], q[1]); }), 16, 0.34, 2 * PI - 0.68),
+        MAT(shirtC, F.rough || 0.8, { side: T.DoubleSide }), skirt, 0, 0, 0, 1, 1, 0.8);
     } else if (outfit === 'apron' || outfit === 'waiter') {
       var al = outfit === 'waiter' ? 0.32 : 0.42, ag = new T.CylinderGeometry(0.2, 0.215, al, 12, 1, true, -1.15, 2.3); ag.translate(0, -al / 2, 0);
       skirt = G(pelvis, 0, -0.035, 0);
@@ -265,7 +419,7 @@
       [new T.SphereGeometry(1, 8, 6), mtx(0, -0.032, 0.034, 0.5, 0, 0, 0.012, 0.03, 0.012)]]);
     SIDES.forEach(function (s, i) {
       var q = G(spine, s * SHX, SHY, -0.005); q.rotation.order = 'XZY';
-      M(sleeveGeo, mSleeve, q, 0, 0, 0, female ? 0.9 : 1, 1, female ? 0.9 : 1);
+      M(sleeveGeo, mSleeve, q, 0, 0, 0, (female ? 0.9 : 1) * puff, 1, (female ? 0.9 : 1) * puff);
       M(upperGeo, longSleeves ? mSleeve : mSkin, q, 0, -0.165, 0, female ? 0.9 : 1, 1, female ? 0.9 : 1);
       var e = G(q, 0, -L1, 0);
       M(foreGeo, longSleeves ? mSleeve : mSkin, e, 0, 0, 0, female ? 0.9 : 1, 1, female ? 0.9 : 1);
@@ -289,10 +443,11 @@
       M(shinGeo, mShin, k, 0, 0, 0, longPants ? 1.14 : 1, 1, longPants ? 1.14 : 1);
       if (outfit === 'kit') M(sockGeo, mSock, k, 0, -0.36, 0);
       var a = G(k, 0, -0.42, 0);
-      if (outfit === 'swim') M(shoeGeo, mShoe, a, 0, -0.035, 0.045, 0.042, 0.034, 0.12); // bare foot + flip-flop sole
+      if (bareFeet) M(shoeGeo, mShoe, a, 0, -0.035, 0.045, 0.042, 0.034, 0.12); // bare foot + flip-flop sole
       else if (outfit === 'dress') M(shoeGeo, mShoe, a, 0, -0.03, 0.045, 0.045, 0.04, 0.125); // flats
       else M(shoeGeo, mShoe, a, 0, -0.022, 0.045, 0.052, 0.046, 0.135);
-      M(soleGeo, mSole, a, 0, outfit === 'swim' || outfit === 'dress' ? -0.072 : -0.067, 0.046, outfit === 'swim' || outfit === 'dress' ? 0.05 : 0.056, outfit === 'swim' || outfit === 'dress' ? 0.6 : 1, 0.138);
+      var thin = bareFeet || outfit === 'dress';
+      M(soleGeo, mSole, a, 0, thin ? -0.072 : -0.067, 0.046, thin ? 0.05 : 0.056, thin ? 0.6 : 1, 0.138);
       hp.push(q); kn.push(k); an.push(a);
     });
 
@@ -327,56 +482,211 @@
     var mouth = M(new T.BoxGeometry(0.038, 0.008, 0.012), mLip, head, 0, HC - 0.05, 0.094);
     mouth.rotation.x = -0.1;
 
-    // hair
+    // ---------- saç (HAIR3), boyalı uçlar (look.tips), sakal (BEARD3), aksesuarlar ----------
+    // hat: kasket / bere varken üstteki hacimli parçalar çizilmez (şapkanın içinden taşmasın)
     function cap(r, theta, tilt, mat, sx, sy, sz) {
       var m = M(new T.SphereGeometry(r, 16, 10, 0, 2 * PI, 0, theta), mat, head, 0, HC, 0, sx || 0.9, sy || 1.08, sz || 1.02);
       m.rotation.x = tilt; return m;
     }
-    if (style === 'short') cap(0.118, PI * 0.5, -0.6, mHair);
-    else if (style === 'buzz') cap(0.1135, PI * 0.5, -0.58, mBuzz);
-    else if (style === 'side') {
-      cap(0.118, PI * 0.5, -0.6, mHair);
-      var fr = M(new T.SphereGeometry(0.07, 12, 8), mHair, head, 0.025, HC + 0.088, 0.045, 1.25, 0.42, 0.95); fr.rotation.z = -0.32; fr.rotation.x = 0.25;
-    } else if (style === 'long') { // straight, shoulder length; open in front of the face
-      cap(0.12, PI * 0.54, -0.55, mHair);
-      M(new T.LatheGeometry([[0.121, 0.035], [0.124, -0.02], [0.12, -0.09], [0.121, -0.16], [0.13, -0.215], [0.118, -0.225]].map(function (q) { return new T.Vector2(q[0], q[1]); }), 16, 1.12, 2 * PI - 2.24),
-        mHair, head, 0, HC, -0.008, 0.95, 1, 0.98);
-    } else if (style === 'pony') {
-      cap(0.118, PI * 0.52, -0.6, mHair);
-      var pony = G(head, 0, HC + 0.045, -0.112);
-      M(merge([[new T.SphereGeometry(0.026, 10, 8), null], [new T.SphereGeometry(1, 12, 8), mtx(0, -0.1, -0.02, 0.25, 0, 0, 0.036, 0.11, 0.032)]]), mHair, pony, 0, 0, 0);
-    } else if (style === 'curly') {
-      var parts = [[new T.SphereGeometry(0.122, 14, 10, 0, 2 * PI, 0, PI * 0.5), mtx(0, 0, 0, -0.58)]], ax = new T.Vector3(1, 0, 0);
+    var SPH = new T.SphereGeometry(1, 12, 8), BZ = 0.1158; // BZ: kısa kazıma kabuğu (deri tepeden taşmasın)
+    function blobH(mat, x, y, z, sx, sy, sz, rx, ry, rz) { var m = M(SPH, mat, head, x, HC + y, z, sx, sy, sz); m.rotation.set(rx || 0, ry || 0, rz || 0); return m; }
+    var tipC = typeof look.tips === 'string' && /^#[0-9a-f]{6}$/i.test(look.tips) && !old ? look.tips : null;
+    var mTop = tipC ? MAT(tipC, 0.6, { side: T.DoubleSide }) : mHair;
+    function crown(r) { if (tipC && !hat) cap(r || 0.1235, PI * 0.2, -0.45, mTop); }
+    // hacimli saç parçası; boyalı uçlarda üst kısmı uç rengiyle kaplanır
+    function vol(mat, x, y, z, sx, sy, sz, rx, ry) {
+      blobH(mat, x, y, z, sx, sy, sz, rx, ry);
+      if (tipC) blobH(mTop, x, y + sy * 0.34, z, sx * 0.84, sy * 0.72, sz * 0.84, rx, ry);
+    }
+    var _up = new T.Vector3(0, 1, 0);
+    // kafa merkezinden d yönünde, dist uzaklıkta, d'ye bakan parça (koni vb.)
+    function along(geo, dx, dy, dz, dist) {
+      var d = new T.Vector3(dx, dy, dz).normalize(), q = new T.Quaternion().setFromUnitVectors(_up, d);
+      return [geo, new T.Matrix4().compose(d.clone().multiplyScalar(dist), q, new T.Vector3(1, 1, 1))];
+    }
+    function lathePart(pts, seg, p0, pl) { return new T.LatheGeometry(pts.map(function (q) { return new T.Vector2(q[0], q[1]); }), seg, p0, pl); }
+    var mGl = null;
+    function gloss() { if (!mGl) mGl = MAT(hairC, 0.3, { side: T.DoubleSide }); return mGl; }
+    function curls(base, onlyTop, mat) {
+      var parts = base ? [[new T.SphereGeometry(0.122, 14, 10, 0, 2 * PI, 0, PI * 0.5), mtx(0, 0, 0, -0.58)]] : [], ax = new T.Vector3(1, 0, 0);
       for (var ci = 0; ci < 40; ci++) { // fibonacci points over the cap -> small curls
         var yy = 1 - (ci + 0.5) / 40 * 1.15, rr = Math.sqrt(Math.max(0, 1 - yy * yy)), ph = ci * 2.39996;
         var d = new T.Vector3(rr * Math.cos(ph), yy, rr * Math.sin(ph)).applyAxisAngle(ax, -0.58);
         if (d.y < 0.02 && d.z > -0.3) continue;
         if (d.z > 0.5 && d.y < 0.62) continue;
+        if (onlyTop && d.y < 0.5) continue;
         parts.push([new T.SphereGeometry(0.03, 7, 5), mtx(d.x * 0.122, d.y * 0.122, d.z * 0.122)]);
       }
-      M(merge(parts), mHair, head, 0, HC, 0, 0.92, 1.06, 1.02);
-    } else if (style === 'mohawk') {
-      cap(0.1135, PI * 0.5, -0.58, mBuzz);
-      var mh = M(new T.SphereGeometry(1, 12, 8), mHair, head, 0, HC + 0.1, -0.012, 0.028, 0.06, 0.125); mh.rotation.x = -0.25;
-    } else if (style === 'bun') {
-      cap(0.118, PI * 0.52, -0.58, mHair);
-      M(new T.SphereGeometry(0.052, 12, 8), mHair, head, 0, HC + 0.098, -0.085);
+      if (parts.length) M(merge(parts), mat, head, 0, HC, 0, 0.92, 1.06, 1.02);
     }
-    if (beard) {
-      var bg = merge([
-        [new T.SphereGeometry(0.117, 16, 8, 0.15, PI - 0.3, PI * 0.6, PI * 0.33), null],
-        [new T.BoxGeometry(0.06, 0.012, 0.014), mtx(0, -0.035 / 1.07, 0.103, -0.15)]]);
-      M(bg, mHair, head, 0, HC, 0.002, 0.9, 1.07, 0.99);
+    var pony = null;
+    switch (style) {
+      case 'bald': break;
+      case 'buzz': cap(BZ, PI * 0.5, -0.58, mBuzz); crown(0.1195); break;
+      case 'design': { // kısa kazıma + yanlarda çizgi deseni
+        var dT = ctex(128, 64, function (c, w, h) {
+          c.fillStyle = mix(hairC, skinC, 0.38); c.fillRect(0, 0, w, h); c.strokeStyle = mix(skinC, '#ffffff', 0.2); c.lineWidth = 3;
+          [0.25, 0.75].forEach(function (u) { c.beginPath(); c.moveTo(w * u - 16, 22); c.lineTo(w * u - 6, 14); c.lineTo(w * u + 4, 22); c.lineTo(w * u + 14, 14); c.stroke(); c.beginPath(); c.moveTo(w * u - 14, 28); c.lineTo(w * u + 12, 28); c.stroke(); });
+        });
+        cap(BZ, PI * 0.5, -0.58, MAT('#ffffff', 0.95, { map: dT, side: T.DoubleSide })); break;
+      }
+      case 'crew': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.121, PI * 0.3, -0.3, mTop); break;
+      case 'fade': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.12, PI * 0.36, -0.42, mTop); break;
+      case 'undercut': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.119, PI * 0.36, -0.45, mHair); if (!hat) vol(mHair, 0, 0.08, 0.0, 0.08, 0.04, 0.108, -0.22); break;
+      case 'quiff': cap(0.117, PI * 0.5, -0.62, mHair); if (!hat) vol(mHair, 0, 0.098, 0.045, 0.07, 0.05, 0.075, -0.5); break;
+      case 'pompadour': cap(0.119, PI * 0.5, -0.7, gloss()); if (!hat) vol(gloss(), 0, 0.1, 0.02, 0.088, 0.058, 0.105, -0.35); break;
+      case 'slick': cap(0.1205, PI * 0.54, -0.8, gloss()); crown(0.1245); break;
+      case 'side': {
+        cap(0.118, PI * 0.5, -0.6, mHair);
+        if (!hat) { var fr = M(new T.SphereGeometry(0.07, 12, 8), mTop, head, 0.025, HC + 0.088, 0.045, 1.25, 0.42, 0.95); fr.rotation.z = -0.32; fr.rotation.x = 0.25; }
+        break;
+      }
+      case 'crop': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.1205, PI * 0.42, -0.2, mTop, 0.91, 1.06, 1.03); break;
+      case 'curly': if (hat) cap(0.12, PI * 0.5, -0.6, mHair); else { curls(true, false, mHair); if (tipC) curls(false, true, mTop); } break;
+      case 'curltop': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.119, PI * 0.36, -0.4, mHair); if (!hat) curls(false, true, mTop); break;
+      case 'afro': {
+        if (hat) { cap(0.12, PI * 0.52, -0.6, mHair); break; }
+        var af = M(new T.SphereGeometry(0.165, 16, 10, 0, 2 * PI, 0, PI * 0.6), mHair, head, 0, HC + 0.035, -0.012, 0.95, 1, 1); af.rotation.x = -0.55;
+        var bp = [];
+        for (var bi = 0; bi < 18; bi++) {
+          var by = 1 - (bi + 0.5) / 18 * 1.1, br = Math.sqrt(Math.max(0, 1 - by * by)), bph = bi * 2.39996;
+          var bd = new T.Vector3(br * Math.cos(bph), by, br * Math.sin(bph)).applyAxisAngle(new T.Vector3(1, 0, 0), -0.55);
+          if (bd.y < 0.1 || (bd.z > 0.45 && bd.y < 0.55)) continue;
+          bp.push([new T.SphereGeometry(0.05, 8, 6), mtx(bd.x * 0.15, bd.y * 0.155 + 0.035, bd.z * 0.155 - 0.012)]);
+        }
+        if (bp.length) M(merge(bp), mTop, head, 0, HC, 0, 0.95, 1, 1);
+        break;
+      }
+      case 'dreads': {
+        cap(0.12, PI * 0.52, -0.6, mHair);
+        var dp = [];
+        for (var di = 0; di < 18; di++) {
+          var da = di / 18 * 2 * PI, dsx = Math.sin(da), dcz = Math.cos(da);
+          if (dcz > 0.45) continue; // yüzün önü açık
+          var dl = 0.2 + (di % 3) * 0.035;
+          dp.push([new T.CylinderGeometry(0.0135, 0.0105, dl, 5), mtx(dsx * 0.108, -dl / 2 + 0.03, dcz * 0.104 - 0.012, -dcz * 0.18, 0, dsx * 0.18)]);
+        }
+        M(merge(dp), mTop, head, 0, HC, 0);
+        break;
+      }
+      case 'braids': {
+        cap(0.117, PI * 0.5, -0.6, mHair);
+        var rp = [];
+        if (!hat) [-0.06, -0.03, 0, 0.03, 0.06].forEach(function (x) { var R = Math.sqrt(0.1235 * 0.1235 - x * x); rp.push([new T.TorusGeometry(R, 0.0085, 4, 14, PI - 0.2), mtx(x, 0, 0, -0.6, -PI / 2, 0)]); });
+        [-0.03, 0.03].forEach(function (x) { rp.push([new T.CylinderGeometry(0.011, 0.008, 0.16, 5), mtx(x, -0.1, -0.1, 0.12, 0, 0)]); });
+        M(merge(rp), mTop, head, 0, HC, 0, 0.9, 1.06, 1);
+        break;
+      }
+      case 'bun': cap(0.118, PI * 0.52, -0.58, mHair); if (!hat) M(new T.SphereGeometry(0.052, 12, 8), mTop, head, 0, HC + 0.098, -0.085); break;
+      case 'topknot': cap(BZ, PI * 0.5, -0.58, mBuzz); cap(0.119, PI * 0.34, -0.3, mHair); if (!hat) M(new T.SphereGeometry(0.046, 12, 8), mTop, head, 0, HC + 0.128, -0.03); break;
+      case 'long': // straight, shoulder length; open in front of the face
+        cap(0.12, PI * 0.54, -0.55, mHair);
+        M(lathePart([[0.121, 0.035], [0.124, -0.02], [0.12, -0.09], [0.121, -0.16], [0.13, -0.215], [0.118, -0.225]], 16, 1.12, 2 * PI - 2.24), mTop, head, 0, HC, -0.008, 0.95, 1, 0.98);
+        break;
+      case 'pony':
+        cap(0.118, PI * 0.52, -0.6, mHair);
+        pony = G(head, 0, HC + 0.045, -0.112);
+        M(merge([[new T.SphereGeometry(0.026, 10, 8), null], [new T.SphereGeometry(1, 12, 8), mtx(0, -0.1, -0.02, 0.25, 0, 0, 0.036, 0.11, 0.032)]]), mTop, pony, 0, 0, 0);
+        break;
+      case 'mohawk':
+        cap(BZ, PI * 0.5, -0.58, mBuzz);
+        if (!hat) vol(mHair, 0, 0.1, -0.012, 0.028, 0.06, 0.125, -0.25);
+        break;
+      case 'fauxhawk': {
+        cap(0.116, PI * 0.5, -0.6, mHair);
+        if (hat) break;
+        var fp = [];
+        [0.55, 0.25, -0.05, -0.35].forEach(function (t, i) { fp.push(along(new T.ConeGeometry(0.03 - i * 0.002, 0.075, 6), 0, Math.cos(t), Math.sin(t), 0.112)); });
+        M(merge(fp), mTop, head, 0, HC, 0, 0.9, 1.06, 1.02);
+        break;
+      }
+      case 'spiky': {
+        cap(0.118, PI * 0.5, -0.6, mHair);
+        if (hat) break;
+        var sp = [];
+        for (var si = 0; si < 26; si++) {
+          var ssy = 1 - (si + 0.5) / 26 * 1.2, sr = Math.sqrt(Math.max(0, 1 - ssy * ssy)), sph = si * 2.39996;
+          var sd = new T.Vector3(sr * Math.cos(sph), ssy, sr * Math.sin(sph)).applyAxisAngle(new T.Vector3(1, 0, 0), -0.4);
+          if (sd.y < 0.45) continue;
+          sp.push(along(new T.ConeGeometry(0.026, 0.07, 5), sd.x, sd.y + 0.25, sd.z - 0.1, 0.108));
+        }
+        M(merge(sp), mTop, head, 0, HC, 0, 0.92, 1.05, 1.02);
+        break;
+      }
+      case 'mullet':
+        cap(0.118, PI * 0.5, -0.6, mHair);
+        M(lathePart([[0.12, 0.03], [0.123, -0.03], [0.12, -0.1], [0.118, -0.17], [0.11, -0.19]], 12, 2.1, 2 * PI - 4.2), mTop, head, 0, HC, -0.008, 0.95, 1, 0.98);
+        break;
+      case 'bowl': cap(0.123, PI * 0.5, -0.36, mHair, 0.94, 1.05, 1.04); crown(0.127); break;
+      case 'wavy': {
+        cap(0.12, PI * 0.52, -0.62, mHair);
+        M(lathePart([[0.121, 0.035], [0.124, -0.01], [0.121, -0.05]], 14, 1.2, 2 * PI - 2.4), mHair, head, 0, HC, -0.008, 0.95, 1, 0.98);
+        if (!hat) [[-0.035, 0.098, 0.035, 0.4], [0.035, 0.102, 0.005, -0.3], [0, 0.104, -0.04, 0.1]].forEach(function (q) { vol(mHair, q[0], q[1], q[2], 0.05, 0.02, 0.056, 0, q[3]); });
+        break;
+      }
+      case 'flattop': cap(BZ, PI * 0.5, -0.58, mBuzz); if (!hat) M(new T.CylinderGeometry(0.084, 0.096, 0.07, 12), mTop, head, 0, HC + 0.095, -0.006, 0.95, 1, 1.05); break;
+      default: cap(0.118, PI * 0.5, -0.6, mHair); crown(); // short
     }
 
-    if (opts.glasses) {
+    if (beard) {
+      var mStub = MAT(mix(hairC, skinC, 0.5), 0.95);
+      var shell = function (t0, tl, r, mat) { return M(new T.SphereGeometry(r, 16, 8, 0.15, PI - 0.3, t0, tl), mat, head, 0, HC, 0.002, 0.9, 1.07, 0.99); };
+      var stache = function (w, mat) { blobH(mat || mHair, 0, -0.034, 0.1, w || 0.03, 0.009, 0.012, -0.15); };
+      var goat = function (s) { blobH(mHair, 0, -0.098, 0.078, 0.024 * s, 0.027 * s, 0.016); };
+      switch (beard) {
+        case 'stubble': shell(PI * 0.6, PI * 0.33, 0.1145, mStub); blobH(mStub, 0, -0.034, 0.098, 0.03, 0.008, 0.008, -0.15); break;
+        case 'short': shell(PI * 0.63, PI * 0.28, 0.1158, mHair); stache(); break;
+        case 'long': shell(PI * 0.6, PI * 0.33, 0.117, mHair); stache(); blobH(mHair, 0, -0.132, 0.058, 0.046, 0.046, 0.036, 0.35); break;
+        case 'goatee': goat(1); stache(0.026); break;
+        case 'vandyke': blobH(mHair, 0, -0.108, 0.072, 0.02, 0.036, 0.016, -0.4); stache(0.034); break;
+        case 'mustache': stache(0.036); break;
+        case 'handlebar': stache(0.034); SIDES.forEach(function (s) { blobH(mHair, s * 0.04, -0.023, 0.088, 0.008, 0.014, 0.008, 0, 0, s * 0.6); }); break;
+        case 'chinstrap': shell(PI * 0.72, PI * 0.12, 0.1175, mHair); break;
+        case 'chops': stache(0.03); SIDES.forEach(function (s) { blobH(mHair, s * 0.088, -0.035, 0.02, 0.012, 0.04, 0.026); }); break;
+        case 'circle': stache(0.03); goat(0.8); SIDES.forEach(function (s) { blobH(mHair, s * 0.03, -0.062, 0.09, 0.007, 0.025, 0.008); }); break;
+        case 'soul': blobH(mHair, 0, -0.075, 0.093, 0.01, 0.012, 0.006); break;
+        default: shell(PI * 0.6, PI * 0.33, 0.117, mHair); stache(); // full
+      }
+    }
+
+    // gözlük / güneş gözlüğü
+    var gCol = acc.sunglasses || acc.glasses || (opts.glasses ? '#1c1c22' : null);
+    if (gCol) {
       var gp = [], gy = HC + 0.012;
       SIDES.forEach(function (s) {
         gp.push([new T.TorusGeometry(0.021, 0.0028, 4, 14), mtx(s * 0.037, gy, 0.111)]);
         gp.push([new T.BoxGeometry(0.0035, 0.0035, 0.1), mtx(s * 0.083, gy + 0.004, 0.06, 0, s * 0.12, 0)]);
       });
       gp.push([new T.BoxGeometry(0.022, 0.0035, 0.0035), mtx(0, gy + 0.004, 0.113)]);
-      M(merge(gp), MAT('#1c1c22', 0.35, { metal: 0.4 }), head, 0, 0, 0);
+      M(merge(gp), MAT(gCol, 0.35, { metal: 0.4 }), head, 0, 0, 0);
+      if (acc.sunglasses) M(merge(SIDES.map(function (s) { return [new T.SphereGeometry(1, 12, 8), mtx(s * 0.037, gy, 0.109, 0, 0, 0, 0.021, 0.017, 0.005)]; })), MAT('#101216', 0.12, { metal: 0.6 }), head, 0, 0, 0);
+    }
+    // kasket / bere / saç bandı
+    if (acc.cap) {
+      var hc = G(head, 0, HC + 0.012, 0); hc.rotation.x = -0.15;
+      var mCap = MAT(acc.cap, 0.75, { side: T.DoubleSide });
+      M(new T.SphereGeometry(0.127, 16, 8, 0, 2 * PI, 0, PI * 0.5), mCap, hc, 0, 0, 0, 0.95, 1.12, 1.05);
+      var brim = M(new T.CylinderGeometry(0.1, 0.1, 0.008, 16, 1, false, -PI / 2, PI), mCap, hc, 0, 0.004, 0.1, 1, 1, 1.05); brim.rotation.x = 0.1;
+      M(new T.SphereGeometry(0.012, 8, 6), mCap, hc, 0, 0.142, 0);
+    } else if (acc.beanie) {
+      var hb = G(head, 0, HC + 0.034, -0.006); hb.rotation.x = -0.34;
+      var mBe = MAT(acc.beanie, 0.95, { side: T.DoubleSide });
+      M(new T.SphereGeometry(0.127, 16, 8, 0, 2 * PI, 0, PI * 0.56), mBe, hb, 0, 0, 0, 0.95, 1.18, 1.06);
+      M(new T.CylinderGeometry(0.131, 0.131, 0.045, 18, 1, true), MAT(shade(acc.beanie, 0.85), 0.95, { side: T.DoubleSide }), hb, 0, -0.004, 0, 0.95, 1, 1.06);
+    } else if (acc.headband) {
+      var hbd = M(new T.TorusGeometry(0.113, 0.01, 6, 24), MAT(acc.headband, 0.8), head, 0, HC + 0.045, -0.004, 0.93, 1.02, 1); hbd.rotation.x = PI / 2 - 0.1;
+    }
+    if (acc.earrings) { var mEr = MAT(acc.earrings, 0.25, { metal: 0.85 }); SIDES.forEach(function (s) { M(new T.SphereGeometry(0.0085, 8, 6), mEr, head, s * 0.099, HC - 0.038, -0.004); }); }
+    // zincir (göğüs üstünde) ve saat (sol bilek)
+    if (acc.chain) {
+      var mCh = MAT(acc.chain, 0.25, { metal: 0.85 }), zk = puff > 1 ? 1.1 : 1;
+      var cvp = [[-0.066, 0.447, 0.079], [-0.05, 0.385, 0.126], [-0.026, 0.362, 0.134], [0, 0.352, 0.137], [0.026, 0.362, 0.134], [0.05, 0.385, 0.126], [0.066, 0.447, 0.079]];
+      M(new T.TubeGeometry(new T.CatmullRomCurve3(cvp.map(function (q) { return new T.Vector3(q[0], q[1], q[2] * zk); })), 20, 0.0045, 5, false), mCh, spine, 0, 0, 0);
+      M(new T.SphereGeometry(0.013, 8, 6), mCh, spine, 0, 0.338, 0.138 * zk, 1, 1.2, 0.6);
+    }
+    if (acc.watch) {
+      M(new T.CylinderGeometry(0.036, 0.036, 0.022, 12), MAT('#1d1e22', 0.5), el[0], 0, -0.226, 0);
+      var wfc = M(new T.CylinderGeometry(0.017, 0.017, 0.008, 12), MAT(acc.watch, 0.25, { metal: 0.8 }), el[0], 0.037, -0.226, 0); wfc.rotation.z = PI / 2;
     }
 
     // props: guitar (play) + football (kick)
@@ -717,6 +1027,6 @@
     return ctl;
   }
 
-  var HomeChar = { make: make };
+  var HomeChar = { make: make, HAIR: HAIR3.slice(), BEARDS: BEARD3.slice(), OUTFITS: Object.keys(FASH), FASH: FASH, ACC: ACC3.slice() };
   window.HomeChar = HomeChar;
 })();

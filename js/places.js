@@ -1,4 +1,5 @@
-// 3D mekânlar (haritadan gidilir): Restoran, Sahil, Ailenin evi.
+// 3D mekânlar (haritadan gidilir): Restoran, Sahil, Ailenin evi, ..., Berber, Terzi, Spa, Spor psikoloğu.
+// Görünüm sistemi (saç / sakal / kıyafet / aksesuar) de buradadır: Places.charExtras(p) 3D karakter için, Places.ward* gardırop arayüzü.
 // Ortak araçları 3D evden alır (Home3D.kit), modeller: HomeModels + PlaceModels, karakterler: HomeChar.
 // Her mekân ayrı bir veri tanımıdır; motor yürüme, oturma, NPC ve aktiviteleri ortak çalıştırır.
 const Places = (() => {
@@ -73,9 +74,16 @@ const Places = (() => {
     }
     return null;
   }
-  function playerChar(outfit) {
+  // forced: mekânın zorunlu kıyafeti ('kit' antrenman, 'swim' sahil / spa); yoksa gardıroptaki kıyafet, o da yoksa kulüp renkleri
+  // over: önizleme ({ look, wear, acc })
+  function playerChar(forced, over) {
     const a = ageScale(), cc = clubCols();
-    const c = mkChar(meLook(), { shirt: outfit === 'kit' ? cc[0] : outfit === 'swim' ? '#2e6fd0' : cc[0], shirt2: cc[1], number: outfit === 'kit' ? (Game.p.shirt || 10) : null, kid: a.kid, scale: a.scale, head: a.head, outfit, pants: '#2d3a55' });
+    let ex = null; try { ex = charExtras(Game.p, over); } catch (e) { ex = null; }
+    const outfit = forced || 'casual';
+    const opts = { shirt: outfit === 'kit' ? cc[0] : outfit === 'swim' ? '#2e6fd0' : cc[0], shirt2: cc[1], number: outfit === 'kit' ? (Game.p.shirt || 10) : null, kid: a.kid, scale: a.scale, head: a.head, outfit, pants: '#2d3a55' };
+    if (ex && !forced && ex.wear) opts.wear = ex.wear;
+    if (ex && (!forced || forced === 'swim')) opts.acc = ex.acc;
+    const c = mkChar(ex ? ex.look : meLook(), opts);
     if (c) return c;
     const f = K.makeChar(); return f;
   }
@@ -97,6 +105,180 @@ const Places = (() => {
     return mkChar(randLook(r, r() < 0.5), { outfit: 'casual', shirt: pick(r, SHIRTS), number: null });
   }
 
+
+  // ---------- görünüm sistemi: berber (saç / renk / sakal) + gardırop (kıyafet, aksesuar) ----------
+  // p.look: 2D alanlar (style, hair, beard...) her zaman Sprites'ın bildiği değerlerdir; 3D'ye özel olanlar:
+  //   h3: 3D saç modeli, h3s: onun 2D karşılığı (stüdyoda 2D model değişirse h3 yok sayılır), b3 / b3s: sakal için aynısı, tips: boyalı uçlar
+  // p.wardrobe: { own: { anahtar: 1 }, wear: { o, c } | null, acc: { anahtar: '#renk' } }  (wear yoksa kulüp renkleri / forma)
+  const HAIRC = [ // [3D anahtar, ad, en yakın 2D model]
+    ['short', 'Kısa klasik', 'short'], ['buzz', 'Asker tıraşı', 'buzz'], ['crew', 'Kısa üst (crew cut)', 'short'], ['fade', 'Fade', 'fade'],
+    ['undercut', 'Undercut', 'slick'], ['quiff', 'Kabarık perçem', 'side'], ['pompadour', 'Pompadur', 'slick'], ['slick', 'Geriye taranmış', 'slick'],
+    ['side', 'Yandan ayrık', 'side'], ['crop', 'Kısa kesim (crop)', 'short'], ['curly', 'Kıvırcık', 'curly'], ['curltop', 'Üstü kıvırcık', 'curly'],
+    ['afro', 'Afro', 'afro'], ['dreads', 'Rasta', 'dreads'], ['braids', 'Örgü (cornrow)', 'braids'], ['bun', 'Topuz', 'bun'],
+    ['topknot', 'Tepe topuzu', 'bun'], ['long', 'Uzun', 'long'], ['pony', 'At kuyruğu', 'long'], ['mohawk', 'Mohikan', 'mohawk'],
+    ['fauxhawk', 'Sahte mohikan', 'mohawk'], ['spiky', 'Dikleştirilmiş', 'spiky'], ['mullet', 'Mullet', 'long'], ['bowl', 'Kâse kesim', 'short'],
+    ['wavy', 'Dalgalı', 'side'], ['flattop', 'Düz üst (flat top)', 'short'], ['design', 'Desenli kazıma', 'buzz'], ['bald', 'Kel', 'bald'],
+  ];
+  const HAIRMAP = {}; HAIRC.forEach((h) => { HAIRMAP[h[0]] = h; });
+  const HCOLS = [['#1d140e', 'Siyah'], ['#3a2414', 'Koyu kahve'], ['#5b3a1e', 'Kahve'], ['#8a5a2b', 'Açık kahve'], ['#c8a25a', 'Sarı'], ['#e6dcc4', 'Platin'],
+    ['#b5482c', 'Kızıl'], ['#7c7c7c', 'Gri'], ['#2e5fb0', 'Mavi'], ['#a8262b', 'Kırmızı'], ['#6a3aa0', 'Mor'], ['#e04f8a', 'Pembe']];
+  const TIPS = [['', 'Yok'], ['#e9e2cf', 'Platin uçlar'], ['#e8c64a', 'Sarı uçlar'], ['#2e7fd0', 'Mavi uçlar'], ['#c8322b', 'Kırmızı uçlar'], ['#e86aa8', 'Pembe uçlar']];
+  const BEARDC = [ // [3D anahtar, ad, 2D karşılığı]
+    ['0', 'Yok', '0'], ['stubble', 'Kirli sakal', 'stubble'], ['full', 'Tam sakal', 'full'], ['short', 'Kısa sakal', 'full'], ['long', 'Uzun sakal', 'full'],
+    ['goatee', 'Keçi sakal', 'goatee'], ['vandyke', 'Sivri keçi sakal', 'goatee'], ['mustache', 'Bıyık', 'mustache'], ['handlebar', 'Pala bıyık', 'mustache'],
+    ['chinstrap', 'Çene sakalı', 'stubble'], ['chops', 'Favori', 'full'], ['circle', 'Çember sakal', 'goatee'], ['soul', 'Dudak altı sakal', 'goatee'],
+  ];
+  const BEARDMAP = {}; BEARDC.forEach((b) => { BEARDMAP[b[0]] = b; });
+  // kıyafetler: [ad, fiyat (USD), kategori, renkler]
+  const OUT = {
+    suit: ['Takım elbise', 600, 'formal', ['#1f2a44', '#2b2e36', '#4a4f5a', '#4a3a2a', '#101216']],
+    tux: ['Smokin', 900, 'formal', ['#15161a', '#1a2238', '#3a1018', '#e9e6dc']],
+    vest: ['Yelekli takım', 450, 'formal', ['#3b3f4a', '#4a3a2a', '#1f2a44', '#5a2424']],
+    blazer: ['Blazer ceket', 320, 'formal', ['#7a2e2e', '#1f2a44', '#2f4a3a', '#6b5a48', '#d9d2bf']],
+    coat: ['Kaban', 380, 'outer', ['#2b2f3a', '#4a3a2c', '#5a5f6b', '#1a1b1f']],
+    trench: ['Trençkot', 420, 'outer', ['#b89b6e', '#5a4a36', '#2b2f3a']],
+    leather: ['Deri ceket', 350, 'outer', ['#1c1a1a', '#4a2a1a', '#5a3b26']],
+    bomber: ['Bomber ceket', 180, 'outer', ['#4a5a3a', '#1d1f24', '#6a1a24', '#2b3a55']],
+    denimjk: ['Kot ceket', 140, 'outer', ['#3f6496', '#24375a', '#7a8fa8']],
+    puffer: ['Şişme mont', 260, 'outer', ['#b02a24', '#1d1f24', '#2e4f7a', '#d9d6cf']],
+    varsity: ['Kolej ceketi', 190, 'outer', ['#6a1a24', '#1f2a44', '#2f5a3a', '#1d1f24']],
+    hoodie: ['Kapüşonlu sweatshirt', 90, 'casual', ['#5a5f6b', '#1d1f24', '#6a1a24', '#2e4f7a', '#b9a47a']],
+    track: ['Eşofman takımı', 120, 'casual', ['#1d2b55', '#1d1f24', '#6a1a24', '#2f5a3a']],
+    street: ['Sokak stili', 110, 'casual', ['#141518', '#e9e8e2', '#5b5a44', '#6a1a24']],
+    tee: ['Tişört ve kot', 50, 'casual', ['#eeeeea', '#141518', '#2a5fb8', '#b0322a', '#2a9a5e']],
+    polo: ['Polo tişört', 70, 'casual', ['#2a5fb8', '#eeeeea', '#1f2a44', '#2f5a3a', '#b0322a']],
+    shirt: ['Gömlek ve pantolon', 85, 'casual', ['#9ab8da', '#eeeeea', '#d9b9b9', '#2b2e36']],
+    sweater: ['Örgü kazak', 110, 'casual', ['#7a3428', '#2b3a55', '#5a5f3a', '#d9d2bf']],
+    turtle: ['Balıkçı yaka kazak', 130, 'casual', ['#2a2c33', '#d9d2bf', '#4a3a2a', '#6a1a24']],
+    cardigan: ['Hırka', 100, 'casual', ['#6b5a48', '#2b2e36', '#8a7a62', '#3a4a5a']],
+    linen: ['Keten yazlık takım', 160, 'summer', ['#e6dcc6', '#eeeeea', '#b9c8d4', '#cbb994']],
+    floral: ['Desenli yazlık gömlek', 70, 'summer', ['#2f8f8a', '#1f2a44', '#b0322a', '#d9a03a']],
+  };
+  const ACCS = {
+    sunglasses: ['Güneş gözlüğü', 120, ['#1c1c22', '#c9a24a', '#6a1a24']],
+    glasses: ['Gözlük', 90, ['#1c1c22', '#8a6a45', '#c9ced4']],
+    cap: ['Kasket', 35, ['#1d1f24', '#b02a24', '#2e4f7a', '#eeeeea', '#2f5a3a']],
+    beanie: ['Bere', 30, ['#1d1f24', '#6a1a24', '#5a5f6b', '#b9a47a', '#2e4f7a']],
+    headband: ['Saç bandı', 15, ['#eeeeea', '#1d1f24', '#b02a24', '#2a5fb8']],
+    chain: ['Zincir kolye', 400, ['#d8b25a', '#d8dde3']],
+    watch: ['Kol saati', 800, ['#d8b25a', '#d8dde3', '#2b2b2e']],
+    earrings: ['Küpe', 150, ['#d8b25a', '#d8dde3']],
+  };
+  const ACC_GROUP = { sunglasses: 'eye', glasses: 'eye', cap: 'head', beanie: 'head', headband: 'head' }; // aynı gruptan tek parça
+  const WCATS = [['formal', 'Şık'], ['outer', 'Ceket ve mont'], ['casual', 'Günlük'], ['summer', 'Yazlık'], ['acc', 'Aksesuar']];
+  const HEX = /^#[0-9a-f]{6}$/i;
+  function beardKey(b) { return b === true || b === 1 || b === '1' ? 'full' : typeof b === 'string' && b && b !== '0' ? b : '0'; }
+  // 3D'de kullanılacak görünüm (2D değerleri bozulmaz)
+  function look3(L) {
+    const o = Object.assign({}, L || {});
+    if (o.h3 && HAIRMAP[o.h3] && o.h3s === o.style) { o.style = o.h3; o.bald = o.h3 === 'bald'; }
+    if (o.b3 && BEARDMAP[o.b3] && o.b3s === beardKey(o.beard)) o.beard = o.b3 === '0' ? false : o.b3;
+    if (o.tips && !HEX.test(o.tips)) delete o.tips;
+    return o;
+  }
+  function WD(p) {
+    p = p || Game.p;
+    if (!p.wardrobe || typeof p.wardrobe !== 'object') p.wardrobe = { own: {}, wear: null, acc: {} };
+    const w = p.wardrobe;
+    if (!w.own || typeof w.own !== 'object') w.own = {};
+    if (!w.acc || typeof w.acc !== 'object') w.acc = {};
+    if (w.wear && !(typeof w.wear === 'object' && OUT[w.wear.o])) w.wear = null;
+    return w;
+  }
+  function cleanWear(x) { return x && OUT[x.o] ? { o: x.o, c: HEX.test(x.c || '') ? x.c : OUT[x.o][3][0] } : null; }
+  function cleanAcc(a) { const o = {}; Object.keys(a || {}).forEach((k) => { if (ACCS[k] && HEX.test(a[k] || '')) o[k] = a[k]; }); return o; }
+  // oyuncunun 3D karakteri için görünüm + kıyafet + aksesuar; over: önizleme ({ look, wear, acc })
+  function charExtras(p, over) {
+    p = p || Game.p; over = over || {};
+    const L = over.look || ((typeof Sprites !== 'undefined' && Sprites.me) ? Sprites.me(p) : { skin: '#dda67d', hair: '#2b1d14' });
+    let w = null; try { w = WD(p); } catch (e) { w = { wear: null, acc: {} }; }
+    return { look: look3(L), wear: cleanWear(over.wear !== undefined ? over.wear : w.wear), acc: cleanAcc(over.acc !== undefined ? over.acc : w.acc) };
+  }
+  const usdOf = (k) => (OUT[k] ? OUT[k][1] : ACCS[k] ? ACCS[k][1] : 0);
+  const itemPrice = (k) => cost(usdOf(k), 0);
+  const itemName = (k) => (OUT[k] ? OUT[k][0] : ACCS[k] ? ACCS[k][0] : k);
+  const itemCols = (k) => (OUT[k] ? OUT[k][3] : ACCS[k] ? ACCS[k][2] : []);
+  const sameJ = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // ----- gardırop arayüzü (terzi: satın al / dene / giy; ev: yalnız sahip olunanlar, ücretsiz) -----
+  // hooks: { preview(over), done(saved), tok(cb) (yalnız terzi: ziyaret başına 1 token), say(msg, type) }
+  function wardOpen(mode, hooks) {
+    const w = WD(Game.p);
+    const st = { mode, cat: mode === 'home' ? 'own' : 'formal', sel: w.wear ? w.wear.o : null, paid: false, hooks: hooks || {} };
+    st.o = { wear: cleanWear(w.wear), acc: cleanAcc(w.acc) };
+    st.d = JSON.parse(JSON.stringify(st.o));
+    return st;
+  }
+  function wardHTML(st) {
+    const p = Game.p, w = WD(p), own = (k) => !!w.own[k], home = st.mode === 'home';
+    const worn = (k) => (OUT[k] ? !!(st.d.wear && st.d.wear.o === k) : !!st.d.acc[k]);
+    const cats = home ? [['own', 'Kıyafetlerim'], ['acc', 'Aksesuar']] : WCATS;
+    let keys;
+    if (st.cat === 'acc') keys = Object.keys(ACCS).filter((k) => !home || own(k));
+    else if (st.cat === 'own') keys = Object.keys(OUT).filter(own);
+    else keys = Object.keys(OUT).filter((k) => OUT[k][2] === st.cat);
+    const rows = keys.map((k) => {
+      const on = worn(k), have = own(k), pr = itemPrice(k);
+      const col = on ? (OUT[k] ? st.d.wear.c : st.d.acc[k]) : null;
+      const sw = on ? `<div class="p3-sw">${itemCols(k).map((c) => `<button type="button" class="${c === col ? 'on' : ''}" style="background:${c}" data-wd="col:${k}:${c}" aria-label="${c}"></button>`).join('')}</div>` : '';
+      const btn = on ? `<button type="button" class="h3-btn ghost" data-wd="off:${k}">${esc(T2('Çıkar'))}</button>`
+        : `<button type="button" class="h3-btn ghost" data-wd="on:${k}">${esc(T2(have ? 'Giy' : 'Dene'))}</button>`;
+      const buy = !have && !home ? `<button type="button" class="h3-btn" data-wd="buy:${k}" ${p.money < pr ? 'disabled' : ''}>${esc(money(pr))}</button>` : '';
+      return `<div class="p3-it${on ? ' on' : ''}"><span><b>${esc(T2(itemName(k)))}</b><small>${have ? `✓ ${esc(T2('Sende var'))}` : esc(money(pr))}</small></span>${btn}${buy}${sw}</div>`;
+    }).join('') || `<p class="p3-note">${esc(T2(home ? 'Gardırobun boş. Terziden kıyafet ve aksesuar alabilirsin.' : 'Bu bölümde ürün yok.'))}</p>`;
+    const changed = !sameJ(st.d, st.o);
+    const unowned = (st.d.wear && !own(st.d.wear.o)) || Object.keys(st.d.acc).some((k) => !own(k));
+    const note = home ? T2('Evde kıyafet değiştirmek ücretsiz.') : st.paid ? T2('Bu ziyaretin tokeni ödendi: dilediğin kadar alışveriş yap.') : T2('İlk alışverişte ya da kayıtta bu ziyaret için 1 ⭐ Yıldız Token harcanır.');
+    return `<div class="p3-ui"><div class="p3-uh"><b>${home ? '👔 ' + esc(T2('Gardırop')) : '🧵 ' + esc(T2('Terzi'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
+      <div class="p3-tabs">${cats.map(([k, n]) => `<button type="button" class="${st.cat === k ? 'on' : ''}" data-wd="cat:${k}">${esc(T2(n))}</button>`).join('')}<button type="button" class="${st.d.wear ? '' : 'on'}" data-wd="kit">⚽ ${esc(T2('Kulüp kıyafeti'))}</button></div>
+      <div class="p3-list">${rows}</div><p class="p3-note">${esc(note)}${unowned ? ' · ' + esc(T2('Denediğin ürünleri kaydetmek için önce satın al.')) : ''}</p>
+      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-wd="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-wd="save" ${!changed || unowned ? 'disabled' : ''}>${esc(T2('Kaydet'))}</button></div></div>`;
+  }
+  // bir düğme: true dönerse arayüz yeniden çizilmeli
+  function wardClick(st, v) {
+    const p = Game.p, w = WD(p), H = st.hooks, prev = () => { if (H.preview) H.preview({ wear: st.d.wear, acc: st.d.acc }); };
+    const [cmd, k, c] = String(v || '').split(':');
+    if (cmd === 'cat') { st.cat = k; return true; }
+    if (cmd === 'kit') { st.d.wear = null; prev(); return true; }
+    if (cmd === 'on' || cmd === 'col') {
+      if (st.mode === 'home' && !w.own[k]) return false;
+      const cols = itemCols(k), cc = cmd === 'col' && cols.indexOf(c) >= 0 ? c : (OUT[k] ? (w.wear && w.wear.o === k ? w.wear.c : cols[0]) : (w.acc[k] || cols[0]));
+      if (OUT[k]) st.d.wear = { o: k, c: cc };
+      else if (ACCS[k]) { const g = ACC_GROUP[k]; if (g) Object.keys(st.d.acc).forEach((x) => { if (ACC_GROUP[x] === g && x !== k) delete st.d.acc[x]; }); st.d.acc[k] = cc; }
+      st.sel = k; prev(); return true;
+    }
+    if (cmd === 'off') { if (OUT[k]) st.d.wear = null; else delete st.d.acc[k]; prev(); return true; }
+    if (cmd === 'buy') {
+      if (st.mode === 'home' || w.own[k] || !(OUT[k] || ACCS[k])) return false;
+      const pr = itemPrice(k);
+      if (p.money < pr) { if (H.say) H.say('Yeterli paran yok', 'bad'); return false; }
+      const go = () => {
+        if (w.own[k] || p.money < pr) return;
+        p.money -= pr; w.own[k] = 1;
+        try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2('Terzi'), -pr, T2(itemName(k))); } catch (e) { /* yok */ }
+        wardClick(st, 'on:' + k);
+        Game.save();
+        if (H.say) H.say(`${T2(itemName(k))}: ${T2('gardırobuna eklendi')} · -${money(pr)}`, 'good');
+        if (H.redraw) H.redraw();
+      };
+      if (H.tok && !st.paid) H.tok(() => { st.paid = true; go(); }); else go();
+      return true;
+    }
+    if (cmd === 'save') {
+      const ownAll = (!st.d.wear || w.own[st.d.wear.o]) && Object.keys(st.d.acc).every((x) => w.own[x]);
+      if (!ownAll || sameJ(st.d, st.o)) return false;
+      const go = () => {
+        w.wear = cleanWear(st.d.wear); w.acc = cleanAcc(st.d.acc); st.o = JSON.parse(JSON.stringify(st.d));
+        Game.save();
+        if (H.say) H.say('Yeni kıyafetin hazır', 'good');
+        if (H.done) H.done(true);
+      };
+      if (H.tok && !st.paid) H.tok(() => { st.paid = true; go(); }); else go();
+      return true;
+    }
+    if (cmd === 'cancel') { if (H.done) H.done(false); return true; }
+    return false;
+  }
   // ---------- mekân tanımları ----------
   // it: { m, x, y, r, lib:'H'|'P', walk, col, id }   npc: { id, kind/look, x, y, face, pose, on:'itemId', seat }
   // act: { id, t, d, ic, at:'itemId'|'npc:id'|[x,y], seat, pose, face, with:[kinds], cost, ok(), run(res) }
@@ -405,6 +587,112 @@ const Places = (() => {
         { id: 'fans', t: 'Taraftarlarla fotoğraf', ic: '🤳', at: 'npc:fan', pose: 'selfie', ok: () => (Game.p.fame || 0) >= 10, d: () => 'Ün +0.3 · Moral +2', run: (r) => { try { Player.addFame(Game.p, 0.3); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.3`); r.mo(2); } },
       ],
     },
+    barber: {
+      // berber: 3 koltuk (aynalar arkada, müşteri odaya bakar), saç yıkama, bekleme koltuğu, resepsiyon
+      k: 'barber', mk: 'barber', n: 'Berber', sub: 'Saç, sakal ve bakım', W: 12, D: 9, spawn: [10, 8],
+      floor: ['checker', '#e9e4da', '#2b2a2f'], wall: '#e8e1d4', wain: '#2b2f36', win: [['z', 6.5, 1.6]],
+      items: [
+        { id: 'plantA', m: 'plant2', x: 0, y: 0 },
+        { id: 'st1', m: 'bstation', x: 1, y: 0 }, { id: 'tw1', m: 'bposter', x: 2, y: 0 }, { id: 'st2', m: 'bstation', x: 3, y: 0 }, { id: 'plantC', m: 'plant2', x: 4, y: 0 }, { id: 'st3', m: 'bstation', x: 5, y: 0 },
+        { id: 'ch1', m: 'bchair', x: 1, y: 1 }, { id: 'ch2', m: 'bchair', x: 3, y: 1, col: '#1d1d20' }, { id: 'ch3', m: 'bchair', x: 5, y: 1, col: '#1d1d20' },
+        { id: 'shelf', m: 'bshelf', x: 7, y: 0 }, { id: 'chart', m: 'bposter', x: 10, y: 0 }, { id: 'pole', m: 'bpole', x: 11, y: 0 },
+        { id: 'wash', m: 'bwash', x: 0, y: 3, r: 1 },
+        { id: 'sofa', m: 'bsofa', x: 11, y: 3, r: 3 }, { id: 'mag', m: 'glasstable', x: 10, y: 4 },
+        { id: 'desk', m: 'bdesk', x: 4, y: 7 }, { id: 'plantB', m: 'plant2', x: 11, y: 7 }, { id: 'coat', m: 'coatrack', x: 0, y: 8 },
+      ],
+      npcs: [
+        { id: 'b0', seed: 801, look: { skin: '#c68b5e', hair: '#1d140e', style: 'fade', beard: 'full' }, opts: { outfit: 'apron', shirt: '#1d1f24', pants: '#1d1f24' }, x: 0, y: 1, face: Math.PI / 2, pose: 'idle' },
+        { id: 'b1', seed: 802, look: { skin: '#e0ac7e', hair: '#3a2414', style: 'slick', beard: 'short' }, opts: { outfit: 'apron', shirt: '#2b2e36', pants: '#1d1f24' }, x: 2, y: 1, face: Math.PI / 2, pose: 'cook' },
+        { id: 'b2', seed: 803, look: { skin: '#9a6440', hair: '#1d140e', style: 'buzz', beard: 'goatee' }, opts: { outfit: 'apron', shirt: '#1d1f24', pants: '#1d1f24' }, x: 4, y: 1, face: Math.PI / 2, pose: 'cook' },
+        { id: 'c1', seed: 804, look: { skin: '#f1c8a4', hair: '#5b3a1e', style: 'quiff' }, opts: { outfit: 'casual' }, on: 'ch2', seat: 0, pose: 'sit' },
+        { id: 'c2', seed: 805, look: { skin: '#6e4428', hair: '#1d140e', style: 'curltop', beard: 'stubble' }, opts: { outfit: 'casual' }, on: 'ch3', seat: 0, pose: 'sittalk' },
+        { id: 'w1', seed: 806, opts: { wear: { o: 'bomber', c: '#1d1f24' } }, on: 'sofa', seat: 1, pose: 'sit' },
+        { id: 'rc', seed: 807, female: true, opts: { outfit: 'shirt', shirt: '#2b2e36' }, on: 'desk', seat: 0, pose: 'sittalk' },
+      ],
+      acts: [
+        { id: 'cut', t: 'Saç ve sakal tıraşı', ic: '💈', at: 'ch1', seat: 0, pose: 'sit', ui: 'barber', npc: 'b0', npcPose: 'cook', d: () => 'Saç modeli, renk, sakal · Moral +3' },
+        { id: 'wash', t: 'Saç yıkama ve masaj', ic: '🧴', at: 'wash', seat: 0, pose: 'sit', usd: 15, wk: 0.003, d: () => 'Enerji +2 · Moral +2', run: (r) => { r.en(2); r.mo(2); } },
+        { id: 'towel', t: 'Sıcak havlu bakımı', ic: '♨️', at: 'wash', seat: 1, pose: 'sit', usd: 20, wk: 0.003, d: () => 'Moral +3', run: (r) => { r.mo(3); } },
+        { id: 'chat', t: 'Berberle sohbet et', ic: '💬', at: 'npc:b1', pose: 'talk', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+      ],
+    },
+    tailor: {
+      // terzi / butik: askılar, mankenler, prova kabini, kesim masası, prova kürsüsü (üç kanatlı ayna)
+      k: 'tailor', mk: 'tailor', n: 'Terzi', sub: 'Kıyafet ve aksesuar', W: 12, D: 9, spawn: [9, 8],
+      floor: ['wood', '#8a6446'], wall: '#efe8dc', wain: '#4a2f1e', win: [['z', 7.5, 1.4]],
+      items: [
+        { id: 'plantA', m: 'plant2', x: 0, y: 0 }, { id: 'man1', m: 'mannequin', x: 1, y: 0, col: '#1f2a44' }, { id: 'man2', m: 'mannequin', x: 2, y: 0, col: '#4a3a2a' },
+        { id: 'wall', m: 'suitwall', x: 3, y: 0 }, { id: 'podium', m: 'tpodium', x: 6, y: 0 }, { id: 'fit', m: 'fitting', x: 8, y: 0 }, { id: 'shoes', m: 'shoeshelf', x: 10, y: 0 },
+        { id: 'rack1', m: 'crack', x: 0, y: 2, r: 1, kind: 'a' }, { id: 'rack2', m: 'crack', x: 0, y: 5, r: 1, kind: 'b' },
+        { id: 'rack3', m: 'crack', x: 3, y: 3, kind: 'c' }, { id: 'rack4', m: 'crack', x: 3, y: 6, kind: 'b' },
+        { id: 'table', m: 'mtable', x: 7, y: 4 }, { id: 'man3', m: 'mannequin', x: 11, y: 3, col: '#6a1a24' },
+        { id: 'counter', m: 'tcounter', x: 9, y: 6 }, { id: 'plantB', m: 'plant2', x: 11, y: 8 },
+      ],
+      npcs: [
+        { id: 'tl', seed: 811, look: { skin: '#e0ac7e', hair: '#8a8a8a', style: 'side', beard: 'mustache' }, opts: { outfit: 'waiter', glasses: true, old: true }, x: 7, y: 3, face: 0, pose: 'idle' },
+        { id: 'cu1', seed: 812, look: { skin: '#c68b5e', hair: '#1d140e', style: 'pompadour' }, opts: { wear: { o: 'suit', c: '#2b2e36' } }, x: 5, y: 3, face: -Math.PI / 2, pose: 'idle' },
+        { id: 'cu2', seed: 813, female: true, opts: { outfit: 'dress', shirt: '#2b3a55' }, x: 1, y: 6, face: -Math.PI / 2, pose: 'idle' },
+        { id: 'cs', seed: 814, female: true, opts: { outfit: 'shirt', shirt: '#eeeeea', pants: '#1d1f24' }, on: 'counter', seat: 0, pose: 'sittalk' },
+      ],
+      acts: [
+        { id: 'shop', t: 'Gardırop ve aksesuar', ic: '🧵', at: 'podium', seat: 0, pose: 'idle', ui: 'tailor', npc: 'tl', npcPose: 'talk', d: () => 'Kıyafet al, dene ve giy · Moral +2' },
+        { id: 'fit', t: 'Özel dikim için ölçü aldır', ic: '📏', at: 'npc:tl', pose: 'talk', usd: 60, wk: 0.004, d: () => 'Moral +2 · Ün +0.1', run: (r) => { r.mo(2); try { Player.addFame(Game.p, 0.1); } catch (e) { /* yok */ } r.push(`${T2('Ün')} +0.1`); } },
+        { id: 'window', t: 'Mankenlerdeki kombinlere bak', ic: '👀', at: 'man1', pose: 'idle', d: () => 'Moral +1', run: (r) => { r.mo(1); } },
+      ],
+    },
+    spa: {
+      // spa: masaj masaları, sauna, buz banyosu, dalma havuzu, şezlonglar; içeride mayo ile
+      k: 'spa', mk: 'spa', n: 'Spa merkezi', sub: 'Masaj, sauna ve buz banyosu', W: 14, D: 10, spawn: [12, 9], outfit: 'swim',
+      floor: ['tile', '#d8d0c2', 'rgba(120,100,80,.25)'], wall: '#eee6d8', wain: '#8a7458', win: [['z', 6, 1.6]],
+      items: [
+        { id: 'plantA', m: 'bamboo', x: 0, y: 0 }, { id: 'sauna', m: 'sauna', x: 1, y: 0 }, { id: 'towels', m: 'towelshelf', x: 5, y: 0 },
+        { id: 'ice', m: 'icetub', x: 7, y: 0 }, { id: 'plantB', m: 'bamboo', x: 8, y: 0 }, { id: 'plunge', m: 'plunge', x: 9, y: 0 }, { id: 'plantC', m: 'bamboo', x: 13, y: 0 },
+        { id: 'bed1', m: 'spabed', x: 2, y: 4 }, { id: 'bed2', m: 'spabed', x: 4, y: 4 },
+        { id: 'lng1', m: 'spalounger', x: 8, y: 4 }, { id: 'lng2', m: 'spalounger', x: 10, y: 4 }, { id: 'lng3', m: 'spalounger', x: 12, y: 4 },
+        { id: 'desk', m: 'spadesk', x: 5, y: 8 }, { id: 'plantD', m: 'planter', x: 0, y: 9 },
+      ],
+      npcs: [
+        { id: 'th1', seed: 821, female: true, opts: { outfit: 'shirt', shirt: '#f4f1ea', pants: '#e9e2d0' }, x: 3, y: 4, face: -Math.PI / 2, pose: 'idle' },
+        { id: 'th2', seed: 822, opts: { outfit: 'shirt', shirt: '#f4f1ea', pants: '#e9e2d0' }, x: 5, y: 4, face: -Math.PI / 2, pose: 'cook' },
+        { id: 'c1', seed: 823, opts: { outfit: 'swim' }, on: 'bed2', seat: 0, pose: 'lie', lie: true },
+        { id: 'c2', seed: 824, female: true, opts: { outfit: 'swim', shirt: '#2f8f8a' }, on: 'lng2', seat: 0, pose: 'sunbathe', lie: true },
+        { id: 'c3', seed: 825, opts: { outfit: 'swim', shirt: '#1d1f24' }, on: 'sauna', seat: 2, pose: 'sit' },
+        { id: 'rc', seed: 826, female: true, opts: { outfit: 'shirt', shirt: '#e9e2d0' }, on: 'desk', seat: 0, pose: 'sittalk' },
+      ],
+      acts: [
+        { id: 'massage', t: 'Rahatlatıcı masaj', ic: '💆', at: 'bed1', seat: 0, pose: 'lie', lie: true, usd: 70, wk: 0.01, d: () => 'Enerji +10', run: (r) => { r.en(10); } },
+        { id: 'sauna', t: 'Sauna', ic: '🧖', at: 'sauna', seat: 0, pose: 'sit', usd: 40, wk: 0.005, d: () => 'Enerji +5 · Moral +3', run: (r) => { r.en(5); r.mo(3); } },
+        { id: 'ice', t: 'Buz banyosu', ic: '🧊', at: 'ice', seat: 0, pose: 'sit', usd: 30, wk: 0.004, d: () => ((Game.p.injuryWeeks || 0) >= 3 ? 'Sakatlık süresi -1 hafta · Enerji +4' : 'Toparlanma · Enerji +6'),
+          run: (r) => { const p = Game.p; if ((p.injuryWeeks || 0) >= 3) { p.injuryWeeks -= 1; r.push(`${T2('Sakatlık')} -1 ${T2('hafta')}`); r.en(4); } else r.en(6); } },
+        { id: 'plunge', t: 'Dalma havuzu', ic: '🌊', at: 'plunge', seat: 0, pose: 'sit', usd: 25, wk: 0.003, d: () => 'Enerji +3 · Moral +2', run: (r) => { r.en(3); r.mo(2); } },
+        { id: 'lounge', t: 'Şezlongda dinlen', ic: '🛋️', at: 'lng1', seat: 0, pose: 'lie', lie: true, d: () => 'Enerji +3 · Moral +2', run: (r) => { r.en(3); r.mo(2); } },
+      ],
+    },
+    psych: {
+      // spor psikoloğu: karşılıklı koltuklar, divan, çalışma masası, kitaplık
+      k: 'psych', mk: 'psych', n: 'Spor psikoloğu', sub: 'Zihinsel hazırlık ve moral', W: 10, D: 8, spawn: [8, 7],
+      floor: ['wood', '#8a6a4a'], wall: '#e4ddd0', wain: '#5a6a5a', win: [['x', 6.6, 1.8]],
+      items: [
+        { id: 'plantA', m: 'pplant', x: 0, y: 0 }, { id: 'books1', m: 'pbooks', x: 1, y: 0, kind: 'a' }, { id: 'books2', m: 'pbooks', x: 3, y: 0, kind: 'b' },
+        { id: 'desk', m: 'pdesk', x: 6, y: 1 }, { id: 'lamp', m: 'plamp', x: 9, y: 0 },
+        { id: 'couch', m: 'pcouch', x: 0, y: 3 },
+        { id: 'rug', m: 'prug', x: 2, y: 3, walk: true },
+        { id: 'arm1', m: 'parm', x: 2, y: 4, r: 1, col: '#6b7a5a' }, { id: 'side', m: 'ptable', x: 3, y: 4 }, { id: 'arm2', m: 'parm', x: 4, y: 4, r: 3, col: '#7a6a52' },
+        { id: 'arm3', m: 'parm', x: 9, y: 4, r: 3, col: '#5a6a7a' }, { id: 'water', m: 'watercooler', x: 9, y: 2 }, { id: 'plantB', m: 'pplant', x: 9, y: 7 },
+      ],
+      npcs: [
+        { id: 'th', seed: 831, female: true, look: { skin: '#e0ac7e', hair: '#5b3a1e', style: 'bun' }, opts: { outfit: 'shirt', shirt: '#7a6a8a', pants: '#2b2e36', glasses: true }, on: 'arm2', seat: 0, pose: 'sittalk' },
+        { id: 'cl', seed: 832, opts: { wear: { o: 'hoodie', c: '#2e4f7a' } }, on: 'arm3', seat: 0, pose: 'sit' },
+      ],
+      acts: [
+        { id: 'session', t: 'Terapi seansı', ic: '🧠', at: 'arm1', seat: 0, pose: 'sittalk', usd: 120, wk: 0.02, d: () => 'Moral +6 · Hoca +1',
+          run: (r) => { r.mo((Game.p.morale || 0) < 45 ? 9 : 6); if (pro()) { Player.addRel(Game.p, 'coach', 1); r.push(`${T2('Hoca')} +1`); } } },
+        { id: 'pressure', t: 'Baskıyla başa çıkma egzersizi', ic: '🎯', at: 'npc:th', pose: 'talk', ok: pro, usd: 60, wk: 0.01, d: () => 'Moral +3 · Takım +1',
+          run: (r) => { r.mo(3); Player.addRel(Game.p, 'team', 1); r.push(`${T2('Takım')} +1`); } },
+        { id: 'couch', t: 'Divanda nefes ve rahatlama', ic: '🛋️', at: 'couch', seat: 0, pose: 'lie', lie: true, usd: 80, wk: 0.01, d: () => 'Moral +3 · Enerji +3', run: (r) => { r.mo(3); r.en(3); } },
+        { id: 'read', t: 'Spor psikolojisi kitabı oku', ic: '📖', at: 'books1', pose: 'idle', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+      ],
+    },
   };
 
   // ---------- 3D sahne ----------
@@ -592,7 +880,7 @@ const Places = (() => {
   function setPose(ch, p) { if (!ch || ch.cur === p) return; ch.cur = p; if (ch.setPose) ch.setPose(p); }
 
   // ---------- aç ----------
-  const LOADT = { stadium: 'Stadyuma gidiyorsun…', mall: 'Alışveriş merkezine gidiyorsun…', cars: 'Galeriye gidiyorsun…', club: 'Gece kulübüne gidiyorsun…', school: 'Okula gidiyorsun…', airport: 'Havalimanına gidiyorsun…', rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
+  const LOADT = { barber: 'Berbere gidiyorsun…', tailor: 'Terziye gidiyorsun…', spa: 'Spa merkezine gidiyorsun…', psych: 'Spor psikoloğuna gidiyorsun…', stadium: 'Stadyuma gidiyorsun…', mall: 'Alışveriş merkezine gidiyorsun…', cars: 'Galeriye gidiyorsun…', club: 'Gece kulübüne gidiyorsun…', school: 'Okula gidiyorsun…', airport: 'Havalimanına gidiyorsun…', rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
   function open(k) {
     const def = DEFS[k];
     if (P || !def || !Game.state || !Game.state.player || typeof Home3D === 'undefined' || !Home3D.kit) return;
@@ -681,7 +969,7 @@ const Places = (() => {
     const list = lt ? d.npcs.filter((n, i) => n.kind || i < 3) : d.npcs;
     P.npcs = list.map((n) => Object.assign({}, n));
     P.npcs.forEach((n) => tasks.push(() => { try { placeNpc(n); } catch (e) { n.ch = null; } }));
-    tasks.push(() => { buildGrid(); P.char = playerChar(d.outfit || (d.k === 'beach' ? 'swim' : 'casual')); scene.add(P.char.g); });
+    tasks.push(() => { buildGrid(); P.char = playerChar(forcedOutfit()); scene.add(P.char.g); });
     tasks.push(() => { try { if (ren.compile) ren.compile(scene, cam); } catch (e) { /* yok */ } }); // gölgelendiriciler önceden derlensin, ilk karede takılmasın
     tasks.push(() => {
       P.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
@@ -708,6 +996,15 @@ const Places = (() => {
   function resize() { if (!P || !P.ren) return; const w = P.cv.clientWidth, h = P.cv.clientHeight; if (!w || !h) return; P.ren.setSize(w, h, false); P.cam.aspect = w / h; P.cam.updateProjectionMatrix(); }
   function placeCam(t) {
     const d = P.def, cam = P.cam;
+    if (P.focus) { // berber / terzi önizlemesi: kamera karakterin yüzüne yaklaşır
+      const f = P.focus, tx = f.x + f.dx, ty = f.y + 0.42, tz = f.z + f.dz;
+      if (!P.fpos) P.fpos = cam.position.clone();
+      const k2 = P.gest ? 1 : Math.min(1, t * 1.4);
+      P.fpos.x += (tx - P.fpos.x) * k2; P.fpos.y += (ty - P.fpos.y) * k2; P.fpos.z += (tz - P.fpos.z) * k2;
+      cam.position.copy(P.fpos); cam.lookAt(f.x, f.y, f.z);
+      if (P.scene.fog) { P.scene.fog.near = 30; P.scene.fog.far = 80; }
+      return;
+    }
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
     const wd = (d.W + d.D) * 0.72 + 0.8, ht = (d.W + d.D) / 2 * 0.95 + 1.6;
     const fit = Math.max(wd / 2 / Math.tan(hf / 2), ht / 2 / Math.tan(vf / 2));
@@ -792,9 +1089,10 @@ const Places = (() => {
   function actCost(a) { return a.usd ? cost(a.usd, a.wk) : 0; }
   function useAct(a) {
     const u = used(), p = Game.p, st = Game.state;
-    if (!a.open && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
-    // her aktivite 1 Yıldız Token harcar (enerji/moral sınırsız doldurulamasın)
-    if (!a.open && !canDo()) return askAd(a); // token bitti: bedava oyuncuya reklamla +1
+    if (P.ui) return;
+    if (!a.open && !a.ui && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
+    // her aktivite 1 Yıldız Token harcar (enerji/moral sınırsız doldurulamasın); arayüzlü olanlar (berber, terzi) uygularken harcar
+    if (!a.open && !a.ui && !canDo()) return askAd(a); // token bitti: bedava oyuncuya reklamla +1
     if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
@@ -819,6 +1117,7 @@ const Places = (() => {
       if (!P) return;
       face = a.face != null ? a.face : Math.atan2(target[0] - (P.pl.x + 0.5), target[1] - (P.pl.y + 0.5));
       P.pl.face = face;
+      if (a.ui) { openUI(a); return; }
       if (a.open) { // bir ekran açan aktivite: mekândan çıkıp o ekranı açar (aksiyon harcamaz)
         P.pl.anchor = { x: P.pl.x + 0.5, z: P.pl.y + 0.5, y: 0, face, pose: a.pose || 'talk', t: 2 };
         setTimeout(() => { if (!P) return; const fn = a.open; close(); setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, 80); }, 900);
@@ -895,6 +1194,127 @@ const Places = (() => {
     });
   }
 
+  // ---------- mekân içi arayüzler: berber koltuğu, terzi aynası (canlı 3D önizleme) ----------
+  function forcedOutfit() { return P.def.outfit || (P.def.k === 'beach' ? 'swim' : null); }
+  // oyuncunun karakterini (önizleme ya da kayıtlı görünümle) yeniden kur; yeri ve pozu korunur
+  function rebuildChar(over) {
+    if (!P || !P.scene || !P.char) return;
+    const old = P.char, nc = playerChar(forcedOutfit(), over);
+    if (!nc || !nc.g) return;
+    nc.g.position.copy(old.g.position); nc.g.rotation.y = old.g.rotation.y;
+    const a = P.pl.anchor;
+    if (a && a.sh && nc.setSeatHeight) nc.setSeatHeight(a.sh);
+    if (nc.hc) { const want = a ? a.pose : 'idle'; nc.setPose(want); nc.cur = want; for (let i = 0; i < 6; i++) nc.update(0.1); }
+    P.scene.add(nc.g); P.char = nc;
+    P.scene.remove(old.g);
+    try { if (old.dispose) old.dispose(); else K.disposeTree(old.g); } catch (e) { /* yok */ }
+  }
+  function queuePreview(over) { if (!P) return; clearTimeout(P.pvT); P.pvT = setTimeout(() => { if (P && P.ui) rebuildChar(over); }, 60); }
+  function openUI(a) {
+    const d = P.def, it = d.items.find((x) => x.id === a.at); if (!it) return;
+    const sw = seatWorld(it, a.seat || 0); if (!sw) return;
+    const o = P.objs[it.id], ud = (o && o.model && o.model.userData) || {};
+    const stand = a.pose !== 'sit', h = stand ? (ud.standH || 0) : (sw.h || 0.45);
+    if (!stand && P.char.setSeatHeight) P.char.setSeatHeight(h);
+    P.pl.anchor = { x: sw.x, z: sw.z, y: stand ? h : 0, face: sw.face, pose: a.pose || 'idle', sh: stand ? null : h };
+    const fx = Math.sin(sw.face) + 0.7, fz = Math.cos(sw.face) + 0.7, fl = Math.hypot(fx, fz) || 1;
+    P.focus = { x: sw.x, y: stand ? h + 1.3 : h + 0.62, z: sw.z, dx: fx / fl * 2.7, dz: fz / fl * 2.7 };
+    if (a.npc) { const n = P.npcs.find((x) => x.id === a.npc); if (n && n.ch) { P.uiNpc = { n, face: n.face, pose: n.pose }; n.face = Math.atan2(sw.x - n.x, sw.z - n.z); n.pose = a.npcPose || 'talk'; } }
+    if (a.ui === 'barber') { const c = barberCur(); P.ui = { k: 'barber', act: a, tab: 'hair', o: c, d: Object.assign({}, c) }; }
+    else {
+      const u = { k: 'ward', act: a };
+      u.st = wardOpen('tailor', { preview: (over) => queuePreview(over), done: (saved) => closeUI(saved), tok: (cb) => uiTok(u, cb), say: (m, t) => toast(m, t), redraw: () => { if (P && P.ui === u) renderBar(); } });
+      P.ui = u;
+    }
+    renderBar();
+  }
+  function closeUI(applied) {
+    if (!P || !P.ui) return;
+    P.ui = null; P.focus = null; P.fpos = null; clearTimeout(P.pvT);
+    if (P.uiNpc) { const q = P.uiNpc; q.n.face = q.face; q.n.pose = q.pose; P.uiNpc = null; }
+    rebuildChar();
+    if (P.pl.anchor) P.pl.anchor.t = applied ? 3 : 0.5;
+    renderBar();
+  }
+  // mekân arayüzünde 1 Yıldız Token: bitmişse Tokens.ask (reklam / bilgi), kazanılırsa işlem kaldığı yerden sürer
+  function uiTok(u, cb) {
+    if (!P || P.ui !== u) return;
+    if (!canDo()) { if (TK()) Tokens.ask(() => { if (P && P.ui === u) uiTok(u, cb); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
+    const res = []; P.curAct = u.act.id;
+    if (!spend(res)) return;
+    const key = P.def.k + '.' + u.act.id, wk = used();
+    if (!wk[key]) { wk[key] = 1; Player.addMorale(Game.p, 2); res.push(`${T2('Moral')} +2`); }
+    toast(res.join(' · '), 'good');
+    cb();
+  }
+  // ----- berber -----
+  function barberCur() {
+    const L = look3(meLook()), b = beardKey(L.beard);
+    return { style: HAIRMAP[L.style] ? L.style : 'short', hair: HEX.test(L.hair || '') ? L.hair : '#2b1d14', tips: L.tips || '', beard: BEARDMAP[b] ? b : '0' };
+  }
+  function barberPrice(u) {
+    const d = u.d, o = u.o;
+    const usd = (d.style !== o.style ? 25 : 0) + (d.hair !== o.hair ? 35 : 0) + (d.tips !== o.tips ? (d.tips ? 30 : 10) : 0) + (d.beard !== o.beard ? 12 : 0);
+    return usd ? cost(usd, 0.004) : 0;
+  }
+  function barberLook(d) { const L = meLook(); return { skin: L.skin, hair: d.hair, style: d.style, bald: d.style === 'bald', beard: d.beard === '0' ? false : d.beard, tips: d.tips || undefined }; }
+  function barberHTML(u) {
+    const p = Game.p, d = u.d, c = barberPrice(u), changed = !sameJ(u.d, u.o);
+    const chip = (key, on, label) => `<button type="button" class="p3-chip${on ? ' on' : ''}" data-p3ui="${key}">${esc(T2(label))}</button>`;
+    let body = '';
+    if (u.tab === 'hair') body = `<div class="p3-chips">${HAIRC.map((h) => chip('st:' + h[0], d.style === h[0], h[1])).join('')}</div>`;
+    else if (u.tab === 'col') body = `<div class="p3-sw">${HCOLS.map((h) => `<button type="button" class="${d.hair === h[0] ? 'on' : ''}" style="background:${h[0]}" data-p3ui="hc:${h[0]}" aria-label="${esc(T2(h[1]))}" title="${esc(T2(h[1]))}"></button>`).join('')}</div>
+      <small class="p3-note">${esc(T2('Uç boyası'))}</small><div class="p3-chips">${TIPS.map((t) => chip('tp:' + t[0], d.tips === t[0], t[1])).join('')}</div>`;
+    else body = `<div class="p3-chips">${BEARDC.map((b) => chip('bd:' + b[0], d.beard === b[0], b[1])).join('')}</div>`;
+    const tag = canDo() ? `1 ⭐ ${T2('token')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
+    return `<div class="p3-ui"><div class="p3-uh"><b>💈 ${esc(T2('Berber koltuğu'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
+      <div class="p3-tabs">${[['hair', 'Saç modeli'], ['col', 'Saç rengi'], ['beard', 'Sakal']].map(([k, n]) => `<button type="button" class="${u.tab === k ? 'on' : ''}" data-p3ui="tab:${k}">${esc(T2(n))}</button>`).join('')}</div>
+      ${body}
+      <p class="p3-note">${changed ? `${esc(T2('Yeni görünüm'))}: ${esc(tag)} · ${esc(money(c))}${used()[P.def.k + '.' + u.act.id] ? '' : ' · ' + esc(T2('Moral +3'))}` : esc(T2('Bir saç modeli, renk ya da sakal seç; önizleme karakterinde görünür.'))}</p>
+      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3ui="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-p3ui="ok" ${changed && p.money >= c ? '' : 'disabled'}>${esc(T2('Uygula'))}</button></div></div>`;
+  }
+  function barberClick(v) {
+    const u = P && P.ui; if (!u || u.k !== 'barber') return;
+    const i = v.indexOf(':'), cmd = i < 0 ? v : v.slice(0, i), val = i < 0 ? '' : v.slice(i + 1);
+    if (cmd === 'tab') { u.tab = val; renderBar(); return; }
+    if (cmd === 'cancel') { closeUI(false); return; }
+    if (cmd === 'ok') { barberApply(); return; }
+    if (cmd === 'st' && HAIRMAP[val]) u.d.style = val;
+    else if (cmd === 'hc' && HCOLS.some((h) => h[0] === val)) u.d.hair = val;
+    else if (cmd === 'tp' && TIPS.some((t) => t[0] === val)) u.d.tips = val;
+    else if (cmd === 'bd' && BEARDMAP[val]) u.d.beard = val;
+    else return;
+    queuePreview({ look: barberLook(u.d) });
+    renderBar();
+  }
+  function barberApply() {
+    const u = P && P.ui; if (!u || u.k !== 'barber' || sameJ(u.d, u.o)) return;
+    const p = Game.p, c = barberPrice(u);
+    if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
+    if (!canDo()) { if (TK()) Tokens.ask(() => { if (P && P.ui === u) barberApply(); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
+    const res = []; P.curAct = u.act.id;
+    if (!spend(res)) return;
+    if (c) { p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(P.def.n), -c, T2(u.act.t)); } catch (e) { /* yok */ } }
+    // 2D görünüm (Sprites) en yakın modelle güncellenir; 3D model h3/b3 alanlarında saklanır
+    const L = Object.assign({}, p.look || ((typeof Sprites !== 'undefined' && Sprites.look) ? Sprites.look(7) : {}));
+    const s2 = HAIRMAP[u.d.style][2];
+    L.style = s2; L.bald = s2 === 'bald'; L.h3 = u.d.style; L.h3s = s2; L.hair = u.d.hair;
+    if (u.d.tips) L.tips = u.d.tips; else delete L.tips;
+    const b2 = BEARDMAP[u.d.beard][2];
+    L.beard = b2 === '0' ? false : b2; L.b3 = u.d.beard; L.b3s = beardKey(L.beard);
+    p.look = L;
+    try { if (typeof SocialArt !== 'undefined' && SocialArt.cache) SocialArt.cache.clear(); } catch (e) { /* yok */ }
+    const key = P.def.k + '.' + u.act.id, wk = used();
+    if (!wk[key]) {
+      wk[key] = 1; Player.addMorale(p, 3); res.push(`${T2('Moral')} +3`);
+      if (pro()) { Player.addRel(p, 'fans', 1); res.push(`${T2('Taraftar')} +1`); }
+      try { if (typeof Social !== 'undefined' && Social.post) Social.post('daily', T2('Yeni tarz, yeni enerji.'), 1.1); } catch (e) { /* yok */ }
+    }
+    u.o = Object.assign({}, u.d);
+    toast(`${T2(u.act.t)}: ${res.join(' · ')}`, 'good');
+    Game.save();
+    closeUI(true);
+  }
   // ---------- arayüz ----------
   function toast(msg, type) {
     if (!P) return;
@@ -935,8 +1355,10 @@ const Places = (() => {
     if (!P) return;
     const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = TK() ? Tokens.left() : st.ap;
     const bar = P.el.querySelector('.h3-bar');
+    bar.classList.toggle('p3-uibar', !!P.ui);
+    if (P.ui) { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : wardHTML(P.ui.st); return; }
     const acts = actsNow().map((a) => {
-      const done = !a.open && !!u[P.def.k + '.' + a.id], c = actCost(a);
+      const done = !a.open && !a.ui && !!u[P.def.k + '.' + a.id], c = actCost(a);
       const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
       const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(tag)} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
       return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
@@ -944,7 +1366,7 @@ const Places = (() => {
     bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;
   }
   function onTap(e) {
-    if (!P || !P.ren) return;
+    if (!P || !P.ren || P.ui) return;
     const b = P.cv.getBoundingClientRect();
     const v2 = new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
     P.ray.setFromCamera(v2, P.cam);
@@ -963,8 +1385,10 @@ const Places = (() => {
     }
   }
   function onClick(e) {
-    const t = e.target.closest && e.target.closest('[data-p3],[data-p3act]');
+    const t = e.target.closest && e.target.closest('[data-p3],[data-p3act],[data-p3ui],[data-wd]');
     if (!t || !P) return;
+    if (t.dataset.wd != null) { if (P.ui && P.ui.k === 'ward' && wardClick(P.ui.st, t.dataset.wd) && P && P.ui) renderBar(); return; }
+    if (t.dataset.p3ui != null) { barberClick(t.dataset.p3ui); return; }
     if (t.dataset.p3act) { const a = actsNow().find((x) => x.id === t.dataset.p3act); if (a && P.ren) useAct(a); return; }
     const k = t.dataset.p3;
     if (k === 'ad') return watchAd();
@@ -978,6 +1402,7 @@ const Places = (() => {
   function close() {
     if (!P) return;
     P.alive = false;
+    clearTimeout(P.pvT);
     if (P.raf) cancelAnimationFrame(P.raf);
     try { if (P.ro) P.ro.disconnect(); else window.removeEventListener('resize', resize); } catch (e) { /* yok */ }
     try {
@@ -1001,7 +1426,22 @@ const Places = (() => {
       + '.p3-ask{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(6,9,20,.55);padding:16px}'
       + '.p3-card{width:100%;max-width:320px;background:#161c36;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}'
       + '.p3-card b{font-size:17px}.p3-card p{margin:0;font-size:13px;opacity:.85}.p3-card small{font-size:12px;color:#ffcf3f}.p3-card .h3-btn{flex:none;padding:11px}'
-      + '.ad-ov{z-index:9600}';
+      + '.ad-ov{z-index:9600}'
+      // 3D görünüm açıkken oyun pencereleri (ör. token bitti / reklam) görünümün üstünde kalsın
+      + 'html.h3-lock #modal{z-index:9500}'
+      // berber / gardırop arayüzü
+      + '.h3-bar.p3-uibar{max-height:52vh}.p3-ui{display:flex;flex-direction:column;gap:7px}'
+      + '.p3-uh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.p3-uh b{font-size:15px}.p3-uh small{font-size:12px;opacity:.75}'
+      + '.p3-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.p3-tabs::-webkit-scrollbar{display:none}'
+      + '.p3-tabs button{flex:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}'
+      + '.p3-tabs button.on{background:#ffcf3f;color:#1b1400;border-color:#ffcf3f}'
+      + '.p3-chips{display:flex;flex-wrap:wrap;gap:6px}.p3-chip{background:#1b2246;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:6px 9px;font-size:12px}'
+      + '.p3-chip.on{border-color:#ffcf3f;color:#ffcf3f;background:rgba(255,207,63,.12)}'
+      + '.p3-sw{display:flex;flex-wrap:wrap;gap:8px}.p3-sw button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.3);padding:0}.p3-sw button.on{border-color:#ffcf3f;box-shadow:0 0 0 2px #ffcf3f}'
+      + '.p3-list{display:flex;flex-direction:column;gap:5px}.p3-it{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#1b2246;border-radius:10px;padding:7px 9px;border:1px solid transparent}'
+      + '.p3-it.on{border-color:#ffcf3f}.p3-it>span{flex:1;min-width:0}.p3-it b{display:block;font-size:13px}.p3-it small{display:block;font-size:11px;opacity:.7}'
+      + '.p3-it .h3-btn{flex:none;padding:7px 10px;font-size:12px;min-width:0}.p3-it .p3-sw{width:100%}.p3-note{margin:0;font-size:11px;opacity:.75}'
+      + '.p3-ui>.h3-tools{position:sticky;bottom:0;z-index:1;background:#121732;padding:6px 0 2px;margin-top:2px}';
     document.head.appendChild(st);
   }
   // test/geliştirme: başlangıçtan her aktivite hedefine yol var mı
@@ -1020,5 +1460,9 @@ const Places = (() => {
     });
     return out;
   }
-  return { open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null) };
+  return {
+    open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
+    // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)
+    charExtras, look3, wardOpen, wardHTML, wardClick, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
+  };
 })();
