@@ -1,0 +1,294 @@
+11867|Token Estrela
+11868|1 ⭐ token
+11869|Você ficou sem Tokens Estrela
+11870|Sem Tokens Estrela
+11871|Sem tokens
+11872|Assista a um anúncio curto para ganhar 1 Token Estrela.
+11873|Você usou os Tokens Estrela desta semana. Eles renovam quando a nova semana começar.
+11876|Você usou os Tokens Estrela e os anúncios desta semana. Eles renovam quando a nova semana começar.
+11878|O token desta visita está pago: compre à vontade.
+11879|A primeira compra ou salvamento desta visita custa 1 ⭐ Token Estrela.
+11881|Barbearia
+11882|Alfaiate
+11883|Spa e massagem
+11884|Psicólogo esportivo
+11885|Academia particular
+11886|Estúdio de ioga
+11887|Nutricionista
+11888|Estúdio de tatuagem
+11889|Fliperama
+11890|Cinema
+11891|Ginásio de basquete
+11892|Casa de shows
+11893|Estúdio de TV e podcast
+11894|Estúdio fotográfico
+11895|Hospital infantil
+11896|Clube de golfe
+11897|Iate clube
+11898|Patinete
+11899|Os Plátanos
+11900|Campo Verde
+11901|Vinhedos
+11902|Roseiral
+11903|Vale das Romãs
+11904|As Torres
+11905|Mercado
+11906|Rua das Boutiques
+11907|Rua das Tulipas
+11908|Rua das Oliveiras
+11909|Arena
+11910|Vale do Esporte
+11911|Longe demais para ir a pé
+11912|Treino pessoal e condicionamento
+11913|Sessão com personal trainer
+11914|Treino de força
+11915|Remo ergométrico
+11916|Bater no saco de pancada
+11917|Pose no espelho da academia
+11918|Treino feito, sem desistir.
+11919|Suor, esforço, paciência.
+11920|Hoje também na academia.
+11921|Alongamento, respiração e calma
+11922|Aula de ioga
+11923|Meditação
+11924|Alongamento e respiração
+11925|Ioga a dois com seu par
+11926|Tomar um chá de ervas
+11927|Alimentação saudável e energia
+11928|Consulta nutricional
+11929|Smoothie de proteína
+11930|Análise corporal
+11931|Medição de gordura e músculo
+11932|Gordura corporal
+11933|Lanche saudável
+11934|Tinta e arte · 18+
+11935|Tinta e arte
+11936|Só maiores de 18 podem fazer tatuagem
+11937|Fazer uma tatuagem
+11938|Minha tatuagem nova está pronta. O significado fica comigo.
+11941|Tinta e paciência: tatuagem nova!
+11942|Mais uma história na minha pele.
+11943|Ver o catálogo de desenhos
+11944|Conversar com o tatuador
+11945|Consoles, fliperama e simuladores
+11946|Jogar com os colegas de time
+11947|Torneio com os amigos
+11948|Máquina de fliperama
+11949|Simulador de corrida
+11950|Air hockey
+11951|Filmes, pipoca e estreias
+11952|Ver um filme com seu par
+11953|Ver um filme com a família
+11954|Ver um filme
+11955|Filme na poltrona VIP
+11956|Comprar pipoca e bebida
+11957|Tapete vermelho na estreia
+11958|Noite de estreia! Que filmaço.
+11961|Uma noite linda no tapete vermelho.
+11962|Cinema e futebol: duas paixões.
+11963|Dia de jogo, na beira da quadra
+11964|Ver o jogo na beira da quadra
+11965|Jogão na beira da quadra!
+11966|Noite de basquete, um show.
+11967|Jogo grande, clima enorme.
+11968|Arremessar na cesta
+11969|Conhecer os jogadores de basquete
+11970|Conheci as estrelas da quadra.
+11971|Todo esporte é lindo.
+11972|Lanche da lanchonete
+11973|Indo para a academia…
+11974|Indo para o estúdio de ioga…
+11975|Indo à nutricionista…
+11976|Indo ao estúdio de tatuagem…
+11977|Indo ao fliperama…
+11978|Indo ao cinema…
+11979|Indo ao ginásio…
+11980|visto numa festa de iate.
+12143|Fofoca: {} visto numa festa de iate.
+11981|Noite de música ao vivo
+11982|Assistir ao show
+11983|Dançar com seu par no show
+11984|Ir aos bastidores
+11985|Post
+11986|Papo bom nos bastidores depois do show.
+11987|Noite incrível nos bastidores!
+11988|A música tem outra energia.
+11989|Comprar lembrança do show
+11990|Entrevistas e transmissões
+11991|Ser convidado de um programa de TV
+11992|Gravação de podcast
+11993|Episódio novo do podcast no ar!
+11994|Falamos da minha carreira e dos meus objetivos.
+11995|Foi um papo ótimo, ouçam!
+11996|Maquiagem e preparação
+11997|Conhecer o estúdio
+11998|Dia de ensaio
+11999|Ensaio do patrocinador
+12000|Ensaio fotográfico pessoal
+12001|Fotos novas chegando!
+12002|Hoje foi dia de ensaio.
+12003|Em forma também diante da câmera.
+12004|Estilo e maquiagem
+12005|Ver ensaios antigos
+12006|Visita voluntária
+12007|Visitar crianças doentes
+12008|Hoje estivemos no hospital infantil. O sorriso deles vale tudo.
+12011|Um dia lindo com nossos pequenos heróis.
+12012|Brincar com as crianças
+12013|Autografar camisas
+12014|Doar ao hospital
+12015|Fiz uma doação ao hospital infantil. Toda criança merece crescer saudável.
+12018|Um dia no green
+12019|Jogar golfe com seu empresário
+12020|Chance de patrocínio
+12021|Nova oferta de patrocínio
+12022|Jogar golfe com seu patrocinador
+12023|Driving range
+12024|Bebida na sede do clube
+12025|Cais e barcos
+12026|Jantar ao pôr do sol com seu par
+12027|e eu: jantar ao pôr do sol.
+12144|Jantar ao pôr do sol com {}.
+12028|Festa no iate
+12029|Relaxar no convés
+12030|Onde tudo começou
+12031|Jogar bola com as crianças
+12032|Treino leve de finalização
+12033|Conversar com seu antigo treinador
+12034|Indo para a casa de shows…
+12035|Indo ao estúdio…
+12036|Indo ao estúdio fotográfico…
+12037|Indo ao hospital infantil…
+12038|Indo ao clube de golfe…
+12039|Indo ao iate clube…
+12040|Indo ao campinho do bairro…
+12041|Curto clássico
+12042|Corte crew cut
+12043|Undercut
+12044|Topete volumoso
+12045|Pompadour
+12046|Corte crop
+12047|Cacheado em cima
+12048|Coque alto
+12049|Rabo de cavalo
+12050|Moicano falso
+12051|Mullet
+12052|Corte tigelinha
+12053|Ondulado
+12054|Flat top
+12055|Desenho na máquina
+12056|Castanho-escuro
+12057|Castanho
+12058|Castanho-claro
+12059|Ruivo
+12060|Pontas platinadas
+12061|Pontas loiras
+12062|Pontas azuis
+12063|Pontas vermelhas
+12064|Pontas rosa
+12065|Pontas coloridas
+12066|Barba curta
+12067|Barba longa
+12068|Cavanhaque pontudo
+12069|Bigode farto
+12070|Barba no queixo
+12071|Costeletas
+12072|Barba em círculo
+12073|Pera
+12074|Smoking
+12075|Terno com colete
+12076|Blazer
+12077|Sobretudo
+12078|Trench coat
+12079|Jaqueta de couro
+12080|Jaqueta bomber
+12081|Jaqueta jeans
+12082|Jaqueta puffer
+12083|Jaqueta college
+12084|Estilo urbano
+12085|Camiseta e jeans
+12086|Camisa polo
+12087|Camisa e calça
+12088|Suéter de tricô
+12089|Gola alta
+12090|Cardigã
+12091|Terno de linho
+12092|Camisa estampada de verão
+12093|Óculos
+12094|Boina
+12095|Gorro
+12096|Corrente
+12097|Brinco
+12098|Elegante
+12099|Jaquetas e casacos
+12100|Verão
+12101|Minhas roupas
+12102|Tirar
+12103|Vestir
+12104|Seu guarda-roupa está vazio. Compre roupas e acessórios no alfaiate.
+12107|Não há itens nesta seção.
+12108|Trocar de roupa em casa é grátis.
+12109|Uniforme do clube
+12110|Compre os itens que está provando antes de salvar.
+12111|adicionado ao guarda-roupa
+12112|Seu novo visual está pronto
+12113|Cabelo, barba e cuidados
+12114|Corte de cabelo e barba
+12115|Corte, cor, barba
+12116|Lavagem e massagem capilar
+12117|Toalha quente
+12118|Conversar com o barbeiro
+12119|Roupas e acessórios
+12120|Guarda-roupa e acessórios
+12121|Compre, prove e vista roupas
+12122|Tirar medidas para um terno sob medida
+12123|Ver os looks dos manequins
+12124|Spa
+12125|Massagem, sauna e banho de gelo
+12126|Massagem relaxante
+12127|Sauna
+12128|Piscina de imersão
+12129|Relaxar na espreguiçadeira
+12130|Preparação mental e moral
+12131|Sessão de terapia
+12132|Exercício para lidar com pressão
+12133|Respiração e relaxamento no divã
+12134|Ler um livro de psicologia esportiva
+12135|Indo à barbearia…
+12136|Indo ao alfaiate…
+12137|Indo ao spa…
+12138|Indo ao psicólogo esportivo…
+12139|Cadeira de barbeiro
+12140|Novo visual
+12141|Escolha um corte, cor ou barba; aparece no personagem de prévia.
+12142|Novo estilo, nova energia.
+12145|-1 ⭐ Token Estrela
+12147|FORÇA · DISCIPLINA · PACIÊNCIA
+12148|CHÁ DE ERVAS
+12149|hortelã · tília · gengibre
+12150|Detox verde
+12151|Banana · aveia
+12152|Cacau proteico
+12153|Frutas vermelhas
+12154|PRATO EQUILIBRADO
+12155|Legumes
+12156|Grãos
+12157|Proteína
+12158|Água · Sono · Movimento
+12159|TATUAGEM
+12160|· ESTÚDIO ·
+12161|PIPOCA · BEBIDAS
+12162|a diversão do cinema começa aqui
+12163|MEIA-NOITE
+12164|GOL
+12165|APITO
+12166|FINAL
+12167|FLORESTA
+12168|CASA 2 - 1 FORA 78'
+12169|4º Q 02:15
+12170|TREINE · JOGUE · VENÇA
+12171|token
+12172|Loiro dourado
+12173|FLIPERAMA
+12174|FILME
+8685|Dia de descanso.

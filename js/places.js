@@ -123,7 +123,7 @@ const Places = (() => {
     ['wavy', 'Dalgalı', 'side'], ['flattop', 'Düz üst (flat top)', 'short'], ['design', 'Desenli kazıma', 'buzz'], ['bald', 'Kel', 'bald'],
   ];
   const HAIRMAP = {}; HAIRC.forEach((h) => { HAIRMAP[h[0]] = h; });
-  const HCOLS = [['#1d140e', 'Siyah'], ['#3a2414', 'Koyu kahve'], ['#5b3a1e', 'Kahve'], ['#8a5a2b', 'Açık kahve'], ['#c8a25a', 'Sarı'], ['#e6dcc4', 'Platin'],
+  const HCOLS = [['#1d140e', 'Siyah'], ['#3a2414', 'Koyu kahve'], ['#5b3a1e', 'Kahve'], ['#8a5a2b', 'Açık kahve'], ['#c8a25a', 'Altın sarısı'], ['#e6dcc4', 'Platin'],
     ['#b5482c', 'Kızıl'], ['#7c7c7c', 'Gri'], ['#2e5fb0', 'Mavi'], ['#a8262b', 'Kırmızı'], ['#6a3aa0', 'Mor'], ['#e04f8a', 'Pembe']];
   const TIPS = [['', 'Yok'], ['#e9e2cf', 'Platin uçlar'], ['#e8c64a', 'Sarı uçlar'], ['#2e7fd0', 'Mavi uçlar'], ['#c8322b', 'Kırmızı uçlar'], ['#e86aa8', 'Pembe uçlar']];
   const BEARDC = [ // [3D anahtar, ad, 2D karşılığı]

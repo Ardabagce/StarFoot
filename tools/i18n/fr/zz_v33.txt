@@ -1,0 +1,294 @@
+11867|Jeton Étoile
+11868|1 ⭐ jeton
+11869|Plus de Jetons Étoile
+11870|Jetons Étoile épuisés
+11871|Plus de jetons
+11872|Regarde une courte pub pour gagner 1 Jeton Étoile.
+11873|Tu as utilisé les Jetons Étoile de la semaine. Ils se rechargent au début de la nouvelle semaine.
+11876|Tu as utilisé les Jetons Étoile et les pubs de la semaine. Ils se rechargent au début de la nouvelle semaine.
+11878|Le jeton de cette visite est payé : achète autant que tu veux.
+11879|Le premier achat ou enregistrement de cette visite coûte 1 ⭐ Jeton Étoile.
+11881|Barbier
+11882|Tailleur
+11883|Spa et massage
+11884|Psychologue du sport
+11885|Salle de sport privée
+11886|Studio de yoga
+11887|Nutritionniste
+11888|Salon de tatouage
+11889|Salle d'arcade
+11890|Cinéma
+11891|Salle de basket
+11892|Salle de concert
+11893|Studio TV et podcast
+11894|Studio photo
+11895|Hôpital pour enfants
+11896|Club de golf
+11897|Club nautique
+11898|Trottinette
+11899|Les Platanes
+11900|Champvert
+11901|Les Vignes
+11902|Roseraie
+11903|Val des Grenades
+11904|Les Tours
+11905|Le Bazar
+11906|Rue des Boutiques
+11907|Rue des Tulipes
+11908|Rue des Oliviers
+11909|Aréna
+11910|Vallée du Sport
+11911|Trop loin à pied
+11912|Coaching perso et condition physique
+11913|Séance avec un coach perso
+11914|Musculation
+11915|Rameur
+11916|Frapper le sac de frappe
+11917|Pose devant le miroir
+11918|Séance terminée, on ne lâche rien.
+11919|Sueur, travail, patience.
+11920|Encore à la salle aujourd'hui.
+11921|Étirements, respiration et sérénité
+11922|Cours de yoga
+11923|Méditation
+11924|Étirements et respiration
+11925|Yoga en couple
+11926|Boire une tisane
+11927|Alimentation saine et énergie
+11928|Consultation nutrition
+11929|Smoothie protéiné
+11930|Analyse corporelle
+11931|Mesure graisse et muscle
+11932|Masse grasse
+11933|En-cas sain
+11934|Encre et art · 18+
+11935|Encre et art
+11936|Il faut avoir 18 ans pour se faire tatouer
+11937|Se faire tatouer
+11938|Mon nouveau tatouage est prêt. Sa signification, je la garde.
+11941|Encre et patience : nouveau tatouage !
+11942|Une histoire de plus sur ma peau.
+11943|Feuilleter le catalogue
+11944|Discuter avec le tatoueur
+11945|Consoles, bornes d'arcade et simulateurs
+11946|Jouer avec tes coéquipiers
+11947|Tournoi entre amis
+11948|Borne d'arcade
+11949|Simulateur de course
+11950|Air hockey
+11951|Films, pop-corn et avant-premières
+11952|Voir un film avec ton/ta partenaire
+11953|Voir un film en famille
+11954|Voir un film
+11955|Film en siège VIP
+11956|Prendre pop-corn et boisson
+11957|Tapis rouge à une avant-première
+11958|Soirée d'avant-première ! Super film.
+11961|Une belle soirée sur le tapis rouge.
+11962|Cinéma et foot : deux passions.
+11963|Soir de match, au bord du terrain
+11964|Voir le match au bord du terrain
+11965|Super match au bord du terrain !
+11966|Soirée basket, un vrai show.
+11967|Grand match, grosse ambiance.
+11968|Tirer quelques paniers
+11969|Rencontrer les basketteurs
+11970|J'ai rencontré les stars du parquet.
+11971|Tous les sports sont beaux.
+11972|En-cas à la buvette
+11973|En route pour la salle…
+11974|En route pour le studio de yoga…
+11975|En route chez le nutritionniste…
+11976|En route pour le salon de tatouage…
+11977|En route pour la salle d'arcade…
+11978|En route pour le cinéma…
+11979|En route pour la salle…
+11980|aperçu à une fête sur un yacht.
+12143|People : {} aperçu à une fête sur un yacht.
+11981|Soirée musique live
+11982|Regarder le concert
+11983|Danser avec ton/ta partenaire au concert
+11984|Aller en coulisses
+11985|Publication
+11986|Belle discussion en coulisses après le concert.
+11987|Super soirée dans les coulisses !
+11988|La musique a une énergie à part.
+11989|Acheter un souvenir du concert
+11990|Interviews et émissions
+11991|Être invité d'une émission télé
+11992|Enregistrement de podcast
+11993|Nouvel épisode du podcast en ligne !
+11994|On a parlé de ma carrière et de mes objectifs.
+11995|Super échange, à écouter absolument.
+11996|Maquillage et préparation
+11997|Visiter le studio
+11998|Jour de shooting
+11999|Shooting sponsor
+12000|Shooting photo perso
+12001|Nouvelles photos !
+12002|Aujourd'hui, c'était jour de shooting.
+12003|En forme aussi devant l'objectif.
+12004|Stylisme et maquillage
+12005|Revoir les anciens shootings
+12006|Visite bénévole
+12007|Rendre visite aux enfants malades
+12008|Aujourd'hui, nous étions à l'hôpital pour enfants. Leurs sourires valent tout.
+12011|Une belle journée avec nos petits héros.
+12012|Jouer avec les enfants
+12013|Signer des maillots
+12014|Faire un don à l'hôpital
+12015|J'ai fait un don à l'hôpital pour enfants. Chaque enfant mérite de grandir en bonne santé.
+12018|Une journée sur le green
+12019|Jouer au golf avec ton agent
+12020|Chance de sponsor
+12021|Nouvelle offre de sponsor
+12022|Jouer au golf avec ton sponsor
+12023|Practice
+12024|Un verre au club-house
+12025|Quais et bateaux
+12026|Dîner au coucher du soleil avec ton/ta partenaire
+12027|et moi : dîner au coucher du soleil.
+12144|Dîner au coucher du soleil avec {}.
+12028|Fête sur un yacht
+12029|Se détendre sur le pont
+12030|Là où tout a commencé
+12031|Taper le ballon avec les enfants
+12032|Petit entraînement de frappe
+12033|Discuter avec ton ancien entraîneur
+12034|En route pour la salle de concert…
+12035|En route pour le studio…
+12036|En route pour le studio photo…
+12037|En route pour l'hôpital pour enfants…
+12038|En route pour le club de golf…
+12039|En route pour le club nautique…
+12040|En route pour le terrain du quartier…
+12041|Court classique
+12042|Coupe en brosse
+12043|Undercut
+12044|Houppe volumineuse
+12045|Pompadour
+12046|Coupe crop
+12047|Bouclé sur le dessus
+12048|Chignon haut
+12049|Queue de cheval
+12050|Faux hawk
+12051|Mulet
+12052|Coupe au bol
+12053|Ondulé
+12054|Flat top
+12055|Motif rasé
+12056|Brun foncé
+12057|Brun
+12058|Châtain clair
+12059|Roux
+12060|Pointes platine
+12061|Pointes blondes
+12062|Pointes bleues
+12063|Pointes rouges
+12064|Pointes roses
+12065|Pointes colorées
+12066|Barbe courte
+12067|Barbe longue
+12068|Bouc pointu
+12069|Moustache en guidon
+12070|Collier sous le menton
+12071|Favoris
+12072|Barbe en cercle
+12073|Mouche
+12074|Smoking
+12075|Costume trois pièces
+12076|Blazer
+12077|Manteau
+12078|Trench
+12079|Blouson en cuir
+12080|Bombers
+12081|Veste en jean
+12082|Doudoune
+12083|Veste universitaire
+12084|Streetwear
+12085|T-shirt et jean
+12086|Polo
+12087|Chemise et pantalon
+12088|Pull en maille
+12089|Col roulé
+12090|Cardigan
+12091|Costume d'été en lin
+12092|Chemise d'été à motifs
+12093|Lunettes
+12094|Casquette plate
+12095|Bonnet
+12096|Chaîne
+12097|Boucle d'oreille
+12098|Chic
+12099|Vestes et manteaux
+12100|Été
+12101|Mes tenues
+12102|Retirer
+12103|Porter
+12104|Ta garde-robe est vide. Tu peux acheter vêtements et accessoires chez le tailleur.
+12107|Aucun article dans cette section.
+12108|Se changer à la maison est gratuit.
+12109|Tenue du club
+12110|Achète les articles essayés avant d'enregistrer.
+12111|ajouté à ta garde-robe
+12112|Ta nouvelle tenue est prête
+12113|Cheveux, barbe et soins
+12114|Coupe et taille de barbe
+12115|Coiffure, couleur, barbe
+12116|Shampoing et massage
+12117|Soin à la serviette chaude
+12118|Discuter avec le barbier
+12119|Vêtements et accessoires
+12120|Garde-robe et accessoires
+12121|Acheter, essayer et porter
+12122|Prendre ses mesures pour du sur-mesure
+12123|Regarder les tenues des mannequins
+12124|Spa
+12125|Massage, sauna et bain glacé
+12126|Massage relaxant
+12127|Sauna
+12128|Bassin de plongée
+12129|Se détendre sur un transat
+12130|Préparation mentale et moral
+12131|Séance de thérapie
+12132|Exercice de gestion de la pression
+12133|Respiration et détente sur le divan
+12134|Lire un livre de psychologie du sport
+12135|En route chez le barbier…
+12136|En route chez le tailleur…
+12137|En route pour le spa…
+12138|En route chez le psy du sport…
+12139|Fauteuil de barbier
+12140|Nouveau look
+12141|Choisis une coiffure, une couleur ou une barbe ; l'aperçu l'affiche.
+12142|Nouveau style, nouvelle énergie.
+12145|-1 ⭐ Jeton Étoile
+12147|FORCE · DISCIPLINE · PATIENCE
+12148|TISANES
+12149|menthe · tilleul · gingembre
+12150|Détox verte
+12151|Banane · avoine
+12152|Cacao protéiné
+12153|Fruits rouges
+12154|ASSIETTE ÉQUILIBRÉE
+12155|Légumes
+12156|Céréales
+12157|Protéines
+12158|Eau · Sommeil · Mouvement
+12159|TATOUAGE
+12160|· STUDIO ·
+12161|POP-CORN · BOISSONS
+12162|le plaisir du cinéma commence ici
+12163|LE BUT DE
+12164|MINUIT
+12165|COUP DE
+12166|SIFFLET
+12167|FORÊT
+12168|DOM 2 - 1 EXT 78'
+12169|QT4 02:15
+12170|BOSSER · JOUER · GAGNER
+12171|jeton
+12172|Blond doré
+12173|ARCADE
+12174|FILM
+8685|Jour de repos.

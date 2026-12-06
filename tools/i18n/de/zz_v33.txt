@@ -1,0 +1,294 @@
+11867|Star-Token
+11868|1 ⭐ Token
+11869|Keine Star-Token mehr
+11870|Star-Token aufgebraucht
+11871|Keine Token mehr
+11872|Sieh dir eine kurze Werbung an und erhalte 1 Star-Token.
+11873|Die Star-Token dieser Woche sind aufgebraucht. Sie werden zu Beginn der neuen Woche aufgefüllt.
+11876|Die Star-Token und Werbe-Boni dieser Woche sind aufgebraucht. Sie werden zu Beginn der neuen Woche aufgefüllt.
+11878|Der Token für diesen Besuch ist bezahlt: kauf so viel du willst.
+11879|Der erste Kauf oder das erste Speichern bei diesem Besuch kostet 1 ⭐ Star-Token.
+11881|Friseur
+11882|Schneider
+11883|Spa & Massage
+11884|Sportpsychologe
+11885|Privates Fitnessstudio
+11886|Yogastudio
+11887|Ernährungsberater
+11888|Tattoostudio
+11889|Spielhalle
+11890|Kino
+11891|Basketball-Arena
+11892|Konzerthalle
+11893|TV- & Podcast-Studio
+11894|Fotostudio
+11895|Kinderkrankenhaus
+11896|Golfclub
+11897|Yachtclub
+11898|Roller
+11899|Platanenhain
+11900|Grünfeld
+11901|Weinberg
+11902|Rosengarten
+11903|Granatapfeltal
+11904|Turmviertel
+11905|Basar
+11906|Boutiquestraße
+11907|Tulpenstraße
+11908|Olivenstraße
+11909|Arena
+11910|Sporttal
+11911|Zu weit zum Laufen
+11912|Personal Training & Fitness
+11913|Einheit mit Personal Trainer
+11914|Krafttraining
+11915|Rudergerät
+11916|Auf den Sandsack schlagen
+11917|Spiegel-Pose im Gym
+11918|Training erledigt, aufgeben gibt's nicht.
+11919|Schweiß, Arbeit, Geduld.
+11920|Auch heute im Gym.
+11921|Dehnen, Atmen und Ruhe
+11922|Yogastunde
+11923|Meditation
+11924|Dehnen und Atmen
+11925|Partner-Yoga mit deinem Schatz
+11926|Kräutertee trinken
+11927|Gesunde Ernährung und Energie
+11928|Ernährungsberatung
+11929|Protein-Smoothie
+11930|Körperanalyse
+11931|Fett- und Muskelmessung
+11932|Körperfett
+11933|Gesunder Snack
+11934|Tinte und Kunst · 18+
+11935|Tinte und Kunst
+11936|Tattoos erst ab 18
+11937|Tattoo stechen lassen
+11938|Mein neues Tattoo ist fertig. Die Bedeutung bleibt mein Geheimnis.
+11941|Tinte und Geduld: neues Tattoo!
+11942|Noch eine Geschichte auf meiner Haut.
+11943|Motivkatalog ansehen
+11944|Mit dem Tätowierer plaudern
+11945|Konsolen, Automaten und Simulatoren
+11946|Mit deinen Teamkollegen zocken
+11947|Turnier mit Freunden
+11948|Spielautomat
+11949|Rennsimulator
+11950|Airhockey
+11951|Filme, Popcorn und Premieren
+11952|Mit deinem Schatz einen Film schauen
+11953|Mit der Familie einen Film schauen
+11954|Film schauen
+11955|Film im VIP-Sessel
+11956|Popcorn und Getränk holen
+11957|Roter Teppich bei einer Filmpremiere
+11958|Premierenabend! Toller Film.
+11961|Ein schöner Abend auf dem roten Teppich.
+11962|Kino und Fußball: beides Leidenschaft.
+11963|Spieltag, direkt am Spielfeld
+11964|Spiel direkt am Spielfeld schauen
+11965|Tolles Spiel direkt am Spielfeld!
+11966|Basketballabend, eine echte Show.
+11967|Großes Spiel, große Stimmung.
+11968|Ein paar Körbe werfen
+11969|Die Basketballer treffen
+11970|Die Stars des Parketts getroffen.
+11971|Jeder Sport ist schön.
+11972|Snack vom Kiosk
+11973|Auf zum Gym…
+11974|Auf zum Yogastudio…
+11975|Auf zum Ernährungsberater…
+11976|Auf zum Tattoostudio…
+11977|Auf zur Spielhalle…
+11978|Auf ins Kino…
+11979|Auf zur Arena…
+11980|auf einer Yachtparty gesichtet.
+12143|Klatsch: {} auf einer Yachtparty gesichtet.
+11981|Livemusik-Abend
+11982|Konzert ansehen
+11983|Mit deinem Schatz beim Konzert tanzen
+11984|Backstage gehen
+11985|Post
+11986|Schönes Gespräch backstage nach dem Konzert.
+11987|Großartige Nacht hinter der Bühne!
+11988|Musik hat eine ganz eigene Energie.
+11989|Konzert-Merch kaufen
+11990|Interviews und Sendungen
+11991|Gast in einer TV-Show sein
+11992|Podcast-Aufnahme
+11993|Neue Podcast-Folge ist online!
+11994|Wir haben über meine Karriere und Ziele gesprochen.
+11995|Ein tolles Gespräch, unbedingt reinhören.
+11996|Make-up und Vorbereitung
+11997|Das Studio besichtigen
+11998|Shooting-Tag
+11999|Sponsoren-Shooting
+12000|Persönliches Fotoshooting
+12001|Neue Fotos sind da!
+12002|Heute war Shooting-Tag.
+12003|Auch vor der Kamera in Form.
+12004|Styling und Make-up
+12005|Alte Shootings ansehen
+12006|Freiwilliger Besuch
+12007|Kranke Kinder besuchen
+12008|Heute waren wir im Kinderkrankenhaus. Ihr Lächeln ist alles wert.
+12011|Ein schöner Tag mit unseren kleinen Helden.
+12012|Mit den Kindern spielen
+12013|Trikots signieren
+12014|An das Krankenhaus spenden
+12015|Ich habe ans Kinderkrankenhaus gespendet. Jedes Kind verdient es, gesund aufzuwachsen.
+12018|Ein Tag auf dem Grün
+12019|Golf mit deinem Berater spielen
+12020|Sponsoren-Chance
+12021|Neues Sponsorenangebot
+12022|Golf mit deinem Sponsor spielen
+12023|Driving Range
+12024|Drink im Clubhaus
+12025|Steg und Boote
+12026|Abendessen bei Sonnenuntergang mit deinem Schatz
+12027|und ich: Abendessen bei Sonnenuntergang.
+12144|Abendessen bei Sonnenuntergang mit {}.
+12028|Yachtparty
+12029|An Deck entspannen
+12030|Wo alles begann
+12031|Mit den Kindern kicken
+12032|Leichtes Schusstraining
+12033|Mit deinem alten Trainer plaudern
+12034|Auf zur Konzerthalle…
+12035|Auf ins Studio…
+12036|Auf zum Fotostudio…
+12037|Auf zum Kinderkrankenhaus…
+12038|Auf zum Golfclub…
+12039|Auf zum Yachtclub…
+12040|Auf zum Bolzplatz…
+12041|Klassisch kurz
+12042|Crew Cut
+12043|Undercut
+12044|Voluminöse Tolle
+12045|Pompadour
+12046|Crop-Schnitt
+12047|Locken oben
+12048|Dutt oben
+12049|Pferdeschwanz
+12050|Faux Hawk
+12051|Vokuhila
+12052|Topfschnitt
+12053|Gewellt
+12054|Flat Top
+12055|Rasiertes Muster
+12056|Dunkelbraun
+12057|Braun
+12058|Hellbraun
+12059|Rot
+12060|Platinspitzen
+12061|Blonde Spitzen
+12062|Blaue Spitzen
+12063|Rote Spitzen
+12064|Pinke Spitzen
+12065|Spitzenfarbe
+12066|Kurzer Bart
+12067|Langer Bart
+12068|Spitzbart
+12069|Schnauzbart
+12070|Kinnbart
+12071|Koteletten
+12072|Rundbart
+12073|Fliege
+12074|Smoking
+12075|Dreiteiler
+12076|Blazer
+12077|Mantel
+12078|Trenchcoat
+12079|Lederjacke
+12080|Bomberjacke
+12081|Jeansjacke
+12082|Steppjacke
+12083|College-Jacke
+12084|Streetwear
+12085|T-Shirt und Jeans
+12086|Poloshirt
+12087|Hemd und Hose
+12088|Strickpullover
+12089|Rollkragenpullover
+12090|Strickjacke
+12091|Leinen-Sommeranzug
+12092|Gemustertes Sommerhemd
+12093|Brille
+12094|Schiebermütze
+12095|Mütze
+12096|Halskette
+12097|Ohrring
+12098|Schick
+12099|Jacken & Mäntel
+12100|Sommer
+12101|Meine Outfits
+12102|Ablegen
+12103|Anziehen
+12104|Dein Kleiderschrank ist leer. Beim Schneider kannst du Kleidung und Accessoires kaufen.
+12107|In diesem Bereich gibt es keine Artikel.
+12108|Umziehen zu Hause ist kostenlos.
+12109|Vereinskleidung
+12110|Kauf die anprobierten Artikel, bevor du speicherst.
+12111|zum Kleiderschrank hinzugefügt
+12112|Dein neues Outfit ist fertig
+12113|Haare, Bart und Pflege
+12114|Haarschnitt und Bartpflege
+12115|Frisur, Farbe, Bart
+12116|Haarwäsche und Massage
+12117|Heißes Handtuch
+12118|Mit dem Friseur plaudern
+12119|Kleidung und Accessoires
+12120|Kleiderschrank und Accessoires
+12121|Kleidung kaufen, anprobieren, tragen
+12122|Für einen Maßanzug messen lassen
+12123|Outfits an den Schaufensterpuppen ansehen
+12124|Spa
+12125|Massage, Sauna und Eisbad
+12126|Entspannende Massage
+12127|Sauna
+12128|Tauchbecken
+12129|Auf der Liege entspannen
+12130|Mentale Vorbereitung und Moral
+12131|Therapiesitzung
+12132|Übung gegen Druck
+12133|Atmen und Entspannen auf der Couch
+12134|Ein Sportpsychologie-Buch lesen
+12135|Auf zum Friseur…
+12136|Auf zum Schneider…
+12137|Auf zum Spa…
+12138|Auf zum Sportpsychologen…
+12139|Friseurstuhl
+12140|Neuer Look
+12141|Wähle Frisur, Farbe oder Bart; die Vorschaufigur zeigt es an.
+12142|Neuer Style, neue Energie.
+12145|-1 ⭐ Star-Token
+12147|KRAFT · DISZIPLIN · GEDULD
+12148|KRÄUTERTEE
+12149|Minze · Linde · Ingwer
+12150|Grüner Detox
+12151|Banane · Hafer
+12152|Protein-Kakao
+12153|Waldbeeren
+12154|AUSGEWOGENER TELLER
+12155|Gemüse
+12156|Getreide
+12157|Protein
+12158|Wasser · Schlaf · Bewegung
+12159|TATTOO
+12160|· STUDIO ·
+12161|POPCORN · GETRÄNKE
+12162|hier beginnt der Filmspaß
+12163|MITTERNACHTS
+12164|TOR
+12165|SCHLUSS
+12166|PFIFF
+12167|WALD
+12168|HEIM 2 - 1 GAST 78'
+12169|4. V 02:15
+12170|TRAINIEREN · SPIELEN · GEWINNEN
+12171|Token
+12172|Goldblond
+12173|SPIELHALLE
+12174|FILM
+8685|Ruhetag.

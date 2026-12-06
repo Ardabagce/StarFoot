@@ -1,0 +1,294 @@
+11867|Token Bintang
+11868|1 ⭐ token
+11869|Token Bintang-mu habis
+11870|Token Bintang habis
+11871|Token habis
+11872|Tonton iklan singkat untuk mendapat 1 Token Bintang.
+11873|Token Bintang minggu ini sudah habis. Akan terisi lagi saat minggu baru dimulai.
+11876|Token Bintang dan jatah iklan minggu ini sudah habis. Akan terisi lagi saat minggu baru dimulai.
+11878|Token kunjungan ini sudah dibayar: belanja sepuasnya.
+11879|Pembelian atau penyimpanan pertama di kunjungan ini memakai 1 ⭐ Token Bintang.
+11881|Tukang cukur
+11882|Penjahit
+11883|Spa & pijat
+11884|Psikolog olahraga
+11885|Gym pribadi
+11886|Studio yoga
+11887|Ahli gizi
+11888|Studio tato
+11889|Arena permainan
+11890|Bioskop
+11891|Arena basket
+11892|Gedung konser
+11893|Studio TV & podcast
+11894|Studio foto
+11895|Rumah sakit anak
+11896|Klub golf
+11897|Klub yacht
+11898|Skuter
+11899|Taman Platan
+11900|Hijau Asri
+11901|Kebun Anggur
+11902|Taman Mawar
+11903|Lembah Delima
+11904|Kawasan Menara
+11905|Pasar
+11906|Jalan Butik
+11907|Jalan Tulip
+11908|Jalan Zaitun
+11909|Arena
+11910|Lembah Olahraga
+11911|Terlalu jauh untuk berjalan
+11912|Latihan pribadi & kebugaran
+11913|Sesi dengan pelatih pribadi
+11914|Latihan kekuatan
+11915|Mesin dayung
+11916|Pukul samsak
+11917|Pose di cermin gym
+11918|Latihan selesai, pantang menyerah.
+11919|Keringat, kerja keras, sabar.
+11920|Hari ini juga di gym.
+11921|Peregangan, napas, dan ketenangan
+11922|Kelas yoga
+11923|Meditasi
+11924|Peregangan dan napas
+11925|Yoga berpasangan dengan kekasih
+11926|Minum teh herbal
+11927|Makan sehat dan energi
+11928|Konsultasi gizi
+11929|Smoothie protein
+11930|Analisis tubuh
+11931|Ukur lemak dan otot
+11932|Kadar lemak
+11933|Camilan sehat
+11934|Tinta dan seni · 18+
+11935|Tinta dan seni
+11936|Harus 18 tahun untuk ditato
+11937|Bikin tato
+11938|Tato baruku sudah jadi. Maknanya kusimpan sendiri.
+11941|Tinta dan kesabaran: tato baru!
+11942|Satu kisah lagi di kulitku.
+11943|Lihat katalog desain
+11944|Ngobrol dengan seniman tato
+11945|Konsol, arkade, dan simulator
+11946|Main dengan rekan setim
+11947|Turnamen bersama teman
+11948|Mesin arkade
+11949|Simulator balap
+11950|Air hockey
+11951|Film, popcorn, dan gala
+11952|Nonton film dengan kekasih
+11953|Nonton film dengan keluarga
+11954|Nonton film
+11955|Film di kursi VIP
+11956|Beli popcorn dan minuman
+11957|Karpet merah di gala film
+11958|Malam gala! Filmnya keren.
+11961|Malam indah di karpet merah.
+11962|Film dan sepak bola: dua-duanya gairah.
+11963|Hari pertandingan, pinggir lapangan
+11964|Nonton dari pinggir lapangan
+11965|Pertandingan seru dari pinggir lapangan!
+11966|Malam basket, benar-benar pertunjukan.
+11967|Laga besar, suasana luar biasa.
+11968|Coba tembakan ke ring
+11969|Bertemu para pemain basket
+11970|Bertemu bintang-bintang lapangan.
+11971|Semua olahraga itu indah.
+11972|Camilan dari kios
+11973|Menuju gym…
+11974|Menuju studio yoga…
+11975|Menuju ahli gizi…
+11976|Menuju studio tato…
+11977|Menuju arena permainan…
+11978|Menuju bioskop…
+11979|Menuju arena…
+11980|terlihat di pesta yacht.
+12143|Gosip: {} terlihat di pesta yacht.
+11981|Malam musik live
+11982|Nonton konser
+11983|Berdansa dengan kekasih di konser
+11984|Masuk ke belakang panggung
+11985|Unggahan
+11986|Obrolan seru di belakang panggung setelah konser.
+11987|Malam luar biasa di belakang panggung!
+11988|Energi musik memang beda.
+11989|Beli merchandise konser
+11990|Wawancara dan siaran
+11991|Jadi tamu acara TV
+11992|Rekaman podcast
+11993|Episode podcast baru sudah tayang!
+11994|Kami membahas karier dan targetku.
+11995|Obrolannya seru, wajib dengar.
+11996|Rias dan persiapan
+11997|Keliling studio
+11998|Hari pemotretan
+11999|Pemotretan sponsor
+12000|Pemotretan pribadi
+12001|Foto baru sudah ada!
+12002|Hari ini hari pemotretan.
+12003|Di depan kamera pun tetap prima.
+12004|Gaya dan rias
+12005|Lihat pemotretan lama
+12006|Kunjungan relawan
+12007|Kunjungi anak-anak yang sakit
+12008|Hari ini kami di rumah sakit anak. Senyum mereka sangat berharga.
+12011|Hari indah bersama pahlawan kecil kami.
+12012|Bermain dengan anak-anak
+12013|Tanda tangani jersey
+12014|Berdonasi ke rumah sakit
+12015|Aku berdonasi ke rumah sakit anak. Setiap anak berhak tumbuh sehat.
+12018|Sehari di lapangan hijau
+12019|Main golf dengan agenmu
+12020|Peluang sponsor
+12021|Tawaran sponsor baru
+12022|Main golf dengan sponsormu
+12023|Driving range
+12024|Minum di clubhouse
+12025|Dermaga dan kapal
+12026|Makan malam saat senja dengan kekasih
+12027|dan aku: makan malam saat senja.
+12144|Makan malam saat senja bersama {}.
+12028|Pesta yacht
+12029|Bersantai di dek
+12030|Tempat semuanya dimulai
+12031|Main bola dengan anak-anak
+12032|Latihan tembakan ringan
+12033|Ngobrol dengan pelatih lamamu
+12034|Menuju gedung konser…
+12035|Menuju studio…
+12036|Menuju studio foto…
+12037|Menuju rumah sakit anak…
+12038|Menuju klub golf…
+12039|Menuju klub yacht…
+12040|Menuju lapangan kampung…
+12041|Pendek klasik
+12042|Crew cut
+12043|Undercut
+12044|Jambul bervolume
+12045|Pompadour
+12046|Crop
+12047|Keriting atas
+12048|Cepol atas
+12049|Kuncir kuda
+12050|Faux hawk
+12051|Mullet
+12052|Potongan mangkok
+12053|Bergelombang
+12054|Flat top
+12055|Pola cukur
+12056|Cokelat tua
+12057|Cokelat
+12058|Cokelat muda
+12059|Merah jahe
+12060|Ujung platinum
+12061|Ujung pirang
+12062|Ujung biru
+12063|Ujung merah
+12064|Ujung merah muda
+12065|Cat ujung
+12066|Jenggot pendek
+12067|Jenggot panjang
+12068|Janggut kambing runcing
+12069|Kumis tebal
+12070|Jenggot dagu
+12071|Cambang
+12072|Jenggot lingkar
+12073|Jenggot bawah bibir
+12074|Tuksedo
+12075|Jas tiga potong
+12076|Blazer
+12077|Mantel
+12078|Trench coat
+12079|Jaket kulit
+12080|Jaket bomber
+12081|Jaket denim
+12082|Jaket puffer
+12083|Jaket varsity
+12084|Gaya jalanan
+12085|Kaus dan jeans
+12086|Kaus polo
+12087|Kemeja dan celana
+12088|Sweter rajut
+12089|Sweter turtleneck
+12090|Kardigan
+12091|Setelan linen musim panas
+12092|Kemeja musim panas bermotif
+12093|Kacamata
+12094|Topi pet
+12095|Kupluk
+12096|Kalung rantai
+12097|Anting
+12098|Formal
+12099|Jaket & mantel
+12100|Musim panas
+12101|Pakaianku
+12102|Lepas
+12103|Pakai
+12104|Lemari pakaianmu kosong. Kamu bisa beli pakaian dan aksesori di penjahit.
+12107|Tidak ada barang di bagian ini.
+12108|Ganti pakaian di rumah gratis.
+12109|Pakaian klub
+12110|Beli dulu barang yang kamu coba sebelum menyimpan.
+12111|ditambahkan ke lemari
+12112|Pakaian barumu siap
+12113|Rambut, jenggot, dan perawatan
+12114|Potong rambut dan cukur jenggot
+12115|Gaya rambut, warna, jenggot
+12116|Keramas dan pijat
+12117|Perawatan handuk hangat
+12118|Ngobrol dengan tukang cukur
+12119|Pakaian dan aksesori
+12120|Lemari dan aksesori
+12121|Beli, coba, dan pakai
+12122|Ukur badan untuk jahitan khusus
+12123|Lihat padu padan di manekin
+12124|Pusat spa
+12125|Pijat, sauna, dan mandi es
+12126|Pijat relaksasi
+12127|Sauna
+12128|Kolam rendam
+12129|Bersantai di kursi malas
+12130|Persiapan mental dan moral
+12131|Sesi terapi
+12132|Latihan menghadapi tekanan
+12133|Napas dan relaksasi di sofa
+12134|Baca buku psikologi olahraga
+12135|Menuju tukang cukur…
+12136|Menuju penjahit…
+12137|Menuju spa…
+12138|Menuju psikolog olahraga…
+12139|Kursi cukur
+12140|Tampilan baru
+12141|Pilih gaya rambut, warna, atau jenggot; akan tampil di karakter pratinjau.
+12142|Gaya baru, energi baru.
+12145|-1 ⭐ Token Bintang
+12147|KEKUATAN · DISIPLIN · KESABARAN
+12148|TEH HERBAL
+12149|mint · linden · jahe
+12150|Detoks hijau
+12151|Pisang · oat
+12152|Kakao protein
+12153|Buah beri
+12154|PIRING SEIMBANG
+12155|Sayur
+12156|Biji-bijian
+12157|Protein
+12158|Air · Tidur · Gerak
+12159|TATO
+12160|· STUDIO ·
+12161|POPCORN · MINUMAN
+12162|keseruan film dimulai di sini
+12163|GOL TENGAH
+12164|MALAM
+12165|PELUIT
+12166|AKHIR
+12167|HUTAN
+12168|KANDANG 2 - 1 TANDANG 78'
+12169|Q4 02:15
+12170|LATIHAN · MAIN · MENANG
+12171|token
+12172|Pirang keemasan
+12173|ARKADE
+12174|FILM
+8685|Hari istirahat.
