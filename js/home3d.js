@@ -72,10 +72,10 @@ const Home3D = (() => {
     tv: { t: 'Maç izle', d: 'Rakipleri izle · Moral +3', k: 'tv' },
     console: { t: 'Oyun oyna', d: 'Moral +4', k: 'game' }, gamechair: { t: 'Oyun oyna', d: 'Moral +4', k: 'game' },
     fridge: { t: 'Atıştır', d: 'Enerji +5', k: 'eat' }, kitchen: { t: 'Yemek yap', d: 'Sağlıklı beslen · Enerji +8', k: 'cook' }, coffee: { t: 'Kahve iç', d: 'Enerji +5', k: 'coffee' },
-    treadmill: { t: 'Koşu bandı', d: '1 aksiyon · Hız antrenmanı', k: 'run', ap: 1, stat: 'pace' },
-    bike: { t: 'Bisiklet sür', d: '1 aksiyon · Hız ve kondisyon', k: 'run', ap: 1, stat: 'pace' },
-    weights: { t: 'Ağırlık çalış', d: '1 aksiyon · Fizik antrenmanı', k: 'lift', ap: 1, stat: 'physical' },
-    minigoal: { t: 'Şut çalış', d: '1 aksiyon · Şut antrenmanı', k: 'shoot', ap: 1, stat: 'shooting' },
+    treadmill: { t: 'Koşu bandı', d: 'Hız antrenmanı', k: 'run', ap: 1, stat: 'pace' },
+    bike: { t: 'Bisiklet sür', d: 'Hız ve kondisyon', k: 'run', ap: 1, stat: 'pace' },
+    weights: { t: 'Ağırlık çalış', d: 'Fizik antrenmanı', k: 'lift', ap: 1, stat: 'physical' },
+    minigoal: { t: 'Şut çalış', d: 'Şut antrenmanı', k: 'shoot', ap: 1, stat: 'shooting' },
     icebath: { t: 'Buz banyosu', d: 'Toparlan · Enerji +10', k: 'ice' },
     trophy: { t: 'Kupalarına bak', d: 'Moral +3', k: 'trophy' }, jersey: { t: 'Formana bak', d: 'Moral +2', k: 'jersey' },
     guitar: { t: 'Gitar çal', d: 'Moral +4', k: 'music' }, piano: { t: 'Piyano çal', d: 'Moral +4', k: 'music' },
@@ -707,11 +707,14 @@ const Home3D = (() => {
     if (!a) return;
     const used = usedNow(), p = Game.p, st = Game.state;
     if (used[a.k]) return toast('Bunu bu hafta zaten yaptın', 'bad');
-    if (st.ap <= 0) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); // her aktivite 1 aksiyon hakkı harcar
+    const TK = typeof Tokens !== 'undefined';
+    // her aktivite 1 Yıldız Token harcar (js/tokens.js); bitince bedava oyuncuya reklamla +1
+    if (TK ? !Tokens.has() : st.ap <= 0) { if (TK) Tokens.ask(() => { if (R && R.src[o.id]) doAct(o); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
     if (a.ap && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.ap && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const res = [];
     const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
+    if (TK) { if (!Tokens.spend()) return; } else st.ap -= 1;
     const en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} ${v > 0 ? '+' : ''}${v}`); };
     const mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
     switch (a.k) {
@@ -732,7 +735,6 @@ const Home3D = (() => {
       case 'video': Player.addRel(p, 'coach', 2); res.push(`${T2('Hoca')} +2`); break;
       default: {
         if (!a.ap) break;
-        st.ap -= 1;
         Player.addEnergy(p, -10); res.push(`${T2('Enerji')} -10`);
         const stat = STATS.some((x) => x.k === a.stat) ? a.stat : st.trainFocus;
         let g = 0;
@@ -741,7 +743,7 @@ const Home3D = (() => {
         res.push(`${T2(lbl)} +${g.toFixed(2)}`);
       }
     }
-    if (!a.ap) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); } // antrenmanlar hakkı kendi düşer
+    res.unshift(TK ? `-1 ⭐ ${T2('Yıldız Token')}` : `-1 ${T2('aksiyon')}`);
     if (typeof Hub !== 'undefined' && Hub.note) Hub.note(a.t); // ana ekrandaki 'Bu Hafta' kutusuna
     used[a.k] = 1;
     R.pl.pose = a.ap || a.k === 'music' || a.k === 'game' || a.k === 'cook' ? 'busy' : a.k === 'trophy' || a.k === 'jersey' ? 'cheer' : null;
@@ -796,7 +798,7 @@ const Home3D = (() => {
     renderRooms();
     const bar = R.el.querySelector('.h3-bar'), used = usedNow();
     R.el.querySelector('.h3-sub').textContent = `${R.info.name} · ${R.info.m2} m² · ${(typeof I18N !== 'undefined' && I18N.t ? I18N.t('Konfor') : 'Konfor')} ${comfort()}`;
-    R.el.querySelector('.h3-ap').textContent = Game.state.ap;
+    R.el.querySelector('.h3-ap').textContent = typeof Tokens !== 'undefined' ? Tokens.left() : Game.state.ap;
     if (R.deco.on) {
       const inv = R.lay.filter((o) => !o.placed), sel = R.lay.find((o) => o.id === R.deco.sel);
       bar.innerHTML = `<div class="h3-hint">${sel ? `<b>${esc(label(sel))}</b> <span>Taşımak için boş zemine dokun.</span>` : 'Taşımak istediğin eşyaya dokun, sonra boş zemine dokun.'}</div>
@@ -807,7 +809,7 @@ const Home3D = (() => {
     const seen = new Set();
     const acts = objsOf().filter((o) => { const a = ACTS[R.src[o.id].m]; if (!a || seen.has(a.k)) return false; seen.add(a.k); return true; });
     const inv = R.lay.filter((o) => !o.placed).length;
-    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b><small>${used[a.k] ? 'Bu hafta yapıldı' : a.ap ? esc(a.d) : `<span>1 aksiyon</span> · <span>${esc(a.d)}</span>`}</small></button>`; }).join('')}</div>
+    bar.innerHTML = `<div class="h3-acts">${acts.map((o) => { const a = ACTS[R.src[o.id].m]; return `<button type="button" class="h3-act ${used[a.k] ? 'done' : ''}" data-h3use="${esc(o.id)}"><i>${ICON[a.k] || '•'}</i><b>${esc(a.t)}</b><small>${used[a.k] ? 'Bu hafta yapıldı' : `<span>${typeof Tokens !== 'undefined' ? '1 ⭐ token' : '1 aksiyon'}</span> · <span>${esc(a.d)}</span>`}</small></button>`; }).join('')}</div>
       <div class="h3-tools"><button type="button" class="h3-btn ghost" data-h3="deco"><span>Evi düzenle</span>${inv ? ` <i class="h3-n">${inv}</i>` : ''}</button><button type="button" class="h3-btn ghost" data-h3="shop">Mobilya mağazası</button></div>`;
   }
   function shopView() {
@@ -961,7 +963,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     const el = document.createElement('div');
     el.className = 'h3';
-    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-h3="close" aria-label="Kapat">←</button><span class="h3-tt"><b>Evim</b><span class="h3-sub"></span></span><span class="h3-apb">⚡ <span class="h3-ap">${Game.state.ap}</span> aksiyon</span></div>
+    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-h3="close" aria-label="Kapat">←</button><span class="h3-tt"><b>Evim</b><span class="h3-sub"></span></span><span class="h3-apb">${typeof Tokens !== 'undefined' ? `⭐ <span class="h3-ap">${Tokens.left()}</span> token` : `⚡ <span class="h3-ap">${Game.state.ap}</span> aksiyon`}</span></div>
       <div class="h3-view"><canvas></canvas><div class="h3-rooms"></div><div class="h3-zm"><button type="button" data-h3="zin" aria-label="Yakınlaştır">+</button><button type="button" data-h3="zout" aria-label="Uzaklaştır">−</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt">Evin hazırlanıyor…</b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div><div class="h3-shop" hidden></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);

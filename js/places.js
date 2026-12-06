@@ -602,7 +602,7 @@ const Places = (() => {
     K = Home3D.kit(); T = K.T;
     const el = document.createElement('div');
     el.className = 'h3 pl3';
-    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">⚡ <span class="h3-ap">${Game.state.ap}</span> ${esc(T2('aksiyon'))}</span></div>
+    el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">${typeof Tokens !== 'undefined' ? `⭐ <span class="h3-ap">${Tokens.left()}</span> ${esc(T2('token'))}` : `⚡ <span class="h3-ap">${Game.state.ap}</span> ${esc(T2('aksiyon'))}`}</span></div>
       <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
@@ -793,8 +793,8 @@ const Places = (() => {
   function useAct(a) {
     const u = used(), p = Game.p, st = Game.state;
     if (!a.open && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
-    // her aktivite 1 aksiyon hakkı harcar (enerji/moral sınırsız doldurulamasın)
-    if (!a.open && !canDo()) return askAd(a); // hak bitti: reklamla ya da Premium ek hakla devam
+    // her aktivite 1 Yıldız Token harcar (enerji/moral sınırsız doldurulamasın)
+    if (!a.open && !canDo()) return askAd(a); // token bitti: bedava oyuncuya reklamla +1
     if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
@@ -832,7 +832,7 @@ const Places = (() => {
     const d = P.def, p = Game.p, st = Game.state, res = [];
     const c = actCost(a);
     // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz)
-    if (!canDo()) return toast('Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (!canDo()) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
     P.curAct = a.id; spend(res);
     if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
@@ -902,47 +902,42 @@ const Places = (() => {
     const d = document.createElement('div'); d.className = 'h3-t ' + (type || ''); d.textContent = T2(msg);
     t.appendChild(d); setTimeout(() => d.remove(), 2600);
   }
-  // ---------- aksiyon hakkı bitince: haftada 3 reklamla ek hak; Premium'da reklamsız haftada 2 ek hak ----------
-  const AD_MAX = 3, PREM_MAX = 2;
-  const prem = () => (typeof Premium !== 'undefined' && !!Premium.active) || (typeof Plus !== 'undefined' && !!Plus.active);
-  function extra() { const h = S(); if (!h.extra || h.extra.w !== weekKey()) h.extra = { w: weekKey(), ads: 0, prem: 0, pend: 0 }; return h.extra; }
-  function canDo() { const x = extra(); return Game.state.ap > 0 || x.pend > 0 || (prem() && x.prem < PREM_MAX); }
-  // önce normal hak, sonra reklamla kazanılmış hak, sonra Premium ek hakkı
+  // ---------- Yıldız Token: her aktivite 1 token (js/tokens.js). Bitince bedava oyuncu reklamla +1 alır (haftada 2) ----------
+  const TK = () => typeof Tokens !== 'undefined';
+  function canDo() { return TK() ? Tokens.has() : Game.state.ap > 0; }
   function spend(res) {
-    const st = Game.state, x = extra();
-    if (st.ap > 0) { st.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); if (typeof Hub !== 'undefined' && Hub.note && P) { const a0 = P.def.acts.find((z) => z.id === P.curAct); Hub.note(a0 ? a0.t : P.def.n); } return true; }
-    if (x.pend > 0) { x.pend -= 1; res.unshift(`📺 ${T2('Reklam hakkı')}`); return true; }
-    if (prem() && x.prem < PREM_MAX) { x.prem += 1; res.unshift(`⭐ ${T2('Premium ek hakkı')}`); return true; }
-    return false;
+    if (!TK()) { if (Game.state.ap <= 0) return false; Game.state.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); return true; }
+    const src = Tokens.spend();
+    if (!src) return false;
+    res.unshift(`-1 ⭐ ${T2('Yıldız Token')}`);
+    if (typeof Hub !== 'undefined' && Hub.note && P) { const a0 = P.def.acts.find((z) => z.id === P.curAct); Hub.note(a0 ? a0.t : P.def.n); }
+    return true;
   }
   function askAd(a) {
-    if (prem()) return toast('Bu hafta ek hakların da bitti', 'bad');
-    const x = extra(), left = AD_MAX - x.ads;
-    if (left <= 0) return toast('Bu hafta reklam hakların da bitti', 'bad');
+    if (!TK() || !Tokens.canAd()) { if (TK()) Tokens.ask(); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
     const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
     const d = document.createElement('div'); d.className = 'p3-ask';
-    d.innerHTML = `<div class="p3-card"><b>${esc(T2('Aksiyon hakkın bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek bu aktiviteyi yapabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${left}/${AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button><button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
+    d.innerHTML = `<div class="p3-card"><b>⭐ ${esc(T2('Yıldız Tokenin bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button><button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
     v.appendChild(d); P.askAct = a.id;
   }
   function watchAd() {
     const q = P.el.querySelector('.p3-ask'); if (q) q.remove();
     const id = P.askAct; P.askAct = null;
-    if (typeof Ads === 'undefined' || !Ads.show) return toast('Reklam şu an hazır değil', 'bad');
-    const x = extra(); if (x.ads >= AD_MAX) return toast('Bu hafta reklam hakların da bitti', 'bad');
-    Ads.show().then((ok) => {
-      if (!P) { if (ok) { const y = extra(); y.ads += 1; y.pend += 1; Game.save(); } return; }
+    if (!TK() || !Tokens.canAd()) return toast('Reklam şu an hazır değil', 'bad');
+    Tokens.watchAd().then((ok) => {
+      if (!P) return;
       if (!ok) return toast('Reklam tamamlanmadı', 'bad');
-      const y = extra(); y.ads += 1; y.pend += 1; Game.save(); renderBar();
+      renderBar();
       const a = actsNow().find((z) => z.id === id); if (a) useAct(a);
-    }).catch(() => toast('Reklam şu an hazır değil', 'bad'));
+    });
   }
   function renderBar() {
     if (!P) return;
-    const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = st.ap;
+    const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = TK() ? Tokens.left() : st.ap;
     const bar = P.el.querySelector('.h3-bar');
     const acts = actsNow().map((a) => {
       const done = !a.open && !!u[P.def.k + '.' + a.id], c = actCost(a);
-      const tag = st.ap > 0 ? T2('1 aksiyon') : extra().pend > 0 ? `📺 ${T2('Reklam hakkı')}` : prem() ? (extra().prem < PREM_MAX ? `⭐ ${T2('Premium ek hakkı')}` : T2('Hak kalmadı')) : (extra().ads < AD_MAX ? `📺 ${T2('Reklam izle')}` : T2('Hak kalmadı'));
+      const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
       const sub = a.open ? esc(T2(a.d())) : done ? esc(T2('Bu hafta yapıldı')) : `${esc(tag)} · ${c ? esc(money(c)) + ' · ' : ''}${esc(T2(a.d()))}`;
       return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b><small>${sub}</small></button>`;
     }).join('');
