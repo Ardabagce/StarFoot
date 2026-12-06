@@ -397,7 +397,7 @@
         for (var k = 0; k <= radial; k++) {
           var a = k / radial * 2 * PI, ca = Math.cos(a), sa = Math.sin(a) * (flat || 1);
           var nx = ca * Nn.x + sa * B.x, ny = ca * Nn.y + sa * B.y, nz = ca * Nn.z + sa * B.z;
-          this.v(P0.x + r * nx, P0.y + r * ny, P0.z + r * nz, nx, ny, nz, k / radial * rep, 1 - s, cc);
+          this.v(P0.x + r * nx, P0.y + r * ny, P0.z + r * nz, nx, ny, nz, rep < 0 ? 0.36 + 0.28 * k / radial : k / radial * rep, 1 - s, cc); // rep < 0: kart dokusunun opak orta sütunları
         }
       }
       for (j = 0; j < segs; j++) for (k = 0; k < radial; k++) {
@@ -864,7 +864,7 @@
     var chinK = kid ? 0.002 : 0.003 + R() * 0.006 - (female ? 0.002 : 0), cheekK = 0.003 + R() * 0.004 + (kid ? 0.003 : 0);
     var noseS = (female ? 0.88 : 1) * (0.9 + R() * 0.22) * (kid ? 0.78 : 1), noseW = 0.88 + R() * 0.26, lipF = (female ? 1.1 : 0.95) + R() * 0.18;
     var faceL = kid ? 0.97 : 0.98 + R() * 0.05, browY = R() * 0.004;
-    var RX = 0.0975 * fw, RY = 0.118 * faceL, RZ = 0.107;
+    var RX = 0.0935 * fw, RY = 0.1205 * faceL, RZ = 0.106;
     // birim yön -> kafa merkezine göre yüzey noktası (m)
     function hpt(dx, dy, dz, o) {
       var x = dx * RX, y = dy * RY, z = dz * RZ, ax = Math.abs(dx), sg = dx < 0 ? -1 : 1;
@@ -913,7 +913,7 @@
       dreads: { T0: 0.012, T1: 0.01, sc: 'full', fl: 'twist' }, braids: { T0: 0.004, T1: 0.004, sc: 'full', fl: 'rows' }, bun: { T0: 0.008, T1: 0.003, sc: 'full', fl: 'back' },
       topknot: { T0: 0.01, T1: 0, top: 0.55, sc: 'fade', fl: 'up' }, long: { T0: 0.013, T1: 0.012, sc: 'full', ear: 1, fl: 'down' }, pony: { T0: 0.008, T1: 0.003, sc: 'full', fl: 'back' },
       mohawk: { T0: 0.012, T1: 0, strip: 0.2, sc: 'shaved', fl: 'up' }, fauxhawk: { T0: 0.012, T1: 0.003, top: 0.5, sc: 'fade', fl: 'up', ridge: 0.024 },
-      spiky: { T0: 0.012, T1: 0.005, sc: 'full', fl: 'up' }, mullet: { T0: 0.012, T1: 0.006, sc: 'full', fl: 'down' }, bowl: { T0: 0.016, T1: 0.012, sc: 'full', fr: 0.4, fl: 'down', even: 1 },
+      spiky: { T0: 0.012, T1: 0.005, sc: 'full', fl: 'up' }, mullet: { T0: 0.012, T1: 0.006, sc: 'full', fl: 'down' }, bowl: { T0: 0.016, T1: 0.01, sc: 'full', fr: 0.4, fl: 'down' },
       wavy: { T0: 0.016, T1: 0.012, sc: 'full', ear: 1, fl: 'wave' }, flattop: { T0: 0.01, T1: 0, top: 0.45, sc: 'fade', fl: 'up', flat: 1 }, design: { sh: 0, sc: 'buzz' }, bald: { sh: 0, sc: 'none' },
     };
     var HSp = HS[style] || HS.short;
@@ -973,7 +973,7 @@
         case 'vandyke': return Math.max(bMou(x, y, z), bEll(x, y + 0.088, z, 0.016 * clamp((0.115 + y) / 0.03, 0.2, 1), 0.024));
         case 'mustache': case 'handlebar': return bMou(x, y, z);
         case 'chinstrap': return sstep((0.011 - Math.abs(y - pl(x, JAW))) / 0.004) * sstep((z + 0.03) / 0.02);
-        case 'chops': return Math.max(bMou(x, y, z), bFull(x, y, z) * sstep((x - 0.058) / 0.006) * sstep((y + 0.08) / 0.01));
+        case 'chops': return Math.max(bMou(x, y, z), bFull(x, y, z, 0.012) * sstep((x - 0.05) / 0.018) * sstep((y + 0.085) / 0.02));
         case 'circle': return Math.max(bMou(x, y, z), bEll(x, y + 0.062, z, 0.031, 0.04) * (1 - bLip(x, y, z)));
         case 'soul': return gs(x, 0, 0.0065) * gs(y, -0.069, 0.0045) * sstep((z - 0.05) / 0.01);
       }
@@ -1225,7 +1225,7 @@
         var v = y / h, i = (y * w + x) * 4, e = Math.min(x, w - 1 - x) / w, L = vals[x] * (0.9 + 0.25 * gs(v, 0.22, 0.08)) * (0.92 + Math.random() * 0.1);
         L *= 0.8 + 0.2 * sstep(v / 0.3);
         D[i] = D[i + 1] = D[i + 2] = Math.min(255, L * 235);
-        D[i + 3] = (v < ends[x] ? 255 : 0) * (e < 0.12 ? (Math.random() < e / 0.12 ? 1 : 0) : 1);
+        D[i + 3] = (v < ends[x] ? 255 : 0) * (e < 0.3 ? (Math.random() < Math.pow(e / 0.3, 1.5) ? 1 : 0) : 1); // kart kenarları tel tel incelir
       }
       c.putImageData(img, 0, 0);
     }, { rep: 1 });
@@ -1262,15 +1262,15 @@
     }
     var pony = null, LS = LT ? 5 : 9;
     switch (style) {
-      case 'long': hangCards(LT ? 12 : 24, 1.0, -0.3, 0.05, false, LS); break;
-      case 'wavy': hangCards(LT ? 10 : 20, 1.05, -0.16, 0.05, true, LS); break;
+      case 'long': hangCards(LT ? 12 : 24, 1.2, -0.3, 0.055, false, LS); break;
+      case 'wavy': hangCards(LT ? 10 : 20, 1.2, -0.16, 0.055, true, LS); break;
       case 'mullet': hangCards(LT ? 6 : 10, 2.1, -0.22, 0.055, false, LS); break;
       case 'pony': {
         var pa = hat ? onHead(PI, 0.02, 0.004) : onHead(PI, 0.32, 0.004);
         pony = G(head, pa.x, pa.y, pa.z);
         var pt = [new T.Vector3(0, 0, 0), new T.Vector3(0, -0.015, -0.03), new T.Vector3(0, -0.08, -0.05), new T.Vector3(0, -0.16, -0.045), new T.Vector3(0, -0.24, -0.03)];
         var aP = new Acc();
-        aP.tube(pt, 0.021, 0.007, LT ? 6 : 10, LS, 3, hcol);
+        aP.tube(pt, 0.021, 0.007, LT ? 6 : 10, LS, -1, hcol);
         aP.geo(new T.TorusGeometry(0.014, 0.005, 4, LT ? 8 : 12), mtx(0, -0.006, -0.012, 1.2, 0, 0), function () { return lc('#1c1c22'); }, false, 0.5);
         var pg = aP.build(); if (pg) M(pg, MAT('#ffffff', 0.6, { map: cardTex, vc: true, at: 0.4, side: T.DoubleSide }), pony, 0, 0, 0);
         break;
@@ -1279,7 +1279,7 @@
         if (hat) break;
         var bp = style === 'bun' ? onHead(PI, 0.55, 0.026) : onHead(PI, 0.96, 0.024), br = style === 'bun' ? 0.042 : 0.034;
         aCard.geo(new T.SphereGeometry(br, LT ? 10 : 16, LT ? 8 : 12), mtx(bp.x, bp.y, bp.z, style === 'bun' ? -0.9 : -0.2, 0, 0, 1, 0.92, 1), function (s) { return hcol(s * 0.5); });
-        var bv = aCard.u; for (var bi = aCard.u.length - (LT ? 11 * 9 : 17 * 13) * 2 + 1; bi < aCard.u.length; bi += 2) bv[bi] = 0.3 + bv[bi] * 0.4; // dokunun uç (şeffaf) kısmına düşmesin
+        var bv = aCard.u; for (var bi = aCard.u.length - (LT ? 11 * 9 : 17 * 13) * 2 + 1; bi < aCard.u.length; bi += 2) { bv[bi] = 0.75 + bv[bi] * 0.2; bv[bi - 1] = 0.36 + bv[bi - 1] * 0.28; } // dokunun opak kök / orta kısmı: şeffaf uç ve kenarlar topuzu delmesin
         aCard.geo(new T.TorusGeometry(br * 0.62, 0.005, 4, LT ? 8 : 12), mtx(bp.x * 0.9, bp.y - (style === 'bun' ? 0.01 : 0.022), bp.z * 0.9 - (style === 'bun' ? -0.012 : 0), style === 'bun' ? -0.9 + PI / 2 : PI / 2 - 0.2, 0, 0), function () { return lc('#1c1c22'); }, false, 0.5);
         break;
       }
@@ -1314,9 +1314,18 @@
         spk.forEach(function (q) {
           var dvv = new T.Vector3(q[0], q[1], q[2]).normalize(), o3 = hpt(dvv.x, dvv.y, dvv.z, { x: 0, y: 0, z: 0 }), t0 = hairTh(dvv.x, dvv.y, dvv.z, o3), L3 = Math.sqrt(o3.x * o3.x + o3.y * o3.y + o3.z * o3.z);
           var base3 = new T.Vector3(o3.x, o3.y, o3.z).multiplyScalar((L3 + t0 * 0.15) / L3), dir = dvv.clone().add(new T.Vector3(0, 0.15, -0.3)).normalize();
+          if (style !== 'mohawk') { // diken: kafa derisinden çıkan, uca doğru incelen tel demeti (kavisli tüp)
+            var rootP = new T.Vector3(o3.x, o3.y + HC, o3.z).multiplyScalar(1).add(dvv.clone().multiplyScalar(t0 * 0.05)), side = new T.Vector3().crossVectors(dir, dvv).normalize();
+            [-1, 0, 1].forEach(function (k2) {
+              if (LT && k2) return;
+              var r0 = rootP.clone().addScaledVector(side, k2 * 0.006), L4 = q[3] * (k2 ? 0.8 : 1);
+              aCard.tube([r0, r0.clone().addScaledVector(dvv, L4 * 0.4).addScaledVector(dir, L4 * 0.15), r0.clone().addScaledVector(dir, L4 * 0.75).addScaledVector(side, k2 * 0.004), r0.clone().addScaledVector(dir, L4).addScaledVector(new T.Vector3(0, -1, 0), L4 * 0.08)], q[4] * 0.45, 0.0012, LT ? 4 : 5, LT ? 3 : 5, -1, function (t) { return hcol(0.35 + t * 0.65); });
+            });
+            return;
+          }
           var qq = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir), cone = new T.ConeGeometry(q[4], q[3], LT ? 5 : 7, 1, true);
           cone.translate(0, q[3] / 2, 0);
-          var mm = new T.Matrix4().compose(new T.Vector3(base3.x, base3.y + HC, base3.z), qq, new T.Vector3(style === 'spiky' ? 1 : 0.4, 1, 1));
+          var mm = new T.Matrix4().compose(new T.Vector3(base3.x, base3.y + HC, base3.z), qq, new T.Vector3(0.4, 1, 1));
           aCard.geo(cone, mm, function (t) { return hcol(0.3 + t * 0.7); }, true);
         });
         break;
@@ -1324,7 +1333,7 @@
     }
     if (beard === 'handlebar') SIDES.forEach(function (s) {
       var mz = surfZ(0.026, -0.046) + 0.004;
-      aCard.tube([new T.Vector3(s * 0.022, HC - 0.044, mz + 0.002), new T.Vector3(s * 0.034, HC - 0.047, mz - 0.004), new T.Vector3(s * 0.043, HC - 0.04, mz - 0.01), new T.Vector3(s * 0.045, HC - 0.03, mz - 0.012)], 0.0045, 0.0012, LT ? 4 : 6, LT ? 4 : 8, 1, function () { return lc(beardC); });
+      aCard.tube([new T.Vector3(s * 0.022, HC - 0.044, mz + 0.002), new T.Vector3(s * 0.034, HC - 0.047, mz - 0.004), new T.Vector3(s * 0.043, HC - 0.04, mz - 0.01), new T.Vector3(s * 0.045, HC - 0.03, mz - 0.012)], 0.0045, 0.0012, LT ? 4 : 6, LT ? 4 : 8, -1, function () { return lc(beardC); });
     });
     var cg = aCard.build(); if (cg) M(cg, MAT('#ffffff', gloss ? 0.4 : 0.62, { map: cardTex, vc: true, at: 0.4, side: T.DoubleSide }), head, 0, 0, 0);
     var tg = aTw.build(); if (tg) M(tg, MAT('#ffffff', 0.85, { map: twistTex, vc: true }), head, 0, 0, 0);
