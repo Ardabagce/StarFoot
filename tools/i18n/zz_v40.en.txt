@@ -1,0 +1,47 @@
+19572|From the streets to legend
+19573|Catch the scouts' eye in a street match or at academy trials. From the academy to the first team, then on to world stardom: you write your story.
+19574|Catch the scouts' eye in a street match or at academy trials.
+19575|From the academy to the first team, then on to world stardom: you write your story.
+19576|First team
+19577|Matches
+19578|You play the key moments
+19579|Matches unfold minute by minute. When a chance comes, the game pauses and the ball is yours: pull back, let go, goal!
+19580|Matches unfold minute by minute.
+19581|When a chance comes, the game pauses and the ball is yours: pull back, let go, goal!
+19582|Key moment
+19583|Try the key moments
+19584|Development
+19585|Train, rise, sign
+19586|You get 3 actions every week: train, rest, talk to your coach. As your stats climb, big clubs come knocking; negotiate your contract with your agent.
+19587|You get 3 actions every week: train, rest, talk to your coach.
+19588|As your stats climb, big clubs come knocking; negotiate your contract with your agent.
+19589|4-year contract
+19590|Transfer
+19591|Your phone
+19592|Your life in your pocket
+19593|Win followers on StarFeed and chat with your family, coach and teammates in Messages. Your Starpedia page grows with your career, and the news is all about you.
+19594|Win followers on StarFeed and chat with your family, coach and teammates in Messages.
+19595|Your Starpedia page grows with your career, and the news is all about you.
+19596|Coach: You're starting this week!
+19597|Your goal went viral!
+19598|Be a star off the pitch too
+19599|Explore venues on the city map, upgrade your home, choose your style. Spend your weekly Star Tokens on experiences and raise your Star Life level.
+19600|Explore venues on the city map, upgrade your home, choose your style.
+19601|Spend your weekly Star Tokens on experiences and raise your Star Life level.
+19602|City map
+19603|Venues
+19604|Write your name into history
+19605|League and cup triumphs, the national team, the Golden Star award, broken records... When you retire, your career enters the Hall of Fame.
+19606|League and cup triumphs, the national team, the Golden Star award, broken records...
+19607|When you retire, your career enters the Hall of Fame.
+19608|You're ready
+19609|Your first match awaits
+19610|Enter your name, pick your position and take the field. StarFoot is free to play; there's no rush, go at your own pace.
+19611|Enter your name, pick your position and take the field.
+19612|StarFoot is free to play; there's no rush, go at your own pace.
+19613|Back to main menu
+19614|Start your career
+19615|StarFoot introduction
+19616|Game tour: what's in StarFoot?
+19617|Level {}
+19618|Page {}

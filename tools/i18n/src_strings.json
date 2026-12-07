@@ -1203,7 +1203,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"nego2.js"
+"nego2.js",
+"onboarding.js"
 ],
 "Bu sezon geçerli": [
 "career2.js",
@@ -2426,6 +2427,7 @@
 "lpath.js",
 "match.js",
 "meta.js",
+"onboarding.js",
 "school.js",
 "shootout.js",
 "wc.js",
@@ -2651,7 +2653,8 @@
 "lang-zh.js"
 ],
 "StarfootCloud": [
-"cloud.js"
+"cloud.js",
+"onboarding.js"
 ],
 "☁️ Kariyerlerin iCloud\\'dan geri yüklendi": [
 "cloud.js"
@@ -3318,6 +3321,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phonemap.js",
 "places.js"
 ],
@@ -3583,6 +3587,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "wcx.js"
 ],
 "İlk 4": [
@@ -4735,6 +4740,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "plusx.js",
 "wc.js"
 ],
@@ -4763,7 +4769,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Enerji toplanır, sakatlar hızlı iyileşir.": [
 "coach3.js",
@@ -5615,6 +5622,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "starlife-lv.js"
 ],
 "Renk": [
@@ -6992,7 +7000,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Federasyon görevine son verdi": [
 "coach4.js",
@@ -8105,6 +8114,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "star.js"
 ],
 "Kulüp efsaneleri (100+ maç)": [
@@ -9723,6 +9733,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "match.js",
+"onboarding.js",
 "places-b.js",
 "player.js"
 ],
@@ -10898,7 +10909,8 @@
 ],
 "Transfer": [
 "coachui.js",
-"game.js"
+"game.js",
+"onboarding.js"
 ],
 "Kulüp": [
 "coachui.js",
@@ -11252,7 +11264,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Başkan seni görmek istiyor": [
 "coachui.js",
@@ -15726,6 +15739,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "tutorial.js"
 ],
 "Serbest vuruş": [
@@ -15795,6 +15809,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "tutorial.js"
 ],
 "Uzaktan": [
@@ -15825,6 +15840,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "value.js",
 "valueapp.js"
 ],
@@ -16260,7 +16276,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Sarı / kırmızı kart": [
 "cstats.js",
@@ -38720,6 +38737,7 @@
 "home3d.js",
 "lang-en.js",
 "legacy.js",
+"onboarding.js",
 "oyna-r8k4tq.html",
 "places.js"
 ],
@@ -38728,6 +38746,7 @@
 "home3d.js",
 "lang-en.js",
 "legacy.js",
+"onboarding.js",
 "oyna-r8k4tq.html",
 "places.js"
 ],
@@ -39625,6 +39644,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "tutorial.js"
 ],
 "BIB": [
@@ -41067,6 +41087,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "util.js",
 "wc.js",
 "wcx.js"
@@ -41125,6 +41146,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "legacy.js",
+"onboarding.js",
 "value.js",
 "valueapp.js"
 ],
@@ -44913,6 +44935,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phone.js",
 "star.js"
 ],
@@ -45258,6 +45281,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phone.js"
 ],
 "Altyapı antrenörü": [
@@ -45840,6 +45864,7 @@
 ],
 "(prefers-reduced-motion: reduce)": [
 "fx.js",
+"onboarding.js",
 "sfa.js"
 ],
 "Kaleciler ve savunma daha zayıf, nişan yardımı güçlü, antrenmanda daha hızlı gelişirsin.": [
@@ -53856,7 +53881,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Yeni": [
 "game.js",
@@ -54279,6 +54305,7 @@
 "DOMContentLoaded": [
 "game.js",
 "i18n.js",
+"onboarding.js",
 "phone.js",
 "store.js",
 "util.js",
@@ -55732,6 +55759,7 @@
 "lang-zh.js",
 "match.js",
 "minigame.js",
+"onboarding.js",
 "phone.js",
 "shootout.js",
 "wc.js"
@@ -55821,6 +55849,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "places.js",
 "starlife-lv.js",
 "tokens.js"
@@ -56270,7 +56299,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Sosyal medya": [
 "hub.js",
@@ -56603,7 +56633,8 @@
 "lang-zh.js"
 ],
 "Escape": [
-"hub.js"
+"hub.js",
+"onboarding.js"
 ],
 "Türkçe": [
 "i18n.js",
@@ -61246,7 +61277,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"onboarding.js"
 ],
 "Efsaneler Salonu'nda": [
 "lang-ar.js",
@@ -62307,6 +62339,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "tutorial.js"
 ],
 "Frikik": [
@@ -62320,6 +62353,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "tutorial.js"
 ],
 "Top kapmak": [
@@ -82947,6 +82981,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phonemap.js",
 "socialart.js",
 "starlife-lv.js"
@@ -102306,6 +102341,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phone.js"
 ],
 "Takvim": [
@@ -102319,6 +102355,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phone.js"
 ],
 "Banka": [
@@ -102345,6 +102382,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phone.js"
 ],
 "Scout izliyor olabilir": [
@@ -113916,6 +113954,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
+"onboarding.js",
 "phonemap.js",
 "places.js"
 ],
@@ -116691,6 +116730,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phonemap.js",
 "places.js",
 "starlife.js"
@@ -117634,6 +117674,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "starlife.js"
 ],
 "Taraftar sevgisi": [
@@ -118231,6 +118272,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "nego2.js",
+"onboarding.js",
 "starlife.js"
 ],
 "32 yaşından sonra ve ünün 40'ı geçince kanallar teklif getirir.": [
@@ -137032,6 +137074,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "star.js"
 ],
 "Alışveriş merkezi": [
@@ -139354,6 +139397,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "phonemap.js",
 "places.js"
 ],
@@ -238926,6 +238970,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "starlife-lv.js"
 ],
 "Özel renk": [
@@ -242538,6 +242583,43 @@
 "لديك Diamond بالفعل.": [
 "lang-ar.js"
 ],
+"Ödeme onay bekliyor. Onaylanınca otomatik eklenecek.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"Ödeme onay bekliyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Onaylanınca otomatik eklenecek.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "(Asist)": [
 "lang-ar.js",
 "lang-de.js",
@@ -244439,6 +244521,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "player.js"
 ],
 "Hızlı hızlı dokun": [
@@ -245542,6 +245625,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"onboarding.js",
 "player.js"
 ],
 "Pas trafiği yarıda kaldı ama top hâlâ sende.": [
@@ -406837,6 +406921,30 @@
 "لديك DIAMOND بالفعل.": [
 "lang-ar.js"
 ],
+"ÖDEME ONAY BEKLİYOR.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ONAYLANINCA OTOMATİK EKLENECEK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -495735,6 +495843,15 @@
 "Du hast Diamond bereits.": [
 "lang-de.js"
 ],
+"Die Zahlung wartet auf Bestätigung. Sie wird nach der Bestätigung automatisch hinzugefügt.": [
+"lang-de.js"
+],
+"Die Zahlung wartet auf Bestätigung.": [
+"lang-de.js"
+],
+"Sie wird nach der Bestätigung automatisch hinzugefügt.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -531700,6 +531817,12 @@
 "lang-de.js"
 ],
 "DU HAST DIAMOND BEREITS.": [
+"lang-de.js"
+],
+"DIE ZAHLUNG WARTET AUF BESTÄTIGUNG.": [
+"lang-de.js"
+],
+"SIE WIRD NACH DER BESTÄTIGUNG AUTOMATISCH HINZUGEFÜGT.": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -579407,6 +579530,15 @@
 "You already have Diamond.": [
 "lang-en.js"
 ],
+"Payment is awaiting approval. It will be added automatically once approved.": [
+"lang-en.js"
+],
+"Payment is awaiting approval.": [
+"lang-en.js"
+],
+"It will be added automatically once approved.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -614632,6 +614764,12 @@
 "lang-en.js"
 ],
 "YOU ALREADY HAVE DIAMOND.": [
+"lang-en.js"
+],
+"PAYMENT IS AWAITING APPROVAL.": [
+"lang-en.js"
+],
+"IT WILL BE ADDED AUTOMATICALLY ONCE APPROVED.": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -662445,6 +662583,15 @@
 "Ya tienes Diamond.": [
 "lang-es.js"
 ],
+"El pago está pendiente de aprobación. Se añadirá automáticamente cuando se apruebe.": [
+"lang-es.js"
+],
+"El pago está pendiente de aprobación.": [
+"lang-es.js"
+],
+"Se añadirá automáticamente cuando se apruebe.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -697753,6 +697900,12 @@
 "lang-es.js"
 ],
 "YA TIENES DIAMOND.": [
+"lang-es.js"
+],
+"EL PAGO ESTÁ PENDIENTE DE APROBACIÓN.": [
+"lang-es.js"
+],
+"SE AÑADIRÁ AUTOMÁTICAMENTE CUANDO SE APRUEBE.": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -745081,6 +745234,15 @@
 "Tu as déjà Diamond.": [
 "lang-fr.js"
 ],
+"Le paiement est en attente de validation. Il sera ajouté automatiquement une fois validé.": [
+"lang-fr.js"
+],
+"Le paiement est en attente de validation.": [
+"lang-fr.js"
+],
+"Il sera ajouté automatiquement une fois validé.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -779794,6 +779956,12 @@
 "lang-fr.js"
 ],
 "TU AS DÉJÀ DIAMOND.": [
+"lang-fr.js"
+],
+"LE PAIEMENT EST EN ATTENTE DE VALIDATION.": [
+"lang-fr.js"
+],
+"IL SERA AJOUTÉ AUTOMATIQUEMENT UNE FOIS VALIDÉ.": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -826620,6 +826788,15 @@
 "Kamu sudah punya Diamond.": [
 "lang-id.js"
 ],
+"Pembayaran menunggu persetujuan. Akan ditambahkan otomatis setelah disetujui.": [
+"lang-id.js"
+],
+"Pembayaran menunggu persetujuan.": [
+"lang-id.js"
+],
+"Akan ditambahkan otomatis setelah disetujui.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -861060,6 +861237,12 @@
 "lang-id.js"
 ],
 "KAMU SUDAH PUNYA DIAMOND.": [
+"lang-id.js"
+],
+"PEMBAYARAN MENUNGGU PERSETUJUAN.": [
+"lang-id.js"
+],
+"AKAN DITAMBAHKAN OTOMATIS SETELAH DISETUJUI.": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -907861,6 +908044,15 @@
 "Hai già Diamond.": [
 "lang-it.js"
 ],
+"Il pagamento è in attesa di approvazione. Verrà aggiunto automaticamente una volta approvato.": [
+"lang-it.js"
+],
+"Il pagamento è in attesa di approvazione.": [
+"lang-it.js"
+],
+"Verrà aggiunto automaticamente una volta approvato.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -942279,6 +942471,12 @@
 "lang-it.js"
 ],
 "HAI GIÀ DIAMOND.": [
+"lang-it.js"
+],
+"IL PAGAMENTO È IN ATTESA DI APPROVAZIONE.": [
+"lang-it.js"
+],
+"VERRÀ AGGIUNTO AUTOMATICAMENTE UNA VOLTA APPROVATO.": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -990127,6 +990325,15 @@
 "Você já tem o Diamond.": [
 "lang-pt.js"
 ],
+"O pagamento aguarda aprovação. Será adicionado automaticamente quando for aprovado.": [
+"lang-pt.js"
+],
+"O pagamento aguarda aprovação.": [
+"lang-pt.js"
+],
+"Será adicionado automaticamente quando for aprovado.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -1024169,6 +1024376,12 @@
 "VOCÊ JÁ TEM O DIAMOND.": [
 "lang-pt.js"
 ],
+"O PAGAMENTO AGUARDA APROVAÇÃO.": [
+"lang-pt.js"
+],
+"SERÁ ADICIONADO AUTOMATICAMENTE QUANDO FOR APROVADO.": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -1035233,13 +1035446,15 @@
 "minigame.js"
 ],
 "ArrowLeft": [
-"minigame.js"
+"minigame.js",
+"onboarding.js"
 ],
 "KeyA": [
 "minigame.js"
 ],
 "ArrowRight": [
-"minigame.js"
+"minigame.js",
+"onboarding.js"
 ],
 "KeyD": [
 "minigame.js"
@@ -1051991,6 +1052206,160 @@
 "Görüşme tamam: {}/hafta{}{}": [
 "nego2.js"
 ],
+"depo yazılamadı": [
+"onboarding.js"
+],
+"Sokaktan efsaneye": [
+"onboarding.js"
+],
+"Mahalle maçında ya da altyapı seçmelerinde scoutların gözüne gir. Altyapıdan A takıma, oradan dünya yıldızlığına: hikâyeni sen yazarsın.": [
+"onboarding.js"
+],
+"A takım": [
+"onboarding.js"
+],
+"Maçlar": [
+"onboarding.js"
+],
+"Kritik anları sen oyna": [
+"onboarding.js"
+],
+"Maçlar dakika dakika akar. Pozisyon gelince oyun durur ve top sana gelir: parmağını geri çek, bırak, gol!": [
+"onboarding.js"
+],
+"Kritik an": [
+"onboarding.js"
+],
+"Çalım": [
+"onboarding.js"
+],
+"Kritik anları dene": [
+"onboarding.js"
+],
+"Gelişim": [
+"onboarding.js"
+],
+"Çalış, yüksel, imzala": [
+"onboarding.js"
+],
+"Her hafta 3 aksiyon hakkın var: antrenman yap, dinlen, hocanla konuş. Statların yükseldikçe büyük kulüpler kapını çalar; sözleşmeni menajerinle pazarlık et.": [
+"onboarding.js"
+],
+"4 yıllık sözleşme": [
+"onboarding.js"
+],
+"Telefonun": [
+"onboarding.js"
+],
+"Hayatın cebinde": [
+"onboarding.js"
+],
+"StarFeed'de takipçi topla, Mesajlar'da ailen, hocan ve takım arkadaşlarınla yazış. Starpedia sayfan kariyerinle büyür, haberler adını konuşur.": [
+"onboarding.js"
+],
+"StarFeed": [
+"onboarding.js",
+"phone.js"
+],
+"linear-gradient(150deg,#2a4fa8,#0a1530)": [
+"onboarding.js"
+],
+"linear-gradient(135deg,#5ee27a,#1fa646)": [
+"onboarding.js",
+"phone.js"
+],
+"linear-gradient(135deg,#ffffff,#d9dee9)": [
+"onboarding.js"
+],
+"linear-gradient(135deg,#ffd76a,#e0a10e)": [
+"onboarding.js",
+"phone.js"
+],
+"linear-gradient(135deg,#4fb3ff,#1f4fbf)": [
+"onboarding.js"
+],
+"linear-gradient(135deg,#ff6f8a,#c2416b)": [
+"onboarding.js",
+"phone.js"
+],
+"Hoca: Bu hafta ilk 11'desin!": [
+"onboarding.js"
+],
+"Golün viral oldu!": [
+"onboarding.js"
+],
+"Saha dışında da yıldız ol": [
+"onboarding.js"
+],
+"Şehir haritasında mekânları gez, evini büyüt, tarzını seç. Haftalık Yıldız Token'larınla deneyimler yaşa, Yıldız Hayatı seviyeni yükselt.": [
+"onboarding.js"
+],
+"Seviye 7": [
+"onboarding.js"
+],
+"Şehir haritası": [
+"onboarding.js"
+],
+"Mekânlar": [
+"onboarding.js"
+],
+"Tarihe adını yaz": [
+"onboarding.js"
+],
+"Lig ve kupa zaferleri, milli takım, Altın Yıldız ödülü, kırılan rekorlar... Emekli olunca kariyerin Efsaneler Salonu'na girer.": [
+"onboarding.js"
+],
+"Hazırsın": [
+"onboarding.js"
+],
+"İlk maçın seni bekliyor": [
+"onboarding.js"
+],
+"Adını yaz, mevkini seç ve sahaya çık. StarFoot ücretsiz oynanır; acele yok, kendi hızında ilerle.": [
+"onboarding.js"
+],
+"Ana menüye dön": [
+"onboarding.js"
+],
+"Kariyerine başla": [
+"onboarding.js"
+],
+"StarFoot tanıtımı": [
+"onboarding.js"
+],
+"[data-ob], [data-dot]": [
+"onboarding.js"
+],
+".onb-lmenu, input, select, textarea": [
+"onboarding.js"
+],
+"button, a": [
+"onboarding.js"
+],
+"backButton": [
+"onboarding.js"
+],
+".onb-lmenu:not(.hidden)": [
+"onboarding.js"
+],
+".mt-moment.tut-play [data-x]": [
+"onboarding.js"
+],
+"scale({})": [
+"onboarding.js"
+],
+".onb-copy h2": [
+"onboarding.js"
+],
+".onb-count b": [
+"onboarding.js"
+],
+"800 italic {}px \"Saira Condensed\", \"Arial Narrow\", sans-serif": [
+"onboarding.js"
+],
+".onb-lbtn b": [
+"onboarding.js"
+],
 "Aurum Edition": [
 "phone.js"
 ],
@@ -1052041,9 +1052410,6 @@
 "gkQ": [
 "phone.js"
 ],
-"linear-gradient(135deg,#ff6f8a,#c2416b)": [
-"phone.js"
-],
 "Olur, 8\\'de hazır ol": [
 "phone.js"
 ],
@@ -1052086,9 +1052452,6 @@
 "kW": [
 "phone.js"
 ],
-"linear-gradient(135deg,#ffd76a,#e0a10e)": [
-"phone.js"
-],
 "linear-gradient(135deg,#14a08d,#0b5e53)": [
 "phone.js"
 ],
@@ -1052117,12 +1052480,6 @@
 "phone.js"
 ],
 "linear-gradient(135deg,#8a93a6,#4b5363)": [
-"phone.js"
-],
-"linear-gradient(135deg,#5ee27a,#1fa646)": [
-"phone.js"
-],
-"StarFeed": [
 "phone.js"
 ],
 "linear-gradient(150deg,#16306f,#0a1530)": [
@@ -1059557,6 +1059914,9 @@
 "tokens.js"
 ],
 "{} Eğitime başla": [
+"tutorial.js"
+],
+"Oyun turu: StarFoot'ta neler var?": [
 "tutorial.js"
 ],
 "Federasyonun": [

@@ -57,6 +57,7 @@ const Tutorial = {
       const el = Tutorial.el();
       let i = start;
       const done = new Set();
+      const tour = typeof Onboarding !== 'undefined' && !Onboarding.st && !(typeof Game !== 'undefined' && Game.state);
       const close = (v) => { el.classList.add('hidden'); el.innerHTML = ''; Tutorial.set(v); res(); };
       const draw = () => {
         const s = TUT_STEPS[i], last = i === TUT_STEPS.length - 1;
@@ -75,8 +76,12 @@ const Tutorial = {
               <button class="btn btn-ghost" data-tut="prev" ${i ? '' : 'disabled'}>‹ <span>Geri</span></button>
               <button class="btn ${last ? 'btn-big' : ''}" data-tut="next">${last ? 'Oynamaya başla' : '<span>Sonraki</span> ›'}</button>
             </div>
+            ${tour && i === 0 ? `<button class="btn btn-ghost tut-tour" data-tut="tour">${Icon('star')} <span>Oyun turu: StarFoot'ta neler var?</span></button>` : ''}
           </div>`;
         el.querySelector('[data-tut="skip"]').onclick = () => close('skipped');
+        // ana menüden açıldıysa: oyunun tanıtım turu (eğitim durumu değişmez)
+        const tb = el.querySelector('[data-tut="tour"]');
+        if (tb) tb.onclick = () => { el.classList.add('hidden'); el.innerHTML = ''; res(); Onboarding.open({ replay: true }); };
         el.querySelector('[data-tut="prev"]').onclick = () => { if (i) { i--; draw(); } };
         el.querySelector('[data-tut="next"]').onclick = () => { if (last) close('done'); else { i++; draw(); } };
         U.$$('[data-dot]', el).forEach((d) => (d.onclick = () => { i = +d.dataset.dot; draw(); }));
