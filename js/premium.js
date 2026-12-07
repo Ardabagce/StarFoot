@@ -202,6 +202,8 @@ const Premium = {
     if (typeof Game !== 'undefined' && Game.state && !document.getElementById('hub').classList.contains('hidden')) Game.render();
   },
   async buy() {
+    // zaten sahip olunan kapsam bir daha satın alınmasın (Premium+ ve Diamond, Premium'u içerir)
+    if (Premium.active || Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Game.toast('⭐ Premium zaten sende.', 'good'); if (Game.state) Game.render(); return; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return;
     Premium.busy = true;
@@ -321,7 +323,8 @@ const Plus = {
     } catch (e) { return false; }
   },
   async buy(src) {
-    if (Plus.ownedAndroid()) { Game.toast('⭐ Premium+ zaten sende.', 'good'); return true; }
+    // Premium+ (ya da onu içeren Diamond) zaten alınmışsa hiçbir platformda bir daha satın alınmasın
+    if (Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Game.toast('⭐ Premium+ zaten sende.', 'good'); return true; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return false;
     Premium.busy = true;
@@ -375,7 +378,8 @@ const Plus = {
     src = src || 'plus';
     Premium.track('plus_view', { source: src });
     if (typeof Nudge !== 'undefined') Nudge.seen();
-    if (Plus.ownedAndroid()) { Paywall.open({ kind: 'plus', tag: 'Premium+', title: 'Premium+', sub: 'Premium+ sende! Tüm özellikler açık.', body: Plus.perksHtml(false), btns: [{ t: 'Harika!', cls: 'btn-big pw-cta pw-c' }] }); return; }
+    // Premium+ (ya da onu içeren Diamond) zaten sende: satın alma yok, yalnız bilgi (tüm platformlar)
+    if (Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Paywall.open({ kind: 'plus', tag: 'Premium+', title: 'Premium+', sub: 'Premium+ sende! Tüm özellikler açık.', body: Plus.perksHtml(false), btns: [{ t: 'Harika!', cls: 'btn-big pw-cta pw-c' }] }); return; }
     const up = Premium.active;
     const pr = Plus.priceOf();
     const btns = [];
@@ -440,6 +444,8 @@ const Packs = {
     } catch (e) { return false; }
   },
   async buy(k) {
+    // mod zaten açıksa (kendisi, Premium+ ya da Diamond ile) bir daha satın alınmasın; çağıran modu açar
+    if (Packs.owns(k)) return true;
     const P = Premium.plugin(), x = PACKS[k];
     if (!P || Premium.busy) return false;
     Premium.busy = true;
@@ -473,7 +479,7 @@ const Packs = {
     const can = Premium.available();
     const pr = Packs.price[k];
     const btns = [];
-    if (can) btns.push({ t: Paywall.cta(Icon(x.ic), 'Satın al', pr ? pr.s : ''), cls: 'btn-big pw-cta', fn: () => Packs.buy(k).then((ok) => { if (ok) { Packs.open(k); Paywall.thanks('pack', k); } }) });
+    if (can) btns.push({ t: Paywall.cta(Icon(x.ic), 'Satın al', pr ? pr.s : ''), cls: 'btn-big pw-cta', fn: () => { const was = Packs.owns(k); Packs.buy(k).then((ok) => { if (ok) { Packs.open(k); if (!was) Paywall.thanks('pack', k); } }); } });
     if (can && !Plus.active && k !== 'coach') btns.push({ t: `${Icon('star')} Premium+ ile dahil`, cls: 'btn-ghost', fn: () => Plus.pitch('', 'pack_' + k) });
     if (can && typeof Diamond !== 'undefined' && Diamond.enabled()) btns.push({ t: `${Diamond.gem(18)} <span lang="en">Diamond'da var</span>`, cls: 'btn-ghost', fn: () => Diamond.pitch('pack_' + k) });
     if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore().then(() => { if (Packs.owns(k)) Packs.open(k); }) });

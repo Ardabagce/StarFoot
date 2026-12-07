@@ -37,3 +37,11 @@
 3500|Génial !
 6868|Inclus dans Diamond
 19560|+{p} % de bonus
+19561|Tu as Premium !
+19562|Tous les avantages Premium sont débloqués.
+19564|Tu as déjà Premium.
+19566|Tu as déjà Premium+.
+19568|Tu as déjà Diamond.
+19563|⭐ Tu as déjà Premium.
+19565|⭐ Tu as déjà Premium+.
+19567|💎 Tu as déjà Diamond.

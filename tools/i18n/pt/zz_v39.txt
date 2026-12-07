@@ -37,3 +37,11 @@
 3500|Incrível!
 6868|Incluído no Diamond
 19560|+{p}% de bônus
+19561|Você tem o Premium!
+19562|Todas as vantagens Premium estão liberadas.
+19564|Você já tem o Premium.
+19566|Você já tem o Premium+.
+19568|Você já tem o Diamond.
+19563|⭐ Você já tem o Premium.
+19565|⭐ Você já tem o Premium+.
+19567|💎 Você já tem o Diamond.

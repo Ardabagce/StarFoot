@@ -37,3 +37,11 @@
 3500|Keren!
 6868|Termasuk di Diamond
 19560|bonus +{p}%
+19561|Kamu sudah punya Premium!
+19562|Semua keistimewaan Premium terbuka.
+19564|Kamu sudah punya Premium.
+19566|Kamu sudah punya Premium+.
+19568|Kamu sudah punya Diamond.
+19563|⭐ Kamu sudah punya Premium.
+19565|⭐ Kamu sudah punya Premium+.
+19567|💎 Kamu sudah punya Diamond.

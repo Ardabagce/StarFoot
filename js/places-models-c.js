@@ -386,7 +386,7 @@
   };
 
   /* ================= düğün ================= */
-  /* c_arch 3x1: çiçekli düğün kemeri (arka), önünde küçük masa */
+  /* c_arch 3x1: çiçekli düğün kemeri (arka), önünde küçük masa; seats 0: -x, 1: +x (çift kemerin altında karşılıklı durur) */
   M.c_arch = function (k, g, W, D, o) {
     var P = k.P;
     k.mm(g, 'c_arFrame', k.mat('#f6f3ec', .5), function () { return [P.cy(.05, .06, 2.2, -1.1, 0, -.2, '#fff', 8), P.cy(.05, .06, 2.2, 1.1, 0, -.2, '#fff', 8), P.tor(1.1, .05, 0, 2.2, -.2, '#fff', [0, 0, 0], PI, 18), P.box(.7, .75, .35, 0, 0, .1)]; });
@@ -396,6 +396,7 @@
       a.push(P.sp(.1, -.15, .8, .1, '#e86a8a', 7)); a.push(P.sp(.1, .12, .82, .12, '#f6f3ec', 7)); a.push(P.cy(.04, .04, .14, .2, .75, .05, '#f6f3ec', 8));
       return a;
     });
+    g.userData.seats = [[-.6, .32, PI / 2], [.6, .32, -PI / 2]];
   };
   /* c_aisle 1x5 (yürünür): beyaz yol halısı ve gül yaprakları */
   M.c_aisle = function (k, g, W, D, o) {
@@ -415,11 +416,12 @@
     k.mm(g, 'c_wcBows', k.vc(.7), function () { var a = []; seats.forEach(function (s) { a.push(P.sp(.07, s[0] - .14, .82, s[1] + .21, '#e86a8a', 6, [1.4, .7, .5])); a.push(P.sp(.07, s[0] + .14, .82, s[1] + .21, '#e86a8a', 6, [1.4, .7, .5])); a.push(P.sp(.045, s[0], .82, s[1] + .22, '#d6337f', 6)); }); return a; });
     g.userData.seats = seats; g.userData.seatH = .46;
   };
-  /* c_cake 1x1: düğün pastası (3 kat) masada */
+  /* c_cake 1x1: düğün pastası (3 kat) masada; seats 0, 1: önde yan yana (pastaya, -z'ye bakar) */
   M.c_cake = function (k, g, W, D, o) {
     var P = k.P;
     k.mm(g, 'c_ckTable', k.mat('#f7f4ee', .8), function () { return [P.cy(.42, .45, .76, 0, 0, 0, '#fff', 16)]; });
     k.mm(g, 'c_ckCake', k.vc(.6), function () { return [P.cy(.26, .26, .2, 0, .76, 0, '#fbf6ee', 18), P.cy(.19, .19, .18, 0, .96, 0, '#fbf6ee', 18), P.cy(.12, .12, .16, 0, 1.14, 0, '#fbf6ee', 16), P.tor(.26, .015, 0, .78, 0, '#e8c9a8', [PI / 2, 0, 0]), P.tor(.19, .015, 0, .98, 0, '#e8c9a8', [PI / 2, 0, 0]), P.sp(.04, -.05, 1.33, 0, '#e86a8a', 6), P.sp(.035, .05, 1.33, .02, '#f2b6c8', 6), P.box(.25, .01, .04, .2, .77, .3, '#c9ced4', [0, .5, 0])]; });
+    g.userData.seats = [[-.32, .72, PI], [.32, .72, PI]];
   };
   /* c_wtable 3x2: uzun ziyafet masası (beyaz örtü, mumlar); seats 0,1 arka (+z'ye bakar), 2,3 ön (-z'ye bakar) */
   M.c_wtable = function (k, g, W, D, o) {
@@ -437,11 +439,12 @@
     k.mm(g, 'c_lgPost', k.wood('#6b4a2a', .7), function () { return [P.box(.1, 2.5, .1, 0, 0, 0), P.box(.5, .06, .06, .2, 2.35, 0)]; });
     noShadow(k.mm(g, 'c_lgBulbs', k.emis('#fff1c8', '#ffd27a', 1.8), function () { var a = []; for (var i = 0; i < 6; i++) a.push(P.sp(.045, .42 - i * .12, 2.25 - Math.sin(i / 5 * PI) * .25, .05, '#fff', 7)); return a; }));
   };
-  /* c_dance 4x3 (yürünür): ahşap dans pisti, kenarlarda ışık */
+  /* c_dance 4x3 (yürünür): ahşap dans pisti, kenarlarda ışık; seats 0: -x, 1: +x (çift ortada karşılıklı dans eder) */
   M.c_dance = function (k, g, W, D, o) {
     var P = k.P;
     k.mm(g, 'c_dnFloor' + W + 'x' + D, k.wood('#b88a5a', .45), function () { var a = []; for (var i = 0; i < W * 4; i++) a.push(P.box(.235, .03, D - .1, -W / 2 + .14 + i * .25, .005, 0)); return a; }).castShadow = false;
     noShadow(k.mm(g, 'c_dnEdge' + W + 'x' + D, k.emis('#fff1c8', '#ffd27a', 1.2), function () { return [P.box(W, .02, .04, 0, .02, -D / 2 + .02), P.box(W, .02, .04, 0, .02, D / 2 - .02), P.box(.04, .02, D, -W / 2 + .02, .02, 0), P.box(.04, .02, D, W / 2 - .02, .02, 0)]; }));
+    g.userData.seats = [[-.36, 0, PI / 2], [.36, 0, -PI / 2]];
   };
 
   /* ================= podyum (moda haftası) ================= */

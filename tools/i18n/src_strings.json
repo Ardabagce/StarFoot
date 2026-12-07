@@ -10800,6 +10800,7 @@
 "paywall.js",
 "places-c.js",
 "premium.js",
+"star.js",
 "starlife-lv.js"
 ],
 "😠 {} sözleşme görüşmelerini bu sezonluk kesti.": [
@@ -36700,6 +36701,19 @@
 ],
 "Antrenman odağındaki stata büyük gelişim (sezonda bir kez)": [
 "data.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"💎 Diamond zaten sende.": [
+"diamond.js",
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -242412,6 +242426,118 @@
 "lang-zh.js",
 "tokens.js"
 ],
+"Premium sende!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"لديك Premium!": [
+"lang-ar.js"
+],
+"Tüm Premium ayrıcalıkları açık.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"جميع مزايا Premium مفتوحة.": [
+"lang-ar.js"
+],
+"⭐ Premium zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"⭐ لديك Premium بالفعل.": [
+"lang-ar.js"
+],
+"Premium zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Premium بالفعل.": [
+"lang-ar.js"
+],
+"⭐ Premium+ zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"⭐ لديك Premium+ بالفعل.": [
+"lang-ar.js"
+],
+"Premium+ zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Premium+ بالفعل.": [
+"lang-ar.js"
+],
+"💎 لديك Diamond بالفعل.": [
+"lang-ar.js"
+],
+"Diamond zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Diamond بالفعل.": [
+"lang-ar.js"
+],
 "(Asist)": [
 "lang-ar.js",
 "lang-de.js",
@@ -406591,6 +406717,126 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"PREMİUM SENDE!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM!": [
+"lang-ar.js"
+],
+"TÜM PREMİUM AYRICALIKLARI AÇIK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"جميع مزايا PREMIUM مفتوحة.": [
+"lang-ar.js"
+],
+"⭐ PREMİUM ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"⭐ لديك PREMIUM بالفعل.": [
+"lang-ar.js"
+],
+"PREMİUM ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM بالفعل.": [
+"lang-ar.js"
+],
+"⭐ PREMİUM+ ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"⭐ لديك PREMIUM+ بالفعل.": [
+"lang-ar.js"
+],
+"PREMİUM+ ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM+ بالفعل.": [
+"lang-ar.js"
+],
+"💎 DİAMOND ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"💎 لديك DIAMOND بالفعل.": [
+"lang-ar.js"
+],
+"DİAMOND ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك DIAMOND بالفعل.": [
+"lang-ar.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -495465,6 +495711,30 @@
 "+{p} % Bonus": [
 "lang-de.js"
 ],
+"Du hast Premium!": [
+"lang-de.js"
+],
+"Alle Premium-Vorteile sind freigeschaltet.": [
+"lang-de.js"
+],
+"⭐ Du hast Premium bereits.": [
+"lang-de.js"
+],
+"Du hast Premium bereits.": [
+"lang-de.js"
+],
+"⭐ Du hast Premium+ bereits.": [
+"lang-de.js"
+],
+"Du hast Premium+ bereits.": [
+"lang-de.js"
+],
+"💎 Du hast Diamond bereits.": [
+"lang-de.js"
+],
+"Du hast Diamond bereits.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -531406,6 +531676,30 @@
 "lang-de.js"
 ],
 "ALLE FUNKTIONEN SIND FREIGESCHALTET.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM!": [
+"lang-de.js"
+],
+"ALLE PREMIUM-VORTEILE SIND FREIGESCHALTET.": [
+"lang-de.js"
+],
+"⭐ DU HAST PREMIUM BEREITS.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM BEREITS.": [
+"lang-de.js"
+],
+"⭐ DU HAST PREMIUM+ BEREITS.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM+ BEREITS.": [
+"lang-de.js"
+],
+"💎 DU HAST DIAMOND BEREITS.": [
+"lang-de.js"
+],
+"DU HAST DIAMOND BEREITS.": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -579089,6 +579383,30 @@
 "lang-en.js",
 "lang-it.js"
 ],
+"You have Premium!": [
+"lang-en.js"
+],
+"All Premium perks are unlocked.": [
+"lang-en.js"
+],
+"⭐ You already have Premium.": [
+"lang-en.js"
+],
+"You already have Premium.": [
+"lang-en.js"
+],
+"⭐ You already have Premium+.": [
+"lang-en.js"
+],
+"You already have Premium+.": [
+"lang-en.js"
+],
+"💎 You already have Diamond.": [
+"lang-en.js"
+],
+"You already have Diamond.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -614290,6 +614608,30 @@
 "lang-en.js"
 ],
 "ALL FEATURES ARE UNLOCKED.": [
+"lang-en.js"
+],
+"YOU HAVE PREMIUM!": [
+"lang-en.js"
+],
+"ALL PREMIUM PERKS ARE UNLOCKED.": [
+"lang-en.js"
+],
+"⭐ YOU ALREADY HAVE PREMIUM.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE PREMIUM.": [
+"lang-en.js"
+],
+"⭐ YOU ALREADY HAVE PREMIUM+.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE PREMIUM+.": [
+"lang-en.js"
+],
+"💎 YOU ALREADY HAVE DIAMOND.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE DIAMOND.": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -662079,6 +662421,30 @@
 "+{p} % extra": [
 "lang-es.js"
 ],
+"¡Tienes Premium!": [
+"lang-es.js"
+],
+"Todas las ventajas Premium están desbloqueadas.": [
+"lang-es.js"
+],
+"⭐ Ya tienes Premium.": [
+"lang-es.js"
+],
+"Ya tienes Premium.": [
+"lang-es.js"
+],
+"⭐ Ya tienes Premium+.": [
+"lang-es.js"
+],
+"Ya tienes Premium+.": [
+"lang-es.js"
+],
+"💎 Ya tienes Diamond.": [
+"lang-es.js"
+],
+"Ya tienes Diamond.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -697363,6 +697729,30 @@
 "lang-es.js"
 ],
 "TODAS LAS FUNCIONES ESTÁN DESBLOQUEADAS.": [
+"lang-es.js"
+],
+"¡TIENES PREMIUM!": [
+"lang-es.js"
+],
+"TODAS LAS VENTAJAS PREMIUM ESTÁN DESBLOQUEADAS.": [
+"lang-es.js"
+],
+"⭐ YA TIENES PREMIUM.": [
+"lang-es.js"
+],
+"YA TIENES PREMIUM.": [
+"lang-es.js"
+],
+"⭐ YA TIENES PREMIUM+.": [
+"lang-es.js"
+],
+"YA TIENES PREMIUM+.": [
+"lang-es.js"
+],
+"💎 YA TIENES DIAMOND.": [
+"lang-es.js"
+],
+"YA TIENES DIAMOND.": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -744667,6 +745057,30 @@
 "+{p} % de bonus": [
 "lang-fr.js"
 ],
+"Tu as Premium !": [
+"lang-fr.js"
+],
+"Tous les avantages Premium sont débloqués.": [
+"lang-fr.js"
+],
+"⭐ Tu as déjà Premium.": [
+"lang-fr.js"
+],
+"Tu as déjà Premium.": [
+"lang-fr.js"
+],
+"⭐ Tu as déjà Premium+.": [
+"lang-fr.js"
+],
+"Tu as déjà Premium+.": [
+"lang-fr.js"
+],
+"💎 Tu as déjà Diamond.": [
+"lang-fr.js"
+],
+"Tu as déjà Diamond.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -779356,6 +779770,30 @@
 "lang-fr.js"
 ],
 "TOUTES LES FONCTIONNALITÉS SONT DÉBLOQUÉES.": [
+"lang-fr.js"
+],
+"TU AS PREMIUM !": [
+"lang-fr.js"
+],
+"TOUS LES AVANTAGES PREMIUM SONT DÉBLOQUÉS.": [
+"lang-fr.js"
+],
+"⭐ TU AS DÉJÀ PREMIUM.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ PREMIUM.": [
+"lang-fr.js"
+],
+"⭐ TU AS DÉJÀ PREMIUM+.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ PREMIUM+.": [
+"lang-fr.js"
+],
+"💎 TU AS DÉJÀ DIAMOND.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ DIAMOND.": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -826158,6 +826596,30 @@
 "bonus +{p}%": [
 "lang-id.js"
 ],
+"Kamu sudah punya Premium!": [
+"lang-id.js"
+],
+"Semua keistimewaan Premium terbuka.": [
+"lang-id.js"
+],
+"⭐ Kamu sudah punya Premium.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium.": [
+"lang-id.js"
+],
+"⭐ Kamu sudah punya Premium+.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium+.": [
+"lang-id.js"
+],
+"💎 Kamu sudah punya Diamond.": [
+"lang-id.js"
+],
+"Kamu sudah punya Diamond.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -860574,6 +861036,30 @@
 "lang-id.js"
 ],
 "SEMUA FITUR TERBUKA.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM!": [
+"lang-id.js"
+],
+"SEMUA KEISTIMEWAAN PREMIUM TERBUKA.": [
+"lang-id.js"
+],
+"⭐ KAMU SUDAH PUNYA PREMIUM.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM.": [
+"lang-id.js"
+],
+"⭐ KAMU SUDAH PUNYA PREMIUM+.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM+.": [
+"lang-id.js"
+],
+"💎 KAMU SUDAH PUNYA DIAMOND.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA DIAMOND.": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -907351,6 +907837,30 @@
 "Tutte le funzioni sono sbloccate.": [
 "lang-it.js"
 ],
+"Hai Premium!": [
+"lang-it.js"
+],
+"Tutti i vantaggi Premium sono sbloccati.": [
+"lang-it.js"
+],
+"⭐ Hai già Premium.": [
+"lang-it.js"
+],
+"Hai già Premium.": [
+"lang-it.js"
+],
+"⭐ Hai già Premium+.": [
+"lang-it.js"
+],
+"Hai già Premium+.": [
+"lang-it.js"
+],
+"💎 Hai già Diamond.": [
+"lang-it.js"
+],
+"Hai già Diamond.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -941747,6 +942257,30 @@
 "TUTTE LE FUNZIONI SONO SBLOCCATE.": [
 "lang-it.js"
 ],
+"HAI PREMIUM!": [
+"lang-it.js"
+],
+"TUTTI I VANTAGGI PREMIUM SONO SBLOCCATI.": [
+"lang-it.js"
+],
+"⭐ HAI GIÀ PREMIUM.": [
+"lang-it.js"
+],
+"HAI GIÀ PREMIUM.": [
+"lang-it.js"
+],
+"⭐ HAI GIÀ PREMIUM+.": [
+"lang-it.js"
+],
+"HAI GIÀ PREMIUM+.": [
+"lang-it.js"
+],
+"💎 HAI GIÀ DIAMOND.": [
+"lang-it.js"
+],
+"HAI GIÀ DIAMOND.": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -950732,6 +951266,30 @@
 "Premium+を持っています！": [
 "lang-ja.js"
 ],
+"Premiumを持っています！": [
+"lang-ja.js"
+],
+"Premiumの特典はすべて解放されています。": [
+"lang-ja.js"
+],
+"⭐ Premiumはすでに持っています。": [
+"lang-ja.js"
+],
+"Premiumはすでに持っています。": [
+"lang-ja.js"
+],
+"⭐ Premium+はすでに持っています。": [
+"lang-ja.js"
+],
+"Premium+はすでに持っています。": [
+"lang-ja.js"
+],
+"💎 Diamondはすでに持っています。": [
+"lang-ja.js"
+],
+"Diamondはすでに持っています。": [
+"lang-ja.js"
+],
 "（PK戦）": [
 "lang-ja.js"
 ],
@@ -951013,6 +951571,30 @@
 "lang-ja.js"
 ],
 "PREMIUM+を持っています！": [
+"lang-ja.js"
+],
+"PREMIUMを持っています！": [
+"lang-ja.js"
+],
+"PREMIUMの特典はすべて解放されています。": [
+"lang-ja.js"
+],
+"⭐ PREMIUMはすでに持っています。": [
+"lang-ja.js"
+],
+"PREMIUMはすでに持っています。": [
+"lang-ja.js"
+],
+"⭐ PREMIUM+はすでに持っています。": [
+"lang-ja.js"
+],
+"PREMIUM+はすでに持っています。": [
+"lang-ja.js"
+],
+"💎 DIAMONDはすでに持っています。": [
+"lang-ja.js"
+],
+"DIAMONDはすでに持っています。": [
 "lang-ja.js"
 ],
 "STARFOOT ワールドサービス": [
@@ -989521,6 +990103,30 @@
 "+{p}% de bônus": [
 "lang-pt.js"
 ],
+"Você tem o Premium!": [
+"lang-pt.js"
+],
+"Todas as vantagens Premium estão liberadas.": [
+"lang-pt.js"
+],
+"⭐ Você já tem o Premium.": [
+"lang-pt.js"
+],
+"Você já tem o Premium.": [
+"lang-pt.js"
+],
+"⭐ Você já tem o Premium+.": [
+"lang-pt.js"
+],
+"Você já tem o Premium+.": [
+"lang-pt.js"
+],
+"💎 Você já tem o Diamond.": [
+"lang-pt.js"
+],
+"Você já tem o Diamond.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -1023539,6 +1024145,30 @@
 "TODOS OS RECURSOS ESTÃO LIBERADOS.": [
 "lang-pt.js"
 ],
+"VOCÊ TEM O PREMIUM!": [
+"lang-pt.js"
+],
+"TODAS AS VANTAGENS PREMIUM ESTÃO LIBERADAS.": [
+"lang-pt.js"
+],
+"⭐ VOCÊ JÁ TEM O PREMIUM.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O PREMIUM.": [
+"lang-pt.js"
+],
+"⭐ VOCÊ JÁ TEM O PREMIUM+.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O PREMIUM+.": [
+"lang-pt.js"
+],
+"💎 VOCÊ JÁ TEM O DIAMOND.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O DIAMOND.": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -1032143,6 +1032773,30 @@
 "你已拥有 Premium+！": [
 "lang-zh.js"
 ],
+"你已拥有 Premium！": [
+"lang-zh.js"
+],
+"所有 Premium 特权均已解锁。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 Premium。": [
+"lang-zh.js"
+],
+"你已经拥有 Premium。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 Premium+。": [
+"lang-zh.js"
+],
+"你已经拥有 Premium+。": [
+"lang-zh.js"
+],
+"💎 你已经拥有 Diamond。": [
+"lang-zh.js"
+],
+"你已经拥有 Diamond。": [
+"lang-zh.js"
+],
 "这孩子会成为下一个 Mezzi": [
 "lang-zh.js"
 ],
@@ -1032483,6 +1033137,30 @@
 "lang-zh.js"
 ],
 "你已拥有 PREMIUM+！": [
+"lang-zh.js"
+],
+"你已拥有 PREMIUM！": [
+"lang-zh.js"
+],
+"所有 PREMIUM 特权均已解锁。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 PREMIUM。": [
+"lang-zh.js"
+],
+"你已经拥有 PREMIUM。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 PREMIUM+。": [
+"lang-zh.js"
+],
+"你已经拥有 PREMIUM+。": [
+"lang-zh.js"
+],
+"💎 你已经拥有 DIAMOND。": [
+"lang-zh.js"
+],
+"你已经拥有 DIAMOND。": [
 "lang-zh.js"
 ],
 "这孩子会成为下一个 MEZZI": [
@@ -1058384,9 +1059062,6 @@
 "premium.js"
 ],
 "{} Premium al{}": [
-"premium.js"
-],
-"⭐ Premium+ zaten sende.": [
 "premium.js"
 ],
 "Premium+ çok yakında! Şimdilik Premium\\'u alabilirsin.": [

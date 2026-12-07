@@ -279,7 +279,7 @@ const PlacesC = (() => {
         d: () => 'Hayatının en güzel günü · Moral +20 · Ün +2 · Aile +10', run: (r) => wedding(r) },
       { id: 'dance', t: 'İlk dans', ic: '💃', at: 'dance', seat: 0, pose: 'dance', with: [['gf', 1]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'İlişki +5 · Moral +6',
         run: (r) => { love(r, 5); r.mo(6); } },
-      { id: 'cake', t: 'Pastayı kes', ic: '🎂', at: 'cake', pose: 'cook', ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Moral +4 · Paylaşım',
+      { id: 'cake', t: 'Pastayı kes', ic: '🎂', at: 'cake', seat: 0, pose: 'cook', with: [['gf', 1]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Moral +4 · Paylaşım',
         run: (r) => { r.mo(4); const g = gf(); post('couple', `${T2('Düğün pastamız!')} ${g ? g.name : ''} 🎂`, 1.8); } },
       { id: 'dinner', t: 'Ailenle düğün yemeği', ic: '🥂', at: 'table', seat: 0, pose: 'eat', with: [['gf', 1], ['mom', 2], ['dad', 3]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Aile +8 · Enerji +4',
         run: (r) => { fam(r, 8); r.en(4); post('family', T2('Ailemle, en sevdiklerimle aynı masada. Hayatımın en güzel günü.'), 1.6); } },
