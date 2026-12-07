@@ -1,0 +1,6 @@
+19535|Ti sei trasferito nella tua casa
+19536|La tua casa attuale è più grande
+19537|🔑 {}: non hai potuto pagare l'affitto e sei tornato nella tua casa.
+19538|{}: non hai potuto pagare l'affitto e sei tornato nella tua casa.
+19539|Affitta
+19540|Appartamento in residence

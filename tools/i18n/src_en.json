@@ -19533,5 +19533,11 @@
 "You've already done this",
 "You need {n} Star Tokens for this experience",
 "Not enough Star Tokens",
-"Done this season"
+"Done this season",
+"You moved into your own home",
+"Your current home is bigger",
+"🔑 {}: you couldn't pay the rent, so you moved back to your own home.",
+"{}: you couldn't pay the rent, so you moved back to your own home.",
+"Rent",
+"Residence apartment"
 ]

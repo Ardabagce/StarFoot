@@ -1,0 +1,6 @@
+19535|Du bist in dein eigenes Zuhause gezogen
+19536|Dein jetziges Zuhause ist größer
+19537|🔑 {}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.
+19538|{}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.
+19539|Mieten
+19540|Residenzwohnung

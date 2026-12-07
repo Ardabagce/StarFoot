@@ -1,0 +1,6 @@
+19535|Te mudaste a tu propia casa
+19536|Tu casa actual es más grande
+19537|🔑 {}: no pudiste pagar el alquiler y volviste a tu propia casa.
+19538|{}: no pudiste pagar el alquiler y volviste a tu propia casa.
+19539|Alquilar
+19540|Apartamento residencial

@@ -102250,7 +102250,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"starlife-lv.js"
 ],
 "Arabalar": [
 "lang-ar.js",
@@ -1056983,7 +1056984,13 @@
 "Bonus hafta": [
 "starlife-lv.js"
 ],
+"Kendi evine taşındın": [
+"starlife-lv.js"
+],
 "Ev kademeleri 18 yaşından ve profesyonel sözleşmeden sonra açılır": [
+"starlife-lv.js"
+],
+"Mevcut evin daha geniş": [
 "starlife-lv.js"
 ],
 "Haftalık kira": [
@@ -1056993,6 +1057000,9 @@
 "starlife-lv.js"
 ],
 "Kira": [
+"starlife-lv.js"
+],
+"🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
 "starlife-lv.js"
 ],
 "kiralık daire": [

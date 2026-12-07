@@ -14182,5 +14182,10 @@
  "Bunu zaten yaptın": "You've already done this",
  "Bu deneyim için {n} Yıldız Token gerekiyor": "You need {n} Star Tokens for this experience",
  "Yıldız Token yetmiyor": "Not enough Star Tokens",
- "Bu sezon yapıldı": "Done this season"
+ "Bu sezon yapıldı": "Done this season",
+ "Kendi evine taşındın": "You moved into your own home",
+ "Mevcut evin daha geniş": "Your current home is bigger",
+ "🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": "🔑 {}: you couldn't pay the rent, so you moved back to your own home.",
+ "Kirala": "Rent",
+ "Rezidans dairesi": "Residence apartment"
 }

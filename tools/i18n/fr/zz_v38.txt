@@ -1,0 +1,6 @@
+19535|Tu as emménagé dans ta propre maison
+19536|Ta maison actuelle est plus grande
+19537|🔑 {} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.
+19538|{} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.
+19539|Louer
+19540|Appartement de standing

@@ -1,0 +1,6 @@
+19535|Kamu pindah ke rumahmu sendiri
+19536|Rumahmu sekarang lebih besar
+19537|🔑 {}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.
+19538|{}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.
+19539|Sewa
+19540|Apartemen residensial

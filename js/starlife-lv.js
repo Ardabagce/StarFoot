@@ -356,6 +356,15 @@ const StarLv = (() => {
   const HBY = {}; HOUSES.forEach((h) => { HBY[h.k] = h; });
   const rentOf = (h) => Math.round(priceOf(h.rent) * (perk('rent20') ? 0.8 : perk('rent10') ? 0.9 : 1));
   const buyOf = (h) => priceOf(h.buy);
+  // Evim Emlak'tan alınmış ev (yetişkinken); m2 ile birlikte
+  function mallHome() {
+    try {
+      if (!adultHome() || typeof Mall === 'undefined' || !Mall.homeOf) return null;
+      const m = Mall.homeOf();
+      return m ? { name: `${m.tn} · ${m.bn}`, m2: (m.spec && m.spec.m2) || 100 } : null;
+    } catch (e) { return null; }
+  }
+  const smallerThanOwn = (h) => { const m = mallHome(); return !!(m && h.m2 <= m.m2); };
   // 3D ev için: seçili kademe (yetişkin, kiralık ya da sahip olunan); yoksa null
   function house() {
     if (!ok() || !adultHome()) return null;
@@ -366,7 +375,7 @@ const StarLv = (() => {
   function houseAct(cmd, k) {
     if (!ok()) return;
     const d = S(), hs = d.house, h = HBY[k], p = Game.p, L = level();
-    if (cmd === 'out') { hs.cur = null; hs.rent = null; Game.save(); Game.toast(T2('Kiralık daireye taşındın'), 'good'); return redraw(); }
+    if (cmd === 'out') { hs.cur = null; hs.rent = null; Game.save(); Game.toast(T2(mallHome() ? 'Kendi evine taşındın' : 'Kiralık daireye taşındın'), 'good'); return redraw(); }
     if (!h) return;
     if (!adultHome()) { Game.toast(T2('Ev kademeleri 18 yaşından ve profesyonel sözleşmeden sonra açılır'), 'bad'); return; }
     if (cmd === 'move') {
@@ -374,6 +383,7 @@ const StarLv = (() => {
       hs.cur = k; hs.rent = null; Game.save(); Game.toast(`${T2(h.n)}: ${T2('yeni evine taşındın')}`, 'good'); return redraw();
     }
     if (L < h.lv) { Game.toast(`${T2('Yıldız Hayatı seviyesi gerekli')}: ${h.lv}`, 'bad'); return; }
+    if ((cmd === 'rent' || cmd === 'buy') && !hs.own[k] && smallerThanOwn(h)) { Game.toast(T2('Mevcut evin daha geniş'), 'bad'); return; }
     if (cmd === 'rent') {
       if (hs.own[k]) return houseAct('move', k);
       const c = rentOf(h);
@@ -381,7 +391,7 @@ const StarLv = (() => {
       Game.modal(`<h2>🔑 ${esc(T2(h.n))}</h2><p>${esc(T2('Haftalık kira'))}: <b>${esc(money(c))}</b></p><p class="muted">${esc(T2('Kira her lig haftası hesabından düşer. Paran yetmezse kiralık daireye geri dönersin. İstediğin an çıkabilirsin.'))}</p>`, [
         { t: T2('Vazgeç'), cls: 'btn-ghost' },
         { t: `${T2('Kirala')} · ${money(c)}`, cls: 'btn-big', fn: () => {
-          if (p.money < c || level() < h.lv || hs.own[k]) return;
+          if (p.money < c || level() < h.lv || hs.own[k] || smallerThanOwn(h)) return;
           p.money -= c; hs.rent = k; hs.cur = k;
           ledger(-c, h.n);
           Game.save(); Game.toast(`${T2(h.n)}: ${T2('kiraladın, yeni evin hayırlı olsun!')}`, 'good'); redraw();
@@ -396,7 +406,7 @@ const StarLv = (() => {
       Game.modal(`<h2>🏡 ${esc(T2(h.n))}</h2><p>${esc(T2('Satın alma bedeli'))}: <b>${esc(money(c))}</b></p><p class="muted">${esc(T2('Satın aldığın ev kariyerin boyunca senin olur; kira ödemezsin.'))}</p>`, [
         { t: T2('Vazgeç'), cls: 'btn-ghost' },
         { t: `${T2('Satın al')} · ${money(c)}`, cls: 'btn-big', fn: () => {
-          if (p.money < c || hs.own[k]) return;
+          if (p.money < c || hs.own[k] || smallerThanOwn(h)) return;
           p.money -= c; hs.own[k] = 1; hs.cur = k; hs.rent = null;
           ledger(-c, h.n, true);
           try { if (typeof Social !== 'undefined' && Social.post) Social.post('life', `${h.n}: yeni evimin anahtarlarını aldım! 🏡`, 1.2); } catch (e) { /* yok */ }
@@ -420,7 +430,7 @@ const StarLv = (() => {
           hs.rent = null;
           const best = HOUSES.slice().reverse().find((x) => hs.own[x.k]);
           hs.cur = best ? best.k : null;
-          try { Game.news(`🔑 ${h.n}: kirayı ödeyemediğin için ${best ? best.n.toLowerCase() : 'kiralık daire'}ye geri taşındın.`, 'bad'); } catch (e) { /* yok */ }
+          try { Game.news(!best && mallHome() ? `🔑 ${h.n}: kirayı ödeyemediğin için kendi evine geri taşındın.` : `🔑 ${h.n}: kirayı ödeyemediğin için ${best ? best.n.toLowerCase() : 'kiralık daire'}ye geri taşındın.`, 'bad'); } catch (e) { /* yok */ }
         }
       }
     }
@@ -540,14 +550,16 @@ const StarLv = (() => {
     const btn = (cmd, k, t, dis) => `<button type="button" class="slv-hbtn${cmd === 'buy' ? ' gold' : ''}" data-slv="h:${cmd}:${k}"${dis ? ' disabled' : ''}>${t}</button>`;
     const out = [];
     out.push(card('🧸', 'Çocukluk odası', 14, esc(T2('gençlikte')), adult ? '✓' : `<small class="slv-cur">${esc(T2('Şu an'))}</small>`, !adult));
-    const flatOn = adult && !hs.cur;
-    out.push(card('🏢', 'Kiralık daire', 55, esc(T2('ücretsiz')), flatOn ? `<small class="slv-cur">${esc(T2('Şu an'))}</small>` : adult && hs.cur ? btn('out', 'x', esc(T2('Taşın'))) : '🔒', flatOn));
+    const flatOn = adult && !hs.cur, mh = mallHome();
+    if (mh) out.push(`<div class="slv-hs${flatOn ? ' on' : ''}"><span class="slv-hic">🏠</span><span class="slv-hn"><b>${esc(mh.name)}</b><small>${mh.m2} m² · ${esc(T2('senin'))} · ${esc(T2('Evim Emlak'))}</small></span><span class="slv-hb">${flatOn ? `<small class="slv-cur">${esc(T2('Şu an'))}</small>` : btn('out', 'x', esc(T2('Taşın')))}</span></div>`);
+    else out.push(card('🏢', 'Kiralık daire', 55, esc(T2('ücretsiz')), flatOn ? `<small class="slv-cur">${esc(T2('Şu an'))}</small>` : adult && hs.cur ? btn('out', 'x', esc(T2('Taşın'))) : '🔒', flatOn));
     HOUSES.forEach((h) => {
       const own = !!hs.own[h.k], rent = hs.rent === h.k, on = hs.cur === h.k && (own || rent);
       let right;
       if (on) right = `<small class="slv-cur">${esc(T2(rent ? 'Kiradasın' : 'Şu an'))}</small>`;
       else if (!adult) right = '🔒';
       else if (own) right = btn('move', h.k, esc(T2('Taşın')));
+      else if (mh && h.m2 <= mh.m2) right = `<small class="slv-lk">${esc(T2('Mevcut evin daha geniş'))}</small>`;
       else if (L < h.lv) right = `<small class="slv-lk">🔒 ${esc(T2('Sv'))} ${h.lv}</small>`;
       else right = `${btn('rent', h.k, `${esc(T2('Kirala'))}<small>${esc(money(rentOf(h)))}/${esc(T2('hf'))}</small>`, p.money < rentOf(h))}${btn('buy', h.k, `${esc(T2('Satın al'))}<small>${esc(money(buyOf(h)))}</small>`, p.money < buyOf(h))}`;
       const sub = own ? esc(T2('senin')) : rent ? `${esc(money(rentOf(h)))}/${esc(T2('hf'))}` : `${esc(T2('Sv'))} ${h.lv}`;
