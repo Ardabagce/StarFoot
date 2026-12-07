@@ -768,8 +768,14 @@
       var p = upperGeo.attributes.position;
       for (var i = 0; i < p.count; i++) { var y = p.getY(i), f = 1 + 0.09 * gs(y, 0.03, 0.07) * (female ? 0.4 : 1); p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * (1 + (f - 1) * 1.2)); }
       upperGeo.computeVertexNormals();
+      // dokunun v'si yüksekliğe göre (kapsülün kendi v'si nokta sırasına göre: düz kısım v .45–.55'e sıkışıyordu,
+      // üst kol dövmesi dirseğe düşüyordu)
+      var uv = upperGeo.attributes.uv, h = 0.2 / 2 + 0.043;
+      for (var k = 0; k < p.count; k++) uv.setY(k, (p.getY(k) + h) / (2 * h));
+      uv.needsUpdate = true;
     })();
-    var foreGeo = lathe([[0, 0.035], [0.034, 0.028], [0.042, -0.03], [0.040, -0.11], [0.030, -0.235], [0.026, -0.262], [0, -0.27]], LT ? 8 : 14, -0.27, 0.035);
+    // noktalar alttan üste: yukarıdan aşağı verilince yüzler içe bakıyor, kolun arka iç duvarı görünüyordu (dövmeler kolun arkasında, aynalı)
+    var foreGeo = lathe([[0, 0.035], [0.034, 0.028], [0.042, -0.03], [0.040, -0.11], [0.030, -0.235], [0.026, -0.262], [0, -0.27]].reverse(), LT ? 8 : 14, -0.27, 0.035);
     // el: avuç + parmaklar + başparmak (bilek çerçevesi: el -y boyunca, başparmak +z, avuç içi +x)
     var handGeo = sharedGeo('hand' + (LT ? 'L' : 'H'), function () {
       var s = LT ? 6 : 10, parts = [[new T.SphereGeometry(1, s + 2, s), mtx(0.001, -0.05, -0.002, 0, 0, 0, 0.0175, 0.044, 0.039)]];
@@ -786,7 +792,7 @@
       M(sleeveGeo, mSleeve, q, 0, 0, 0, (female ? 0.86 : 0.92) * puff, 0.9, (female ? 0.86 : 0.92) * puff);
       var upMat = longSleeves ? mSleeve : mSkin, foMat = longSleeves ? mSleeve : mSkin;
       // dövmeler: sağ kol (i = 1) dışı u ≈ .82, sol kol (i = 0) u ≈ .18
-      if (tArm && i === 1 && tat.up) upMat = MAT('#ffffff', 0.6, { map: tatTex(tat.up, 0.8, 0.3, 0.27, 0.29, 0.11) });
+      if (tArm && i === 1 && tat.up) upMat = MAT('#ffffff', 0.6, { map: tatTex(tat.up, 0.8, 0.3, 0.27, 0.29, 0.1) });
       var fk = i === 1 ? tat && tat.arm : tat && tat.arm2;
       if (tArm && fk) foMat = MAT('#ffffff', 0.6, { map: tatTex(fk, i === 1 ? 0.92 : 0.08, 0.55, 0.24, 0.305, 0.12) });
       M(upperGeo, upMat, q, 0, -0.165, 0, female ? 0.9 : 1, 1, female ? 0.9 : 1);
