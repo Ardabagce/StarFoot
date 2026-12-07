@@ -11,6 +11,10 @@ on:
         description: "sale: yüzde:ürünler (ör. 30:starfoot_premium,starfoot_plus2,starfoot_diamond); normal fiyata dönmek için action=products"
         required: false
         default: ''
+      only:
+        description: "products: yalnız bu ürünler (virgülle; boş = hepsi). Diğer ürünlere ve süren indirime dokunulmaz"
+        required: false
+        default: ''
       run_id:
         description: "release: AAB'nin alınacağı Android çalışmasının kimliği"
         required: false
@@ -46,6 +50,7 @@ jobs:
       - env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           SALE: ${{ inputs.sale }}
+          PLAY_ONLY: ${{ inputs.only }}
           PLAY_CONFIRM: ${{ inputs.confirm_review_reset }}
           PLAY_ALLOW_PROD: ${{ inputs.track == 'production' && '1' || '0' }}
         run: |

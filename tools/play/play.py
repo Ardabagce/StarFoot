@@ -116,7 +116,11 @@ def products(a, sale=None):
     products.json'daki normal fiyatlar geri gelir."""
     s = session()
     base = f'{API}/{PKG}/oneTimeProducts'
+    # PLAY_ONLY='sku1,sku2' verilirse yalnız o ürünler işlenir (diğer ürünlerin fiyatı / süren indirim değişmez)
+    only = [x.strip() for x in os.environ.get('PLAY_ONLY', '').split(',') if x.strip()]
     for p in CFG['products']:
+        if only and p['sku'] not in only:
+            continue
         price = p['price']
         if sale:
             pct, skus = sale

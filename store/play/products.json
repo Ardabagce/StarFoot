@@ -615,6 +615,226 @@
     }
    },
    "inr": 49
+  },
+  {
+   "sku": "starfoot_tok_10",
+   "price": "0.99",
+   "consumable": true,
+   "listings": {
+    "tr-TR": {
+     "title": "15 Yıldız Token",
+     "description": "Mekân aktiviteleri için 15 token"
+    },
+    "en-US": {
+     "title": "15 Star Tokens",
+     "description": "15 tokens for city activities"
+    },
+    "es-ES": {
+     "title": "15 Tokens Estrella",
+     "description": "15 tokens para actividades"
+    },
+    "pt-BR": {
+     "title": "15 Tokens Estrela",
+     "description": "15 tokens para atividades"
+    },
+    "de-DE": {
+     "title": "15 Star-Token",
+     "description": "15 Token für Aktivitäten in der Stadt"
+    },
+    "fr-FR": {
+     "title": "15 Jetons Étoile",
+     "description": "15 jetons pour les activités"
+    },
+    "it-IT": {
+     "title": "15 Token Stella",
+     "description": "15 token per le attività in città"
+    },
+    "id": {
+     "title": "15 Token Bintang",
+     "description": "15 token untuk aktivitas kota"
+    },
+    "ja-JP": {
+     "title": "スタートークン 15",
+     "description": "街のアクティビティ用トークン 15"
+    }
+   },
+   "inr": 49
+  },
+  {
+   "sku": "starfoot_tok_25",
+   "price": "1.99",
+   "consumable": true,
+   "listings": {
+    "tr-TR": {
+     "title": "35 Yıldız Token",
+     "description": "Mekân aktiviteleri için 35 token"
+    },
+    "en-US": {
+     "title": "35 Star Tokens",
+     "description": "35 tokens for city activities"
+    },
+    "es-ES": {
+     "title": "35 Tokens Estrella",
+     "description": "35 tokens para actividades"
+    },
+    "pt-BR": {
+     "title": "35 Tokens Estrela",
+     "description": "35 tokens para atividades"
+    },
+    "de-DE": {
+     "title": "35 Star-Token",
+     "description": "35 Token für Aktivitäten in der Stadt"
+    },
+    "fr-FR": {
+     "title": "35 Jetons Étoile",
+     "description": "35 jetons pour les activités"
+    },
+    "it-IT": {
+     "title": "35 Token Stella",
+     "description": "35 token per le attività in città"
+    },
+    "id": {
+     "title": "35 Token Bintang",
+     "description": "35 token untuk aktivitas kota"
+    },
+    "ja-JP": {
+     "title": "スタートークン 35",
+     "description": "街のアクティビティ用トークン 35"
+    }
+   },
+   "inr": 99
+  },
+  {
+   "sku": "starfoot_tok_70",
+   "price": "4.99",
+   "consumable": true,
+   "listings": {
+    "tr-TR": {
+     "title": "100 Yıldız Token",
+     "description": "Mekân aktiviteleri için 100 token"
+    },
+    "en-US": {
+     "title": "100 Star Tokens",
+     "description": "100 tokens for city activities"
+    },
+    "es-ES": {
+     "title": "100 Tokens Estrella",
+     "description": "100 tokens para actividades"
+    },
+    "pt-BR": {
+     "title": "100 Tokens Estrela",
+     "description": "100 tokens para atividades"
+    },
+    "de-DE": {
+     "title": "100 Star-Token",
+     "description": "100 Token für Aktivitäten in der Stadt"
+    },
+    "fr-FR": {
+     "title": "100 Jetons Étoile",
+     "description": "100 jetons pour les activités"
+    },
+    "it-IT": {
+     "title": "100 Token Stella",
+     "description": "100 token per le attività in città"
+    },
+    "id": {
+     "title": "100 Token Bintang",
+     "description": "100 token untuk aktivitas kota"
+    },
+    "ja-JP": {
+     "title": "スタートークン 100",
+     "description": "街のアクティビティ用トークン 100"
+    }
+   },
+   "inr": 249
+  },
+  {
+   "sku": "starfoot_tok_160",
+   "price": "9.99",
+   "consumable": true,
+   "listings": {
+    "tr-TR": {
+     "title": "220 Yıldız Token",
+     "description": "Mekân aktiviteleri için 220 token"
+    },
+    "en-US": {
+     "title": "220 Star Tokens",
+     "description": "220 tokens for city activities"
+    },
+    "es-ES": {
+     "title": "220 Tokens Estrella",
+     "description": "220 tokens para actividades"
+    },
+    "pt-BR": {
+     "title": "220 Tokens Estrela",
+     "description": "220 tokens para atividades"
+    },
+    "de-DE": {
+     "title": "220 Star-Token",
+     "description": "220 Token für Aktivitäten in der Stadt"
+    },
+    "fr-FR": {
+     "title": "220 Jetons Étoile",
+     "description": "220 jetons pour les activités"
+    },
+    "it-IT": {
+     "title": "220 Token Stella",
+     "description": "220 token per le attività in città"
+    },
+    "id": {
+     "title": "220 Token Bintang",
+     "description": "220 token untuk aktivitas kota"
+    },
+    "ja-JP": {
+     "title": "スタートークン 220",
+     "description": "街のアクティビティ用トークン 220"
+    }
+   },
+   "inr": 449
+  },
+  {
+   "sku": "starfoot_starter",
+   "price": "1.99",
+   "consumable": false,
+   "listings": {
+    "tr-TR": {
+     "title": "Başlangıç paketi",
+     "description": "40 token ve 4 şık kıyafet parçası"
+    },
+    "en-US": {
+     "title": "Starter Pack",
+     "description": "40 tokens and 4 stylish outfit items"
+    },
+    "es-ES": {
+     "title": "Pack de inicio",
+     "description": "40 tokens y 4 prendas con estilo"
+    },
+    "pt-BR": {
+     "title": "Pacote inicial",
+     "description": "40 tokens e 4 peças de roupa"
+    },
+    "de-DE": {
+     "title": "Starterpaket",
+     "description": "40 Token und 4 stylische Outfit-Teile"
+    },
+    "fr-FR": {
+     "title": "Pack de départ",
+     "description": "40 jetons et 4 tenues stylées"
+    },
+    "it-IT": {
+     "title": "Pacchetto iniziale",
+     "description": "40 token e 4 capi di stile"
+    },
+    "id": {
+     "title": "Paket Pemula",
+     "description": "40 token dan 4 item pakaian keren"
+    },
+    "ja-JP": {
+     "title": "スターターパック",
+     "description": "トークン40個とおしゃれな服4点"
+    }
+   },
+   "inr": 99
   }
  ]
 }
