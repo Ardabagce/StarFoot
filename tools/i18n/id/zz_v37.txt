@@ -1,0 +1,135 @@
+19359|Area acara
+19360|Pekan mode
+19361|Taman pernikahan
+19362|Ditambahkan ke lemari pakaianmu
+19363|Kota Mediterania yang tenang dengan rumah putih, pohon lemon, dan mercusuar.
+19364|Pondok di puncak bersalju, bak air panas, dan malam di depan perapian.
+19365|Oase Fatamorgana
+19366|Bukit pasir keemasan, tenda mewah, kolam renang, dan safari saat senja.
+19367|Kamu sudah liburan minggu ini. Jetmu sudah menunggu.
+19370|Bulan madu
+19371|Liburan dengan jet pribadi
+19372|Pilih tujuan untuk akhir pekan ini. Perjalanan ini memakai {n} Token Bintang sekali bayar; semua di sana sudah termasuk.
+19375|terbang berbulan madu ke
+19376|!
+19377|berangkat liburan akhir pekan dengan jet pribadi:
+19378|Kamu bisa ke sini dengan jet pribadi dari Bandara
+19379|Pemandangan dari teras
+19380|Foto di jalanan kota
+19381|Tak ada yang seindah tersesat di jalanan Teluk Lavender.
+19382|Laut, matahari, dan limun. Energi penuh lagi.
+19385|Makan malam di tepi laut bersama kekasih
+19386|Main ski
+19387|Bersantai di bak air panas
+19388|Cokelat panas di beranda
+19389|Foto dengan manusia salju
+19390|Pemandangan salju dari Bukit Beku!
+19391|Manusia salju kami sudah jadi. Coba tebak siapa yang buat?
+19394|Akhir pekan di puncak bersalju.
+19395|Di depan perapian bersama kekasih
+19396|Safari dengan buggy
+19397|Foto dengan unta
+19398|Salam dari Oase Fatamorgana!
+19399|Teman baruku unta yang santai banget.
+19400|Senja di gurun memang beda.
+19401|Bersantai di tepi kolam
+19402|Senja di bukit pasir
+19403|Makan malam di tenda
+19404|Hari terindah dalam hidupmu
+19405|Pernikahan sudah berlalu
+19406|Kamu harus melamar dulu di Klub yacht
+19407|Upacara pernikahan
+19408|Dansa pertama
+19409|Termasuk dalam pernikahan
+19410|Potong kue
+19411|Kue pernikahan kami!
+19412|Makan malam pernikahan bersama keluarga
+19413|Terbang ke bulan madu
+19414|resmi menikah! Keluarga dan sahabat terdekat menghadiri pernikahannya.
+19417|Hari ini kami menikah!
+19418|terima kasih sudah hadir di hidupku.
+19419|Selanjutnya bulan madu: terbang dari Bandara atau langsung dari sini.
+19420|Panggung catwalk dan baris depan
+19421|Berjalan di catwalk
+19422|tampil di catwalk pekan mode! Busananya jadi yang paling ramai dibicarakan di media sosial.
+19425|Aku tampil di catwalk pekan mode. Di lapangan maupun di catwalk!
+19428|Kilatan kamera, tepuk tangan, dan langkah yang tak terlupakan.
+19429|Kilatan kamera menyala, baris depan berdiri. Penampilanmu jadi yang paling ramai dibicarakan musim ini.
+19432|Tonton peragaan dari baris depan
+19433|Bersiap di belakang panggung
+19434|Berpose untuk fotografer
+19435|Momen dari pekan mode.
+19436|Koleksi sepatu & jersey milikmu sendiri
+19437|Luncurkan koleksimu
+19438|Peluncuran koleksi
+19439|meluncurkan koleksi sepatu dan jersey miliknya sendiri! Seri pertama ludes dalam hitungan jam.
+19442|Koleksiku sudah rilis! Sepatu dan jersey kini ada di toko. Terima kasih atas dukungannya!
+19446|Koleksimu ludes terjual!
+19447|Aula bergemuruh oleh tepuk tangan saat kamu naik panggung. Seri pertama ludes dalam hitungan jam; merek-merek antre di depan pintumu.
+19450|Temui merek
+19451|Foto dengan sepatu raksasa
+19452|Tak ada sepatu lain seperti ini!
+19453|Yayasan amal dan malam donasi
+19454|Dirikan yayasan amal
+19455|mendirikan yayasan amal atas namanya sendiri! Yayasan ini akan memberi beasiswa olahraga untuk anak-anak.
+19458|Hari ini kami mendirikan yayasan amal. Setiap anak berhak berolahraga.
+19461|Yayasanmu resmi berdiri!
+19462|Semua orang di aula memberi tepuk tangan berdiri. Yayasanmu akan memberi beasiswa olahraga untuk anak-anak.
+19465|Mulai sekarang, suportermu akan makin sayang padamu setiap minggu.
+19466|Gala amal tahunan
+19467|Makan malam gala
+19468|Festival kota
+19469|Panggung, bianglala, dan jajanan kaki lima
+19470|Laga amal
+19471|Selebritas dan pesepak bola turun ke lapangan demi kebaikan
+19472|Pesta Tahun Baru
+19473|Hitung mundur, dansa, dan perayaan bersama keluarga
+19474|Karpet merah, gaya, dan lelang
+19475|Bintang Festival
+19476|Sepanjang festival, semua orang antre untuk berfoto denganmu.
+19477|Sapa suporter di panggung
+19478|Naik bianglala
+19479|Bermain di laga amal
+19480|Duta Kebaikan
+19481|turun ke lapangan di laga amal. Donasi yang terkumpul akan diberikan ke rumah sakit anak.
+19484|Kami main di laga amal. Di lapangan demi kebaikan!
+19487|Kamu bermain demi kebaikan!
+19488|Tribun penuh; donasi yang terkumpul akan diberikan ke rumah sakit anak.
+19489|Adu penalti dengan anak-anak
+19490|Bagikan tanda tangan di tribun
+19491|Berdonasi
+19492|Ikut hitung mundur
+19493|Semangat Tahun Baru
+19494|Makan malam Tahun Baru
+19495|Berpose di karpet merah
+19496|Bintang Gala
+19497|dinobatkan sebagai yang paling bergaya di karpet merah malam gala.
+19498|Dari malam gala. Gaya juga butuh disiplin!
+19501|Paling bergaya malam ini!
+19502|Kilatan kamera di karpet merah semuanya untukmu. Esok paginya kamu ada di semua halaman gosip.
+19505|Ikut lelang
+19506|Belum ada acara. Berikutnya
+19509|Saat ini tidak ada acara di kota
+19510|minggu lagi
+19508|Berikutnya
+19511|Kalender acara kota
+19512|minggu lamanya. Hadiah spesial menantimu di area acara.
+19515|Melamar saat senja
+19516|Gelar pernikahanmu
+19517|Menuju taman pernikahan
+19518|Pergi ke pekan mode
+19519|Pergi ke aula peluncuran
+19520|Pergi ke acara kota
+19521|Pergi ke gala yayasan
+19522|melamar saat senja kepada
+19524|Kamu berlutut saat matahari tenggelam di laut.
+19525|menjawab “Ya!” sambil berlinang air mata.
+19526|Saatnya persiapan pernikahan: kamu bisa menggelar pernikahan dari Klub yacht.
+19527|Mendarat di Oase Fatamorgana…
+19528|Menyiapkan taman pernikahan…
+19529|Menuju pekan mode…
+19530|Menuju area acara…
+19531|Kamu sudah melakukan ini
+19532|Butuh {n} Token Bintang untuk pengalaman ini
+19533|Token Bintang tidak cukup
+19534|Sudah dilakukan musim ini

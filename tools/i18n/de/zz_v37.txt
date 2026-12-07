@@ -1,0 +1,135 @@
+19359|Eventgelände
+19360|Modewoche
+19361|Hochzeitsgarten
+19362|Zur Garderobe hinzugefügt
+19363|Ein ruhiges Mittelmeerstädtchen mit weißen Häusern, Zitronenbäumen und einem Leuchtturm.
+19364|Ein Chalet auf verschneiten Gipfeln, Whirlpool und Abende am Kaminfeuer.
+19365|Mirage-Oase
+19366|Goldene Dünen, Luxuszelt, Pool und Safari bei Sonnenuntergang.
+19367|Du bist diese Woche schon auf Kurztrip. Dein Jet wartet.
+19370|Flitterwochen
+19371|Kurztrip im Privatjet
+19372|Wähle ein Ziel für dieses Wochenende. Die Reise kostet einmalig {n} Star-Token; vor Ort ist alles inklusive.
+19375|flogen in die Flitterwochen nach
+19376|!
+19377|startete im Privatjet zum Wochenendtrip:
+19378|Hierher kommst du im Privatjet vom Flughafen
+19379|Aussicht von der Panoramaterrasse
+19380|Fotos in den Gassen
+19381|Nichts geht über einen Bummel durch die Gassen der Lavendelbucht.
+19382|Meer, Sonne und Limonade. Akkus aufgeladen.
+19385|Abendessen am Meer mit deinem Schatz
+19386|Ski fahren
+19387|Im Whirlpool entspannen
+19388|Heiße Schokolade auf der Veranda
+19389|Foto mit dem Schneemann
+19390|Schneepanorama vom Frosthügel!
+19391|Unser Schneemann ist fertig. Ratet mal, wer ihn gebaut hat?
+19394|Ein Wochenende auf verschneiten Gipfeln.
+19395|Am Kaminfeuer mit deinem Schatz
+19396|Buggy-Safari durch die Dünen
+19397|Foto mit einem Kamel
+19398|Grüße aus der Mirage-Oase!
+19399|Mein neuer Freund ist ein tiefenentspanntes Kamel.
+19400|Sonnenuntergänge in der Wüste sind einfach anders.
+19401|Am Pool entspannen
+19402|Sonnenuntergang auf der Düne
+19403|Abendessen im Zelt
+19404|Der schönste Tag deines Lebens
+19405|Die Hochzeit liegt hinter dir
+19406|Du musst zuerst im Yachtclub einen Antrag machen
+19407|Trauung
+19408|Erster Tanz
+19409|In der Hochzeit enthalten
+19410|Torte anschneiden
+19411|Unsere Hochzeitstorte!
+19412|Hochzeitsessen mit der Familie
+19413|In die Flitterwochen fliegen
+19414|haben geheiratet! Familie und engste Freunde waren bei der Hochzeit dabei.
+19417|Heute haben wir geheiratet!
+19418|schön, dass es dich gibt.
+19419|Als Nächstes die Flitterwochen: Flieg vom Flughafen oder direkt von hier los.
+19420|Laufsteg und erste Reihe
+19421|Über den Laufsteg laufen
+19422|lief bei der Modewoche über den Laufsteg! Das Outfit war das meistdiskutierte in den sozialen Medien.
+19425|Ich war bei der Modewoche auf dem Laufsteg. Auf dem Platz und auf dem Catwalk!
+19428|Blitzlichter, Applaus und ein unvergesslicher Auftritt.
+19429|Die Blitzlichter zuckten, die erste Reihe stand auf. Dein Auftritt war der meistdiskutierte der Saison.
+19432|Die Show aus der ersten Reihe sehen
+19433|Backstage fertig machen
+19434|Für die Fotografen posieren
+19435|Eindrücke von der Modewoche.
+19436|Deine eigene Schuh- & Trikotkollektion
+19437|Kollektion präsentieren
+19438|Kollektions-Launch
+19439|präsentierte die eigene Schuh- und Trikotkollektion! Die erste Serie war in Stunden ausverkauft.
+19442|Meine eigene Kollektion ist da! Schuhe und Trikots jetzt im Handel. Danke für eure Unterstützung!
+19446|Deine Kollektion ist ausverkauft!
+19447|Als du auf die Bühne kamst, tobte der Saal. Die erste Serie war in Stunden weg, und die Marken stehen bei dir Schlange.
+19450|Marken treffen
+19451|Foto mit dem Riesenschuh
+19452|Diesen Schuh gibt es kein zweites Mal!
+19453|Stiftung und Spendengala
+19454|Stiftung gründen
+19455|gründete eine Stiftung unter eigenem Namen! Sie vergibt Sportstipendien an Kinder.
+19458|Heute haben wir unsere Stiftung gegründet. Jedes Kind hat ein Recht auf Sport.
+19461|Deine Stiftung steht!
+19462|Der ganze Saal gab stehende Ovationen. Deine Stiftung vergibt Sportstipendien an Kinder.
+19465|Ab jetzt lieben dich deine Fans jede Woche ein bisschen mehr.
+19466|Jährliche Spendengala
+19467|Galadinner
+19468|Stadtfest
+19469|Bühne, Riesenrad und Streetfood
+19470|Benefizspiel
+19471|Promis und Fußballer auf dem Platz für den guten Zweck
+19472|Silvesterparty
+19473|Countdown, Tanz und Feiern mit der Familie
+19474|Roter Teppich, Eleganz und Auktion
+19475|Festival-Star
+19476|Während des ganzen Festivals standen alle Schlange für ein Foto mit dir.
+19477|Fans auf der Bühne begrüßen
+19478|Riesenrad fahren
+19479|Im Benefizspiel spielen
+19480|Botschafter des Herzens
+19481|lief bei einem Benefizspiel auf. Die Spenden gehen an ein Kinderkrankenhaus.
+19484|Wir haben beim Benefizspiel gekickt. Für den guten Zweck auf dem Platz!
+19487|Du warst für den guten Zweck auf dem Platz!
+19488|Die Tribünen waren voll; die Spenden gehen an ein Kinderkrankenhaus.
+19489|Elfmeter mit Kindern schießen
+19490|Autogramme auf der Tribüne geben
+19491|Spenden
+19492|Beim Countdown mitmachen
+19493|Silvesterstimmung
+19494|Silvesteressen
+19495|Auf dem roten Teppich posieren
+19496|Gala-Star
+19497|wurde bei der Gala zum elegantesten Gast auf dem roten Teppich gekürt.
+19498|Von der Gala. Stil ist auch eine Disziplin!
+19501|Der eleganteste Auftritt des Abends!
+19502|Auf dem roten Teppich blitzte es nur für dich. Am nächsten Morgen warst du in allen Klatschspalten.
+19505|An der Auktion teilnehmen
+19506|Gerade kein Event. Als Nächstes
+19509|Gerade gibt es kein Event in der Stadt
+19510|Wochen übrig
+19508|Als Nächstes
+19511|Eventkalender der Stadt
+19512|Wochen lang. Auf dem Eventgelände warten besondere Belohnungen auf dich.
+19515|Antrag bei Sonnenuntergang
+19516|Hochzeit feiern
+19517|Bringt dich zum Hochzeitsgarten
+19518|Zur Modewoche
+19519|Zur Launch-Halle
+19520|Zum Stadtevent
+19521|Zur Stiftungsgala
+19522|machte bei Sonnenuntergang
+19524|Du bist auf die Knie gegangen, als die Sonne im Meer versank.
+19525|sagte unter Tränen „Ja!“.
+19526|Die Hochzeitsplanung kann beginnen: Im Yachtclub kannst du deine Hochzeit feiern.
+19527|Landeanflug auf die Mirage-Oase…
+19528|Der Hochzeitsgarten wird vorbereitet…
+19529|Auf dem Weg zur Modewoche…
+19530|Auf dem Weg zum Eventgelände…
+19531|Das hast du schon gemacht
+19532|Für dieses Erlebnis brauchst du {n} Star-Token
+19533|Nicht genug Star-Token
+19534|Diese Saison erledigt

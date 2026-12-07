@@ -1,0 +1,135 @@
+19359|Area eventi
+19360|Settimana della moda
+19361|Giardino nuziale
+19362|Aggiunto al guardaroba
+19363|Un tranquillo paese mediterraneo con case bianche, limoni e un faro.
+19364|Uno chalet sulle vette innevate, idromassaggio e serate davanti al fuoco.
+19365|Oasi Miraggio
+19366|Dune dorate, tenda di lusso, piscina e safari al tramonto.
+19367|Sei già in fuga questa settimana. Il tuo jet ti aspetta.
+19370|Luna di miele
+19371|Fuga in jet privato
+19372|Scegli una meta per questo weekend. Il viaggio costa {n} Token Stella in un'unica volta; lì è tutto incluso.
+19375|sono volati in luna di miele a
+19376|!
+19377|è partito in jet privato per un weekend di fuga:
+19378|Puoi arrivare qui in jet privato dall'Aeroporto
+19379|Panorama dalla terrazza
+19380|Foto tra le vie del paese
+19381|Niente è come perdersi tra le vie di Baia Lavanda.
+19382|Mare, sole e limonata. Ricaricati.
+19385|Cena in riva al mare con la tua dolce metà
+19386|Scia
+19387|Rilassati nell'idromassaggio
+19388|Cioccolata calda in veranda
+19389|Foto con il pupazzo di neve
+19390|Panorama innevato dal Colle del Gelo!
+19391|Il nostro pupazzo di neve è pronto. Indovinate chi l'ha fatto?
+19394|Un weekend sulle vette innevate.
+19395|Davanti al fuoco con la tua dolce metà
+19396|Safari in buggy
+19397|Foto con un cammello
+19398|Saluti dall'Oasi Miraggio!
+19399|Il mio nuovo amico è un cammello tranquillissimo.
+19400|Il tramonto nel deserto è tutta un'altra cosa.
+19401|Rilassati a bordo piscina
+19402|Tramonto sulle dune
+19403|Cena in tenda
+19404|Il giorno più bello della tua vita
+19405|Il matrimonio è alle spalle
+19406|Prima devi fare la proposta allo Yacht club
+19407|Cerimonia nuziale
+19408|Primo ballo
+19409|Incluso nel matrimonio
+19410|Taglia la torta
+19411|La nostra torta nuziale!
+19412|Pranzo di nozze con la famiglia
+19413|Vola in luna di miele
+19414|si sono sposati! Al matrimonio c'erano le famiglie e gli amici più cari.
+19417|Oggi ci siamo sposati!
+19418|grazie di esserci.
+19419|Ora tocca alla luna di miele: vola dall'Aeroporto o direttamente da qui.
+19420|Passerella e prima fila
+19421|Sfila in passerella
+19422|ha sfilato alla settimana della moda! Il suo outfit è stato il più commentato sui social.
+19425|Ho sfilato alla settimana della moda. In campo e in passerella!
+19428|Flash, applausi e una sfilata indimenticabile.
+19429|I flash sono esplosi e la prima fila si è alzata in piedi. La tua è stata la sfilata più chiacchierata della stagione.
+19432|Guarda la sfilata dalla prima fila
+19433|Preparati nel backstage
+19434|Posa per i fotografi
+19435|Scatti dalla settimana della moda.
+19436|La tua collezione di scarpe e maglie
+19437|Presenta la tua collezione
+19438|Lancio della collezione
+19439|ha presentato la sua collezione di scarpe e maglie! La prima serie è andata esaurita in poche ore.
+19442|È uscita la mia collezione! Scarpe e maglie ora nei negozi. Grazie per il supporto!
+19446|La tua collezione è esaurita!
+19447|Quando sei salito sul palco la sala è esplosa in un applauso. La prima serie è andata a ruba in poche ore e i brand fanno la fila alla tua porta.
+19450|Incontra i brand
+19451|Foto con la scarpa gigante
+19452|Non esiste un'altra scarpa come questa!
+19453|Fondazione benefica e serata di beneficenza
+19454|Crea la tua fondazione
+19455|ha creato una fondazione benefica col proprio nome! Offrirà borse di studio sportive ai bambini.
+19458|Oggi abbiamo creato la nostra fondazione. Ogni bambino ha diritto allo sport.
+19461|La tua fondazione è nata!
+19462|Tutta la sala si è alzata ad applaudire. La tua fondazione offrirà borse di studio sportive ai bambini.
+19465|D'ora in poi i tuoi tifosi ti ameranno un po' di più ogni settimana.
+19466|Gala di beneficenza annuale
+19467|Cena di gala
+19468|Festa della città
+19469|Palco, ruota panoramica e street food
+19470|Partita di beneficenza
+19471|Vip e calciatori in campo per una buona causa
+19472|Festa di Capodanno
+19473|Conto alla rovescia, balli e festa in famiglia
+19474|Red carpet, eleganza e asta
+19475|Stella del Festival
+19476|Per tutto il festival tutti hanno fatto la fila per una foto con te.
+19477|Saluta i tifosi dal palco
+19478|Sali sulla ruota panoramica
+19479|Gioca la partita di beneficenza
+19480|Ambasciatore del Cuore
+19481|è sceso in campo in una partita di beneficenza. Le donazioni andranno a un ospedale pediatrico.
+19484|Abbiamo giocato una partita di beneficenza. In campo per una buona causa!
+19487|Hai giocato per una buona causa!
+19488|Gli spalti erano pieni; le donazioni andranno a un ospedale pediatrico.
+19489|Tira i rigori con i bambini
+19490|Firma autografi in tribuna
+19491|Fai una donazione
+19492|Partecipa al conto alla rovescia
+19493|Spirito di Capodanno
+19494|Cenone di Capodanno
+19495|Posa sul red carpet
+19496|Stella del Gala
+19497|è stato eletto il più elegante del red carpet alla serata di gala.
+19498|Dalla serata di gala. Anche l'eleganza è una disciplina!
+19501|Il più elegante della serata!
+19502|I flash del red carpet erano tutti per te. La mattina dopo eri su tutte le riviste di gossip.
+19505|Partecipa all'asta
+19506|Nessun evento ora. Prossimo
+19509|Al momento non ci sono eventi in città
+19510|settimane rimaste
+19508|Prossimo
+19511|Calendario eventi della città
+19512|settimane di eventi. Nell'area eventi ti aspettano premi speciali.
+19515|Fai la proposta al tramonto
+19516|Celebra il matrimonio
+19517|Porta al giardino nuziale
+19518|Vai alla settimana della moda
+19519|Vai alla sala del lancio
+19520|Vai all'evento in città
+19521|Vai al gala della fondazione
+19522|al tramonto ha chiesto la mano a
+19524|Ti sei inginocchiato mentre il sole calava sul mare.
+19525|ha detto “Sì!” tra le lacrime.
+19526|Che i preparativi abbiano inizio: puoi celebrare il matrimonio allo Yacht club.
+19527|Atterraggio all'Oasi Miraggio…
+19528|Allestimento del giardino nuziale…
+19529|In viaggio verso la settimana della moda…
+19530|In viaggio verso l'area eventi…
+19531|L'hai già fatto
+19532|Ti servono {n} Token Stella per questa esperienza
+19533|Token Stella insufficienti
+19534|Fatto in questa stagione

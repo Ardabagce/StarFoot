@@ -1,0 +1,135 @@
+19359|Espace événements
+19360|Fashion week
+19361|Jardin de mariage
+19362|Ajouté à ta garde-robe
+19363|Un paisible village méditerranéen aux maisons blanches, citronniers et phare.
+19364|Un chalet sur les sommets enneigés, un jacuzzi et des soirées au coin du feu.
+19365|Oasis Mirage
+19366|Dunes dorées, tente de luxe, piscine et safari au coucher du soleil.
+19367|Tu es déjà en escapade cette semaine. Ton jet t'attend.
+19370|Lune de miel
+19371|Escapade en jet privé
+19372|Choisis une destination pour ce week-end. Le voyage coûte {n} Jetons Étoile en une fois ; tout est compris sur place.
+19375|s'envolent en lune de miel pour
+19376| !
+19377|s'est offert une escapade en jet privé ce week-end :
+19378|Tu peux venir ici en jet privé depuis l'Aéroport
+19379|Vue depuis le belvédère
+19380|Photos dans les ruelles
+19381|Rien de tel que de se perdre dans les ruelles de la Crique Lavande.
+19382|Mer, soleil et citronnade. Batteries rechargées.
+19385|Dîner en bord de mer avec ton amour
+19386|Faire du ski
+19387|Se détendre dans le jacuzzi
+19388|Chocolat chaud sur la terrasse
+19389|Photo avec le bonhomme de neige
+19390|Vue enneigée depuis la Colline du Givre !
+19391|Notre bonhomme de neige est prêt. Devinez qui l'a fait ?
+19394|Un week-end sur les sommets enneigés.
+19395|Au coin du feu avec ton amour
+19396|Safari en buggy
+19397|Photo avec un chameau
+19398|Salut de l'Oasis Mirage !
+19399|Mon nouvel ami est un chameau très zen.
+19400|Le coucher de soleil dans le désert, c'est autre chose.
+19401|Se détendre au bord de la piscine
+19402|Coucher de soleil sur les dunes
+19403|Dîner sous la tente
+19404|Le plus beau jour de ta vie
+19405|Le mariage est derrière toi
+19406|Tu dois d'abord faire ta demande au Club nautique
+19407|Cérémonie
+19408|Première danse
+19409|Inclus dans le mariage
+19410|Couper le gâteau
+19411|Notre gâteau de mariage !
+19412|Repas de noces en famille
+19413|S'envoler en lune de miel
+19414|se sont mariés ! Familles et amis proches étaient présents.
+19417|On s'est mariés aujourd'hui !
+19418|merci d'être là.
+19419|Prochaine étape, la lune de miel : envole-toi depuis l'Aéroport ou d'ici.
+19420|Podium et premier rang
+19421|Défiler sur le podium
+19422|a défilé à la fashion week ! Sa tenue a été la plus commentée sur les réseaux sociaux.
+19425|J'ai défilé à la fashion week. Sur le terrain comme sur le podium !
+19428|Flashs, applaudissements et un défilé inoubliable.
+19429|Les flashs ont crépité, le premier rang s'est levé. Ton défilé a été le plus commenté de la saison.
+19432|Regarder le défilé au premier rang
+19433|Se préparer en coulisses
+19434|Poser pour les photographes
+19435|Images de la fashion week.
+19436|Ta propre collection de crampons et maillots
+19437|Présenter ta collection
+19438|Lancement de collection
+19439|a lancé sa propre collection de crampons et maillots ! La première série s'est écoulée en quelques heures.
+19442|Ma collection est sortie ! Crampons et maillots en boutique. Merci pour votre soutien !
+19446|Ta collection est en rupture !
+19447|La salle a explosé d'applaudissements à ton arrivée sur scène. La première série s'est écoulée en quelques heures ; les marques font la queue à ta porte.
+19450|Rencontrer des marques
+19451|Photo avec le crampon géant
+19452|Il n'existe aucun crampon comme celui-ci !
+19453|Fondation caritative et gala de charité
+19454|Créer ta fondation
+19455|a créé une fondation caritative à son nom ! Elle offrira des bourses sportives aux enfants.
+19458|Aujourd'hui, nous avons créé notre fondation. Chaque enfant a droit au sport.
+19461|Ta fondation est née !
+19462|Toute la salle s'est levée pour applaudir. Ta fondation offrira des bourses sportives aux enfants.
+19465|Désormais, tes supporters t'aimeront un peu plus chaque semaine.
+19466|Gala de charité annuel
+19467|Dîner de gala
+19468|Festival de la ville
+19469|Scène, grande roue et street food
+19470|Match caritatif
+19471|Stars et footballeurs sur le terrain pour la bonne cause
+19472|Fête du Nouvel An
+19473|Compte à rebours, danse et fête en famille
+19474|Tapis rouge, élégance et vente aux enchères
+19475|Star du Festival
+19476|Pendant tout le festival, tout le monde faisait la queue pour une photo avec toi.
+19477|Saluer les supporters sur scène
+19478|Faire un tour de grande roue
+19479|Jouer le match caritatif
+19480|Ambassadeur du Cœur
+19481|a joué un match caritatif. Les dons iront à un hôpital pour enfants.
+19484|On a joué un match caritatif. Sur le terrain pour la bonne cause !
+19487|Tu as joué pour la bonne cause !
+19488|Les tribunes étaient pleines ; les dons iront à un hôpital pour enfants.
+19489|Tirer des penalties avec les enfants
+19490|Signer des autographes en tribune
+19491|Faire un don
+19492|Participer au compte à rebours
+19493|Esprit du Nouvel An
+19494|Réveillon du Nouvel An
+19495|Poser sur le tapis rouge
+19496|Star du Gala
+19497|a été élu le plus élégant du tapis rouge lors de la soirée de gala.
+19498|Soirée de gala. L'élégance aussi est une discipline !
+19501|Le plus élégant de la soirée !
+19502|Sur le tapis rouge, les flashs n'étaient que pour toi. Le lendemain, tu faisais la une de toute la presse people.
+19505|Participer aux enchères
+19506|Aucun événement pour l'instant. Prochain
+19509|Aucun événement en ville pour l'instant
+19510|semaines restantes
+19508|Prochain
+19511|Calendrier des événements
+19512|semaines au programme. Des récompenses spéciales t'attendent à l'espace événements.
+19515|Faire ta demande au coucher du soleil
+19516|Célébrer ton mariage
+19517|Mène au jardin de mariage
+19518|Aller à la fashion week
+19519|Aller à la salle de lancement
+19520|Aller à l'événement en ville
+19521|Aller au gala de la fondation
+19522|a fait sa demande au coucher du soleil à
+19524|Tu as posé un genou à terre alors que le soleil plongeait dans la mer.
+19525|a dit « Oui ! » en larmes.
+19526|Que les préparatifs commencent : tu peux célébrer ton mariage au Club nautique.
+19527|Atterrissage à l'Oasis Mirage…
+19528|Préparation du jardin de mariage…
+19529|En route pour la fashion week…
+19530|En route pour l'espace événements…
+19531|Tu l'as déjà fait
+19532|Il te faut {n} Jetons Étoile pour cette expérience
+19533|Pas assez de Jetons Étoile
+19534|Fait cette saison

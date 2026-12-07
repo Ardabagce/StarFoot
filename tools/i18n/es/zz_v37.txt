@@ -1,0 +1,135 @@
+19359|Zona de eventos
+19360|Semana de la moda
+19361|Jardín de bodas
+19362|Añadido a tu armario
+19363|Un tranquilo pueblo mediterráneo con casas blancas, limoneros y un faro.
+19364|Cabaña en cumbres nevadas, jacuzzi y noches junto al fuego.
+19365|Oasis Espejismo
+19366|Dunas doradas, carpa de lujo, piscina y safari al atardecer.
+19367|Ya estás de escapada esta semana. Tu jet te espera.
+19370|Luna de miel
+19371|Escapada en jet privado
+19372|Elige un destino para este fin de semana. El viaje cuesta {n} Tokens Estrella de una vez; allí todo está incluido.
+19375|volaron de luna de miel a
+19376|!
+19377|se fue de escapada de fin de semana en jet privado:
+19378|Puedes venir aquí en jet privado desde el Aeropuerto
+19379|Vistas desde el mirador
+19380|Fotos por las calles del pueblo
+19381|No hay nada como perderse por las calles de Cala Lavanda.
+19382|Mar, sol y limonada. Pilas cargadas.
+19385|Cena junto al mar con tu pareja
+19386|Esquiar
+19387|Relájate en el jacuzzi
+19388|Chocolate caliente en el porche
+19389|Foto con el muñeco de nieve
+19390|¡Vistas nevadas desde Colina Helada!
+19391|Nuestro muñeco de nieve está listo. ¿Adivinas quién lo hizo?
+19394|Un fin de semana en las cumbres nevadas.
+19395|Junto al fuego con tu pareja
+19396|Safari en buggy
+19397|Foto con un camello
+19398|¡Saludos desde Oasis Espejismo!
+19399|Mi nuevo amigo es un camello muy tranquilo.
+19400|Los atardeceres en el desierto son otra cosa.
+19401|Relájate junto a la piscina
+19402|Atardecer en las dunas
+19403|Cena en la carpa
+19404|El día más feliz de tu vida
+19405|La boda ya pasó
+19406|Primero debes pedir matrimonio en el Club náutico
+19407|Ceremonia
+19408|Primer baile
+19409|Incluido en la boda
+19410|Corta la tarta
+19411|¡Nuestra tarta de bodas!
+19412|Banquete con la familia
+19413|Vuela a la luna de miel
+19414|¡se casaron! Familias y amigos íntimos asistieron a la boda.
+19417|¡Hoy nos casamos!
+19418|gracias por existir.
+19419|Ahora toca la luna de miel: vuela desde el Aeropuerto o desde aquí.
+19420|Pasarela y primera fila
+19421|Desfila en la pasarela
+19422|¡desfiló en la semana de la moda! Su look fue el más comentado en redes sociales.
+19425|Desfilé en la semana de la moda. ¡En el campo y en la pasarela!
+19428|Flashes, aplausos y un desfile inolvidable.
+19429|Los flashes estallaron y la primera fila se puso en pie. Tu desfile fue el más comentado de la temporada.
+19432|Mira el desfile desde primera fila
+19433|Prepárate entre bastidores
+19434|Posa para los fotógrafos
+19435|Momentos de la semana de la moda.
+19436|Tu propia colección de botas y camisetas
+19437|Presenta tu colección
+19438|Lanzamiento de la colección
+19439|¡presentó su propia colección de botas y camisetas! La primera tirada se agotó en horas.
+19442|¡Ya salió mi colección! Botas y camisetas ya en tiendas. ¡Gracias por vuestro apoyo!
+19446|¡Tu colección se agotó!
+19447|El salón estalló en aplausos al subir al escenario. La primera tirada se agotó en horas y las marcas hacen cola en tu puerta.
+19450|Reúnete con marcas
+19451|Foto con una bota gigante
+19452|¡No hay otra bota como esta!
+19453|Fundación benéfica y gala solidaria
+19454|Crea tu fundación
+19455|¡creó una fundación benéfica con su nombre! Dará becas deportivas a niños.
+19458|Hoy creamos nuestra fundación. Todo niño tiene derecho a hacer deporte.
+19461|¡Tu fundación está en marcha!
+19462|Todo el salón aplaudió de pie. Tu fundación dará becas deportivas a niños.
+19465|A partir de ahora, tu afición te querrá un poco más cada semana.
+19466|Gala benéfica anual
+19467|Cena de gala
+19468|Festival de la ciudad
+19469|Escenario, noria y comida callejera
+19470|Partido benéfico
+19471|Famosos y futbolistas en el campo por una buena causa
+19472|Fiesta de Nochevieja
+19473|Cuenta atrás, baile y celebración en familia
+19474|Alfombra roja, elegancia y subasta
+19475|Estrella del Festival
+19476|Durante todo el festival, todos hicieron cola para hacerse una foto contigo.
+19477|Saluda a la afición desde el escenario
+19478|Sube a la noria
+19479|Juega el partido benéfico
+19480|Embajador Solidario
+19481|jugó un partido benéfico. Lo recaudado irá a un hospital infantil.
+19484|Jugamos un partido benéfico. ¡En el campo por una buena causa!
+19487|¡Jugaste por una buena causa!
+19488|Las gradas estaban llenas; lo recaudado irá a un hospital infantil.
+19489|Tira penaltis con niños
+19490|Firma autógrafos en la grada
+19491|Haz una donación
+19492|Únete a la cuenta atrás
+19493|Espíritu de Año Nuevo
+19494|Cena de Nochevieja
+19495|Posa en la alfombra roja
+19496|Estrella de la Gala
+19497|fue elegido el más elegante de la alfombra roja en la gala.
+19498|Desde la gala. ¡La elegancia también es disciplina!
+19501|¡Lo más elegante de la noche!
+19502|Los flashes de la alfombra roja fueron para ti. A la mañana siguiente estabas en todas las revistas.
+19505|Participa en la subasta
+19506|Ahora no hay eventos. Próximo
+19509|Ahora no hay ningún evento en la ciudad
+19510|semanas restantes
+19508|Próximo
+19511|Calendario de eventos de la ciudad
+19512|semanas de duración. En la zona de eventos te esperan premios especiales.
+19515|Pide matrimonio al atardecer
+19516|Celebra tu boda
+19517|Te lleva al jardín de bodas
+19518|Ir a la semana de la moda
+19519|Ir a la sala de lanzamiento
+19520|Ir al evento de la ciudad
+19521|Ir a la gala de la fundación
+19522|le pidió matrimonio al atardecer a
+19524|Te arrodillaste mientras el sol se ponía en el mar.
+19525|dijo “¡Sí!” entre lágrimas.
+19526|Que empiecen los preparativos: puedes celebrar tu boda en el Club náutico.
+19527|Aterrizando en Oasis Espejismo…
+19528|Preparando el jardín de bodas…
+19529|Rumbo a la semana de la moda…
+19530|Rumbo a la zona de eventos…
+19531|Ya lo hiciste
+19532|Necesitas {n} Tokens Estrella para esta experiencia
+19533|No tienes suficientes Tokens Estrella
+19534|Hecho esta temporada
