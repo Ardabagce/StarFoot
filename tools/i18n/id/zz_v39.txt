@@ -1,0 +1,47 @@
+19541|Sekali beli
+19542|Tanpa langganan
+19543|Berlaku di semua kariermu
+19544|Pembayaran aman lewat App Store
+19545|Pembayaran aman lewat Google Play
+19546|Token yang kamu beli tidak pernah hangus
+19547|+{n} Token Bintang ditambahkan ke saldomu
+19548|Semua Premium dan lebih banyak lagi, cukup sekali beli.
+19549|Terima kasih atas dukunganmu!
+19550|Keistimewaan yang terbuka
+19551|Pembelianmu berlaku di semua kariermu, dan bisa dipulihkan jika kamu ganti ponsel.
+19552|Yang sudah kamu miliki dipotong dari harga: tingkatkan ke Diamond dengan diskon.
+19553|Premium, Premium+, Manajer, dan semua mode dalam sekali beli
+19554|Kamu punya {h} token. Butuh {m} lagi.
+19555|Kamu punya {h} token.
+19556|Butuh {m} lagi.
+19557|Kamu sudah punya Premium+! Semua fitur terbuka.
+19558|Kamu sudah punya Premium+!
+19559|Semua fitur terbuka.
+12194|Dibeli
+12195|Dari iklan
+12196|Setiap aktivitas di tempat-tempat di peta dan di rumah memakai 1 token. Token mingguan diperbarui setiap minggu; token yang kamu beli tidak pernah hangus dan berlaku di semua kariermu.
+12197|Setiap aktivitas di tempat-tempat di peta dan di rumah memakai 1 token.
+12198|Token mingguan diperbarui setiap minggu; token yang kamu beli tidak pernah hangus dan berlaku di semua kariermu.
+12199|Token dobel di pembelian token pertamamu!
+12200|Keistimewaan Premium: +20% token di setiap paket
+12201|Paket Pemula
+12202|tuksedo, jaket kulit, kacamata hitam, dan kalung (di setiap karier)
+12203|Sekali saja
+12204|Kamu dapat
+12205|Paling populer
+12206|Paling hemat
+12207|Beli token
+12208|Paket token segera hadir!
+12209|Paket token bisa dibeli di aplikasi toko.
+12210|Pakaian baru ada di lemarimu
+3500|Keren!
+6868|Termasuk di Diamond
+19560|bonus +{p}%
+19561|Kamu sudah punya Premium!
+19562|Semua keistimewaan Premium terbuka.
+19564|Kamu sudah punya Premium.
+19566|Kamu sudah punya Premium+.
+19568|Kamu sudah punya Diamond.
+19563|⭐ Kamu sudah punya Premium.
+19565|⭐ Kamu sudah punya Premium+.
+19567|💎 Kamu sudah punya Diamond.

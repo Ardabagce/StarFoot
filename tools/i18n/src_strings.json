@@ -10785,6 +10785,7 @@
 "Harika!": [
 "coachlive2.js",
 "coachui.js",
+"diamond.js",
 "friends.js",
 "lang-ar.js",
 "lang-de.js",
@@ -10796,7 +10797,10 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "places-c.js",
+"premium.js",
+"star.js",
 "starlife-lv.js"
 ],
 "😠 {} sözleşme görüşmelerini bu sezonluk kesti.": [
@@ -36708,6 +36712,19 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"💎 Diamond zaten sende.": [
+"diamond.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Diamond çok yakında!": [
 "diamond.js",
 "lang-ar.js",
@@ -36723,7 +36740,8 @@
 ],
 "StarFoot Diamond": [
 "diamond.js",
-"game.js"
+"game.js",
+"paywall.js"
 ],
 "💎 Diamond aktif! Her şey senin.": [
 "diamond.js",
@@ -37054,7 +37072,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Altın ve elmas krampon, platin saç rengi, profilinde elmas rozet": [
 "diamond.js",
@@ -37080,7 +37099,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Bundan sonra çıkan her yeni mod ücretsiz senin": [
 "diamond.js",
@@ -37106,7 +37126,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Premium+'ın tamamı": [
 "diamond.js",
@@ -37119,7 +37140,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Sadece Diamond'da": [
 "diamond.js",
@@ -37185,11 +37207,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
-],
-"Harika": [
-"diamond.js",
-"premium.js"
+"lang-zh.js",
+"paywall.js"
 ],
 ".dia-price, .dia-price2": [
 "diamond.js"
@@ -37221,8 +37240,48 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Satın alımları geri yükle": [
+"diamond.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js",
+"premium.js",
+"star.js"
+],
+"Her şey dahil": [
+"diamond.js",
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Sahip olduğun paketler fiyattan düşüldü: Diamond’a indirimli yükselt.": [
-"diamond.js"
+"diamond.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Tek seferlik satın alma, her şey sonsuza kadar senin.": [
 "diamond.js",
@@ -37237,33 +37296,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Tek seferlik satın alma. Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
-"diamond.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Diamond App Store ve Google Play uygulamasında satın alınabilir.": [
-"diamond.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Çıkışa özel fiyat": [
 "diamond.js",
 "lang-ar.js",
 "lang-de.js",
@@ -46068,19 +46101,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Her şey dahil": [
-"game.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "{} Nasıl Oynanır": [
 "game.js"
 ],
@@ -48655,8 +48675,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
-"starlife-lv.js",
-"tokens.js"
+"starlife-lv.js"
 ],
 "Hoca": [
 "game.js",
@@ -51417,7 +51436,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
-"phone.js"
+"phone.js",
+"tokens.js"
 ],
 "Eşyaların": [
 "game.js",
@@ -58586,7 +58606,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "StarFoot بريميوم": [
 "lang-ar.js"
@@ -58602,6 +58623,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Geçiş reklamı yok · ödüller reklamsız": [
@@ -58663,21 +58685,9 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
-],
-"Satın alımları geri yükle": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
 "lang-zh.js",
-"phone.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "⭐ Premium aktif! Desteğin için teşekkürler.": [
 "lang-ar.js",
@@ -62527,17 +62537,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tutorial.js"
-],
-"Great!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js"
 ],
 "Maçta da böyle yap.": [
 "lang-ar.js",
@@ -68775,6 +68774,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
+"premium.js",
 "star.js",
 "starlife-lv.js",
 "starlife.js"
@@ -68789,8 +68789,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"premium.js"
+"lang-zh.js"
 ],
 "Tek seferlik satın alma.": [
 "lang-ar.js",
@@ -69161,7 +69160,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "Yıldız transferi": [
 "lang-ar.js",
@@ -69666,9 +69666,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"premium.js",
-"star.js"
+"lang-zh.js"
 ],
 "StarFoot Premium App Store uygulamasında satın alınabilir.": [
 "lang-ar.js",
@@ -74192,7 +74190,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"lifex.js"
+"lifex.js",
+"paywall.js"
 ],
 "Her şeyimizi verdik. Desteğiniz için teşekkürler, bu daha başlangıç.": [
 "lang-ar.js",
@@ -79996,6 +79995,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Premium+ مفعّل": [
@@ -89664,6 +89664,18 @@
 "لديك Premium+: ترقَّ إلى Diamond بسعر مخفّض.": [
 "lang-ar.js"
 ],
+"Tek seferlik satın alma. Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
 "lang-ar.js",
 "lang-de.js",
@@ -89689,6 +89701,18 @@
 ],
 "يمكن شراء Diamond من تطبيق App Store وGoogle Play.": [
 "lang-ar.js"
+],
+"Çıkışa özel fiyat": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "💎 Altın koleksiyon saç": [
 "lang-ar.js",
@@ -89790,18 +89814,11 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"premium.js"
 ],
-"Included in Diamond": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js"
+"مشمول في Diamond": [
+"lang-ar.js"
 ],
 "verdiğin forma sözünü tutmadığını düşünüyor.": [
 "lang-ar.js",
@@ -143509,18 +143526,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Purchased": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Reklamla": [
 "lang-ar.js",
 "lang-de.js",
@@ -143533,18 +143538,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"From ads": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.": [
 "lang-ar.js",
@@ -143559,18 +143552,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Every activity in city places and at home costs 1 token. Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Haritadaki mekânlarda ve evde her aktivite 1 token harcar.": [
 "lang-ar.js",
 "lang-de.js",
@@ -143583,31 +143564,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Every activity in city places and at home costs 1 token.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -143632,18 +143589,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Double tokens on your first token purchase!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Premium ayrıcalığı: her pakette +%20 token": [
 "lang-ar.js",
 "lang-de.js",
@@ -143657,17 +143602,8 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Premium perk: +20% tokens in every pack": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
+"ميزة Premium: ‎+20% رموز إضافية في كل حزمة": [
+"lang-ar.js"
 ],
 "Başlangıç paketi": [
 "lang-ar.js",
@@ -143682,18 +143618,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Starter Pack": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)": [
 "lang-ar.js",
 "lang-de.js",
@@ -143706,18 +143630,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"tuxedo, leather jacket, sunglasses and chain (in every career)": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Tek seferlik": [
 "lang-ar.js",
@@ -143732,18 +143644,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"One-time": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Sana": [
 "lang-ar.js",
 "lang-de.js",
@@ -143756,18 +143656,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"You get": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "En popüler": [
 "lang-ar.js",
@@ -143782,18 +143670,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Most popular": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "En iyi değer": [
 "lang-ar.js",
 "lang-de.js",
@@ -143806,18 +143682,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"Best value": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Token satın al": [
 "lang-ar.js",
@@ -143833,18 +143697,6 @@
 "places.js",
 "tokens.js"
 ],
-"Buy tokens": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Token paketleri çok yakında!": [
 "lang-ar.js",
 "lang-de.js",
@@ -143857,18 +143709,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"Token packs are coming soon!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Token paketleri mağaza uygulamasında satın alınabilir.": [
 "lang-ar.js",
@@ -143883,18 +143723,6 @@
 "lang-zh.js",
 "tokens.js"
 ],
-"Token packs can be bought in the store app.": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Yeni kıyafetler gardırobunda": [
 "lang-ar.js",
 "lang-de.js",
@@ -143907,18 +143735,6 @@
 "lang-pt.js",
 "lang-zh.js",
 "tokens.js"
-],
-"New outfits are in your wardrobe": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
 ],
 "Kıvırcık & Örgü": [
 "lang-ar.js",
@@ -242263,6 +242079,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "places.js"
 ],
 "Yıldız Token yetmiyor": [
@@ -242290,6 +242107,436 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
+],
+"Kendi evine taşındın": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Mevcut evin daha geniş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Kirala": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Rezidans dairesi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Tek seferlik satın alma": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"Abonelik yok": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js",
+"tokens.js"
+],
+"Tüm kariyerlerinde geçerli": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js",
+"tokens.js"
+],
+"App Store ile güvenli ödeme": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"دفع آمن عبر App Store": [
+"lang-ar.js"
+],
+"Google Play ile güvenli ödeme": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"دفع آمن عبر Google Play": [
+"lang-ar.js"
+],
+"Satın aldığın tokenler kaybolmaz": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"+{n} Yıldız Token hesabına eklendi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Premium’un tamamı ve daha fazlası, tek seferde.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"كل Premium وأكثر، بعملية شراء واحدة.": [
+"lang-ar.js"
+],
+"Desteğin için teşekkürler!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"Açılan ayrıcalıklar": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"Satın alımın tüm kariyerlerinde geçerli; telefon değiştirirsen geri yükleyebilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js"
+],
+"ما تملكه بالفعل يُخصم من السعر: ترقَّ إلى Diamond بسعر مخفّض.": [
+"lang-ar.js"
+],
+"Premium, Premium+, Teknik Direktör ve tüm modlar tek seferde": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Premium وPremium+ والمدير الفني وجميع الأوضاع بعملية شراء واحدة": [
+"lang-ar.js"
+],
+"Sende {h} token var. {m} token daha gerekiyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"paywall.js",
+"places.js"
+],
+"Sende {h} token var.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"{m} token daha gerekiyor.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Premium+ sende! Tüm özellikler açık.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"لديك Premium+! جميع الميزات مفتوحة.": [
+"lang-ar.js"
+],
+"Premium+ sende!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Premium+!": [
+"lang-ar.js"
+],
+"Tüm özellikler açık.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"+%{p} bonus": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Premium sende!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"لديك Premium!": [
+"lang-ar.js"
+],
+"Tüm Premium ayrıcalıkları açık.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"star.js"
+],
+"جميع مزايا Premium مفتوحة.": [
+"lang-ar.js"
+],
+"⭐ Premium zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"⭐ لديك Premium بالفعل.": [
+"lang-ar.js"
+],
+"Premium zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Premium بالفعل.": [
+"lang-ar.js"
+],
+"⭐ Premium+ zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"premium.js"
+],
+"⭐ لديك Premium+ بالفعل.": [
+"lang-ar.js"
+],
+"Premium+ zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Premium+ بالفعل.": [
+"lang-ar.js"
+],
+"💎 لديك Diamond بالفعل.": [
+"lang-ar.js"
+],
+"Diamond zaten sende.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك Diamond بالفعل.": [
+"lang-ar.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -285231,16 +285478,8 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"INCLUDED IN DIAMOND": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js"
+"مشمول في DIAMOND": [
+"lang-ar.js"
 ],
 "HER ŞEY AÇIK": [
 "lang-ar.js",
@@ -333386,31 +333625,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"PURCHASED": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "REKLAMLA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"FROM ADS": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -333434,31 +333649,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"DOUBLE TOKENS ON YOUR FIRST TOKEN PURCHASE!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "BAŞLANGIÇ PAKETİ": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"STARTER PACK": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -333482,31 +333673,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"ONE-TIME": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "SANA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"YOU GET": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -333530,31 +333697,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"MOST POPULAR": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "EN İYİ DEĞER": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"BEST VALUE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -333578,18 +333721,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"BUY TOKENS": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "TOKEN PAKETLERİ ÇOK YAKINDA!": [
 "lang-ar.js",
 "lang-de.js",
@@ -333602,31 +333733,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"TOKEN PACKS ARE COMING SOON!": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "YENİ KIYAFETLER GARDIROBUNDA": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"NEW OUTFITS ARE IN YOUR WARDROBE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -406418,6 +406525,318 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"KENDİ EVİNE TAŞINDIN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MEVCUT EVİN DAHA GENİŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KİRALA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REZİDANS DAİRESİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEK SEFERLİK SATIN ALMA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ABONELİK YOK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TÜM KARİYERLERİNDE GEÇERLİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"APP STORE İLE GÜVENLİ ÖDEME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"دفع آمن عبر APP STORE": [
+"lang-ar.js"
+],
+"GOOGLE PLAY İLE GÜVENLİ ÖDEME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"دفع آمن عبر GOOGLE PLAY": [
+"lang-ar.js"
+],
+"SATIN ALDIĞIN TOKENLER KAYBOLMAZ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DESTEĞİN İÇİN TEŞEKKÜRLER!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"AÇILAN AYRICALIKLAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PREMİUM+ SENDE! TÜM ÖZELLİKLER AÇIK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM+! جميع الميزات مفتوحة.": [
+"lang-ar.js"
+],
+"PREMİUM+ SENDE!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM+!": [
+"lang-ar.js"
+],
+"TÜM ÖZELLİKLER AÇIK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PREMİUM SENDE!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM!": [
+"lang-ar.js"
+],
+"TÜM PREMİUM AYRICALIKLARI AÇIK.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"جميع مزايا PREMIUM مفتوحة.": [
+"lang-ar.js"
+],
+"⭐ PREMİUM ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"⭐ لديك PREMIUM بالفعل.": [
+"lang-ar.js"
+],
+"PREMİUM ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM بالفعل.": [
+"lang-ar.js"
+],
+"⭐ PREMİUM+ ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"⭐ لديك PREMIUM+ بالفعل.": [
+"lang-ar.js"
+],
+"PREMİUM+ ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك PREMIUM+ بالفعل.": [
+"lang-ar.js"
+],
+"💎 DİAMOND ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"💎 لديك DIAMOND بالفعل.": [
+"lang-ar.js"
+],
+"DİAMOND ZATEN SENDE.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"لديك DIAMOND بالفعل.": [
+"lang-ar.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -438577,6 +438996,19 @@
 "lang-ja.js",
 "lang-pt.js"
 ],
+"🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
 "{} açıldı! {} kulüp seni istiyor. Teklifler {} hafta geçerli.": [
 "lang-ar.js",
 "lang-de.js",
@@ -438828,6 +439260,18 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js"
+],
+"{}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Takım arkadaşın {} bu akşam doğum günü partisi veriyor.": [
 "lang-ar.js",
@@ -447363,6 +447807,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Premium+ · her şey dahil{}": [
@@ -447862,8 +448307,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"value.js"
+"lang-zh.js"
 ],
 "Maç Sonu Röportajı · {} {} {}": [
 "lang-ar.js",
@@ -457122,6 +457566,9 @@
 "Super! Mach es im Spiel genauso.": [
 "lang-de.js"
 ],
+"Super!": [
+"lang-de.js"
+],
 "Kein Problem! Im Spiel bekommst du eine neue Chance.": [
 "lang-de.js"
 ],
@@ -462309,6 +462756,9 @@
 "lang-de.js"
 ],
 "💎 In Diamond enthalten": [
+"lang-de.js"
+],
+"In Diamond enthalten": [
 "lang-de.js"
 ],
 "Alles freigeschaltet": [
@@ -473921,6 +474371,54 @@
 "lang-de.js"
 ],
 "Stern": [
+"lang-de.js"
+],
+"Durch Werbung": [
+"lang-de.js"
+],
+"Jede Aktivität an Orten auf der Stadtkarte und zu Hause kostet 1 Token. Wöchentliche Token werden jede Woche erneuert; gekaufte Token verfallen nie und gelten in all deinen Karrieren.": [
+"lang-de.js"
+],
+"Jede Aktivität an Orten auf der Stadtkarte und zu Hause kostet 1 Token.": [
+"lang-de.js"
+],
+"Wöchentliche Token werden jede Woche erneuert; gekaufte Token verfallen nie und gelten in all deinen Karrieren.": [
+"lang-de.js"
+],
+"Doppelte Token bei deinem ersten Token-Kauf!": [
+"lang-de.js"
+],
+"Premium-Vorteil: +20 % Token in jedem Paket": [
+"lang-de.js"
+],
+"Starterpaket": [
+"lang-de.js"
+],
+"Smoking, Lederjacke, Sonnenbrille und Kette (in jeder Karriere)": [
+"lang-de.js"
+],
+"Einmalig": [
+"lang-de.js"
+],
+"Du bekommst": [
+"lang-de.js"
+],
+"Am beliebtesten": [
+"lang-de.js"
+],
+"Bester Wert": [
+"lang-de.js"
+],
+"Token kaufen": [
+"lang-de.js"
+],
+"Token-Pakete kommen bald!": [
+"lang-de.js"
+],
+"Token-Pakete kannst du in der Store-App kaufen.": [
+"lang-de.js"
+],
+"Neue Outfits sind in deinem Kleiderschrank": [
 "lang-de.js"
 ],
 "Locken & Zöpfe": [
@@ -495141,6 +495639,102 @@
 "Diese Saison erledigt": [
 "lang-de.js"
 ],
+"Du bist in dein eigenes Zuhause gezogen": [
+"lang-de.js"
+],
+"Dein jetziges Zuhause ist größer": [
+"lang-de.js"
+],
+"Mieten": [
+"lang-de.js"
+],
+"Residenzwohnung": [
+"lang-de.js"
+],
+"Einmaliger Kauf": [
+"lang-de.js"
+],
+"Kein Abo": [
+"lang-de.js"
+],
+"Gilt für alle deine Karrieren": [
+"lang-de.js"
+],
+"Sichere Zahlung über den App Store": [
+"lang-de.js"
+],
+"Sichere Zahlung über Google Play": [
+"lang-de.js"
+],
+"Gekaufte Token verfallen nie": [
+"lang-de.js"
+],
+"+{n} Star-Token deinem Guthaben gutgeschrieben": [
+"lang-de.js"
+],
+"Alles aus Premium und noch mehr – mit einem einzigen Kauf.": [
+"lang-de.js"
+],
+"Danke für deine Unterstützung!": [
+"lang-de.js"
+],
+"Freigeschaltete Vorteile": [
+"lang-de.js"
+],
+"Dein Kauf gilt für alle deine Karrieren, und bei einem Handywechsel kannst du ihn wiederherstellen.": [
+"lang-de.js"
+],
+"Was du schon besitzt, wird vom Preis abgezogen: Steige günstiger auf Diamond um.": [
+"lang-de.js"
+],
+"Premium, Premium+, Trainer und alle Modi mit einem Kauf": [
+"lang-de.js"
+],
+"Du hast {h} Token. Dir fehlen noch {m}.": [
+"lang-de.js"
+],
+"Du hast {h} Token.": [
+"lang-de.js"
+],
+"Dir fehlen noch {m}.": [
+"lang-de.js"
+],
+"Du hast Premium+! Alle Funktionen sind freigeschaltet.": [
+"lang-de.js"
+],
+"Du hast Premium+!": [
+"lang-de.js"
+],
+"Alle Funktionen sind freigeschaltet.": [
+"lang-de.js"
+],
+"+{p} % Bonus": [
+"lang-de.js"
+],
+"Du hast Premium!": [
+"lang-de.js"
+],
+"Alle Premium-Vorteile sind freigeschaltet.": [
+"lang-de.js"
+],
+"⭐ Du hast Premium bereits.": [
+"lang-de.js"
+],
+"Du hast Premium bereits.": [
+"lang-de.js"
+],
+"⭐ Du hast Premium+ bereits.": [
+"lang-de.js"
+],
+"Du hast Premium+ bereits.": [
+"lang-de.js"
+],
+"💎 Du hast Diamond bereits.": [
+"lang-de.js"
+],
+"Du hast Diamond bereits.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -497969,9 +498563,6 @@
 "lang-de.js"
 ],
 "Ein-Mann-Armee": [
-"lang-de.js"
-],
-"Einmalig": [
 "lang-de.js"
 ],
 "Nur ein Paar wird getragen (das beste) · nutzt sich nach 30-40 Spielen ab": [
@@ -504821,6 +505412,9 @@
 "lang-de.js"
 ],
 "💎 IN DIAMOND ENTHALTEN": [
+"lang-de.js"
+],
+"IN DIAMOND ENTHALTEN": [
 "lang-de.js"
 ],
 "ALLES FREIGESCHALTET": [
@@ -514169,6 +514763,36 @@
 "lang-de.js"
 ],
 "STERN": [
+"lang-de.js"
+],
+"DURCH WERBUNG": [
+"lang-de.js"
+],
+"DOPPELTE TOKEN BEI DEINEM ERSTEN TOKEN-KAUF!": [
+"lang-de.js"
+],
+"STARTERPAKET": [
+"lang-de.js"
+],
+"EINMALIG": [
+"lang-de.js"
+],
+"DU BEKOMMST": [
+"lang-de.js"
+],
+"AM BELIEBTESTEN": [
+"lang-de.js"
+],
+"BESTER WERT": [
+"lang-de.js"
+],
+"TOKEN KAUFEN": [
+"lang-de.js"
+],
+"TOKEN-PAKETE KOMMEN BALD!": [
+"lang-de.js"
+],
+"NEUE OUTFITS SIND IN DEINEM KLEIDERSCHRANK": [
 "lang-de.js"
 ],
 "LOCKEN & ZÖPFE": [
@@ -531009,6 +531633,75 @@
 "DIESE SAISON ERLEDIGT": [
 "lang-de.js"
 ],
+"DU BIST IN DEIN EIGENES ZUHAUSE GEZOGEN": [
+"lang-de.js"
+],
+"DEIN JETZIGES ZUHAUSE IST GRÖSSER": [
+"lang-de.js"
+],
+"MIETEN": [
+"lang-de.js"
+],
+"RESIDENZWOHNUNG": [
+"lang-de.js"
+],
+"EINMALIGER KAUF": [
+"lang-de.js"
+],
+"KEIN ABO": [
+"lang-de.js"
+],
+"GILT FÜR ALLE DEINE KARRIEREN": [
+"lang-de.js"
+],
+"SICHERE ZAHLUNG ÜBER DEN APP STORE": [
+"lang-de.js"
+],
+"SICHERE ZAHLUNG ÜBER GOOGLE PLAY": [
+"lang-de.js"
+],
+"GEKAUFTE TOKEN VERFALLEN NIE": [
+"lang-de.js"
+],
+"DANKE FÜR DEINE UNTERSTÜTZUNG!": [
+"lang-de.js"
+],
+"FREIGESCHALTETE VORTEILE": [
+"lang-de.js"
+],
+"DU HAST PREMIUM+! ALLE FUNKTIONEN SIND FREIGESCHALTET.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM+!": [
+"lang-de.js"
+],
+"ALLE FUNKTIONEN SIND FREIGESCHALTET.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM!": [
+"lang-de.js"
+],
+"ALLE PREMIUM-VORTEILE SIND FREIGESCHALTET.": [
+"lang-de.js"
+],
+"⭐ DU HAST PREMIUM BEREITS.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM BEREITS.": [
+"lang-de.js"
+],
+"⭐ DU HAST PREMIUM+ BEREITS.": [
+"lang-de.js"
+],
+"DU HAST PREMIUM+ BEREITS.": [
+"lang-de.js"
+],
+"💎 DU HAST DIAMOND BEREITS.": [
+"lang-de.js"
+],
+"DU HAST DIAMOND BEREITS.": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -533007,9 +533700,6 @@
 "lang-de.js"
 ],
 "QUOTE": [
-"lang-de.js"
-],
-"EINMALIG": [
 "lang-de.js"
 ],
 "EIN SPIEL, DER VERLIERER FLIEGT RAUS": [
@@ -535542,6 +536232,9 @@
 "↩️ Du hast deine Transferanfrage an {} zurückgezogen.": [
 "lang-de.js"
 ],
+"🔑 {}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.": [
+"lang-de.js"
+],
 "{} ist geöffnet! {} Vereine wollen dich. Angebote gelten {} Wochen.": [
 "lang-de.js"
 ],
@@ -535600,6 +536293,9 @@
 "lang-de.js"
 ],
 "{} kontert schnell, {} schießt, {} hat ihn im Nachfassen.": [
+"lang-de.js"
+],
+"{}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.": [
 "lang-de.js"
 ],
 "Du hast deine Ernährung und deinen Schlafrhythmus umgestellt. Ausdauer +{}": [
@@ -540879,6 +541575,9 @@
 "Great! Do the same in matches.": [
 "lang-en.js"
 ],
+"Great!": [
+"lang-en.js"
+],
 "No worries! You'll get another chance in a match.": [
 "lang-en.js"
 ],
@@ -545973,6 +546672,9 @@
 "lang-en.js"
 ],
 "💎 Included in Diamond": [
+"lang-en.js"
+],
+"Included in Diamond": [
 "lang-en.js"
 ],
 "Everything unlocked": [
@@ -557291,6 +557993,57 @@
 "lang-en.js"
 ],
 "Lion head": [
+"lang-en.js"
+],
+"Purchased": [
+"lang-en.js"
+],
+"From ads": [
+"lang-en.js"
+],
+"Every activity in city places and at home costs 1 token. Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
+"lang-en.js"
+],
+"Every activity in city places and at home costs 1 token.": [
+"lang-en.js"
+],
+"Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
+"lang-en.js"
+],
+"Double tokens on your first token purchase!": [
+"lang-en.js"
+],
+"Premium perk: +20% tokens in every pack": [
+"lang-en.js"
+],
+"Starter Pack": [
+"lang-en.js"
+],
+"tuxedo, leather jacket, sunglasses and chain (in every career)": [
+"lang-en.js"
+],
+"One-time": [
+"lang-en.js"
+],
+"You get": [
+"lang-en.js"
+],
+"Most popular": [
+"lang-en.js"
+],
+"Best value": [
+"lang-en.js"
+],
+"Buy tokens": [
+"lang-en.js"
+],
+"Token packs are coming soon!": [
+"lang-en.js"
+],
+"Token packs can be bought in the store app.": [
+"lang-en.js"
+],
+"New outfits are in your wardrobe": [
 "lang-en.js"
 ],
 "Curly & braids": [
@@ -578557,6 +579310,103 @@
 "Done this season": [
 "lang-en.js"
 ],
+"You moved into your own home": [
+"lang-en.js"
+],
+"Your current home is bigger": [
+"lang-en.js"
+],
+"Rent": [
+"lang-en.js"
+],
+"Residence apartment": [
+"lang-en.js"
+],
+"One-time purchase": [
+"lang-en.js"
+],
+"No subscription": [
+"lang-en.js"
+],
+"Valid in all your careers": [
+"lang-en.js"
+],
+"Secure payment via the App Store": [
+"lang-en.js"
+],
+"Secure payment via Google Play": [
+"lang-en.js"
+],
+"Tokens you buy never expire": [
+"lang-en.js"
+],
+"+{n} Star Tokens added to your balance": [
+"lang-en.js"
+],
+"All of Premium and more, in one purchase.": [
+"lang-en.js"
+],
+"Thank you for your support!": [
+"lang-en.js"
+],
+"Unlocked perks": [
+"lang-en.js"
+],
+"Your purchase works in all your careers, and you can restore it if you change phones.": [
+"lang-en.js"
+],
+"What you already own is deducted from the price: upgrade to Diamond at a discount.": [
+"lang-en.js"
+],
+"Premium, Premium+, Manager and all modes in one purchase": [
+"lang-en.js"
+],
+"You have {h} tokens. You need {m} more.": [
+"lang-en.js"
+],
+"You have {h} tokens.": [
+"lang-en.js"
+],
+"You need {m} more.": [
+"lang-en.js"
+],
+"You have Premium+! All features are unlocked.": [
+"lang-en.js"
+],
+"You have Premium+!": [
+"lang-en.js"
+],
+"All features are unlocked.": [
+"lang-en.js"
+],
+"+{p}% bonus": [
+"lang-en.js",
+"lang-it.js"
+],
+"You have Premium!": [
+"lang-en.js"
+],
+"All Premium perks are unlocked.": [
+"lang-en.js"
+],
+"⭐ You already have Premium.": [
+"lang-en.js"
+],
+"You already have Premium.": [
+"lang-en.js"
+],
+"⭐ You already have Premium+.": [
+"lang-en.js"
+],
+"You already have Premium+.": [
+"lang-en.js"
+],
+"💎 You already have Diamond.": [
+"lang-en.js"
+],
+"You already have Diamond.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -587799,6 +588649,9 @@
 "💎 INCLUDED IN DIAMOND": [
 "lang-en.js"
 ],
+"INCLUDED IN DIAMOND": [
+"lang-en.js"
+],
 "EVERYTHING UNLOCKED": [
 "lang-en.js"
 ],
@@ -596774,6 +597627,39 @@
 "lang-en.js"
 ],
 "LION HEAD": [
+"lang-en.js"
+],
+"PURCHASED": [
+"lang-en.js"
+],
+"FROM ADS": [
+"lang-en.js"
+],
+"DOUBLE TOKENS ON YOUR FIRST TOKEN PURCHASE!": [
+"lang-en.js"
+],
+"STARTER PACK": [
+"lang-en.js"
+],
+"ONE-TIME": [
+"lang-en.js"
+],
+"YOU GET": [
+"lang-en.js"
+],
+"MOST POPULAR": [
+"lang-en.js"
+],
+"BEST VALUE": [
+"lang-en.js"
+],
+"BUY TOKENS": [
+"lang-en.js"
+],
+"TOKEN PACKS ARE COMING SOON!": [
+"lang-en.js"
+],
+"NEW OUTFITS ARE IN YOUR WARDROBE": [
 "lang-en.js"
 ],
 "CURLY & BRAIDS": [
@@ -613679,6 +614565,75 @@
 "DONE THIS SEASON": [
 "lang-en.js"
 ],
+"YOU MOVED INTO YOUR OWN HOME": [
+"lang-en.js"
+],
+"YOUR CURRENT HOME IS BIGGER": [
+"lang-en.js"
+],
+"RENT": [
+"lang-en.js"
+],
+"RESIDENCE APARTMENT": [
+"lang-en.js"
+],
+"ONE-TIME PURCHASE": [
+"lang-en.js"
+],
+"NO SUBSCRIPTION": [
+"lang-en.js"
+],
+"VALID IN ALL YOUR CAREERS": [
+"lang-en.js"
+],
+"SECURE PAYMENT VIA THE APP STORE": [
+"lang-en.js"
+],
+"SECURE PAYMENT VIA GOOGLE PLAY": [
+"lang-en.js"
+],
+"TOKENS YOU BUY NEVER EXPIRE": [
+"lang-en.js"
+],
+"THANK YOU FOR YOUR SUPPORT!": [
+"lang-en.js"
+],
+"UNLOCKED PERKS": [
+"lang-en.js"
+],
+"YOU HAVE PREMIUM+! ALL FEATURES ARE UNLOCKED.": [
+"lang-en.js"
+],
+"YOU HAVE PREMIUM+!": [
+"lang-en.js"
+],
+"ALL FEATURES ARE UNLOCKED.": [
+"lang-en.js"
+],
+"YOU HAVE PREMIUM!": [
+"lang-en.js"
+],
+"ALL PREMIUM PERKS ARE UNLOCKED.": [
+"lang-en.js"
+],
+"⭐ YOU ALREADY HAVE PREMIUM.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE PREMIUM.": [
+"lang-en.js"
+],
+"⭐ YOU ALREADY HAVE PREMIUM+.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE PREMIUM+.": [
+"lang-en.js"
+],
+"💎 YOU ALREADY HAVE DIAMOND.": [
+"lang-en.js"
+],
+"YOU ALREADY HAVE DIAMOND.": [
+"lang-en.js"
+],
 "— WE QUALIFIED!": [
 "lang-en.js"
 ],
@@ -618171,6 +619126,9 @@
 "↩️ You withdrew your transfer request to {}.": [
 "lang-en.js"
 ],
+"🔑 {}: you couldn't pay the rent, so you moved back to your own home.": [
+"lang-en.js"
+],
 "{} is open! {} clubs want you. Offers are valid for {} weeks.": [
 "lang-en.js"
 ],
@@ -618229,6 +619187,9 @@
 "lang-en.js"
 ],
 "{} broke fast, {} shot, {} held it at the second attempt.": [
+"lang-en.js"
+],
+"{}: you couldn't pay the rent, so you moved back to your own home.": [
 "lang-en.js"
 ],
 "You changed your diet and sleep routine. Stamina +{}": [
@@ -623552,6 +624513,9 @@
 "¡Genial! Hazlo igual en los partidos.": [
 "lang-es.js"
 ],
+"¡Genial!": [
+"lang-es.js"
+],
 "¡No pasa nada! Tendrás otra oportunidad en un partido.": [
 "lang-es.js"
 ],
@@ -628670,6 +629634,9 @@
 "lang-pt.js"
 ],
 "💎 Incluido en Diamond": [
+"lang-es.js"
+],
+"Incluido en Diamond": [
 "lang-es.js"
 ],
 "Todo desbloqueado": [
@@ -640112,6 +641079,60 @@
 "lang-es.js"
 ],
 "Estrella": [
+"lang-es.js"
+],
+"Comprados": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Por anuncios": [
+"lang-es.js"
+],
+"Cada actividad en los lugares del mapa y en casa cuesta 1 token. Los tokens semanales se renuevan cada semana; los que compras nunca caducan y valen en todas tus carreras.": [
+"lang-es.js"
+],
+"Cada actividad en los lugares del mapa y en casa cuesta 1 token.": [
+"lang-es.js"
+],
+"Los tokens semanales se renuevan cada semana; los que compras nunca caducan y valen en todas tus carreras.": [
+"lang-es.js"
+],
+"¡Tokens dobles en tu primera compra de tokens!": [
+"lang-es.js"
+],
+"Ventaja Premium: +20 % de tokens en cada paquete": [
+"lang-es.js"
+],
+"Pack de inicio": [
+"lang-es.js"
+],
+"esmoquin, chaqueta de cuero, gafas de sol y cadena (en cada carrera)": [
+"lang-es.js"
+],
+"Única vez": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Recibes": [
+"lang-es.js"
+],
+"Más popular": [
+"lang-es.js"
+],
+"Mejor valor": [
+"lang-es.js"
+],
+"Comprar tokens": [
+"lang-es.js",
+"lang-pt.js"
+],
+"¡Los paquetes de tokens llegan muy pronto!": [
+"lang-es.js"
+],
+"Los paquetes de tokens se pueden comprar en la app de la tienda.": [
+"lang-es.js"
+],
+"Ropa nueva en tu armario": [
 "lang-es.js"
 ],
 "Rizado y trenzas": [
@@ -661326,6 +662347,104 @@
 "Hecho esta temporada": [
 "lang-es.js"
 ],
+"Te mudaste a tu propia casa": [
+"lang-es.js"
+],
+"Tu casa actual es más grande": [
+"lang-es.js"
+],
+"Alquilar": [
+"lang-es.js"
+],
+"Apartamento residencial": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Compra única": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Sin suscripción": [
+"lang-es.js"
+],
+"Válido en todas tus carreras": [
+"lang-es.js"
+],
+"Pago seguro con App Store": [
+"lang-es.js"
+],
+"Pago seguro con Google Play": [
+"lang-es.js"
+],
+"Los tokens que compras nunca caducan": [
+"lang-es.js"
+],
+"+{n} Tokens Estrella añadidos a tu saldo": [
+"lang-es.js"
+],
+"Todo Premium y mucho más, en una sola compra.": [
+"lang-es.js"
+],
+"¡Gracias por tu apoyo!": [
+"lang-es.js"
+],
+"Ventajas desbloqueadas": [
+"lang-es.js"
+],
+"Tu compra vale en todas tus carreras y puedes restaurarla si cambias de teléfono.": [
+"lang-es.js"
+],
+"Lo que ya tienes se descuenta del precio: mejora a Diamond con descuento.": [
+"lang-es.js"
+],
+"Premium, Premium+, Entrenador y todos los modos en una sola compra": [
+"lang-es.js"
+],
+"Tienes {h} tokens. Te faltan {m}.": [
+"lang-es.js"
+],
+"Tienes {h} tokens.": [
+"lang-es.js"
+],
+"Te faltan {m}.": [
+"lang-es.js"
+],
+"¡Tienes Premium+! Todas las funciones están desbloqueadas.": [
+"lang-es.js"
+],
+"¡Tienes Premium+!": [
+"lang-es.js"
+],
+"Todas las funciones están desbloqueadas.": [
+"lang-es.js"
+],
+"+{p} % extra": [
+"lang-es.js"
+],
+"¡Tienes Premium!": [
+"lang-es.js"
+],
+"Todas las ventajas Premium están desbloqueadas.": [
+"lang-es.js"
+],
+"⭐ Ya tienes Premium.": [
+"lang-es.js"
+],
+"Ya tienes Premium.": [
+"lang-es.js"
+],
+"⭐ Ya tienes Premium+.": [
+"lang-es.js"
+],
+"Ya tienes Premium+.": [
+"lang-es.js"
+],
+"💎 Ya tienes Diamond.": [
+"lang-es.js"
+],
+"Ya tienes Diamond.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -670541,6 +671660,9 @@
 "💎 INCLUIDO EN DIAMOND": [
 "lang-es.js"
 ],
+"INCLUIDO EN DIAMOND": [
+"lang-es.js"
+],
 "TODO DESBLOQUEADO": [
 "lang-es.js"
 ],
@@ -679670,6 +680792,42 @@
 "lang-es.js"
 ],
 "ESTRELLA": [
+"lang-es.js"
+],
+"COMPRADOS": [
+"lang-es.js",
+"lang-pt.js"
+],
+"POR ANUNCIOS": [
+"lang-es.js"
+],
+"¡TOKENS DOBLES EN TU PRIMERA COMPRA DE TOKENS!": [
+"lang-es.js"
+],
+"PACK DE INICIO": [
+"lang-es.js"
+],
+"ÚNICA VEZ": [
+"lang-es.js",
+"lang-pt.js"
+],
+"RECIBES": [
+"lang-es.js"
+],
+"MÁS POPULAR": [
+"lang-es.js"
+],
+"MEJOR VALOR": [
+"lang-es.js"
+],
+"COMPRAR TOKENS": [
+"lang-es.js",
+"lang-pt.js"
+],
+"¡LOS PAQUETES DE TOKENS LLEGAN MUY PRONTO!": [
+"lang-es.js"
+],
+"ROPA NUEVA EN TU ARMARIO": [
 "lang-es.js"
 ],
 "RIZADO Y TRENZAS": [
@@ -696526,6 +697684,77 @@
 "HECHO ESTA TEMPORADA": [
 "lang-es.js"
 ],
+"TE MUDASTE A TU PROPIA CASA": [
+"lang-es.js"
+],
+"TU CASA ACTUAL ES MÁS GRANDE": [
+"lang-es.js"
+],
+"ALQUILAR": [
+"lang-es.js"
+],
+"APARTAMENTO RESIDENCIAL": [
+"lang-es.js",
+"lang-pt.js"
+],
+"COMPRA ÚNICA": [
+"lang-es.js",
+"lang-pt.js"
+],
+"SIN SUSCRIPCIÓN": [
+"lang-es.js"
+],
+"VÁLIDO EN TODAS TUS CARRERAS": [
+"lang-es.js"
+],
+"PAGO SEGURO CON APP STORE": [
+"lang-es.js"
+],
+"PAGO SEGURO CON GOOGLE PLAY": [
+"lang-es.js"
+],
+"LOS TOKENS QUE COMPRAS NUNCA CADUCAN": [
+"lang-es.js"
+],
+"¡GRACIAS POR TU APOYO!": [
+"lang-es.js"
+],
+"VENTAJAS DESBLOQUEADAS": [
+"lang-es.js"
+],
+"¡TIENES PREMIUM+! TODAS LAS FUNCIONES ESTÁN DESBLOQUEADAS.": [
+"lang-es.js"
+],
+"¡TIENES PREMIUM+!": [
+"lang-es.js"
+],
+"TODAS LAS FUNCIONES ESTÁN DESBLOQUEADAS.": [
+"lang-es.js"
+],
+"¡TIENES PREMIUM!": [
+"lang-es.js"
+],
+"TODAS LAS VENTAJAS PREMIUM ESTÁN DESBLOQUEADAS.": [
+"lang-es.js"
+],
+"⭐ YA TIENES PREMIUM.": [
+"lang-es.js"
+],
+"YA TIENES PREMIUM.": [
+"lang-es.js"
+],
+"⭐ YA TIENES PREMIUM+.": [
+"lang-es.js"
+],
+"YA TIENES PREMIUM+.": [
+"lang-es.js"
+],
+"💎 YA TIENES DIAMOND.": [
+"lang-es.js"
+],
+"YA TIENES DIAMOND.": [
+"lang-es.js"
+],
 "— ¡NOS HEMOS CLASIFICADO!": [
 "lang-es.js"
 ],
@@ -701017,6 +702246,9 @@
 "↩️ Retiraste tu solicitud de traspaso a {}.": [
 "lang-es.js"
 ],
+"🔑 {}: no pudiste pagar el alquiler y volviste a tu propia casa.": [
+"lang-es.js"
+],
 "¡{} está abierto! {} clubes te quieren. Las ofertas son válidas durante {} semanas.": [
 "lang-es.js"
 ],
@@ -701075,6 +702307,9 @@
 "lang-es.js"
 ],
 "{} salió rápido, {} disparó y {} atrapó el balón en dos tiempos.": [
+"lang-es.js"
+],
+"{}: no pudiste pagar el alquiler y volviste a tu propia casa.": [
 "lang-es.js"
 ],
 "Cambiaste tu dieta y tu rutina de sueño. Resistencia +{}": [
@@ -706364,6 +707599,9 @@
 "Super ! Fais pareil en match.": [
 "lang-fr.js"
 ],
+"Génial !": [
+"lang-fr.js"
+],
 "Pas grave ! Tu auras une autre chance en match.": [
 "lang-fr.js"
 ],
@@ -711361,6 +712599,9 @@
 "lang-fr.js"
 ],
 "💎 Inclus dans Diamond": [
+"lang-fr.js"
+],
+"Inclus dans Diamond": [
 "lang-fr.js"
 ],
 "Tout débloqué": [
@@ -722493,6 +723734,57 @@
 "lang-fr.js"
 ],
 "Étoile": [
+"lang-fr.js"
+],
+"Achetés": [
+"lang-fr.js"
+],
+"Grâce aux pubs": [
+"lang-fr.js"
+],
+"Chaque activité dans les lieux de la carte et à la maison coûte 1 jeton. Les jetons hebdomadaires se renouvellent chaque semaine ; ceux que tu achètes n’expirent jamais et valent dans toutes tes carrières.": [
+"lang-fr.js"
+],
+"Chaque activité dans les lieux de la carte et à la maison coûte 1 jeton.": [
+"lang-fr.js"
+],
+"Les jetons hebdomadaires se renouvellent chaque semaine ; ceux que tu achètes n’expirent jamais et valent dans toutes tes carrières.": [
+"lang-fr.js"
+],
+"Jetons doublés pour ton premier achat de jetons !": [
+"lang-fr.js"
+],
+"Avantage Premium : +20 % de jetons dans chaque pack": [
+"lang-fr.js"
+],
+"Pack de départ": [
+"lang-fr.js"
+],
+"smoking, veste en cuir, lunettes de soleil et chaîne (dans chaque carrière)": [
+"lang-fr.js"
+],
+"Unique": [
+"lang-fr.js"
+],
+"Tu reçois": [
+"lang-fr.js"
+],
+"Le plus populaire": [
+"lang-fr.js"
+],
+"Meilleure offre": [
+"lang-fr.js"
+],
+"Acheter des jetons": [
+"lang-fr.js"
+],
+"Les packs de jetons arrivent bientôt !": [
+"lang-fr.js"
+],
+"Les packs de jetons s’achètent dans l’app du store.": [
+"lang-fr.js"
+],
+"Nouvelles tenues dans ta garde-robe": [
 "lang-fr.js"
 ],
 "Bouclés et tresses": [
@@ -743693,6 +744985,102 @@
 "Fait cette saison": [
 "lang-fr.js"
 ],
+"Tu as emménagé dans ta propre maison": [
+"lang-fr.js"
+],
+"Ta maison actuelle est plus grande": [
+"lang-fr.js"
+],
+"Louer": [
+"lang-fr.js"
+],
+"Appartement de standing": [
+"lang-fr.js"
+],
+"Achat unique": [
+"lang-fr.js"
+],
+"Sans abonnement": [
+"lang-fr.js"
+],
+"Valable dans toutes tes carrières": [
+"lang-fr.js"
+],
+"Paiement sécurisé via l’App Store": [
+"lang-fr.js"
+],
+"Paiement sécurisé via Google Play": [
+"lang-fr.js"
+],
+"Les jetons achetés n’expirent jamais": [
+"lang-fr.js"
+],
+"+{n} Jetons Étoile ajoutés à ton solde": [
+"lang-fr.js"
+],
+"Tout Premium et bien plus, en un seul achat.": [
+"lang-fr.js"
+],
+"Merci pour ton soutien !": [
+"lang-fr.js"
+],
+"Avantages débloqués": [
+"lang-fr.js"
+],
+"Ton achat est valable dans toutes tes carrières, et tu peux le restaurer si tu changes de téléphone.": [
+"lang-fr.js"
+],
+"Ce que tu possèdes déjà est déduit du prix : passe à Diamond à prix réduit.": [
+"lang-fr.js"
+],
+"Premium, Premium+, Entraîneur et tous les modes en un seul achat": [
+"lang-fr.js"
+],
+"Tu as {h} jetons. Il t’en manque {m}.": [
+"lang-fr.js"
+],
+"Tu as {h} jetons.": [
+"lang-fr.js"
+],
+"Il t’en manque {m}.": [
+"lang-fr.js"
+],
+"Tu as Premium+ ! Toutes les fonctionnalités sont débloquées.": [
+"lang-fr.js"
+],
+"Tu as Premium+ !": [
+"lang-fr.js"
+],
+"Toutes les fonctionnalités sont débloquées.": [
+"lang-fr.js"
+],
+"+{p} % de bonus": [
+"lang-fr.js"
+],
+"Tu as Premium !": [
+"lang-fr.js"
+],
+"Tous les avantages Premium sont débloqués.": [
+"lang-fr.js"
+],
+"⭐ Tu as déjà Premium.": [
+"lang-fr.js"
+],
+"Tu as déjà Premium.": [
+"lang-fr.js"
+],
+"⭐ Tu as déjà Premium+.": [
+"lang-fr.js"
+],
+"Tu as déjà Premium+.": [
+"lang-fr.js"
+],
+"💎 Tu as déjà Diamond.": [
+"lang-fr.js"
+],
+"Tu as déjà Diamond.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -752641,6 +754029,9 @@
 "💎 INCLUS DANS DIAMOND": [
 "lang-fr.js"
 ],
+"INCLUS DANS DIAMOND": [
+"lang-fr.js"
+],
 "TOUT DÉBLOQUÉ": [
 "lang-fr.js"
 ],
@@ -761465,6 +762856,39 @@
 "lang-fr.js"
 ],
 "ÉTOILE": [
+"lang-fr.js"
+],
+"ACHETÉS": [
+"lang-fr.js"
+],
+"GRÂCE AUX PUBS": [
+"lang-fr.js"
+],
+"JETONS DOUBLÉS POUR TON PREMIER ACHAT DE JETONS !": [
+"lang-fr.js"
+],
+"PACK DE DÉPART": [
+"lang-fr.js"
+],
+"UNIQUE": [
+"lang-fr.js"
+],
+"TU REÇOIS": [
+"lang-fr.js"
+],
+"LE PLUS POPULAIRE": [
+"lang-fr.js"
+],
+"MEILLEURE OFFRE": [
+"lang-fr.js"
+],
+"ACHETER DES JETONS": [
+"lang-fr.js"
+],
+"LES PACKS DE JETONS ARRIVENT BIENTÔT !": [
+"lang-fr.js"
+],
+"NOUVELLES TENUES DANS TA GARDE-ROBE": [
 "lang-fr.js"
 ],
 "BOUCLÉS ET TRESSES": [
@@ -778303,6 +779727,75 @@
 "FAIT CETTE SAISON": [
 "lang-fr.js"
 ],
+"TU AS EMMÉNAGÉ DANS TA PROPRE MAISON": [
+"lang-fr.js"
+],
+"TA MAISON ACTUELLE EST PLUS GRANDE": [
+"lang-fr.js"
+],
+"LOUER": [
+"lang-fr.js"
+],
+"APPARTEMENT DE STANDING": [
+"lang-fr.js"
+],
+"ACHAT UNIQUE": [
+"lang-fr.js"
+],
+"SANS ABONNEMENT": [
+"lang-fr.js"
+],
+"VALABLE DANS TOUTES TES CARRIÈRES": [
+"lang-fr.js"
+],
+"PAIEMENT SÉCURISÉ VIA L’APP STORE": [
+"lang-fr.js"
+],
+"PAIEMENT SÉCURISÉ VIA GOOGLE PLAY": [
+"lang-fr.js"
+],
+"LES JETONS ACHETÉS N’EXPIRENT JAMAIS": [
+"lang-fr.js"
+],
+"MERCI POUR TON SOUTIEN !": [
+"lang-fr.js"
+],
+"AVANTAGES DÉBLOQUÉS": [
+"lang-fr.js"
+],
+"TU AS PREMIUM+ ! TOUTES LES FONCTIONNALITÉS SONT DÉBLOQUÉES.": [
+"lang-fr.js"
+],
+"TU AS PREMIUM+ !": [
+"lang-fr.js"
+],
+"TOUTES LES FONCTIONNALITÉS SONT DÉBLOQUÉES.": [
+"lang-fr.js"
+],
+"TU AS PREMIUM !": [
+"lang-fr.js"
+],
+"TOUS LES AVANTAGES PREMIUM SONT DÉBLOQUÉS.": [
+"lang-fr.js"
+],
+"⭐ TU AS DÉJÀ PREMIUM.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ PREMIUM.": [
+"lang-fr.js"
+],
+"⭐ TU AS DÉJÀ PREMIUM+.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ PREMIUM+.": [
+"lang-fr.js"
+],
+"💎 TU AS DÉJÀ DIAMOND.": [
+"lang-fr.js"
+],
+"TU AS DÉJÀ DIAMOND.": [
+"lang-fr.js"
+],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
 ],
@@ -782664,6 +784157,9 @@
 "↩️ Tu as retiré ta demande de transfert à {}.": [
 "lang-fr.js"
 ],
+"🔑 {} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.": [
+"lang-fr.js"
+],
 "{} est ouvert ! {} clubs te veulent. Les offres sont valables {} semaines.": [
 "lang-fr.js"
 ],
@@ -782722,6 +784218,9 @@
 "lang-fr.js"
 ],
 "{} part vite, {} frappe, {} capte en deux temps.": [
+"lang-fr.js"
+],
+"{} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.": [
 "lang-fr.js"
 ],
 "Tu as changé ton alimentation et ton rythme de sommeil. Endurance +{}": [
@@ -787840,6 +789339,9 @@
 "Hebat! Lakukan hal yang sama di pertandingan.": [
 "lang-id.js"
 ],
+"Keren!": [
+"lang-id.js"
+],
 "Tidak apa-apa! Kamu akan dapat kesempatan lagi di pertandingan.": [
 "lang-id.js"
 ],
@@ -792734,6 +794236,9 @@
 "lang-id.js"
 ],
 "💎 Termasuk di Diamond": [
+"lang-id.js"
+],
+"Termasuk di Diamond": [
 "lang-id.js"
 ],
 "Semua terbuka": [
@@ -801069,9 +802574,6 @@
 "Aku yang traktir, semua datang": [
 "lang-id.js"
 ],
-"Keren!": [
-"lang-id.js"
-],
 "Minggu lalu aku sudah traktir": [
 "lang-id.js"
 ],
@@ -803795,6 +805297,57 @@
 "lang-id.js"
 ],
 "Bintang": [
+"lang-id.js"
+],
+"Dibeli": [
+"lang-id.js"
+],
+"Dari iklan": [
+"lang-id.js"
+],
+"Setiap aktivitas di tempat-tempat di peta dan di rumah memakai 1 token. Token mingguan diperbarui setiap minggu; token yang kamu beli tidak pernah hangus dan berlaku di semua kariermu.": [
+"lang-id.js"
+],
+"Setiap aktivitas di tempat-tempat di peta dan di rumah memakai 1 token.": [
+"lang-id.js"
+],
+"Token mingguan diperbarui setiap minggu; token yang kamu beli tidak pernah hangus dan berlaku di semua kariermu.": [
+"lang-id.js"
+],
+"Token dobel di pembelian token pertamamu!": [
+"lang-id.js"
+],
+"Keistimewaan Premium: +20% token di setiap paket": [
+"lang-id.js"
+],
+"Paket Pemula": [
+"lang-id.js"
+],
+"tuksedo, jaket kulit, kacamata hitam, dan kalung (di setiap karier)": [
+"lang-id.js"
+],
+"Sekali saja": [
+"lang-id.js"
+],
+"Kamu dapat": [
+"lang-id.js"
+],
+"Paling populer": [
+"lang-id.js"
+],
+"Paling hemat": [
+"lang-id.js"
+],
+"Beli token": [
+"lang-id.js"
+],
+"Paket token segera hadir!": [
+"lang-id.js"
+],
+"Paket token bisa dibeli di aplikasi toko.": [
+"lang-id.js"
+],
+"Pakaian baru ada di lemarimu": [
 "lang-id.js"
 ],
 "Keriting & kepang": [
@@ -824971,6 +826524,102 @@
 "Sudah dilakukan musim ini": [
 "lang-id.js"
 ],
+"Kamu pindah ke rumahmu sendiri": [
+"lang-id.js"
+],
+"Rumahmu sekarang lebih besar": [
+"lang-id.js"
+],
+"Sewa": [
+"lang-id.js"
+],
+"Apartemen residensial": [
+"lang-id.js"
+],
+"Sekali beli": [
+"lang-id.js"
+],
+"Tanpa langganan": [
+"lang-id.js"
+],
+"Berlaku di semua kariermu": [
+"lang-id.js"
+],
+"Pembayaran aman lewat App Store": [
+"lang-id.js"
+],
+"Pembayaran aman lewat Google Play": [
+"lang-id.js"
+],
+"Token yang kamu beli tidak pernah hangus": [
+"lang-id.js"
+],
+"+{n} Token Bintang ditambahkan ke saldomu": [
+"lang-id.js"
+],
+"Semua Premium dan lebih banyak lagi, cukup sekali beli.": [
+"lang-id.js"
+],
+"Terima kasih atas dukunganmu!": [
+"lang-id.js"
+],
+"Keistimewaan yang terbuka": [
+"lang-id.js"
+],
+"Pembelianmu berlaku di semua kariermu, dan bisa dipulihkan jika kamu ganti ponsel.": [
+"lang-id.js"
+],
+"Yang sudah kamu miliki dipotong dari harga: tingkatkan ke Diamond dengan diskon.": [
+"lang-id.js"
+],
+"Premium, Premium+, Manajer, dan semua mode dalam sekali beli": [
+"lang-id.js"
+],
+"Kamu punya {h} token. Butuh {m} lagi.": [
+"lang-id.js"
+],
+"Kamu punya {h} token.": [
+"lang-id.js"
+],
+"Butuh {m} lagi.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium+! Semua fitur terbuka.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium+!": [
+"lang-id.js"
+],
+"Semua fitur terbuka.": [
+"lang-id.js"
+],
+"bonus +{p}%": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium!": [
+"lang-id.js"
+],
+"Semua keistimewaan Premium terbuka.": [
+"lang-id.js"
+],
+"⭐ Kamu sudah punya Premium.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium.": [
+"lang-id.js"
+],
+"⭐ Kamu sudah punya Premium+.": [
+"lang-id.js"
+],
+"Kamu sudah punya Premium+.": [
+"lang-id.js"
+],
+"💎 Kamu sudah punya Diamond.": [
+"lang-id.js"
+],
+"Kamu sudah punya Diamond.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -833762,6 +835411,9 @@
 "💎 TERMASUK DI DIAMOND": [
 "lang-id.js"
 ],
+"TERMASUK DI DIAMOND": [
+"lang-id.js"
+],
 "SEMUA TERBUKA": [
 "lang-id.js"
 ],
@@ -842491,6 +844143,39 @@
 "lang-id.js"
 ],
 "BINTANG": [
+"lang-id.js"
+],
+"DIBELI": [
+"lang-id.js"
+],
+"DARI IKLAN": [
+"lang-id.js"
+],
+"TOKEN DOBEL DI PEMBELIAN TOKEN PERTAMAMU!": [
+"lang-id.js"
+],
+"PAKET PEMULA": [
+"lang-id.js"
+],
+"SEKALI SAJA": [
+"lang-id.js"
+],
+"KAMU DAPAT": [
+"lang-id.js"
+],
+"PALING POPULER": [
+"lang-id.js"
+],
+"PALING HEMAT": [
+"lang-id.js"
+],
+"BELI TOKEN": [
+"lang-id.js"
+],
+"PAKET TOKEN SEGERA HADIR!": [
+"lang-id.js"
+],
+"PAKAIAN BARU ADA DI LEMARIMU": [
 "lang-id.js"
 ],
 "KERITING & KEPANG": [
@@ -859308,6 +860993,75 @@
 "SUDAH DILAKUKAN MUSIM INI": [
 "lang-id.js"
 ],
+"KAMU PINDAH KE RUMAHMU SENDIRI": [
+"lang-id.js"
+],
+"RUMAHMU SEKARANG LEBIH BESAR": [
+"lang-id.js"
+],
+"SEWA": [
+"lang-id.js"
+],
+"APARTEMEN RESIDENSIAL": [
+"lang-id.js"
+],
+"SEKALI BELI": [
+"lang-id.js"
+],
+"TANPA LANGGANAN": [
+"lang-id.js"
+],
+"BERLAKU DI SEMUA KARIERMU": [
+"lang-id.js"
+],
+"PEMBAYARAN AMAN LEWAT APP STORE": [
+"lang-id.js"
+],
+"PEMBAYARAN AMAN LEWAT GOOGLE PLAY": [
+"lang-id.js"
+],
+"TOKEN YANG KAMU BELI TIDAK PERNAH HANGUS": [
+"lang-id.js"
+],
+"TERIMA KASIH ATAS DUKUNGANMU!": [
+"lang-id.js"
+],
+"KEISTIMEWAAN YANG TERBUKA": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM+! SEMUA FITUR TERBUKA.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM+!": [
+"lang-id.js"
+],
+"SEMUA FITUR TERBUKA.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM!": [
+"lang-id.js"
+],
+"SEMUA KEISTIMEWAAN PREMIUM TERBUKA.": [
+"lang-id.js"
+],
+"⭐ KAMU SUDAH PUNYA PREMIUM.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM.": [
+"lang-id.js"
+],
+"⭐ KAMU SUDAH PUNYA PREMIUM+.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA PREMIUM+.": [
+"lang-id.js"
+],
+"💎 KAMU SUDAH PUNYA DIAMOND.": [
+"lang-id.js"
+],
+"KAMU SUDAH PUNYA DIAMOND.": [
+"lang-id.js"
+],
 "— KITA LOLOS!": [
 "lang-id.js"
 ],
@@ -861640,9 +863394,6 @@
 "MELEWATI PARA LAWANNYA DENGAN DRIBEL!": [
 "lang-id.js"
 ],
-"DIBELI": [
-"lang-id.js"
-],
 "JUGGLING, LUMAYAN": [
 "lang-id.js"
 ],
@@ -863647,6 +865398,9 @@
 "↩️ Kamu menarik permintaan transfer ke {}.": [
 "lang-id.js"
 ],
+"🔑 {}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.": [
+"lang-id.js"
+],
 "{} dibuka! {} klub menginginkanmu. Tawaran berlaku {} minggu.": [
 "lang-id.js"
 ],
@@ -863705,6 +865459,9 @@
 "lang-id.js"
 ],
 "{} menyerang cepat, {} menembak, {} menangkap bola di percobaan kedua.": [
+"lang-id.js"
+],
+"{}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.": [
 "lang-id.js"
 ],
 "Kamu mengubah pola makan dan tidurmu. Stamina +{}": [
@@ -868837,6 +870594,9 @@
 "Ottimo! Fai lo stesso in partita.": [
 "lang-it.js"
 ],
+"Fantastico!": [
+"lang-it.js"
+],
 "Nessun problema! Avrai un'altra occasione in partita.": [
 "lang-it.js"
 ],
@@ -873744,6 +875504,9 @@
 "lang-it.js"
 ],
 "💎 Incluso in Diamond": [
+"lang-it.js"
+],
+"Incluso in Diamond": [
 "lang-it.js"
 ],
 "Tutto sbloccato": [
@@ -884758,6 +886521,57 @@
 "lang-it.js"
 ],
 "Stella": [
+"lang-it.js"
+],
+"Acquistati": [
+"lang-it.js"
+],
+"Dalle pubblicità": [
+"lang-it.js"
+],
+"Ogni attività nei luoghi della mappa e a casa costa 1 token. I token settimanali si rinnovano ogni settimana; quelli che acquisti non scadono mai e valgono in tutte le tue carriere.": [
+"lang-it.js"
+],
+"Ogni attività nei luoghi della mappa e a casa costa 1 token.": [
+"lang-it.js"
+],
+"I token settimanali si rinnovano ogni settimana; quelli che acquisti non scadono mai e valgono in tutte le tue carriere.": [
+"lang-it.js"
+],
+"Token doppi al tuo primo acquisto di token!": [
+"lang-it.js"
+],
+"Vantaggio Premium: +20% di token in ogni pacchetto": [
+"lang-it.js"
+],
+"Pacchetto iniziale": [
+"lang-it.js"
+],
+"smoking, giacca di pelle, occhiali da sole e catenina (in ogni carriera)": [
+"lang-it.js"
+],
+"Una tantum": [
+"lang-it.js"
+],
+"Ricevi": [
+"lang-it.js"
+],
+"Più popolare": [
+"lang-it.js"
+],
+"Miglior valore": [
+"lang-it.js"
+],
+"Acquista token": [
+"lang-it.js"
+],
+"I pacchetti di token arrivano presto!": [
+"lang-it.js"
+],
+"I pacchetti di token si acquistano nell’app dello store.": [
+"lang-it.js"
+],
+"Nuovi outfit nel tuo guardaroba": [
 "lang-it.js"
 ],
 "Ricci e trecce": [
@@ -905954,6 +907768,99 @@
 "Fatto in questa stagione": [
 "lang-it.js"
 ],
+"Ti sei trasferito nella tua casa": [
+"lang-it.js"
+],
+"La tua casa attuale è più grande": [
+"lang-it.js"
+],
+"Affitta": [
+"lang-it.js"
+],
+"Appartamento in residence": [
+"lang-it.js"
+],
+"Acquisto singolo": [
+"lang-it.js"
+],
+"Nessun abbonamento": [
+"lang-it.js"
+],
+"Valido in tutte le tue carriere": [
+"lang-it.js"
+],
+"Pagamento sicuro tramite App Store": [
+"lang-it.js"
+],
+"Pagamento sicuro tramite Google Play": [
+"lang-it.js"
+],
+"I token acquistati non scadono mai": [
+"lang-it.js"
+],
+"+{n} Token Stella aggiunti al tuo saldo": [
+"lang-it.js"
+],
+"Tutto Premium e molto altro, con un solo acquisto.": [
+"lang-it.js"
+],
+"Grazie per il tuo supporto!": [
+"lang-it.js"
+],
+"Vantaggi sbloccati": [
+"lang-it.js"
+],
+"Il tuo acquisto vale in tutte le tue carriere e puoi ripristinarlo se cambi telefono.": [
+"lang-it.js"
+],
+"Ciò che possiedi già viene scalato dal prezzo: passa a Diamond con lo sconto.": [
+"lang-it.js"
+],
+"Premium, Premium+, Allenatore e tutte le modalità con un solo acquisto": [
+"lang-it.js"
+],
+"Hai {h} token. Te ne servono altri {m}.": [
+"lang-it.js"
+],
+"Hai {h} token.": [
+"lang-it.js"
+],
+"Te ne servono altri {m}.": [
+"lang-it.js"
+],
+"Hai Premium+! Tutte le funzioni sono sbloccate.": [
+"lang-it.js"
+],
+"Hai Premium+!": [
+"lang-it.js"
+],
+"Tutte le funzioni sono sbloccate.": [
+"lang-it.js"
+],
+"Hai Premium!": [
+"lang-it.js"
+],
+"Tutti i vantaggi Premium sono sbloccati.": [
+"lang-it.js"
+],
+"⭐ Hai già Premium.": [
+"lang-it.js"
+],
+"Hai già Premium.": [
+"lang-it.js"
+],
+"⭐ Hai già Premium+.": [
+"lang-it.js"
+],
+"Hai già Premium+.": [
+"lang-it.js"
+],
+"💎 Hai già Diamond.": [
+"lang-it.js"
+],
+"Hai già Diamond.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -914728,6 +916635,9 @@
 "💎 INCLUSO IN DIAMOND": [
 "lang-it.js"
 ],
+"INCLUSO IN DIAMOND": [
+"lang-it.js"
+],
 "TUTTO SBLOCCATO": [
 "lang-it.js"
 ],
@@ -923441,6 +925351,39 @@
 "lang-it.js"
 ],
 "STELLA": [
+"lang-it.js"
+],
+"ACQUISTATI": [
+"lang-it.js"
+],
+"DALLE PUBBLICITÀ": [
+"lang-it.js"
+],
+"TOKEN DOPPI AL TUO PRIMO ACQUISTO DI TOKEN!": [
+"lang-it.js"
+],
+"PACCHETTO INIZIALE": [
+"lang-it.js"
+],
+"UNA TANTUM": [
+"lang-it.js"
+],
+"RICEVI": [
+"lang-it.js"
+],
+"PIÙ POPOLARE": [
+"lang-it.js"
+],
+"MIGLIOR VALORE": [
+"lang-it.js"
+],
+"ACQUISTA TOKEN": [
+"lang-it.js"
+],
+"I PACCHETTI DI TOKEN ARRIVANO PRESTO!": [
+"lang-it.js"
+],
+"NUOVI OUTFIT NEL TUO GUARDAROBA": [
 "lang-it.js"
 ],
 "RICCI E TRECCE": [
@@ -940269,6 +942212,75 @@
 "FATTO IN QUESTA STAGIONE": [
 "lang-it.js"
 ],
+"TI SEI TRASFERITO NELLA TUA CASA": [
+"lang-it.js"
+],
+"LA TUA CASA ATTUALE È PIÙ GRANDE": [
+"lang-it.js"
+],
+"AFFITTA": [
+"lang-it.js"
+],
+"APPARTAMENTO IN RESIDENCE": [
+"lang-it.js"
+],
+"ACQUISTO SINGOLO": [
+"lang-it.js"
+],
+"NESSUN ABBONAMENTO": [
+"lang-it.js"
+],
+"VALIDO IN TUTTE LE TUE CARRIERE": [
+"lang-it.js"
+],
+"PAGAMENTO SICURO TRAMITE APP STORE": [
+"lang-it.js"
+],
+"PAGAMENTO SICURO TRAMITE GOOGLE PLAY": [
+"lang-it.js"
+],
+"I TOKEN ACQUISTATI NON SCADONO MAI": [
+"lang-it.js"
+],
+"GRAZIE PER IL TUO SUPPORTO!": [
+"lang-it.js"
+],
+"VANTAGGI SBLOCCATI": [
+"lang-it.js"
+],
+"HAI PREMIUM+! TUTTE LE FUNZIONI SONO SBLOCCATE.": [
+"lang-it.js"
+],
+"HAI PREMIUM+!": [
+"lang-it.js"
+],
+"TUTTE LE FUNZIONI SONO SBLOCCATE.": [
+"lang-it.js"
+],
+"HAI PREMIUM!": [
+"lang-it.js"
+],
+"TUTTI I VANTAGGI PREMIUM SONO SBLOCCATI.": [
+"lang-it.js"
+],
+"⭐ HAI GIÀ PREMIUM.": [
+"lang-it.js"
+],
+"HAI GIÀ PREMIUM.": [
+"lang-it.js"
+],
+"⭐ HAI GIÀ PREMIUM+.": [
+"lang-it.js"
+],
+"HAI GIÀ PREMIUM+.": [
+"lang-it.js"
+],
+"💎 HAI GIÀ DIAMOND.": [
+"lang-it.js"
+],
+"HAI GIÀ DIAMOND.": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -944601,6 +946613,9 @@
 "↩️ Hai ritirato la richiesta di trasferimento a {}.": [
 "lang-it.js"
 ],
+"🔑 {}: non hai potuto pagare l'affitto e sei tornato nella tua casa.": [
+"lang-it.js"
+],
 "{} è aperto! {} club ti vogliono. Le offerte valgono {} settimane.": [
 "lang-it.js"
 ],
@@ -944659,6 +946674,9 @@
 "lang-it.js"
 ],
 "{} riparte veloce, {} tira, {} blocca in due tempi.": [
+"lang-it.js"
+],
+"{}: non hai potuto pagare l'affitto e sei tornato nella tua casa.": [
 "lang-it.js"
 ],
 "Hai cambiato dieta e ritmo del sonno. Resistenza +{}": [
@@ -948822,6 +950840,9 @@
 "💎 Diamondに含まれる": [
 "lang-ja.js"
 ],
+"Diamondに含まれる": [
+"lang-ja.js"
+],
 "PKとFKの成功率が上がる。": [
 "lang-ja.js"
 ],
@@ -949098,6 +951119,9 @@
 "VIPシートで映画": [
 "lang-ja.js"
 ],
+"Premium特典：すべてのパックでトークン+20%": [
+"lang-ja.js"
+],
 "お隣のおばさんの猫がいなくなったの、SNSでシェアしてくれる?": [
 "lang-ja.js"
 ],
@@ -949219,6 +951243,51 @@
 "lang-ja.js"
 ],
 "子どもたちとPK": [
+"lang-ja.js"
+],
+"App Storeで安全に支払い": [
+"lang-ja.js"
+],
+"Google Playで安全に支払い": [
+"lang-ja.js"
+],
+"Premiumのすべてとさらに多くを、1回の購入で。": [
+"lang-ja.js"
+],
+"すでに持っているものは価格から差し引かれます：お得にDiamondへアップグレード。": [
+"lang-ja.js"
+],
+"Premium、Premium+、監督モードとすべてのモードを1回の購入で": [
+"lang-ja.js"
+],
+"Premium+を持っています！すべての機能が解放されています。": [
+"lang-ja.js"
+],
+"Premium+を持っています！": [
+"lang-ja.js"
+],
+"Premiumを持っています！": [
+"lang-ja.js"
+],
+"Premiumの特典はすべて解放されています。": [
+"lang-ja.js"
+],
+"⭐ Premiumはすでに持っています。": [
+"lang-ja.js"
+],
+"Premiumはすでに持っています。": [
+"lang-ja.js"
+],
+"⭐ Premium+はすでに持っています。": [
+"lang-ja.js"
+],
+"Premium+はすでに持っています。": [
+"lang-ja.js"
+],
+"💎 Diamondはすでに持っています。": [
+"lang-ja.js"
+],
+"Diamondはすでに持っています。": [
 "lang-ja.js"
 ],
 "（PK戦）": [
@@ -949432,6 +951501,9 @@
 "💎 DIAMONDに含まれる": [
 "lang-ja.js"
 ],
+"DIAMONDに含まれる": [
+"lang-ja.js"
+],
 "PREMIUM：無制限": [
 "lang-ja.js"
 ],
@@ -949487,6 +951559,42 @@
 "lang-ja.js"
 ],
 "STARPEDIAプレビュー": [
+"lang-ja.js"
+],
+"APP STOREで安全に支払い": [
+"lang-ja.js"
+],
+"GOOGLE PLAYで安全に支払い": [
+"lang-ja.js"
+],
+"PREMIUM+を持っています！すべての機能が解放されています。": [
+"lang-ja.js"
+],
+"PREMIUM+を持っています！": [
+"lang-ja.js"
+],
+"PREMIUMを持っています！": [
+"lang-ja.js"
+],
+"PREMIUMの特典はすべて解放されています。": [
+"lang-ja.js"
+],
+"⭐ PREMIUMはすでに持っています。": [
+"lang-ja.js"
+],
+"PREMIUMはすでに持っています。": [
+"lang-ja.js"
+],
+"⭐ PREMIUM+はすでに持っています。": [
+"lang-ja.js"
+],
+"PREMIUM+はすでに持っています。": [
+"lang-ja.js"
+],
+"💎 DIAMONDはすでに持っています。": [
+"lang-ja.js"
+],
+"DIAMONDはすでに持っています。": [
 "lang-ja.js"
 ],
 "STARFOOT ワールドサービス": [
@@ -955790,6 +957898,9 @@
 "lang-pt.js"
 ],
 "💎 Incluído no Diamond": [
+"lang-pt.js"
+],
+"Incluído no Diamond": [
 "lang-pt.js"
 ],
 "Tudo liberado": [
@@ -966687,6 +968798,48 @@
 "lang-pt.js"
 ],
 "Estrela": [
+"lang-pt.js"
+],
+"Por anúncios": [
+"lang-pt.js"
+],
+"Cada atividade nos locais do mapa e em casa custa 1 token. Os tokens semanais se renovam toda semana; os que você compra nunca expiram e valem em todas as suas carreiras.": [
+"lang-pt.js"
+],
+"Cada atividade nos locais do mapa e em casa custa 1 token.": [
+"lang-pt.js"
+],
+"Os tokens semanais se renovam toda semana; os que você compra nunca expiram e valem em todas as suas carreiras.": [
+"lang-pt.js"
+],
+"Tokens em dobro na sua primeira compra de tokens!": [
+"lang-pt.js"
+],
+"Vantagem Premium: +20% de tokens em cada pacote": [
+"lang-pt.js"
+],
+"Pacote inicial": [
+"lang-pt.js"
+],
+"smoking, jaqueta de couro, óculos de sol e corrente (em todas as carreiras)": [
+"lang-pt.js"
+],
+"Você recebe": [
+"lang-pt.js"
+],
+"Mais popular": [
+"lang-pt.js"
+],
+"Melhor custo-benefício": [
+"lang-pt.js"
+],
+"Pacotes de tokens chegam em breve!": [
+"lang-pt.js"
+],
+"Os pacotes de tokens podem ser comprados no app da loja.": [
+"lang-pt.js"
+],
+"Roupas novas no seu guarda-roupa": [
 "lang-pt.js"
 ],
 "Cacheado e tranças": [
@@ -987884,6 +990037,96 @@
 "Feito nesta temporada": [
 "lang-pt.js"
 ],
+"Você se mudou para a sua própria casa": [
+"lang-pt.js"
+],
+"Sua casa atual é maior": [
+"lang-pt.js"
+],
+"Alugar": [
+"lang-pt.js"
+],
+"Sem assinatura": [
+"lang-pt.js"
+],
+"Válido em todas as suas carreiras": [
+"lang-pt.js"
+],
+"Pagamento seguro pela App Store": [
+"lang-pt.js"
+],
+"Pagamento seguro pelo Google Play": [
+"lang-pt.js"
+],
+"Os tokens que você compra nunca expiram": [
+"lang-pt.js"
+],
+"+{n} Tokens Estrela adicionados ao seu saldo": [
+"lang-pt.js"
+],
+"Todo o Premium e muito mais, em uma única compra.": [
+"lang-pt.js"
+],
+"Obrigado pelo seu apoio!": [
+"lang-pt.js"
+],
+"Vantagens desbloqueadas": [
+"lang-pt.js"
+],
+"Sua compra vale em todas as suas carreiras, e você pode restaurá-la se trocar de celular.": [
+"lang-pt.js"
+],
+"O que você já tem é descontado do preço: faça o upgrade para o Diamond com desconto.": [
+"lang-pt.js"
+],
+"Premium, Premium+, Treinador e todos os modos em uma única compra": [
+"lang-pt.js"
+],
+"Você tem {h} tokens. Faltam {m}.": [
+"lang-pt.js"
+],
+"Você tem {h} tokens.": [
+"lang-pt.js"
+],
+"Faltam {m}.": [
+"lang-pt.js"
+],
+"Você tem o Premium+! Todos os recursos estão liberados.": [
+"lang-pt.js"
+],
+"Você tem o Premium+!": [
+"lang-pt.js"
+],
+"Todos os recursos estão liberados.": [
+"lang-pt.js"
+],
+"+{p}% de bônus": [
+"lang-pt.js"
+],
+"Você tem o Premium!": [
+"lang-pt.js"
+],
+"Todas as vantagens Premium estão liberadas.": [
+"lang-pt.js"
+],
+"⭐ Você já tem o Premium.": [
+"lang-pt.js"
+],
+"Você já tem o Premium.": [
+"lang-pt.js"
+],
+"⭐ Você já tem o Premium+.": [
+"lang-pt.js"
+],
+"Você já tem o Premium+.": [
+"lang-pt.js"
+],
+"💎 Você já tem o Diamond.": [
+"lang-pt.js"
+],
+"Você já tem o Diamond.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -996424,6 +998667,9 @@
 "lang-pt.js"
 ],
 "💎 INCLUÍDO NO DIAMOND": [
+"lang-pt.js"
+],
+"INCLUÍDO NO DIAMOND": [
 "lang-pt.js"
 ],
 "TUDO LIBERADO": [
@@ -1005004,6 +1007250,30 @@
 "lang-pt.js"
 ],
 "ESTRELA": [
+"lang-pt.js"
+],
+"POR ANÚNCIOS": [
+"lang-pt.js"
+],
+"TOKENS EM DOBRO NA SUA PRIMEIRA COMPRA DE TOKENS!": [
+"lang-pt.js"
+],
+"PACOTE INICIAL": [
+"lang-pt.js"
+],
+"VOCÊ RECEBE": [
+"lang-pt.js"
+],
+"MAIS POPULAR": [
+"lang-pt.js"
+],
+"MELHOR CUSTO-BENEFÍCIO": [
+"lang-pt.js"
+],
+"PACOTES DE TOKENS CHEGAM EM BREVE!": [
+"lang-pt.js"
+],
+"ROUPAS NOVAS NO SEU GUARDA-ROUPA": [
 "lang-pt.js"
 ],
 "CACHEADO E TRANÇAS": [
@@ -1021836,6 +1024106,69 @@
 "FEITO NESTA TEMPORADA": [
 "lang-pt.js"
 ],
+"VOCÊ SE MUDOU PARA A SUA PRÓPRIA CASA": [
+"lang-pt.js"
+],
+"SUA CASA ATUAL É MAIOR": [
+"lang-pt.js"
+],
+"ALUGAR": [
+"lang-pt.js"
+],
+"SEM ASSINATURA": [
+"lang-pt.js"
+],
+"VÁLIDO EM TODAS AS SUAS CARREIRAS": [
+"lang-pt.js"
+],
+"PAGAMENTO SEGURO PELA APP STORE": [
+"lang-pt.js"
+],
+"PAGAMENTO SEGURO PELO GOOGLE PLAY": [
+"lang-pt.js"
+],
+"OS TOKENS QUE VOCÊ COMPRA NUNCA EXPIRAM": [
+"lang-pt.js"
+],
+"OBRIGADO PELO SEU APOIO!": [
+"lang-pt.js"
+],
+"VANTAGENS DESBLOQUEADAS": [
+"lang-pt.js"
+],
+"VOCÊ TEM O PREMIUM+! TODOS OS RECURSOS ESTÃO LIBERADOS.": [
+"lang-pt.js"
+],
+"VOCÊ TEM O PREMIUM+!": [
+"lang-pt.js"
+],
+"TODOS OS RECURSOS ESTÃO LIBERADOS.": [
+"lang-pt.js"
+],
+"VOCÊ TEM O PREMIUM!": [
+"lang-pt.js"
+],
+"TODAS AS VANTAGENS PREMIUM ESTÃO LIBERADAS.": [
+"lang-pt.js"
+],
+"⭐ VOCÊ JÁ TEM O PREMIUM.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O PREMIUM.": [
+"lang-pt.js"
+],
+"⭐ VOCÊ JÁ TEM O PREMIUM+.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O PREMIUM+.": [
+"lang-pt.js"
+],
+"💎 VOCÊ JÁ TEM O DIAMOND.": [
+"lang-pt.js"
+],
+"VOCÊ JÁ TEM O DIAMOND.": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -1026066,6 +1028399,9 @@
 "↩️ Você retirou seu pedido de transferência para {}.": [
 "lang-pt.js"
 ],
+"🔑 {}: você não conseguiu pagar o aluguel e voltou para a sua própria casa.": [
+"lang-pt.js"
+],
 "{} está aberta! {} clubes te querem. As ofertas valem por {} semanas.": [
 "lang-pt.js"
 ],
@@ -1026124,6 +1028460,9 @@
 "lang-pt.js"
 ],
 "{} saiu rápido, {} chutou e {} segurou em dois tempos.": [
+"lang-pt.js"
+],
+"{}: você não conseguiu pagar o aluguel e voltou para a sua própria casa.": [
 "lang-pt.js"
 ],
 "Você mudou sua dieta e sua rotina de sono. Resistência +{}": [
@@ -1030386,6 +1032725,9 @@
 "Polo衫": [
 "lang-zh.js"
 ],
+"Premium 特权：每个礼包代币 +20%": [
+"lang-zh.js"
+],
 "谢谢儿子，我成VIP老爸了。": [
 "lang-zh.js"
 ],
@@ -1030408,6 +1032750,51 @@
 "lang-zh.js"
 ],
 "Diamond：服装、颜色和装饰奖励提前5级解锁。称号、房屋档次和特权与其他人一样随等级获得。": [
+"lang-zh.js"
+],
+"通过 App Store 安全支付": [
+"lang-zh.js"
+],
+"通过 Google Play 安全支付": [
+"lang-zh.js"
+],
+"全部 Premium 内容，还有更多，一次购买即可。": [
+"lang-zh.js"
+],
+"你已拥有的内容会从价格中扣除：以优惠价升级到 Diamond。": [
+"lang-zh.js"
+],
+"Premium、Premium+、主教练模式和所有模式，一次购买": [
+"lang-zh.js"
+],
+"你已拥有 Premium+！所有功能均已解锁。": [
+"lang-zh.js"
+],
+"你已拥有 Premium+！": [
+"lang-zh.js"
+],
+"你已拥有 Premium！": [
+"lang-zh.js"
+],
+"所有 Premium 特权均已解锁。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 Premium。": [
+"lang-zh.js"
+],
+"你已经拥有 Premium。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 Premium+。": [
+"lang-zh.js"
+],
+"你已经拥有 Premium+。": [
+"lang-zh.js"
+],
+"💎 你已经拥有 Diamond。": [
+"lang-zh.js"
+],
+"你已经拥有 Diamond。": [
 "lang-zh.js"
 ],
 "这孩子会成为下一个 Mezzi": [
@@ -1030738,6 +1033125,42 @@
 "lang-zh.js"
 ],
 "POLO衫": [
+"lang-zh.js"
+],
+"通过 APP STORE 安全支付": [
+"lang-zh.js"
+],
+"通过 GOOGLE PLAY 安全支付": [
+"lang-zh.js"
+],
+"你已拥有 PREMIUM+！所有功能均已解锁。": [
+"lang-zh.js"
+],
+"你已拥有 PREMIUM+！": [
+"lang-zh.js"
+],
+"你已拥有 PREMIUM！": [
+"lang-zh.js"
+],
+"所有 PREMIUM 特权均已解锁。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 PREMIUM。": [
+"lang-zh.js"
+],
+"你已经拥有 PREMIUM。": [
+"lang-zh.js"
+],
+"⭐ 你已经拥有 PREMIUM+。": [
+"lang-zh.js"
+],
+"你已经拥有 PREMIUM+。": [
+"lang-zh.js"
+],
+"💎 你已经拥有 DIAMOND。": [
+"lang-zh.js"
+],
+"你已经拥有 DIAMOND。": [
 "lang-zh.js"
 ],
 "这孩子会成为下一个 MEZZI": [
@@ -1056587,9 +1059010,6 @@
 "Moral +3 · Enerji +3": [
 "places.js"
 ],
-"Sende {h} token var. {m} token daha gerekiyor.": [
-"places.js"
-],
 "[data-p3],[data-p3act],[data-p3ui],[data-wd]": [
 "places.js"
 ],
@@ -1056642,10 +1059062,6 @@
 "premium.js"
 ],
 "{} Premium al{}": [
-"premium.js",
-"star.js"
-],
-"⭐ Premium+ zaten sende.": [
 "premium.js"
 ],
 "Premium+ çok yakında! Şimdilik Premium\\'u alabilirsin.": [
@@ -1056657,25 +1059073,13 @@
 "Premium\\'un tamamı": [
 "premium.js"
 ],
-"{} Premium+": [
-"premium.js"
-],
-"Premium+ sende! Tüm özellikler açık.": [
-"premium.js"
-],
 "18 yaşında seçtiğin milli takımla tek bir Dünya Şampiyonası\\'na odaklanan, kendi kaydı olan ayrı bir mod.": [
 "premium.js"
 ],
 "6 efsane hikâyesi: Arjantin, Portekiz, Brezilya ve Fransa\\'dan": [
 "premium.js"
 ],
-"{} Satın al{}": [
-"premium.js"
-],
 "{} Premium+ ile dahil": [
-"premium.js"
-],
-"💎 Diamond\\'da var": [
 "premium.js"
 ],
 "700 9px \"Barlow Semi Condensed\", sans-serif": [
@@ -1056876,9 +1059280,6 @@
 "Aras Barão": [
 "squads.js"
 ],
-"{} Yıldız gibi yaşa": [
-"star.js"
-],
 ".sp, .doc": [
 "star.js"
 ],
@@ -1056912,6 +1059313,9 @@
 ".doc-bars i": [
 "star.js"
 ],
+"{} Yıldız gibi yaşa": [
+"star.js"
+],
 "{} Lüks Yaşam Vitrini": [
 "star.js"
 ],
@@ -1056943,9 +1059347,6 @@
 "starlife-lv.js"
 ],
 "Kraliyet": [
-"starlife-lv.js"
-],
-"Rezidans dairesi": [
 "starlife-lv.js"
 ],
 "Haftalık görev ödülleri +%20 YP": [
@@ -1056984,25 +1059385,13 @@
 "Bonus hafta": [
 "starlife-lv.js"
 ],
-"Kendi evine taşındın": [
-"starlife-lv.js"
-],
 "Ev kademeleri 18 yaşından ve profesyonel sözleşmeden sonra açılır": [
-"starlife-lv.js"
-],
-"Mevcut evin daha geniş": [
 "starlife-lv.js"
 ],
 "Haftalık kira": [
 "starlife-lv.js"
 ],
-"Kirala": [
-"starlife-lv.js"
-],
 "Kira": [
-"starlife-lv.js"
-],
-"🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
 "starlife-lv.js"
 ],
 "kiralık daire": [

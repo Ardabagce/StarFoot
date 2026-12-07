@@ -81,18 +81,24 @@ const Tokens = {
   },
 
   // token bitince gösterilecek pencere: bedava oyuncuya reklam, ücretliye bilgi. after(): token kazanıldıysa
+  // (reklamla ya da token mağazasından satın alınca) işlem kaldığı yerden sürer
   ask(after) {
     const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
+    const esc = (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t));
+    const shopBtn = (big) => ({ t: big ? Paywall.cta(Icon('shop'), esc(T2('Token satın al'))) : esc(T2('Token satın al')), cls: big ? 'btn-big pw-cta' : 'btn-ghost', fn: () => setTimeout(() => Tokens.shop({ need: 1, after }), 60) });
     if (Tokens.canAd()) {
-      Game.modal(`<h2>⭐ ${T2('Yıldız Tokenin bitti')}</h2><p>${T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.')}</p><p class="muted">${T2('Bu hafta kalan reklam hakkı')}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</p>`, [
-        { t: T2('Vazgeç'), cls: 'btn-ghost' },
-        { t: `🛒 ${T2('Token satın al')}`, cls: 'btn-ghost', fn: () => setTimeout(() => Tokens.shop(), 60) },
-        { t: `📺 ${T2('Reklam izle')}`, cls: 'btn-big', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } },
-      ]);
+      Paywall.open({ kind: 'tok', mini: true, heroCls: 'pw-dim', title: esc(T2('Yıldız Tokenin bitti')), sub: esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.')),
+        hero: `<span class="pw-pill">${esc(T2('Bu hafta kalan reklam hakkı'))}:<b>${Tokens.adsLeft()}/${Tokens.AD_MAX}</b></span>`,
+        btns: [
+          { t: Paywall.cta(Icon('play'), esc(T2('Reklam izle'))), cls: 'btn-big pw-cta', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } },
+          shopBtn(false),
+          { t: T2('Vazgeç'), cls: 'btn-ghost pw-link' },
+        ] });
       return;
     }
     const msg = Tokens.paid() ? 'Bu haftaki Yıldız Tokenlerin bitti. Yeni hafta başladığında yenilenir.' : 'Bu haftaki Yıldız Tokenlerin ve reklam hakların bitti. Yeni hafta başladığında yenilenir.';
-    Game.modal(`<h2>⭐ ${T2('Yıldız Tokenin bitti')}</h2><p>${T2(msg)}</p>`, [{ t: T2('Tamam'), cls: 'btn-ghost' }, { t: `🛒 ${T2('Token satın al')}`, cls: 'btn-big', fn: () => setTimeout(() => Tokens.shop(), 60) }]);
+    Paywall.open({ kind: 'tok', mini: true, heroCls: 'pw-dim', title: esc(T2('Yıldız Tokenin bitti')), sub: esc(T2(msg)),
+      btns: [shopBtn(true), { t: T2('Tamam'), cls: 'btn-ghost pw-link' }] });
   },
 
   // ---------- token paketleri (tekrar alınabilir, App Store / Google Play) ----------
@@ -218,46 +224,88 @@ const Tokens = {
     try { document.querySelectorAll('.h3-ap').forEach((el) => { el.textContent = Tokens.left(); }); } catch (e) { /* yok */ }
     try { const b = document.querySelector('.tk-bal b'); if (b) b.textContent = Tokens.left(); } catch (e) { /* yok */ }
   },
-  shop() {
+  // opts: { need: n, after: fn } — token yetmediği için açıldıysa, satın almadan sonra bakiye yeterse pencere kapanır
+  // ve after() ile işlem (aktivite, seyahat) kaldığı yerden sürer; yetmezse pencere açık kalır ve kalan miktar gösterilir.
+  _sess: 0,
+  _opts: null,
+  shop(opts) {
+    opts = opts || {};
     const T2 = (q) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(q) : q);
     const esc = (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t));
+    if (!opts._re) { Tokens._sess += 1; Tokens._opts = { need: Math.max(0, Math.floor(+opts.need || 0)), after: typeof opts.after === 'function' ? opts.after : null }; }
+    const sess = Tokens._sess, o = Tokens._opts || {};
     const can = !!Tokens.plugin();
     const w = Tokens.wk();
     const rv = Tokens.rec();
-    const BONUS = { m: '+17%', l: '+33%', x: '+47%' };
-    const rows = Object.keys(Tokens.PACKS).map((k) => {
+    const left = Tokens.left();
+    const BONUS = { m: 17, l: 33, x: 47 };
+    const COINS = { s: 1, m: 2, l: 3, x: 4 };
+    const cards = Object.keys(Tokens.PACKS).map((k) => {
       const x = Tokens.PACKS[k], pr = Tokens.price[k], bo = Tokens.bonusOf(rv, x.n);
-      const tag = k === 'l' ? `<span class="tk-tag">${esc(T2('En popüler'))} · ${BONUS[k]}</span>` : k === 'x' ? `<span class="tk-tag">${esc(T2('En iyi değer'))} · ${BONUS[k]}</span>` : BONUS[k] ? `<span class="tk-tag">${BONUS[k]}</span>` : '';
-      const extra = bo.n > x.n ? `<span class="tk-bonus">${esc(T2('Sana'))}: ⭐ ${bo.n}</span>` : '';
-      const btn = !can ? '' : `<button type="button" class="btn btn-play tk-buy" data-tkbuy="${k}"${pr ? '' : ' disabled'}>${pr ? esc(pr.s) : esc(T2('Yakında'))}</button>`;
-      return `<div class="tk-row"><span class="tk-n">⭐ ${x.n}</span><span class="tk-l">${esc(T2('Yıldız Token'))}${tag}${extra}</span>${btn}</div>`;
+      const rib = k === 'l' ? `<span class="pw-ribbon">${esc(T2('En popüler'))}</span>` : k === 'x' ? `<span class="pw-ribbon">${esc(T2('En iyi değer'))}</span>` : '';
+      const get = bo.n > x.n ? `<span class="tk-get">${esc(T2('Sana'))}: ${bo.n}${bo.why.map((y) => `<i>${esc(y)}</i>`).join('')}</span>` : '';
+      const btn = !can ? '' : `<button type="button" class="btn tk-buy" data-tkbuy="${k}"${pr ? '' : ' disabled'}>${pr ? esc(pr.s) : esc(T2('Yakında'))}</button>`;
+      return `<div class="tk-pack k-${k}${k === 'l' ? ' pop' : ''}${k === 'x' ? ' best' : ''}">${rib}${Paywall.coins(COINS[k] || 1)}<b class="tk-amt">${x.n}</b><span class="tk-unit">${esc(T2('Yıldız Token'))}</span>${get}<span class="tk-val">${BONUS[k] ? esc(T2('+%{p} bonus').replace('{p}', BONUS[k])) : ''}</span>${btn}</div>`;
     }).join('');
-    const firstTxt = !rv.first ? `<div class="tk-first">🎁 ${esc(T2('İlk token alımında iki katı token!'))}</div>` : '';
-    const premTxt = Tokens.paid() ? `<div class="tk-prem">⭐ ${esc(T2('Premium ayrıcalığı: her pakette +%20 token'))}</div>` : '';
     const st = Tokens.STARTER, spr = Tokens.price.starter;
-    const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-row tk-starter"><span class="tk-n">🎁</span><span class="tk-l"><b>${esc(T2('Başlangıç paketi'))}</b><small>⭐ ${st.n} ${esc(T2('Yıldız Token'))} + ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><span class="tk-tag">${esc(T2('Tek seferlik'))}</span></span><button type="button" class="btn btn-play tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;
-    const m = Game.modal(`<h2>⭐ ${esc(T2('Yıldız Token'))}</h2>
-      <p class="tk-bal">${esc(T2('Bakiye'))}: <b>${Tokens.left()}</b> · <small>${esc(T2('Bu hafta'))}: ${Tokens.weekLeft()}/${Tokens.weekly()}${w.ads - w.adUsed > 0 ? ` · ${esc(T2('Reklamla'))}: ${w.ads - w.adUsed}` : ''} · ${esc(T2('Satın alınan'))}: ${Tokens.bought()}</small></p>
-      <p class="muted">${esc(T2('Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.'))}</p>
-      ${firstTxt}${premTxt}<div class="tk-list">${starter}${rows}</div>
-      ${can ? '' : `<p class="muted">${esc(T2('Token paketleri mağaza uygulamasında satın alınabilir.'))}</p>`}`, [{ t: T2('Kapat'), cls: 'btn-ghost' }]);
-    const bind = (root) => {
-      if (!root || !root.querySelectorAll) return;
-      root.querySelectorAll('[data-tkbuy]').forEach((b) => { b.onclick = () => { Tokens.buy(b.dataset.tkbuy); }; });
+    const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-starter pw-feat"><span class="pw-ribbon">${esc(T2('Tek seferlik'))}</span><span class="tk-st-ic">${Icon('gift')}</span><span class="tk-st-t"><b>${esc(T2('Başlangıç paketi'))}</b><span>${Paywall.coin()}${st.n} ${esc(T2('Yıldız Token'))}</span></span><small>+ ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><button type="button" class="btn tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;
+    const need = o.need && left < o.need ? Paywall.need(o.need, left) : '';
+    const okb = opts._got > 0 ? `<div class="pw-ok" role="status">${Paywall.check}<span>${esc(T2('+{n} Yıldız Token hesabına eklendi').replace('{n}', opts._got))}${opts._st ? ' · ' + esc(T2('Yeni kıyafetler gardırobunda')) : ''}</span></div>` : '';
+    const first = !rv.first ? `<div class="pw-perk">${Icon('gift')}<span>${esc(T2('İlk token alımında iki katı token!'))}</span></div>` : '';
+    const prem = Tokens.paid() ? `<div class="pw-perk">${Icon('star')}<span>${esc(T2('Premium ayrıcalığı: her pakette +%20 token'))}</span></div>` : '';
+    const bal = `<div class="tk-bal pw-bal${opts._got > 0 ? ' pulse' : ''}"><span>${esc(T2('Bakiyen'))}</span><b>${left}</b><small>${esc(T2('Bu hafta'))}: ${Tokens.weekLeft()}/${Tokens.weekly()}${w.ads - w.adUsed > 0 ? ` · ${esc(T2('Reklamla'))}: ${w.ads - w.adUsed}` : ''} · ${esc(T2('Satın alınan'))}: ${Tokens.bought()}</small></div>`;
+    const m = Paywall.open({
+      kind: 'tok', wide: true, title: esc(T2('Yıldız Token')), hero: bal + okb,
+      body: `${need}${first}${prem}<div class="tk-grid">${cards}</div>${starter}
+        <p class="pw-fine">${esc(T2('Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.'))}</p>
+        ${can ? '' : `<p class="pw-fine">${esc(T2('Token paketleri mağaza uygulamasında satın alınabilir.'))}</p>`}`,
+      foot: can ? Paywall.trust([T2('Abonelik yok'), T2('Satın aldığın tokenler kaybolmaz'), T2('Tüm kariyerlerinde geçerli'), T2(Paywall.store())]) : '',
+      btns: [{ t: T2('Kapat'), cls: 'btn-ghost pw-link' }],
+    });
+    const root = m && m.nodeType ? m : document.getElementById('modal');
+    const card = root && root.querySelector && root.querySelector('.modal-card');
+    if (card) card.dataset.tks = String(sess);
+    const bind = (r) => {
+      if (!r || !r.querySelectorAll) return;
+      r.querySelectorAll('[data-tkbuy]').forEach((b) => {
+        b.onclick = () => {
+          const k = b.dataset.tkbuy, before = Tokens.bought();
+          b.classList.add('busy');
+          // satın alma: önceki sürümle aynı çağrı (Tokens.buy(k)); yalnız sonuç pencereye yansıtılır
+          Tokens.buy(b.dataset.tkbuy).then((ok) => { b.classList.remove('busy'); if (ok) Tokens.afterBuy(sess, k, Tokens.bought() - before); }, () => b.classList.remove('busy'));
+        };
+      });
     };
-    bind(m && m.nodeType ? m : document.getElementById('modal'));
+    bind(root);
     if (can && !Tokens.loaded) Tokens.load().then(() => {
+      if (sess !== Tokens._sess) return;
       document.querySelectorAll('[data-tkbuy]').forEach((b) => { const pr = Tokens.price[b.dataset.tkbuy]; if (pr) { b.textContent = pr.s; b.disabled = false; } });
       // başlangıç paketi fiyatı sonradan geldiyse pencereyi yeniden çiz
-      if (Tokens.price.starter && !Tokens.starterOwned() && !document.querySelector('[data-tkbuy="starter"]') && document.querySelector('.tk-list')) Tokens.shop();
+      if (Tokens.price.starter && !Tokens.starterOwned() && !Premium.busy && !document.querySelector('[data-tkbuy="starter"]') && document.querySelector('#modal:not(.hidden) .tk-grid')) Tokens.shop({ _re: true });
     });
+    return m;
+  },
+  // başarılı satın almadan sonra (pencere hâlâ açıksa): gereken token tamamlandıysa pencere kapanır ve işlem sürer,
+  // değilse pencere yeni bakiye, kalan miktar ve teşekkür satırıyla yeniden çizilir
+  afterBuy(sess, k, added) {
+    const card = document.querySelector('#modal:not(.hidden) .pw-k-tok');
+    if (!card || card.dataset.tks !== String(sess) || sess !== Tokens._sess) return;
+    const o = Tokens._opts || {};
+    if (o.need && o.after && Tokens.left() >= o.need) {
+      const fn = o.after;
+      Tokens._opts = null;
+      Paywall.close();
+      setTimeout(() => { try { fn(); } catch (e) { console.error(e); } }, 120);
+      return;
+    }
+    Tokens.shop({ _re: true, _got: Math.max(0, added || 0), _st: k === 'starter' });
   },
 };
 // 3D ev ve mekânlardaki "⭐ N token" göstergesine dokununca token penceresi açılır
 try {
   document.addEventListener('click', (e) => { const t = e.target && e.target.closest && e.target.closest('.h3-apb'); if (t && typeof Game !== 'undefined' && Game.state) Tokens.shop(); if (Tokens.starterOwned()) Tokens.grantStarter(); }, true);
   const css = document.createElement('style');
-  css.textContent = '.h3-apb{cursor:pointer}.tk-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}.tk-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.tk-n{font-weight:800;color:#ffcf3f;min-width:64px}.tk-l{flex:1;min-width:0;display:flex;flex-direction:column}.tk-tag{font-size:11px;color:#7fe0a5}.tk-buy{flex:none;min-width:92px}.tk-bal b{color:#ffcf3f}.tk-bonus{font-size:12px;color:#ffd76a;font-weight:700}.tk-first,.tk-prem{background:rgba(255,207,63,.12);border:1px solid rgba(255,207,63,.35);color:#ffd76a;border-radius:10px;padding:8px 10px;font-weight:700;margin:6px 0}.tk-starter{border-color:rgba(127,224,165,.5);background:rgba(127,224,165,.08)}.tk-starter small{opacity:.8}';
+  css.textContent = '.h3-apb{cursor:pointer}'; // mağaza görünümü: css/paywall.css
   document.head.appendChild(css);
 } catch (e) { /* yok */ }
 // açılışta yedek ve mağaza kayıtlarından satın alınan tokenleri geri getir (mağaza bilgisi gelene kadar birkaç kez dener)

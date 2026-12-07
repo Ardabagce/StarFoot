@@ -152,14 +152,23 @@ const Diamond = {
   pitch(src) {
     const can = Premium.available();
     Premium.track('diamond_view', { source: src || 'menu' });
-    if (Diamond.active) { const m0 = Game.modal(`<div class="dia-hero">${Diamond.gem()}<h2 lang="en">StarFoot Diamond</h2><p>Diamond sende! Her şey açık.</p></div>${Diamond.perks()}`, [{ t: 'Harika', cls: 'btn-big' }], { wide: true }); Diamond.paintModes(m0); return m0; }
-    if (can && (!Diamond.prices[Diamond.key()] || !Diamond.prices.full)) Diamond.load().then(() => { U.$$('.dia-price, .dia-price2').forEach((el) => { if (Diamond.priceOf()) el.textContent = Diamond.priceOf(); }); const w = document.querySelector('.dia-was'); if (w && Diamond.prices.full && Diamond.key() !== 'full') w.innerHTML = `<s>${U.esc(Diamond.priceOf('full'))}</s> yerine <b class="dia-price2">${U.esc(Diamond.priceOf())}</b>`; });
+    if (Diamond.active) { const m0 = Paywall.open({ kind: 'dia', wide: true, heroCls: 'dia-hero', title: 'StarFoot Diamond', titleLang: 'en', sub: 'Diamond sende! Her şey açık.', body: Diamond.perks(), btns: [{ t: 'Harika!', cls: 'btn-big pw-cta pw-c' }] }); Diamond.paintModes(m0); return m0; }
+    if (can && (!Diamond.prices[Diamond.key()] || !Diamond.prices.full)) Diamond.load().then(() => { U.$$('.dia-price, .dia-price2').forEach((el) => { if (Diamond.priceOf()) el.textContent = Diamond.priceOf(); }); const w = document.querySelector('.dia-was'); if (w && Diamond.prices.full && Diamond.key() !== 'full') w.innerHTML = `<s>${U.esc(Diamond.priceOf('full'))}</s> <i class="pw-arr" aria-hidden="true">→</i> <b class="dia-price2">${U.esc(Diamond.priceOf())}</b>`; });
     const up = Diamond.key() !== 'full';
-    const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
-    if (can) btns.push({ t: `<span lang="en">💎 ${up ? 'Yükselt' : 'Diamond al'}</span> · <span class="dia-price">${U.esc(Diamond.priceOf() || '')}</span>`, cls: 'btn-big dia-btn', fn: () => Diamond.buy(src) });
-    const dm = Game.modal(`<div class="dia-hero">${Diamond.gem()}<div class="ev-tag dia-tag">Çıkışa özel fiyat</div><h2 lang="en">StarFoot Diamond</h2><p>${up ? 'Sahip olduğun paketler fiyattan düşüldü: Diamond’a indirimli yükselt.' : 'Tek seferlik satın alma, her şey sonsuza kadar senin.'}</p>${up ? `<p class="dia-was muted">${Diamond.prices.full ? `<s>${U.esc(Diamond.priceOf('full'))}</s> yerine` : ''} <b class="dia-price2">${U.esc(Diamond.priceOf() || '')}</b></p>` : ''}</div>${Diamond.perks()}
-      ${can ? '<p class="muted">Tek seferlik satın alma. Abonelik yok, tüm cihazlarında geri yükleyebilirsin.</p>' : '<p class="muted">Diamond App Store ve Google Play uygulamasında satın alınabilir.</p>'}`, btns, { wide: true });
+    const btns = [];
+    if (can) btns.push({ t: Paywall.cta(Diamond.gem(20), `<span lang="en">${up ? 'Yükselt' : 'Diamond al'}</span>`, Diamond.priceOf() || '', 'dia-price'), cls: 'btn-big pw-cta dia-btn', fn: () => { Diamond.buy(src).then((ok) => { if (ok) Paywall.thanks('dia'); }); } });
+    if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() });
+    btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
+    const dm = Paywall.open({
+      kind: 'dia', wide: true, heroCls: 'dia-hero', tag: 'Her şey dahil', title: 'StarFoot Diamond', titleLang: 'en',
+      sub: up ? 'Sahip olduğun paketler fiyattan düşüldü: Diamond’a indirimli yükselt.' : 'Tek seferlik satın alma, her şey sonsuza kadar senin.',
+      hero: up ? `<p class="dia-was pw-was">${Diamond.prices.full ? `<s>${U.esc(Diamond.priceOf('full'))}</s> <i class="pw-arr" aria-hidden="true">→</i>` : ''} <b class="dia-price2">${U.esc(Diamond.priceOf() || '')}</b></p>` : '',
+      body: Diamond.perks(),
+      foot: can ? Paywall.trustOnce() : '<p class="pw-fine">Diamond App Store ve Google Play uygulamasında satın alınabilir.</p>',
+      btns,
+    });
     Diamond.paintModes(dm);
+    return dm;
   },
   gem(size) {
     const s = size || 64;

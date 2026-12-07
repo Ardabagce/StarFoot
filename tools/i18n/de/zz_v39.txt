@@ -1,0 +1,47 @@
+19541|Einmaliger Kauf
+19542|Kein Abo
+19543|Gilt für alle deine Karrieren
+19544|Sichere Zahlung über den App Store
+19545|Sichere Zahlung über Google Play
+19546|Gekaufte Token verfallen nie
+19547|+{n} Star-Token deinem Guthaben gutgeschrieben
+19548|Alles aus Premium und noch mehr – mit einem einzigen Kauf.
+19549|Danke für deine Unterstützung!
+19550|Freigeschaltete Vorteile
+19551|Dein Kauf gilt für alle deine Karrieren, und bei einem Handywechsel kannst du ihn wiederherstellen.
+19552|Was du schon besitzt, wird vom Preis abgezogen: Steige günstiger auf Diamond um.
+19553|Premium, Premium+, Trainer und alle Modi mit einem Kauf
+19554|Du hast {h} Token. Dir fehlen noch {m}.
+19555|Du hast {h} Token.
+19556|Dir fehlen noch {m}.
+19557|Du hast Premium+! Alle Funktionen sind freigeschaltet.
+19558|Du hast Premium+!
+19559|Alle Funktionen sind freigeschaltet.
+12194|Gekauft
+12195|Durch Werbung
+12196|Jede Aktivität an Orten auf der Stadtkarte und zu Hause kostet 1 Token. Wöchentliche Token werden jede Woche erneuert; gekaufte Token verfallen nie und gelten in all deinen Karrieren.
+12197|Jede Aktivität an Orten auf der Stadtkarte und zu Hause kostet 1 Token.
+12198|Wöchentliche Token werden jede Woche erneuert; gekaufte Token verfallen nie und gelten in all deinen Karrieren.
+12199|Doppelte Token bei deinem ersten Token-Kauf!
+12200|Premium-Vorteil: +20 % Token in jedem Paket
+12201|Starterpaket
+12202|Smoking, Lederjacke, Sonnenbrille und Kette (in jeder Karriere)
+12203|Einmalig
+12204|Du bekommst
+12205|Am beliebtesten
+12206|Bester Wert
+12207|Token kaufen
+12208|Token-Pakete kommen bald!
+12209|Token-Pakete kannst du in der Store-App kaufen.
+12210|Neue Outfits sind in deinem Kleiderschrank
+3500|Super!
+6868|In Diamond enthalten
+19560|+{p} % Bonus
+19561|Du hast Premium!
+19562|Alle Premium-Vorteile sind freigeschaltet.
+19564|Du hast Premium bereits.
+19566|Du hast Premium+ bereits.
+19568|Du hast Diamond bereits.
+19563|⭐ Du hast Premium bereits.
+19565|⭐ Du hast Premium+ bereits.
+19567|💎 Du hast Diamond bereits.
