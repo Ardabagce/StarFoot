@@ -202,6 +202,8 @@ const Premium = {
     if (typeof Game !== 'undefined' && Game.state && !document.getElementById('hub').classList.contains('hidden')) Game.render();
   },
   async buy() {
+    // zaten sahip olunan kapsam bir daha satın alınmasın (Premium+ ve Diamond, Premium'u içerir)
+    if (Premium.active || Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Game.toast('⭐ Premium zaten sende.', 'good'); if (Game.state) Game.render(); return; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return;
     Premium.busy = true;
@@ -321,7 +323,8 @@ const Plus = {
     } catch (e) { return false; }
   },
   async buy(src) {
-    if (Plus.ownedAndroid()) { Game.toast('⭐ Premium+ zaten sende.', 'good'); return true; }
+    // Premium+ (ya da onu içeren Diamond) zaten alınmışsa hiçbir platformda bir daha satın alınmasın
+    if (Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Game.toast('⭐ Premium+ zaten sende.', 'good'); return true; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return false;
     Premium.busy = true;
@@ -375,7 +378,7 @@ const Plus = {
     src = src || 'plus';
     Premium.track('plus_view', { source: src });
     if (typeof Nudge !== 'undefined') Nudge.seen();
-    if (Plus.ownedAndroid()) { Game.modal(`<div class="ev-tag">Premium+</div><h2>${Icon('star')} Premium+</h2><p>Premium+ sende! Tüm özellikler açık.</p>${Plus.perksHtml(false)}`, [{ t: 'Harika', cls: 'btn-big' }]); return; }
+    if (Plus.active || (typeof Diamond !== 'undefined' && Diamond.active)) { Game.modal(`<div class="ev-tag">Premium+</div><h2>${Icon('star')} Premium+</h2><p>Premium+ sende! Tüm özellikler açık.</p>${Plus.perksHtml(false)}`, [{ t: 'Harika', cls: 'btn-big' }]); return; }
     const up = Premium.active;
     const pr = Plus.priceOf();
     const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
@@ -435,6 +438,8 @@ const Packs = {
     } catch (e) { return false; }
   },
   async buy(k) {
+    // mod zaten açıksa (kendisi, Premium+ ya da Diamond ile) bir daha satın alınmasın; çağıran modu açar
+    if (Packs.owns(k)) return true;
     const P = Premium.plugin(), x = PACKS[k];
     if (!P || Premium.busy) return false;
     Premium.busy = true;

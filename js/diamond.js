@@ -45,6 +45,7 @@ const Diamond = {
     } catch (e) { return false; }
   },
   async buy(src) {
+    if (Diamond.active) { Game.toast('💎 Diamond zaten sende.', 'good'); return true; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return false;
     if (!Diamond.prices[Diamond.key()]) await Diamond.load();

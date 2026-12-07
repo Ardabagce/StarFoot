@@ -24,6 +24,12 @@ const Star = {
     src = src || 'perks';
     if (typeof Premium !== 'undefined') Premium.track('premium_view', { source: src });
     Nudge.seen();
+    // Premium zaten sende: Premium bir daha satılmaz. Premium+ / Diamond yoksa yükseltme tanıtımı, varsa bilgi
+    if (typeof Premium !== 'undefined' && (Premium.active || (typeof Plus !== 'undefined' && Plus.active) || (typeof Diamond !== 'undefined' && Diamond.active))) {
+      if (typeof Plus !== 'undefined' && !Plus.active && !(typeof Diamond !== 'undefined' && Diamond.active) && can) return Plus.pitch(feat, src + '_up', after);
+      Game.modal(`<div class="ev-tag">Premium</div><h2>${Icon('star')} Premium sende!</h2><p>Tüm Premium ayrıcalıkları açık.</p>${Star.perksHtml()}`, [{ t: 'Harika', cls: 'btn-big' }], { wide: true });
+      return;
+    }
     const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
     if (can && typeof Plus !== 'undefined') btns.push({ t: `Premium+ · her şey dahil${Plus.priceOf('full') ? ` · ${U.esc(Plus.priceOf('full'))}` : ''}`, cls: 'btn-ghost', fn: () => Plus.pitch(null, src + '_plus') });
     if (can) btns.push({ t: `${Icon('star')} Premium al${Premium.price ? ` · ${U.esc(Premium.price)}` : ''}`, cls: 'btn-big', fn: () => { Premium.src = src; Premium.buy(); } });
