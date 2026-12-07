@@ -102,22 +102,21 @@ const Onboarding = {
       {
         k: 'journey', kick: 'Kariyer modu', t: 'Sokaktan efsaneye',
         d: 'Mahalle maçında ya da altyapı seçmelerinde scoutların gözüne gir. Altyapıdan A takıma, oradan dünya yıldızlığına: hikâyeni sen yazarsın.',
-        art: `<canvas class="ob-cv" data-scene="journey" aria-hidden="true"></canvas>
+        art: `<div class="ob-cvbox"><canvas class="ob-cv" data-scene="journey" aria-hidden="true"></canvas></div>
           <ol class="ob-steps"><li><span>Mahalle maçı</span></li><li><span>Altyapı</span></li><li><span>A takım</span></li><li class="on"><span>Efsane</span></li></ol>`,
       },
       {
         k: 'match', kick: 'Maçlar', t: 'Kritik anları sen oyna',
         d: 'Maçlar dakika dakika akar. Pozisyon gelince oyun durur ve top sana gelir: parmağını geri çek, bırak, gol!',
         art: `<canvas class="ob-cv" data-scene="match" aria-hidden="true"></canvas>
-          <div class="ob-sb" aria-hidden="true"><b class="ob-min">67'</b><span>1 - 1</span></div>
-          <div class="ob-moment" aria-hidden="true">${ic('bolt')}<span>Kritik an</span></div>`,
+          <div class="ob-hud" aria-hidden="true"><div class="ob-sb"><b class="ob-min">67'</b><span>1 - 1</span></div><div class="ob-moment">${ic('bolt')}<span>Kritik an</span></div></div>`,
         chips: ['Şut', 'Pas', 'Çalım', 'Verkaç', 'Kafa topu', 'Frikik', 'Penaltı', 'Top kapma'],
         extra: `<button type="button" class="btn btn-ghost ob-try" data-ob="try">${ic('play')}<span>Kritik anları dene</span></button>`,
       },
       {
         k: 'grow', kick: 'Gelişim', t: 'Çalış, yüksel, imzala',
         d: 'Her hafta 3 aksiyon hakkın var: antrenman yap, dinlen, hocanla konuş. Statların yükseldikçe büyük kulüpler kapını çalar; sözleşmeni menajerinle pazarlık et.',
-        art: `<div class="ob-grow">
+        art: `<div class="ob-fit ob-grow" data-w="330" data-h="320">
             <div class="ob-card ob-stats">
               <div class="ob-ch">${ic('train')}<span>Antrenman</span><em>+2</em></div>
               ${[['Şut', 74, 78], ['Hız', 68, 70], ['Pas', 61, 64], ['Çalım', 70, 72]].map(([l, a, b], i) => `<div class="ob-bar" style="--a:${a}%;--b:${b}%;--d:${i * 0.12}s"><span>${l}</span><i><s></s><u></u></i><b>${b}</b></div>`).join('')}
@@ -134,22 +133,25 @@ const Onboarding = {
       {
         k: 'phone', kick: 'Telefonun', t: 'Hayatın cebinde',
         d: "StarFeed'de takipçi topla, Mesajlar'da ailen, hocan ve takım arkadaşlarınla yazış. Starpedia sayfan kariyerinle büyür, haberler adını konuşur.",
-        art: `<div class="ob-phone" aria-hidden="true">
+        art: `<div class="ob-fit ob-phone" data-w="220" data-h="420" aria-hidden="true">
             <div class="ob-ph-scr">
               <div class="ob-ph-st"><span>9:41</span><i></i></div>
               <div class="ob-ph-apps">
                 ${[['feed', 'StarFeed', 'linear-gradient(150deg,#2a4fa8,#0a1530)', 'heart'], ['msg', 'Mesajlar', 'linear-gradient(135deg,#5ee27a,#1fa646)', 'talk'], ['wiki', 'Starpedia', 'linear-gradient(135deg,#ffffff,#d9dee9)', 'news'], ['agent', 'Menajer', 'linear-gradient(135deg,#ffd76a,#e0a10e)', 'contract'], ['map', 'Harita', 'linear-gradient(135deg,#4fb3ff,#1f4fbf)', 'globe'], ['cal', 'Takvim', 'linear-gradient(135deg,#ff6f8a,#c2416b)', 'whistle']].map(([k, n, bg, i]) => `<div class="ob-app ob-app-${k}"><span style="background:${bg}">${ic(i)}</span><small>${n}</small></div>`).join('')}
               </div>
+              <div class="ob-note ob-note1"><span class="ob-ni" style="background:linear-gradient(135deg,#5ee27a,#1fa646)">${ic('talk')}</span><div><b>Mesajlar</b><span>Hoca: Bu hafta ilk 11'desin!</span></div></div>
+              <div class="ob-note ob-note2"><span class="ob-ni" style="background:linear-gradient(150deg,#2a4fa8,#0a1530)">${ic('heart')}</span><div><b>StarFeed</b><span>Golün viral oldu!</span></div></div>
               <div class="ob-ph-post"><i></i><div><b></b><s></s></div></div>
             </div>
-          </div>
-          <div class="ob-note ob-note1"><span class="ob-ni" style="background:linear-gradient(135deg,#5ee27a,#1fa646)">${ic('talk')}</span><div><b>Mesajlar</b><span>Hoca: Bu hafta ilk 11'desin!</span></div></div>
-          <div class="ob-note ob-note2"><span class="ob-ni" style="background:linear-gradient(150deg,#2a4fa8,#0a1530)">${ic('heart')}</span><div><b>StarFeed</b><span>Golün viral oldu!</span></div></div>`,
+          </div>`,
       },
       {
         k: 'city', kick: 'Yıldız Hayatı', t: 'Saha dışında da yıldız ol',
         d: "Şehir haritasında mekânları gez, evini büyüt, tarzını seç. Haftalık Yıldız Token'larınla deneyimler yaşa, Yıldız Hayatı seviyeni yükselt.",
-        art: `<svg class="ob-map" viewBox="0 0 360 280" aria-hidden="true">
+        art: `<div class="ob-fit ob-city" data-w="340" data-h="340">
+          <div class="ob-citytop"><div class="ob-tok"><b>Yıldız Token</b><span aria-hidden="true"><i>★</i><i>★</i><i>★</i></span></div>
+          <div class="ob-lv"><b>Yıldız Hayatı</b><span>Seviye 7</span><i aria-hidden="true"><s></s></i></div></div>
+          <svg class="ob-map" viewBox="0 0 360 280" aria-hidden="true">
             <defs><linearGradient id="ob-sea" x1="0" x2="1"><stop offset="0" stop-color="#103566"/><stop offset="1" stop-color="#0b2a55"/></linearGradient></defs>
             <rect width="360" height="280" rx="18" fill="#0d1a3d"/>
             <path d="M262 0 C250 60 300 100 286 160 C276 205 310 240 300 280 L360 280 L360 0 Z" fill="url(#ob-sea)"/>
@@ -159,15 +161,13 @@ const Onboarding = {
             <g stroke="#2b3f78" stroke-width="7" stroke-linecap="round" fill="none"><path d="M10 68 H250"/><path d="M10 160 H260"/><path d="M162 10 V270"/><path d="M66 10 V230"/><path d="M118 230 H280"/></g>
             <path class="ob-route" d="M88 196 C88 160 120 160 162 160 S 220 150 236 112" fill="none" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
             ${[[88, 196, 'home', 'Ev', '#ffcf3f'], [236, 112, 'food', 'Restoran', '#ff7a45'], [118, 44, 'shop', 'Terzi', '#b394ff'], [306, 214, 'heart', 'Sahil', '#4fb3ff'], [200, 248, 'ball', 'Stadyum', '#2fbf71']].map(([x, y, i, n, c]) => `<g class="ob-pin" transform="translate(${x} ${y})"><circle r="17" fill="${c}"/><circle r="17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>${g(i)}<text y="32" text-anchor="middle">${n}</text></g>`).join('')}
-          </svg>
-          <div class="ob-tok"><b>Yıldız Token</b><span aria-hidden="true"><i>★</i><i>★</i><i>★</i></span></div>
-          <div class="ob-lv"><b>Yıldız Hayatı</b><span>Seviye 7</span><i aria-hidden="true"><s></s></i></div>`,
+          </svg></div>`,
         chips: ['Şehir haritası', 'Mekânlar', 'Ev', 'Kıyafet', 'Yıldız Token'],
       },
       {
         k: 'legacy', kick: 'Miras', t: 'Tarihe adını yaz',
         d: "Lig ve kupa zaferleri, milli takım, Altın Yıldız ödülü, kırılan rekorlar... Emekli olunca kariyerin Efsaneler Salonu'na girer.",
-        art: `<div class="ob-legacy">
+        art: `<div class="ob-fit ob-legacy" data-w="320" data-h="340">
             <div class="ob-rays" aria-hidden="true"></div>
             <svg class="ob-cup" viewBox="0 0 120 150" aria-hidden="true">
               <defs><linearGradient id="ob-gold" x1="0" x2="1"><stop offset="0" stop-color="#b8860b"/><stop offset=".45" stop-color="#ffe38a"/><stop offset=".6" stop-color="#ffcf3f"/><stop offset="1" stop-color="#a0700a"/></linearGradient></defs>
@@ -184,7 +184,7 @@ const Onboarding = {
       {
         k: 'go', kick: 'Hazırsın', t: 'İlk maçın seni bekliyor',
         d: 'Adını yaz, mevkini seç ve sahaya çık. StarFoot ücretsiz oynanır; acele yok, kendi hızında ilerle.',
-        art: `<canvas class="ob-cv" data-scene="go" aria-hidden="true"></canvas><div class="ob-logo" aria-hidden="true" data-noi18n>STAR<span>FOOT</span></div>`,
+        art: `<div class="ob-logo" aria-hidden="true" data-noi18n>STAR<span>FOOT</span></div><div class="ob-cvbox"><canvas class="ob-cv" data-scene="go" aria-hidden="true"></canvas></div>`,
       },
     ];
   },
@@ -252,15 +252,17 @@ const Onboarding = {
       if (!b || Onboarding.st !== st) return;
       if (b.dataset.dot != null) return Onboarding.go(+b.dataset.dot);
       const a = b.dataset.ob;
-      if (a === 'skip') Onboarding.close('skip');
-      else if (a === 'next') { if (st.i >= st.n - 1) Onboarding.close('done'); else Onboarding.go(st.i + 1); }
+      // hızlı çift dokunuş iki sayfa atlatmasın (geçiş bitene kadar Devam/Atla yok sayılır)
+      if ((a === 'next' || a === 'skip') && performance.now() - (st.navAt || 0) < 280) return;
+      if (a === 'skip') Onboarding.close(st.i >= st.n - 1 ? 'done' : 'skip'); // son sayfada Atla = bitir
+      else if (a === 'next') { if (st.i >= st.n - 1) Onboarding.close('done'); else { Onboarding.go(st.i + 1); st.navAt = performance.now(); } }
       else if (a === 'try') Onboarding.tryMatch();
       else if (a === 'lang') Onboarding.langMenu();
     });
     // klavye (tablet/bilgisayar): oklar sayfa değiştirir, Esc atlar; üstte eğitim ya da pencere açıksa karışmaz
     st.onKey = (e) => {
       if (Onboarding.st !== st || (e.target && e.target.closest && e.target.closest('.onb-lmenu, input, select, textarea'))) return;
-      if (document.querySelector('#tut:not(.hidden), #modal:not(.hidden), .mt-moment')) return;
+      if (document.querySelector('#tut:not(.hidden), .mt-moment')) return;
       const fwd = Onboarding.rtl() ? 'ArrowLeft' : 'ArrowRight', back = Onboarding.rtl() ? 'ArrowRight' : 'ArrowLeft';
       if (e.key === fwd && st.i < st.n - 1) { e.preventDefault(); Onboarding.go(st.i + 1); }
       else if (e.key === back && st.i > 0) { e.preventDefault(); Onboarding.go(st.i - 1); }
@@ -297,10 +299,85 @@ const Onboarding = {
     };
     view.addEventListener('pointerup', end);
     view.addEventListener('pointercancel', end);
-    st.onResize = () => { Onboarding.place(st, 0); Onboarding.sizeCanvases(st); };
+    // döndürme / boyut değişimi: aynı sayfa kalır, çizimler ve sığdırma yeniden hesaplanır
+    st.onResize = () => { clearTimeout(st.rzT); Onboarding.layout(st); st.rzT = setTimeout(() => Onboarding.layout(st), 250); };
     window.addEventListener('resize', st.onResize);
+    window.addEventListener('orientationchange', st.onResize);
+    // Android geri tuşu: bir önceki sayfa; ilk sayfada tanıtımı kapatır (uygulamadan çıkmaz).
+    // Dinleyici yalnız tanıtım açıkken durur; kapanınca kaldırılır ve geri tuşu eski davranışına döner.
+    try {
+      const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (App && App.addListener && Onboarding.native()) {
+        const h = App.addListener('backButton', () => Onboarding.back(st));
+        Promise.resolve(h).then((x) => { st.backH = x; if (Onboarding.st !== st && x && x.remove) x.remove(); }).catch(() => {});
+      }
+    } catch (e) { /* eklenti yok */ }
     st.onVis = () => { if (document.hidden) Onboarding.stopAnim(st); else Onboarding.anim(st); };
     document.addEventListener('visibilitychange', st.onVis);
+  },
+
+  back(st) {
+    if (Onboarding.st !== st) return;
+    const menu = st.el.querySelector('.onb-lmenu:not(.hidden)');
+    if (menu) { menu.classList.add('hidden'); return; }
+    // tanıtımdan açılan maç eğitimi: önce o kapanır
+    const x = document.querySelector('.mt-moment.tut-play [data-x]');
+    if (x) { x.click(); return; }
+    const t = document.querySelector('#tut:not(.hidden) [data-tut="skip"]');
+    if (t) { t.click(); return; }
+    if (st.i > 0) Onboarding.go(st.i - 1);
+    else Onboarding.close('skip');
+  },
+  // Sığdırma: süslemeler tasarım boyutunda çizilip alana ölçeklenir; yazı sığmazsa kademeli küçülür
+  layout(st) {
+    if (!st || Onboarding.st !== st) return;
+    Onboarding.place(st, 0);
+    const el = st.el;
+    const fits = () => st.pages.every((p) => {
+      const art = p.querySelector('.onb-art'), copy = p.querySelector('.onb-copy');
+      const land = getComputedStyle(p).gridTemplateColumns.split(' ').length > 1;
+      return p.scrollHeight <= p.clientHeight + 1 && copy.scrollHeight <= copy.clientHeight + 1 && copy.scrollWidth <= copy.clientWidth + 1 && (land || art.clientHeight >= (st.minArt || 110));
+    });
+    const fit = () => {
+      st.pages.forEach((p) => p.querySelectorAll('.ob-fit').forEach((f) => {
+        const art = f.parentElement, W = +f.dataset.w;
+        // uzun çeviride içerik tasarım yüksekliğini aşarsa kutu büyür (ölçek ona göre küçülür, hiçbir şey üst üste binmez)
+        f.style.width = W + 'px'; f.style.height = 'auto'; f.style.minHeight = f.dataset.h + 'px';
+        const H = Math.max(+f.dataset.h, f.offsetHeight);
+        f.style.height = H + 'px';
+        const sc = Math.max(0.3, Math.min(art.clientWidth / W, art.clientHeight / H, 1.7));
+        f.style.transform = `translate(-50%, -50%) scale(${sc.toFixed(3)})`;
+      }));
+      // maç sahnesindeki etiket tek satırda kalır; sığmazsa küçülür (sahayı kapatmasın)
+      st.pages.forEach((p) => p.querySelectorAll('.ob-hud').forEach((h) => {
+        const m = h.querySelector('.ob-moment'), sb = h.querySelector('.ob-sb');
+        m.style.transform = '';
+        const sc = (h.clientWidth - sb.offsetWidth - 8) / Math.max(1, m.offsetWidth);
+        if (sc < 1) m.style.transform = `scale(${Math.max(0.5, sc).toFixed(3)})`;
+      }));
+      // başlıktaki uzun kelime bölünmez: sığmıyorsa o sayfanın başlığı küçülür
+      st.pages.forEach((p) => p.querySelectorAll('.onb-copy h2').forEach((h) => {
+        h.style.fontSize = '';
+        let fs = parseFloat(getComputedStyle(h).fontSize);
+        while (h.scrollWidth > h.clientWidth + 1 && fs > 15) { fs -= 1; h.style.fontSize = fs + 'px'; }
+      }));
+      // kariyer basamakları tek satıra sığmazsa küçülür; çok küçülecekse iki satıra iner (ayraçsız)
+      st.pages.forEach((p) => p.querySelectorAll('.ob-steps').forEach((o) => {
+        o.classList.remove('wrap'); o.style.transform = '';
+        const sc = o.parentElement.clientWidth / Math.max(1, o.scrollWidth);
+        if (sc >= 1) return;
+        if (sc < 0.78) o.classList.add('wrap');
+        else o.style.transform = `scale(${sc.toFixed(3)})`;
+      }));
+    };
+    const L = ['t1', 't2', 't3'];
+    el.classList.add('onb-measure'); // giriş kaydırmaları ölçümü bozmasın
+    el.classList.remove(...L);
+    st.tight = 0;
+    fit();
+    for (let k = 0; k < L.length && !fits(); k++) { el.classList.add(L[k]); st.tight = k + 1; fit(); }
+    el.classList.remove('onb-measure');
+    Onboarding.sizeCanvases(st);
   },
 
   place(st, px) {
@@ -327,6 +404,7 @@ const Onboarding = {
     const nb = el.querySelector('.onb-next');
     nb.classList.toggle('last', last);
     nb.innerHTML = last ? `${typeof Icon === 'function' ? Icon('play') : ''}<span>${st.cta}</span>` : `<span>Devam</span>${typeof Icon === 'function' ? Icon('chevron', 'onb-arr') : ''}`;
+    if (first) Onboarding.layout(st);
     if (first || prev !== st.i) { Onboarding.sizeCanvases(st); Onboarding.anim(st); }
   },
 
@@ -334,8 +412,7 @@ const Onboarding = {
   sizeCanvases(st) {
     const dpr = typeof Perf !== 'undefined' && Perf.dpr ? Perf.dpr() : Math.min(2, window.devicePixelRatio || 1);
     st.el.querySelectorAll('canvas.ob-cv').forEach((cv) => {
-      const r = cv.getBoundingClientRect();
-      const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      const w = Math.max(1, Math.round(cv.offsetWidth * dpr)), h = Math.max(1, Math.round(cv.offsetHeight * dpr));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       cv._dpr = dpr;
     });
@@ -516,7 +593,14 @@ const Onboarding = {
     const st = Onboarding.st;
     Onboarding.stopAnim(st);
     Onboarding.track('onboarding_try', { page: st ? st.i + 1 : 0 });
-    Tutorial.open().then(() => { if (Onboarding.st === st) { Onboarding.anim(st); const b = st.el.querySelector('[data-ob="try"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) { /* yok */ } } });
+    document.body.classList.add('onb-tut');
+    Tutorial.open().then(() => {
+      document.body.classList.remove('onb-tut');
+      if (Onboarding.st !== st) return;
+      Onboarding.anim(st);
+      const t = st.el.querySelector('[data-ob="try"]');
+      if (t) try { t.focus({ preventScroll: true }); } catch (e) { /* yok */ }
+    });
   },
 
   langMenu() {
@@ -539,8 +623,8 @@ const Onboarding = {
     if (!st || typeof I18N === 'undefined') return;
     const b = st.el.querySelector('.onb-lbtn b');
     if (b) b.textContent = I18N.lang.toUpperCase();
-    Onboarding.place(st, 0);
-    Onboarding.drawAll(st, performance.now());
+    Onboarding.layout(st);
+    setTimeout(() => Onboarding.layout(st), 300); // sözlük metni yerleşince
   },
 
   // how: 'done' | 'skip' | 'quiet' (kayıt geri geldi / derin bağlantı: işaretlemeden kapanır)
@@ -550,6 +634,10 @@ const Onboarding = {
     Onboarding.st = null;
     Onboarding.stopAnim(st);
     window.removeEventListener('resize', st.onResize);
+    window.removeEventListener('orientationchange', st.onResize);
+    clearTimeout(st.rzT);
+    try { if (st.backH && st.backH.remove) st.backH.remove(); } catch (e) { /* yok */ }
+    document.body.classList.remove('onb-tut');
     document.removeEventListener('visibilitychange', st.onVis);
     document.removeEventListener('keydown', st.onKey);
     if (!st.replay && how !== 'quiet') Onboarding.mark(how === 'done' ? 'done' : 'skipped');
