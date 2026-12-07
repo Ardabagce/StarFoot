@@ -214,7 +214,7 @@ const MsgX = {
       const k = MsgX.pool(id), arr = k && MSGX[k];
       if (!arr || !Game.state || !Game.state.player) return [];
       const F = MsgX.flags();
-      return arr.filter((m) => MsgX.ok(m[0], F)).map((m) => ({ k: 'mx', t: m[1], x: false, r: [m[2], m[3]].map((q) => ({ t: q[0], ok: q[1], fx: q[2] || '-' })) }));
+      return arr.filter((m) => MsgX.ok(m[0], F)).map((m) => ({ k: 'mx', t: m[1], x: /\b(win|loss)\b/.test(m[0]), r: [m[2], m[3]].map((q) => ({ t: q[0], ok: q[1], fx: q[2] || '-' })) }));
     } catch (e) { return []; }
   },
   // haftanın mesajı günlüğe yazıldıktan sonra koşullar değişse de cevaplar doğru soruya bağlı kalır

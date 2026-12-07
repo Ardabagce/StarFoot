@@ -198,6 +198,20 @@
     };
   }
   const recent = (id) => { try { const w = Phone.week(), l = (Phone.data().log || {})[String(id).replace(/^fr(?=\d)/, 'f')] || []; return l.filter((e) => e.wk && e.w !== w).slice(-3).map((e) => e.t); } catch (e) { return []; } };
+  // d.used[kişi] = gelen mesajların kısa özetleri (eskiden yeniye, kişi başına en fazla USEDMAX)
+  const USEDMAX = 300;
+  const lkey = (id) => String(id).replace(/^fr(?=\d)/, 'f');
+  const hk = (t) => hstr(String(t)).toString(36);
+  const usedOf = (id) => { try { const u = (Phone.data().used || {})[lkey(id)]; return Array.isArray(u) ? u : []; } catch (e) { return []; } };
+  const curOf = (id) => { try { const w = Phone.week(), e = ((Phone.data().log || {})[lkey(id)] || []).filter((x) => x.wk && x.w === w).pop(); return e && e.t ? hk(e.t) : null; } catch (e) { return null; } };
+  const markUsed = (id, t) => {
+    if (!t) return;
+    const d = Phone.data(), k = lkey(id), h = hk(t);
+    d.used = d.used && typeof d.used === 'object' ? d.used : {};
+    const u = Array.isArray(d.used[k]) ? d.used[k].filter((x) => x !== h) : [];
+    u.push(h); if (u.length > USEDMAX) u.splice(0, u.length - USEDMAX);
+    d.used[k] = u;
+  };
   const pickW = (id, arr) => arr[hstr(`${id}|${Phone.week()}|r`) % arr.length];
   // E(tür, metin, koşul, bağlamlı mı, özel cevaplar): koşul yanlışsa mesaj havuza girmez
   const E = (k, t, c = true, x = false, r = null) => (c && t ? { k, t, x, r } : null);
@@ -208,8 +222,23 @@
     if (avoid && avoid.size) { const a2 = all.filter((e) => !avoid.has(e.t)); if (a2.length) all = a2; }
     const h = hstr(`${id}|${Phone.week()}`), rc = recent(id);
     const fresh = (arr) => { const f = arr.filter((e) => !rc.includes(e.t)); return f.length ? f : arr; };
-    const c = fresh(all.filter((e) => e.x)), g = fresh(all.filter((e) => !e.x));
-    if (c.length && (h % 10 < 8 || !g.length)) return c[(h >>> 4) % c.length];
+    // kariyer boyunca kullanılmış mesajlar havuz bitmeden tekrar gelmez; bitince en eski kullanılanlar döner
+    // (bu hafta günlüğe yazılan mesaj sayılmaz: seçim hafta içinde değişmez)
+    const used = usedOf(id), cur = curOf(id), pos = new Map();
+    used.forEach((u, i) => { if (u !== cur) pos.set(u, i); });
+    let gNew = true;
+    const unused = (arr, isG) => {
+      if (!pos.size) return fresh(arr);
+      const f = arr.filter((e) => !pos.has(hk(e.t)));
+      if (f.length) return f;
+      if (isG) gNew = false;
+      const r = fresh(arr).slice().sort((a, b) => (pos.get(hk(a.t)) || 0) - (pos.get(hk(b.t)) || 0));
+      return r.slice(0, Math.max(1, Math.ceil(r.length / 3)));
+    };
+    const cAll = all.filter((e) => e.x), cNew = !pos.size || cAll.some((e) => !pos.has(hk(e.t)));
+    const c = unused(cAll), g = unused(all.filter((e) => !e.x), true);
+    // bağlamlı mesajların hepsi kullanıldıysa ve gündelik havuzda yeni mesaj varsa tekrar yerine yeni mesaj gelir
+    if (c.length && (cNew || !gNew) && (h % 10 < 8 || !g.length)) return c[(h >>> 4) % c.length];
     return g.length ? g[(h >>> 8) % g.length] : { k: 'def', t: '👋', x: false };
   }
   // kişinin bu haftaki mesajı + o mesaja uygun cevaplar
@@ -484,7 +513,7 @@
         ], kidR) });
     });
     // herkes her hafta yazmaz: kişiye göre olasılık (bağlamlı bir sebep varsa daha olası)
-    const PR = { mom: 0.5, dad: 0.35, gf: 0.6, coach: 0.3, team: 0.35, agent: 0.35 };
+    const PR = { mom: 0.32, dad: 0.27, gf: 0.42, coach: 0.3, team: 0.32, agent: 0.33 };
     out.forEach((c) => { c.pr = PR[c.id] != null ? PR[c.id] : c.id.indexOf('kid') === 0 ? 0.45 : 0.22; });
     return out;
   }
@@ -495,7 +524,9 @@
   const logOf = (k) => { const d = Phone.data(); d.log = d.log || {}; return (d.log[k] = d.log[k] || []); };
   const pushLog = (k, e) => { const l = logOf(k); l.push(Object.assign({ w: Phone.week() }, e)); if (l.length > LOGMAX) l.splice(0, l.length - LOGMAX); };
   const wNum = (w) => { const [y, r] = String(w).split('-').map(Number); return (y || 0) * 100 + (r || 0); };
-  const writes = (c) => c.force || Phone._all || (hstr(`${c.id}|${Phone.week()}|pr`) % 100) < ((c.pr || 0.3) + (c.ctx ? 0.25 : 0)) * 100;
+  // geçen hafta yazan kişinin bu hafta yazma olasılığı yarıya iner (herkes art arda her hafta yazmaz)
+  const wroteLast = (k) => { const [y, r] = String(Phone.week()).split('-').map(Number), pw = `${y}-${r - 1}`; return r > 0 && logOf(k).some((e) => e.wk && e.w === pw); };
+  const writes = (c) => c.force || Phone._all || (hstr(`${c.id}|${Phone.week()}|pr`) % 100) < ((c.pr || 0.3) + (c.ctx ? 0.2 : 0)) * (wroteLast(c.id) ? 50 : 100);
   const XT = {
     Ajanda: ['Hatırlatmalar', 'linear-gradient(135deg,#7fb2ff,#1e5bd8)'], Okul: ['Okul', 'linear-gradient(135deg,#ffe58a,#f5b70a)'], Basın: ['Spor muhabiri', 'linear-gradient(135deg,#ff7a45,#e0283e)'],
     Dedem: ['Aile', 'linear-gradient(135deg,#46e08f,#1f9d5c)'], 'Taraftar Derneği': ['Taraftarlar', 'linear-gradient(135deg,#c792ff,#7b3fe4)'], 'Sağlık Ekibi': ['Kulüp', 'linear-gradient(135deg,#34c4b0,#147a6c)'],
@@ -510,7 +541,7 @@
   // bu hafta yazan kişilerin mesajı geçmişe bir kez eklenir
   function syncWeek(cs) {
     const w = Phone.week();
-    cs.forEach((c) => { if (writes(c) && !logOf(c.id).some((e) => e.w === w && e.wk)) pushLog(c.id, { d: 'in', t: c.m, wk: 1, mk: c.mk }); });
+    cs.forEach((c) => { if (writes(c) && !logOf(c.id).some((e) => e.w === w && e.wk)) { pushLog(c.id, { d: 'in', t: c.m, wk: 1, mk: c.mk }); try { markUsed(c.id, c.m); } catch (e) { /* eski kayıt */ } } });
   }
   // bu haftaki mesaja uygun cevaplar (kayıttaki mesaj bugünkü seçimden farklıysa türüne göre)
   function repliesOf(info, k) {
