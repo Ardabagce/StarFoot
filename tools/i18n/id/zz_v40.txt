@@ -1,0 +1,47 @@
+19541|Dari jalanan jadi legenda
+19542|Curi perhatian pemandu bakat di pertandingan kampung atau seleksi akademi. Dari akademi ke tim utama, lalu jadi bintang dunia: kamu yang menulis kisahmu.
+19543|Curi perhatian pemandu bakat di pertandingan kampung atau seleksi akademi.
+19544|Dari akademi ke tim utama, lalu jadi bintang dunia: kamu yang menulis kisahmu.
+19545|Tim utama
+19546|Pertandingan
+19547|Momen penting kamu yang mainkan
+19548|Pertandingan berjalan menit demi menit. Saat peluang datang, permainan berhenti dan bola jadi milikmu: tarik ke belakang, lepaskan, gol!
+19549|Pertandingan berjalan menit demi menit.
+19550|Saat peluang datang, permainan berhenti dan bola jadi milikmu: tarik ke belakang, lepaskan, gol!
+19551|Momen penting
+19552|Coba momen penting
+19553|Perkembangan
+19554|Berlatih, naik level, tanda tangan
+19555|Tiap minggu kamu punya 3 aksi: berlatih, istirahat, bicara dengan pelatih. Makin tinggi statmu, klub besar mulai datang; negosiasikan kontrakmu bersama agen.
+19556|Tiap minggu kamu punya 3 aksi: berlatih, istirahat, bicara dengan pelatih.
+19557|Makin tinggi statmu, klub besar mulai datang; negosiasikan kontrakmu bersama agen.
+19558|Kontrak 4 tahun
+19559|Transfer
+19560|Ponselmu
+19561|Hidupmu di genggaman
+19562|Kumpulkan pengikut di StarFeed dan mengobrol di Pesan dengan keluarga, pelatih, dan rekan setim. Halaman Starpedia-mu tumbuh bersama kariermu, dan berita ramai membicarakanmu.
+19563|Kumpulkan pengikut di StarFeed dan mengobrol di Pesan dengan keluarga, pelatih, dan rekan setim.
+19564|Halaman Starpedia-mu tumbuh bersama kariermu, dan berita ramai membicarakanmu.
+19565|Pelatih: Minggu ini kamu starter!
+19566|Golmu viral!
+19567|Jadilah bintang di luar lapangan juga
+19568|Jelajahi tempat di peta kota, perbesar rumahmu, pilih gayamu. Nikmati pengalaman dengan Token Bintang mingguanmu dan naikkan level Hidup Bintang.
+19569|Jelajahi tempat di peta kota, perbesar rumahmu, pilih gayamu.
+19570|Nikmati pengalaman dengan Token Bintang mingguanmu dan naikkan level Hidup Bintang.
+19571|Peta kota
+19572|Tempat
+19573|Ukir namamu dalam sejarah
+19574|Gelar liga dan piala, timnas, penghargaan Bintang Emas, rekor yang terpecahkan... Saat pensiun, kariermu masuk Galeri Legenda.
+19575|Gelar liga dan piala, timnas, penghargaan Bintang Emas, rekor yang terpecahkan...
+19576|Saat pensiun, kariermu masuk Galeri Legenda.
+19577|Kamu siap
+19578|Pertandingan pertamamu menanti
+19579|Tulis namamu, pilih posisimu, dan masuk ke lapangan. StarFoot gratis dimainkan; tak perlu buru-buru, main sesuai tempomu.
+19580|Tulis namamu, pilih posisimu, dan masuk ke lapangan.
+19581|StarFoot gratis dimainkan; tak perlu buru-buru, main sesuai tempomu.
+19582|Kembali ke menu utama
+19583|Mulai kariermu
+19584|Pengenalan StarFoot
+19585|Tur permainan: ada apa di StarFoot?
+19586|Level {}
+19587|Halaman {}

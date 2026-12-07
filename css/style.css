@@ -2017,6 +2017,8 @@ button, .btn, a, [data-act], [data-tab] { touch-action: manipulation; -webkit-ta
 .tut-try { width: 100%; justify-content: center; margin-bottom: 12px; }
 .tut-nav { display: flex; gap: 8px; }
 .tut-nav .btn { flex: 1; justify-content: center; }
+.tut-tour { width: 100%; margin-top: 10px; min-height: 44px; font-size: 14px; color: var(--flood); }
+.tut-tour .ic { width: 16px; height: 16px; }
 .tut-play { z-index: 62; }
 /* maç ekranında efor seçimi */
 .me-ef { margin-top: 10px; }

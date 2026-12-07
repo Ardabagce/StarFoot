@@ -1,0 +1,47 @@
+19541|Von der Straße zur Legende
+19542|Fall den Scouts im Straßenspiel oder beim Probetraining der Jugend auf. Von der Jugend in die erste Mannschaft und weiter zum Weltstar: Du schreibst deine Geschichte.
+19543|Fall den Scouts im Straßenspiel oder beim Probetraining der Jugend auf.
+19544|Von der Jugend in die erste Mannschaft und weiter zum Weltstar: Du schreibst deine Geschichte.
+19545|Erste Mannschaft
+19546|Spiele
+19547|Die entscheidenden Momente spielst du
+19548|Spiele laufen Minute für Minute. Kommt eine Chance, hält das Spiel an und der Ball gehört dir: zurückziehen, loslassen, Tor!
+19549|Spiele laufen Minute für Minute.
+19550|Kommt eine Chance, hält das Spiel an und der Ball gehört dir: zurückziehen, loslassen, Tor!
+19551|Entscheidender Moment
+19552|Die Schlüsselmomente ausprobieren
+19553|Entwicklung
+19554|Trainieren, aufsteigen, unterschreiben
+19555|Jede Woche hast du 3 Aktionen: trainieren, ausruhen, mit dem Trainer reden. Steigen deine Werte, klopfen große Klubs an; verhandle deinen Vertrag mit deinem Berater.
+19556|Jede Woche hast du 3 Aktionen: trainieren, ausruhen, mit dem Trainer reden.
+19557|Steigen deine Werte, klopfen große Klubs an; verhandle deinen Vertrag mit deinem Berater.
+19558|Vertrag über 4 Jahre
+19559|Transfer
+19560|Dein Handy
+19561|Dein Leben in der Tasche
+19562|Sammle Follower auf StarFeed und schreib in Nachrichten mit Familie, Trainer und Mitspielern. Deine Starpedia-Seite wächst mit deiner Karriere, und die News sprechen über dich.
+19563|Sammle Follower auf StarFeed und schreib in Nachrichten mit Familie, Trainer und Mitspielern.
+19564|Deine Starpedia-Seite wächst mit deiner Karriere, und die News sprechen über dich.
+19565|Trainer: Diese Woche stehst du in der Startelf!
+19566|Dein Tor ist viral gegangen!
+19567|Sei auch neben dem Platz ein Star
+19568|Entdecke Orte auf dem Stadtplan, wohne größer, finde deinen Stil. Erlebe mit deinen wöchentlichen Star-Token besondere Momente und steigere dein Star-Leben-Level.
+19569|Entdecke Orte auf dem Stadtplan, wohne größer, finde deinen Stil.
+19570|Erlebe mit deinen wöchentlichen Star-Token besondere Momente und steigere dein Star-Leben-Level.
+19571|Stadtplan
+19572|Orte
+19573|Schreib Geschichte
+19574|Meistertitel und Pokalsiege, die Nationalmannschaft, der Goldene Stern, gebrochene Rekorde ... Nach dem Karriereende kommst du in die Ruhmeshalle.
+19575|Meistertitel und Pokalsiege, die Nationalmannschaft, der Goldene Stern, gebrochene Rekorde ...
+19576|Nach dem Karriereende kommst du in die Ruhmeshalle.
+19577|Du bist bereit
+19578|Dein erstes Spiel wartet
+19579|Gib deinen Namen ein, wähle deine Position und lauf auf. StarFoot ist kostenlos spielbar; kein Stress, spiel in deinem Tempo.
+19580|Gib deinen Namen ein, wähle deine Position und lauf auf.
+19581|StarFoot ist kostenlos spielbar; kein Stress, spiel in deinem Tempo.
+19582|Zurück zum Hauptmenü
+19583|Karriere starten
+19584|StarFoot-Einführung
+19585|Spieltour: Was bietet StarFoot?
+19586|Level {}
+19587|Seite {}

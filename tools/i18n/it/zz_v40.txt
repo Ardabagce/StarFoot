@@ -1,0 +1,47 @@
+19541|Dalla strada alla leggenda
+19542|Fatti notare dagli osservatori in una partita di quartiere o ai provini del vivaio. Dal vivaio alla prima squadra, fino a diventare una stella mondiale: la tua storia la scrivi tu.
+19543|Fatti notare dagli osservatori in una partita di quartiere o ai provini del vivaio.
+19544|Dal vivaio alla prima squadra, fino a diventare una stella mondiale: la tua storia la scrivi tu.
+19545|Prima squadra
+19546|Partite
+19547|I momenti decisivi li giochi tu
+19548|Le partite scorrono minuto per minuto. Quando arriva l'occasione, il gioco si ferma e la palla è tua: tira indietro, rilascia, gol!
+19549|Le partite scorrono minuto per minuto.
+19550|Quando arriva l'occasione, il gioco si ferma e la palla è tua: tira indietro, rilascia, gol!
+19551|Momento decisivo
+19552|Prova i momenti decisivi
+19553|Crescita
+19554|Allenati, cresci, firma
+19555|Ogni settimana hai 3 azioni: allenarti, riposare, parlare con l'allenatore. Più crescono le tue statistiche, più i grandi club bussano alla tua porta; tratta il contratto con il tuo procuratore.
+19556|Ogni settimana hai 3 azioni: allenarti, riposare, parlare con l'allenatore.
+19557|Più crescono le tue statistiche, più i grandi club bussano alla tua porta; tratta il contratto con il tuo procuratore.
+19558|Contratto di 4 anni
+19559|Trasferimento
+19560|Il tuo telefono
+19561|La tua vita in tasca
+19562|Conquista follower su StarFeed e chatta in Messaggi con la tua famiglia, l'allenatore e i compagni. La tua pagina Starpedia cresce con la tua carriera e le notizie parlano di te.
+19563|Conquista follower su StarFeed e chatta in Messaggi con la tua famiglia, l'allenatore e i compagni.
+19564|La tua pagina Starpedia cresce con la tua carriera e le notizie parlano di te.
+19565|Mister: questa settimana sei titolare!
+19566|Il tuo gol è diventato virale!
+19567|Sii una star anche fuori dal campo
+19568|Esplora i locali sulla mappa della città, ingrandisci la tua casa, scegli il tuo stile. Vivi esperienze con i tuoi Token Stella settimanali e aumenta il tuo livello di Vita da Star.
+19569|Esplora i locali sulla mappa della città, ingrandisci la tua casa, scegli il tuo stile.
+19570|Vivi esperienze con i tuoi Token Stella settimanali e aumenta il tuo livello di Vita da Star.
+19571|Mappa della città
+19572|Locali
+19573|Scrivi il tuo nome nella storia
+19574|Scudetti e coppe, la Nazionale, il premio Stella d'Oro, record battuti... Quando ti ritiri, la tua carriera entra nella Hall of Fame.
+19575|Scudetti e coppe, la Nazionale, il premio Stella d'Oro, record battuti...
+19576|Quando ti ritiri, la tua carriera entra nella Hall of Fame.
+19577|Sei pronto
+19578|La tua prima partita ti aspetta
+19579|Scrivi il tuo nome, scegli il ruolo e scendi in campo. StarFoot è gratis; nessuna fretta, vai al tuo ritmo.
+19580|Scrivi il tuo nome, scegli il ruolo e scendi in campo.
+19581|StarFoot è gratis; nessuna fretta, vai al tuo ritmo.
+19582|Torna al menu principale
+19583|Inizia la tua carriera
+19584|Presentazione di StarFoot
+19585|Tour del gioco: cosa c'è in StarFoot?
+19586|Livello {}
+19587|Pagina {}

@@ -1,0 +1,47 @@
+19541|De la rue à la légende
+19542|Tape dans l'œil des recruteurs lors d'un match de quartier ou des détections du centre de formation. Du centre de formation à l'équipe première, puis star mondiale : c'est toi qui écris ton histoire.
+19543|Tape dans l'œil des recruteurs lors d'un match de quartier ou des détections du centre de formation.
+19544|Du centre de formation à l'équipe première, puis star mondiale : c'est toi qui écris ton histoire.
+19545|Équipe première
+19546|Matchs
+19547|Les moments clés, c'est toi qui les joues
+19548|Les matchs se déroulent minute par minute. Quand une occasion se présente, le jeu s'arrête et le ballon est à toi : tire en arrière, relâche, but !
+19549|Les matchs se déroulent minute par minute.
+19550|Quand une occasion se présente, le jeu s'arrête et le ballon est à toi : tire en arrière, relâche, but !
+19551|Moment clé
+19552|Essaie les moments clés
+19553|Progression
+19554|Travaille, progresse, signe
+19555|Chaque semaine, tu as 3 actions : t'entraîner, te reposer, parler au coach. Plus tes stats montent, plus les grands clubs frappent à ta porte ; négocie ton contrat avec ton agent.
+19556|Chaque semaine, tu as 3 actions : t'entraîner, te reposer, parler au coach.
+19557|Plus tes stats montent, plus les grands clubs frappent à ta porte ; négocie ton contrat avec ton agent.
+19558|Contrat de 4 ans
+19559|Transfert
+19560|Ton téléphone
+19561|Ta vie dans ta poche
+19562|Gagne des abonnés sur StarFeed et discute dans Messages avec ta famille, ton coach et tes coéquipiers. Ta page Starpedia grandit avec ta carrière et les actus parlent de toi.
+19563|Gagne des abonnés sur StarFeed et discute dans Messages avec ta famille, ton coach et tes coéquipiers.
+19564|Ta page Starpedia grandit avec ta carrière et les actus parlent de toi.
+19565|Coach : cette semaine, tu es titulaire !
+19566|Ton but fait le buzz !
+19567|Sois aussi une star hors du terrain
+19568|Explore les lieux sur le plan de la ville, agrandis ta maison, choisis ton style. Vis des expériences avec tes Jetons Étoile hebdomadaires et fais monter ton niveau de Vie de Star.
+19569|Explore les lieux sur le plan de la ville, agrandis ta maison, choisis ton style.
+19570|Vis des expériences avec tes Jetons Étoile hebdomadaires et fais monter ton niveau de Vie de Star.
+19571|Plan de la ville
+19572|Lieux
+19573|Écris ton nom dans l'histoire
+19574|Titres en championnat et en coupe, la sélection, le trophée Étoile d'Or, des records battus... À ta retraite, ta carrière entre au Panthéon.
+19575|Titres en championnat et en coupe, la sélection, le trophée Étoile d'Or, des records battus...
+19576|À ta retraite, ta carrière entre au Panthéon.
+19577|Tu es prêt
+19578|Ton premier match t'attend
+19579|Entre ton nom, choisis ton poste et entre sur le terrain. StarFoot est gratuit ; rien ne presse, avance à ton rythme.
+19580|Entre ton nom, choisis ton poste et entre sur le terrain.
+19581|StarFoot est gratuit ; rien ne presse, avance à ton rythme.
+19582|Retour au menu principal
+19583|Lance ta carrière
+19584|Présentation de StarFoot
+19585|Visite guidée : que trouve-t-on dans StarFoot ?
+19586|Niveau {}
+19587|Page {}
