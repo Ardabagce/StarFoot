@@ -263,3 +263,42 @@
 .pw-k-tok .pw-bal > b { font-size: 40px; }
 .pw .modal-btns .btn.pw-link { font-size: 13.5px; }
 .pw-arr { font-style: normal; color: var(--pw-acc); margin: 0 4px; } [dir=rtl] .pw-arr { display: inline-block; transform: scaleX(-1); }
+/* teşekkür ekranı açıkken bildirim balonları üstüne binmesin (yalnız görünüm; balon mantığı değişmez) */
+html.pw-ty-on #toasts { visibility: hidden; }
+/* Diamond mod kartları: üçü de aynı düzende (solda görsel, sağda ikon + başlık, altta açıklama) */
+@media (max-width: 639px) {
+  .pw .dia-modes { grid-template-columns: 1fr; }
+  .pw .dia-mode { display: grid; grid-template-columns: 92px 22px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; row-gap: 6px; align-items: center; padding: 10px; }
+  .pw .dia-mode .dia-cv { grid-column: 1; grid-row: 1; width: 92px; height: auto; margin: 0; flex: none; }
+  .pw .dia-mode > span { grid-column: 2; grid-row: 1; display: flex; }
+  .pw .dia-mode > b { grid-column: 3; grid-row: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; line-height: 1.12; }
+  .pw .dia-mode > small { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 340px) { .pw .dia-mode { grid-template-columns: 76px 20px minmax(0, 1fr); } .pw .dia-mode .dia-cv { width: 76px; } .pw .dia-mode > b { font-size: 13px; } }
+/* teşekkür kartı kaydırılırken öğeler (madalyon) sıkışmasın */
+.pw-ty-card > * { flex-shrink: 0; }
+/* kısa ekranlar (ör. 320x568, 375x667): daha kompakt kahraman alanı, içerik daha çok görünsün */
+@media (max-height: 700px) {
+  .pw-scroll { padding-top: 20px; }
+  .pw-emb { width: 56px; height: 56px; margin-bottom: 0; }
+  .pw-halo { inset: -12px; }
+  .pw-medal .pw-st { width: 30px; height: 30px; }
+  .pw-medal .pw-coin.big { width: 40px; height: 40px; }
+  .pw-medal .dia-gem { width: 34px; height: 34px; }
+  .pw-plus { right: 5px; top: 5px; width: 17px; height: 17px; font-size: 14px; line-height: 17px; }
+  .pw .pw-title, .pw-mini .pw-title { font-size: 24px; }
+  .pw-sub { font-size: 14px; }
+  .pw-hero { gap: 4px; }
+  .pw-k-tok:not(.pw-mini) .pw-emb { width: 48px; height: 48px; }
+  .pw-k-tok:not(.pw-mini) .pw-medal .pw-coin.big { width: 34px; height: 34px; }
+  .pw-k-tok .pw-bal > b { font-size: 32px; }
+  .pw .btn.pw-cta, .pw .modal-btns .btn.pw-cta:last-child { min-height: 50px; }
+  .pw .modal-btns .btn { min-height: 44px; }
+  .pw .modal-btns .btn.pw-link { min-height: 36px; }
+  .pw .modal-btns { gap: 6px; padding-top: 10px; }
+  .pw-ty-card { padding-top: 20px; }
+  .pw-ty-card .pw-emb { width: 64px; height: 64px; }
+  .pw-ty-card .pw-title { font-size: 24px; }
+}
+@media (max-height: 700px) { .pw-mini .pw-emb { width: 56px; height: 56px; } .pw-mini .pw-medal .pw-coin.big { width: 40px; height: 40px; } }
+@media (max-width: 340px) { .pw .btn.pw-cta, .pw .modal-btns .btn.pw-cta:last-child { font-size: 16.5px; padding: 8px 12px; } .pw-cta-p { font-size: 15px; padding: 5px 8px; } }

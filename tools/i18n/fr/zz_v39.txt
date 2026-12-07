@@ -36,3 +36,4 @@
 12210|Nouvelles tenues dans ta garde-robe
 3500|Génial !
 6868|Inclus dans Diamond
+19560|+{p} % de bonus

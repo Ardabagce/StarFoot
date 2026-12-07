@@ -36,3 +36,4 @@
 12210|Neue Outfits sind in deinem Kleiderschrank
 3500|Super!
 6868|In Diamond enthalten
+19560|+{p} % Bonus

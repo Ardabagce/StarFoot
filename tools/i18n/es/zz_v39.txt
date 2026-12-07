@@ -36,3 +36,4 @@
 12210|Ropa nueva en tu armario
 3500|¡Genial!
 6868|Incluido en Diamond
+19560|+{p} % extra

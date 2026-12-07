@@ -72,9 +72,11 @@ const Paywall = {
       el.innerHTML = `<div class="pw-ty-card"><div class="pw-spark" aria-hidden="true">${'<i></i>'.repeat(12)}</div>${Paywall.emblem(kind, emb)}<div class="pw-tag">Teşekkürler!</div><h2 class="pw-title">${title}</h2><p class="pw-sub">${Paywall.esc(sub)}</p>
         <div class="pw-ty-h">Açılan ayrıcalıklar</div>${list}<p class="pw-ty-note">Satın alımın tüm kariyerlerinde geçerli; telefon değiştirirsen geri yükleyebilirsin.</p>
         <button type="button" class="btn btn-big pw-cta pw-ty-ok">Harika!</button></div>`;
-      const shut = () => { el.classList.add('out'); setTimeout(() => el.remove(), 220); };
+      const root = document.documentElement;
+      const shut = () => { el.classList.add('out'); setTimeout(() => { el.remove(); if (!document.querySelector('.pw-ty')) root.classList.remove('pw-ty-on'); }, 220); };
       el.addEventListener('click', (e) => { if (e.target === el || (e.target.closest && e.target.closest('.pw-ty-ok'))) shut(); });
       document.body.appendChild(el);
+      root.classList.add('pw-ty-on');
       try { if (typeof UI !== 'undefined' && UI.strip) UI.strip(el); } catch (e) { /* yok */ }
       try { if (typeof Sfx !== 'undefined' && Sfx.play) Sfx.play('fanfare'); } catch (e) { /* yok */ }
       const b = el.querySelector('.pw-ty-ok'); if (b) setTimeout(() => { try { b.focus({ preventScroll: true }); } catch (e) { /* yok */ } }, 60);

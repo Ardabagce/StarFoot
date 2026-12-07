@@ -36,3 +36,4 @@
 12210|Roupas novas no seu guarda-roupa
 3500|Incrível!
 6868|Incluído no Diamond
+19560|+{p}% de bônus

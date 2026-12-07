@@ -238,14 +238,14 @@ const Tokens = {
     const w = Tokens.wk();
     const rv = Tokens.rec();
     const left = Tokens.left();
-    const BONUS = { m: '+17%', l: '+33%', x: '+47%' };
+    const BONUS = { m: 17, l: 33, x: 47 };
     const COINS = { s: 1, m: 2, l: 3, x: 4 };
     const cards = Object.keys(Tokens.PACKS).map((k) => {
       const x = Tokens.PACKS[k], pr = Tokens.price[k], bo = Tokens.bonusOf(rv, x.n);
       const rib = k === 'l' ? `<span class="pw-ribbon">${esc(T2('En popüler'))}</span>` : k === 'x' ? `<span class="pw-ribbon">${esc(T2('En iyi değer'))}</span>` : '';
       const get = bo.n > x.n ? `<span class="tk-get">${esc(T2('Sana'))}: ${bo.n}${bo.why.map((y) => `<i>${esc(y)}</i>`).join('')}</span>` : '';
       const btn = !can ? '' : `<button type="button" class="btn tk-buy" data-tkbuy="${k}"${pr ? '' : ' disabled'}>${pr ? esc(pr.s) : esc(T2('Yakında'))}</button>`;
-      return `<div class="tk-pack k-${k}${k === 'l' ? ' pop' : ''}${k === 'x' ? ' best' : ''}">${rib}${Paywall.coins(COINS[k] || 1)}<b class="tk-amt">${x.n}</b><span class="tk-unit">${esc(T2('Yıldız Token'))}</span>${get}<span class="tk-val">${BONUS[k] || ''}</span>${btn}</div>`;
+      return `<div class="tk-pack k-${k}${k === 'l' ? ' pop' : ''}${k === 'x' ? ' best' : ''}">${rib}${Paywall.coins(COINS[k] || 1)}<b class="tk-amt">${x.n}</b><span class="tk-unit">${esc(T2('Yıldız Token'))}</span>${get}<span class="tk-val">${BONUS[k] ? esc(T2('+%{p} bonus').replace('{p}', BONUS[k])) : ''}</span>${btn}</div>`;
     }).join('');
     const st = Tokens.STARTER, spr = Tokens.price.starter;
     const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-starter pw-feat"><span class="pw-ribbon">${esc(T2('Tek seferlik'))}</span><span class="tk-st-ic">${Icon('gift')}</span><span class="tk-st-t"><b>${esc(T2('Başlangıç paketi'))}</b><span>${Paywall.coin()}${st.n} ${esc(T2('Yıldız Token'))}</span></span><small>+ ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><button type="button" class="btn tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;

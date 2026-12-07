@@ -36,3 +36,4 @@
 12210|Nuovi outfit nel tuo guardaroba
 3500|Fantastico!
 6868|Incluso in Diamond
+19560|+{p}% bonus

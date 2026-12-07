@@ -36,3 +36,4 @@
 12210|Pakaian baru ada di lemarimu
 3500|Keren!
 6868|Termasuk di Diamond
+19560|bonus +{p}%
