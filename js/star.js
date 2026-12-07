@@ -24,14 +24,18 @@ const Star = {
     src = src || 'perks';
     if (typeof Premium !== 'undefined') Premium.track('premium_view', { source: src });
     Nudge.seen();
-    const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
+    const btns = [];
+    if (can) btns.push({ t: Paywall.cta(Icon('star'), 'Premium al', Premium.price), cls: 'btn-big pw-cta', fn: () => { Premium.src = src; const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
     if (can && typeof Plus !== 'undefined') btns.push({ t: `Premium+ · her şey dahil${Plus.priceOf('full') ? ` · ${U.esc(Plus.priceOf('full'))}` : ''}`, cls: 'btn-ghost', fn: () => Plus.pitch(null, src + '_plus') });
-    if (can) btns.push({ t: `${Icon('star')} Premium al${Premium.price ? ` · ${U.esc(Premium.price)}` : ''}`, cls: 'btn-big', fn: () => { Premium.src = src; Premium.buy(); } });
-    const pm = Game.modal(`<div class="ev-tag">Premium ayrıcalığı</div><h2>${Icon('star')} Yıldız gibi yaşa</h2>
-      ${after ? `<p>${after}</p>` : feat ? `<p><b>${U.esc(feat)}</b> StarFoot Premium'a özel.</p>` : ''}
-      ${Star.perksHtml()}
-      <p class="muted">${can ? 'Tek seferlik satın alma, tüm kariyerlerinde geçerli.' : 'StarFoot Premium App Store uygulamasında satın alınabilir.'}</p>
-      ${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`, btns, { wide: true });
+    if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() });
+    btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
+    const pm = Paywall.open({
+      kind: 'prem', wide: true, tag: 'Premium ayrıcalığı', title: 'Yıldız gibi yaşa',
+      sub: after ? after : feat ? `<b>${U.esc(feat)}</b> StarFoot Premium'a özel.` : 'StarFoot Premium',
+      body: `${Star.perksHtml()}${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
+      foot: can ? Paywall.trustOnce() : '<p class="pw-fine">StarFoot Premium App Store uygulamasında satın alınabilir.</p>',
+      btns,
+    });
     if (typeof Diamond !== 'undefined' && Diamond.bindUp) Diamond.bindUp(pm);
   },
 

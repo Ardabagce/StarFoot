@@ -1,0 +1,38 @@
+19541|Acquisto singolo
+19542|Nessun abbonamento
+19543|Valido in tutte le tue carriere
+19544|Pagamento sicuro tramite App Store
+19545|Pagamento sicuro tramite Google Play
+19546|I token acquistati non scadono mai
+19547|+{n} Token Stella aggiunti al tuo saldo
+19548|Tutto Premium e molto altro, con un solo acquisto.
+19549|Grazie per il tuo supporto!
+19550|Vantaggi sbloccati
+19551|Il tuo acquisto vale in tutte le tue carriere e puoi ripristinarlo se cambi telefono.
+19552|Ciò che possiedi già viene scalato dal prezzo: passa a Diamond con lo sconto.
+19553|Premium, Premium+, Allenatore e tutte le modalità con un solo acquisto
+19554|Hai {h} token. Te ne servono altri {m}.
+19555|Hai {h} token.
+19556|Te ne servono altri {m}.
+19557|Hai Premium+! Tutte le funzioni sono sbloccate.
+19558|Hai Premium+!
+19559|Tutte le funzioni sono sbloccate.
+12194|Acquistati
+12195|Dalle pubblicità
+12196|Ogni attività nei luoghi della mappa e a casa costa 1 token. I token settimanali si rinnovano ogni settimana; quelli che acquisti non scadono mai e valgono in tutte le tue carriere.
+12197|Ogni attività nei luoghi della mappa e a casa costa 1 token.
+12198|I token settimanali si rinnovano ogni settimana; quelli che acquisti non scadono mai e valgono in tutte le tue carriere.
+12199|Token doppi al tuo primo acquisto di token!
+12200|Vantaggio Premium: +20% di token in ogni pacchetto
+12201|Pacchetto iniziale
+12202|smoking, giacca di pelle, occhiali da sole e catenina (in ogni carriera)
+12203|Una tantum
+12204|Ricevi
+12205|Più popolare
+12206|Miglior valore
+12207|Acquista token
+12208|I pacchetti di token arrivano presto!
+12209|I pacchetti di token si acquistano nell’app dello store.
+12210|Nuovi outfit nel tuo guardaroba
+3500|Fantastico!
+6868|Incluso in Diamond

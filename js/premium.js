@@ -375,22 +375,27 @@ const Plus = {
     src = src || 'plus';
     Premium.track('plus_view', { source: src });
     if (typeof Nudge !== 'undefined') Nudge.seen();
-    if (Plus.ownedAndroid()) { Game.modal(`<div class="ev-tag">Premium+</div><h2>${Icon('star')} Premium+</h2><p>Premium+ sende! Tüm özellikler açık.</p>${Plus.perksHtml(false)}`, [{ t: 'Harika', cls: 'btn-big' }]); return; }
+    if (Plus.ownedAndroid()) { Paywall.open({ kind: 'plus', tag: 'Premium+', title: 'Premium+', sub: 'Premium+ sende! Tüm özellikler açık.', body: Plus.perksHtml(false), btns: [{ t: 'Harika!', cls: 'btn-big pw-cta pw-c' }] }); return; }
     const up = Premium.active;
     const pr = Plus.priceOf();
-    const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
+    const btns = [];
     // ürün bilgisi geldi ama Premium+ App Store'da yoksa: hata veren düğme yerine "Yakında" ve Premium seçeneği
     const soon = can && Plus.loaded && !pr;
     if (soon) {
-      if (!up) btns.push({ t: `${Icon('star')} Premium al${Premium.price ? ` · ${U.esc(Premium.price)}` : ''}`, cls: 'btn-big', fn: () => Premium.buy() });
+      if (!up) btns.push({ t: Paywall.cta(Icon('star'), 'Premium al', Premium.price), cls: 'btn-big pw-cta', fn: () => { const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
       else btns.push({ t: 'Premium+ çok yakında', cls: 'btn-ghost', fn: () => {} });
-    } else if (can) btns.push({ t: `${Icon('star')} ${up ? 'Yükselt' : 'Premium+ al'}${pr ? ` · ${U.esc(pr)}` : ''}`, cls: 'btn-big', fn: () => Plus.buy(src) });
-    const pmod = Game.modal(`<div class="ev-tag">Premium+</div><h2>${Icon('star')} Premium+</h2>
-      ${after ? `<p>${after}</p>` : feat ? `<p><b>${U.esc(feat)}</b> Premium+'a özel.</p>` : ''}
-      ${Plus.perksHtml(!up)}
-      <p class="muted">${!can ? 'Premium+ App Store uygulamasında satın alınabilir.' : up ? 'Premium sahibi olduğun için yükseltme fiyatı uygulanır. Tek seferlik.' : 'Tek seferlik satın alma, tüm kariyerlerinde geçerli.'}</p>
-      ${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`, btns, { wide: true });
-    if (typeof Diamond !== 'undefined' && Diamond.bindUp) Diamond.bindUp(pmod);;
+    } else if (can) btns.push({ t: Paywall.cta(Icon('star'), up ? 'Yükselt' : 'Premium+ al', pr), cls: 'btn-big pw-cta', fn: () => { const was = Plus.active; Plus.buy(src).then((ok) => { if (ok && !was && Plus.active) Paywall.thanks('plus'); }); } });
+    if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() });
+    btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
+    const pmod = Paywall.open({
+      kind: 'plus', wide: true, tag: 'Premium+', title: 'Premium+',
+      sub: after ? after : feat ? `<b>${U.esc(feat)}</b> Premium+'a özel.` : 'Premium’un tamamı ve daha fazlası, tek seferde.',
+      hero: can && up && !soon ? '<p class="pw-note">Premium sahibi olduğun için yükseltme fiyatı uygulanır. Tek seferlik.</p>' : '',
+      body: `${Plus.perksHtml(!up)}${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
+      foot: can ? Paywall.trustOnce() : '<p class="pw-fine">Premium+ App Store uygulamasında satın alınabilir.</p>',
+      btns,
+    });
+    if (typeof Diamond !== 'undefined' && Diamond.bindUp) Diamond.bindUp(pmod);
   },
   // Premium+ özelliği kapısı: varsa true, yoksa tanıtımı açar
   gate(feat, src) {
@@ -467,16 +472,18 @@ const Packs = {
     Premium.track('pack_view', { source: 'pack_' + k });
     const can = Premium.available();
     const pr = Packs.price[k];
-    const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
-    if (can) {
-      btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost', fn: () => Premium.restore().then(() => { if (Packs.owns(k)) Packs.open(k); }) });
-      btns.push({ t: `${Icon(x.ic)} Satın al${pr ? ` · ${U.esc(pr.s)}` : ''}`, cls: 'btn-big', fn: () => Packs.buy(k).then((ok) => { if (ok) Packs.open(k); }) });
-    }
+    const btns = [];
+    if (can) btns.push({ t: Paywall.cta(Icon(x.ic), 'Satın al', pr ? pr.s : ''), cls: 'btn-big pw-cta', fn: () => Packs.buy(k).then((ok) => { if (ok) { Packs.open(k); Paywall.thanks('pack', k); } }) });
     if (can && !Plus.active && k !== 'coach') btns.push({ t: `${Icon('star')} Premium+ ile dahil`, cls: 'btn-ghost', fn: () => Plus.pitch('', 'pack_' + k) });
-    if (can && typeof Diamond !== 'undefined' && Diamond.enabled()) btns.push({ t: '<span lang="en">💎 Diamond\'da var</span>', cls: 'btn-ghost', fn: () => Diamond.pitch('pack_' + k) });
-    Game.modal(`<div class="ev-tag">Yeni mod</div><h2>${Icon(x.ic)} ${x.t}</h2><p>${x.d}</p>
-      <ul class="prem-l">${x.f.map((t) => `<li>${t}</li>`).join('')}</ul>
-      ${can ? '<p class="muted">Tek seferlik satın alma. Reklam yok, tüm cihazlarında geri yükleyebilirsin.</p>' : '<p class="muted">Bu mod App Store uygulamasında satın alınabilir.</p>'}`, btns, { wide: true });
+    if (can && typeof Diamond !== 'undefined' && Diamond.enabled()) btns.push({ t: `${Diamond.gem(18)} <span lang="en">Diamond'da var</span>`, cls: 'btn-ghost', fn: () => Diamond.pitch('pack_' + k) });
+    if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore().then(() => { if (Packs.owns(k)) Packs.open(k); }) });
+    btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
+    Paywall.open({
+      kind: 'pack', wide: true, tag: 'Yeni mod', title: x.t, emblem: Icon(x.ic, 'pw-st'), sub: x.d,
+      body: `<ul class="prem-l">${x.f.map((t) => `<li>${t}</li>`).join('')}</ul>`,
+      foot: can ? Paywall.trustOnce() : '<p class="pw-fine">Bu mod App Store uygulamasında satın alınabilir.</p>',
+      btns,
+    });
   },
   open(k) { if (k === 'wc') WC.menu(); else if (k === 'coach') Coach.menu(); else LPath.menu(); },
 };

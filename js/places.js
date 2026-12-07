@@ -1732,18 +1732,24 @@ const Places = (() => {
     v.appendChild(d); P.askAct = a.id;
   }
   // mekân dışında (ör. havalimanından açılan seyahat penceresi) çok tokenli harcama; after(): token kazanıldıysa
+  // (reklamla ya da token mağazasından satın alınca) işlem kaldığı yerden sürer
   function askTokModal(n, after) {
     if (!TK()) { if (Game.toast) Game.toast(T2('Bu hafta aksiyon hakkın kalmadı'), 'bad'); return; }
-    const btns = [{ t: T2('Vazgeç'), cls: 'btn-ghost' }];
-    if (typeof Tokens.shop === 'function') btns.push({ t: `🛒 ${T2('Token satın al')}`, cls: Tokens.canAd() ? 'btn-ghost' : 'btn-big', fn: () => setTimeout(() => Tokens.shop(), 60) });
-    if (Tokens.canAd()) btns.push({ t: `📺 ${T2('Reklam izle')} (+1)`, cls: 'btn-big', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } });
-    Game.modal(`<h2>⭐ ${esc(T2('Yıldız Token yetmiyor'))}</h2><div class="p3-askm">${tokAskHTML(n)}</div>`, btns);
+    const ad = Tokens.canAd(), btns = [];
+    if (ad) btns.push({ t: Paywall.cta(Icon('play'), `${esc(T2('Reklam izle'))} (+1)`), cls: 'btn-big pw-cta', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } });
+    if (typeof Tokens.shop === 'function') btns.push({ t: ad ? esc(T2('Token satın al')) : Paywall.cta(Icon('shop'), esc(T2('Token satın al'))), cls: ad ? 'btn-ghost' : 'btn-big pw-cta', fn: () => setTimeout(() => Tokens.shop({ need: n, after }), 60) });
+    btns.push({ t: T2('Vazgeç'), cls: 'btn-ghost pw-link' });
+    Paywall.open({ kind: 'tok', mini: true, title: esc(T2('Yıldız Token yetmiyor')), hero: ad ? `<span class="pw-pill">${esc(T2('Bu hafta kalan reklam hakkı'))}:<b>${Tokens.adsLeft()}/${Tokens.AD_MAX}</b></span>` : '', body: Paywall.need(n, Tokens.left()), btns });
+  }
+  // token alındıktan sonra aynı mekândaki aktiviteye kaldığı yerden devam (mekân hâlâ açıksa)
+  function resumeAct(id, def) {
+    return () => { if (!P || P.def !== def || !P.ren || P.ui) return; const a = actsNow().find((z) => z.id === id); if (a) useAct(a); };
   }
   function askAd(a) {
-    if (!TK() || !Tokens.canAd()) { if (TK()) Tokens.ask(); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
+    if (!TK() || !Tokens.canAd()) { if (TK()) Tokens.ask(resumeAct(a.id, P.def)); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
     const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
     const d = document.createElement('div'); d.className = 'p3-ask';
-    d.innerHTML = `<div class="p3-card"><b>⭐ ${esc(T2('Yıldız Tokenin bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button><button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
+    d.innerHTML = `<div class="p3-card"><b>⭐ ${esc(T2('Yıldız Tokenin bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button>${typeof Tokens.shop === 'function' ? `<button type="button" class="h3-btn ghost" data-p3="shop">🛒 ${esc(T2('Token satın al'))}</button>` : ''}<button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
     v.appendChild(d); P.askAct = a.id;
   }
   function watchAd() {
@@ -1805,7 +1811,13 @@ const Places = (() => {
     const k = t.dataset.p3;
     if (k === 'ad') return watchAd();
     if (k === 'noad') { const q = P.el.querySelector('.p3-ask'); if (q) q.remove(); P.askAct = null; return; }
-    if (k === 'shop') { const q = P.el.querySelector('.p3-ask'); if (q) q.remove(); P.askAct = null; if (TK() && typeof Tokens.shop === 'function') setTimeout(() => Tokens.shop(), 60); return; }
+    if (k === 'shop') {
+      const q = P.el.querySelector('.p3-ask'); if (q) q.remove();
+      const id = P.askAct, a0 = actsNow().find((z) => z.id === id); P.askAct = null;
+      // satın alma bakiyeyi yeterli kılarsa mağaza kapanır ve aynı aktivite kaldığı yerden sürer
+      if (TK() && typeof Tokens.shop === 'function') { const need = a0 ? Math.max(1, tokN(a0)) : 1, after = a0 ? resumeAct(id, P.def) : null; setTimeout(() => Tokens.shop({ need, after }), 60); }
+      return;
+    }
     if (k === 'close') return close();
     if (k === 'map') { close(); K.backToPhone('map'); return; }
     if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }

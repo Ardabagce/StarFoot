@@ -407,13 +407,17 @@ const Support = {
     const p = Support.pts(), r = Support.rank(p), nx = Support.next(p);
     const can = typeof Premium !== 'undefined' && Premium.available();
     const pct = nx ? Math.round(((p - (r ? r.p : 0)) / (nx.p - (r ? r.p : 0))) * 100) : 100;
-    const btns = [{ t: 'Kapat', cls: 'btn-ghost' }];
-    if (can) Object.entries(SUPPORT).forEach(([k, x]) => btns.push({ t: `+${x.pts} puan${Support.price[k] ? ` · ${U.esc(Support.price[k].s)}` : ''}`, cls: k === 'm' ? 'btn-big' : 'btn-ghost', fn: () => Support.buy(k) }));
-    Game.modal(`<div class="ev-tag">StarFoot destekçileri</div><h2>${Icon('heart')} Geliştiriciyi destekle</h2>
-      <p>StarFoot'u sevdiysen geliştirmeye devam etmemize destek olabilirsin. Her destek puan kazandırır, puanlarla rütben yükselir.</p>
-      <div class="sup-bar"><span>${r ? `<b style="color:${r.c}">${r.n}</b>` : '<b>Henüz rütbe yok</b>'} · ${p} puan</span>${nx ? `<small>${nx.n} rütbesine ${nx.p - p} puan kaldı</small>` : '<small>En yüksek rütbedesin!</small>'}<i><em style="width:${pct}%"></em></i></div>
-      <ul class="sup-ranks">${SUP_RANKS.map((x) => `<li class="${p >= x.p ? 'on' : ''}"><b style="color:${x.c}">◆ ${x.n}</b><small>${x.p} puan · ${x.r}</small></li>`).join('')}</ul>
-      <p class="muted">Ödüller yalnız görünüş içindir, oyunda avantaj sağlamaz. Puanlar bu cihazda saklanır ve yedeklenir.</p>`, btns, { wide: true });
+    const btns = [];
+    if (can) Object.entries(SUPPORT).forEach(([k, x]) => btns.push({ t: `+${x.pts} puan${Support.price[k] ? ` · ${U.esc(Support.price[k].s)}` : ''}`, cls: k === 'm' ? 'btn-big pw-cta pw-c pw-tier' : 'btn-ghost pw-tier', fn: () => Support.buy(k) }));
+    btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
+    Paywall.open({
+      kind: 'sup', wide: true, tag: 'StarFoot destekçileri', title: 'Geliştiriciyi destekle',
+      sub: "StarFoot'u sevdiysen geliştirmeye devam etmemize destek olabilirsin. Her destek puan kazandırır, puanlarla rütben yükselir.",
+      body: `<div class="sup-bar"><span>${r ? `<b style="color:${r.c}">${r.n}</b>` : '<b>Henüz rütbe yok</b>'} · ${p} puan</span>${nx ? `<small>${nx.n} rütbesine ${nx.p - p} puan kaldı</small>` : '<small>En yüksek rütbedesin!</small>'}<i><em style="width:${pct}%"></em></i></div>
+      <ul class="sup-ranks">${SUP_RANKS.map((x) => `<li class="${p >= x.p ? 'on' : ''}"><b style="color:${x.c}">◆ ${x.n}</b><small>${x.p} puan · ${x.r}</small></li>`).join('')}</ul>`,
+      foot: '<p class="pw-fine">Ödüller yalnız görünüş içindir, oyunda avantaj sağlamaz. Puanlar bu cihazda saklanır ve yedeklenir.</p>',
+      btns,
+    });
     if (can && !Object.keys(Support.price).length) Support.load();
   },
 };

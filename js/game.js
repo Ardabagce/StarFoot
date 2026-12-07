@@ -2502,7 +2502,9 @@ ${UI.paper()}`;
 // ---------- Modal ----------
 Game.modal = function (html, buttons, opts = {}) {
   const m = document.getElementById('modal');
-  m.innerHTML = `<div class="modal-card ${opts.wide ? 'wide' : ''}">${html}<div class="modal-btns"></div></div>`;
+  m.innerHTML = `<div class="modal-card ${opts.wide ? 'wide' : ''}${opts.cls ? ' ' + opts.cls : ''}">${html}<div class="modal-btns"></div></div>`;
+  // satın alma pencereleri (js/paywall.js): alttan açılan şık görünüm; diğer pencerelerde sınıf kalkar
+  m.classList.toggle('pw-on', !!opts.pw);
   const box = m.querySelector('.modal-btns');
   (buttons || [{ t: 'Tamam' }]).forEach((b) => {
     const el = U.el(`<button class="btn ${b.cls || ''}">${b.t}</button>`);

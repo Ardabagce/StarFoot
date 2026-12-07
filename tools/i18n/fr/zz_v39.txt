@@ -1,0 +1,38 @@
+19541|Achat unique
+19542|Sans abonnement
+19543|Valable dans toutes tes carrières
+19544|Paiement sécurisé via l’App Store
+19545|Paiement sécurisé via Google Play
+19546|Les jetons achetés n’expirent jamais
+19547|+{n} Jetons Étoile ajoutés à ton solde
+19548|Tout Premium et bien plus, en un seul achat.
+19549|Merci pour ton soutien !
+19550|Avantages débloqués
+19551|Ton achat est valable dans toutes tes carrières, et tu peux le restaurer si tu changes de téléphone.
+19552|Ce que tu possèdes déjà est déduit du prix : passe à Diamond à prix réduit.
+19553|Premium, Premium+, Entraîneur et tous les modes en un seul achat
+19554|Tu as {h} jetons. Il t’en manque {m}.
+19555|Tu as {h} jetons.
+19556|Il t’en manque {m}.
+19557|Tu as Premium+ ! Toutes les fonctionnalités sont débloquées.
+19558|Tu as Premium+ !
+19559|Toutes les fonctionnalités sont débloquées.
+12194|Achetés
+12195|Grâce aux pubs
+12196|Chaque activité dans les lieux de la carte et à la maison coûte 1 jeton. Les jetons hebdomadaires se renouvellent chaque semaine ; ceux que tu achètes n’expirent jamais et valent dans toutes tes carrières.
+12197|Chaque activité dans les lieux de la carte et à la maison coûte 1 jeton.
+12198|Les jetons hebdomadaires se renouvellent chaque semaine ; ceux que tu achètes n’expirent jamais et valent dans toutes tes carrières.
+12199|Jetons doublés pour ton premier achat de jetons !
+12200|Avantage Premium : +20 % de jetons dans chaque pack
+12201|Pack de départ
+12202|smoking, veste en cuir, lunettes de soleil et chaîne (dans chaque carrière)
+12203|Unique
+12204|Tu reçois
+12205|Le plus populaire
+12206|Meilleure offre
+12207|Acheter des jetons
+12208|Les packs de jetons arrivent bientôt !
+12209|Les packs de jetons s’achètent dans l’app du store.
+12210|Nouvelles tenues dans ta garde-robe
+3500|Génial !
+6868|Inclus dans Diamond

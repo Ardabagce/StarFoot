@@ -14187,5 +14187,20 @@
  "Mevcut evin daha geniş": "Your current home is bigger",
  "🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": "🔑 {}: you couldn't pay the rent, so you moved back to your own home.",
  "Kirala": "Rent",
- "Rezidans dairesi": "Residence apartment"
+ "Rezidans dairesi": "Residence apartment",
+ "Tek seferlik satın alma": "One-time purchase",
+ "Abonelik yok": "No subscription",
+ "Tüm kariyerlerinde geçerli": "Valid in all your careers",
+ "App Store ile güvenli ödeme": "Secure payment via the App Store",
+ "Google Play ile güvenli ödeme": "Secure payment via Google Play",
+ "Satın aldığın tokenler kaybolmaz": "Tokens you buy never expire",
+ "+{n} Yıldız Token hesabına eklendi": "+{n} Star Tokens added to your balance",
+ "Premium’un tamamı ve daha fazlası, tek seferde.": "All of Premium and more, in one purchase.",
+ "Desteğin için teşekkürler!": "Thank you for your support!",
+ "Açılan ayrıcalıklar": "Unlocked perks",
+ "Satın alımın tüm kariyerlerinde geçerli; telefon değiştirirsen geri yükleyebilirsin.": "Your purchase works in all your careers, and you can restore it if you change phones.",
+ "Sahip olduğun paketler fiyattan düşüldü: Diamond’a indirimli yükselt.": "What you already own is deducted from the price: upgrade to Diamond at a discount.",
+ "Premium, Premium+, Teknik Direktör ve tüm modlar tek seferde": "Premium, Premium+, Manager and all modes in one purchase",
+ "Sende {h} token var. {m} token daha gerekiyor.": "You have {h} tokens. You need {m} more.",
+ "Premium+ sende! Tüm özellikler açık.": "You have Premium+! All features are unlocked."
 }

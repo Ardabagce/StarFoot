@@ -10785,6 +10785,7 @@
 "Harika!": [
 "coachlive2.js",
 "coachui.js",
+"diamond.js",
 "friends.js",
 "lang-ar.js",
 "lang-de.js",
@@ -10796,7 +10797,9 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "places-c.js",
+"premium.js",
 "starlife-lv.js"
 ],
 "😠 {} sözleşme görüşmelerini bu sezonluk kesti.": [
@@ -36723,7 +36726,8 @@
 ],
 "StarFoot Diamond": [
 "diamond.js",
-"game.js"
+"game.js",
+"paywall.js"
 ],
 "💎 Diamond aktif! Her şey senin.": [
 "diamond.js",
@@ -37054,7 +37058,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Altın ve elmas krampon, platin saç rengi, profilinde elmas rozet": [
 "diamond.js",
@@ -37080,7 +37085,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Bundan sonra çıkan her yeni mod ücretsiz senin": [
 "diamond.js",
@@ -37106,7 +37112,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Premium+'ın tamamı": [
 "diamond.js",
@@ -37119,7 +37126,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"paywall.js"
 ],
 "Sadece Diamond'da": [
 "diamond.js",
@@ -37185,11 +37193,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
-],
-"Harika": [
-"diamond.js",
-"premium.js"
+"lang-zh.js",
+"paywall.js"
 ],
 ".dia-price, .dia-price2": [
 "diamond.js"
@@ -37221,6 +37226,36 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Satın alımları geri yükle": [
+"diamond.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"phone.js",
+"premium.js",
+"star.js"
+],
+"Her şey dahil": [
+"diamond.js",
+"game.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Sahip olduğun paketler fiyattan düşüldü: Diamond’a indirimli yükselt.": [
 "diamond.js"
 ],
@@ -37237,33 +37272,7 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Tek seferlik satın alma. Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
-"diamond.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "Diamond App Store ve Google Play uygulamasında satın alınabilir.": [
-"diamond.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
-"Çıkışa özel fiyat": [
 "diamond.js",
 "lang-ar.js",
 "lang-de.js",
@@ -46068,19 +46077,6 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
-"Her şey dahil": [
-"game.js",
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
-"lang-zh.js"
-],
 "{} Nasıl Oynanır": [
 "game.js"
 ],
@@ -48655,8 +48651,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
-"starlife-lv.js",
-"tokens.js"
+"starlife-lv.js"
 ],
 "Hoca": [
 "game.js",
@@ -51417,7 +51412,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
-"phone.js"
+"phone.js",
+"tokens.js"
 ],
 "Eşyaların": [
 "game.js",
@@ -58586,7 +58582,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "StarFoot بريميوم": [
 "lang-ar.js"
@@ -58602,6 +58599,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Geçiş reklamı yok · ödüller reklamsız": [
@@ -58663,21 +58661,9 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
-],
-"Satın alımları geri yükle": [
-"lang-ar.js",
-"lang-de.js",
-"lang-en.js",
-"lang-es.js",
-"lang-fr.js",
-"lang-id.js",
-"lang-it.js",
-"lang-ja.js",
-"lang-pt.js",
 "lang-zh.js",
-"phone.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "⭐ Premium aktif! Desteğin için teşekkürler.": [
 "lang-ar.js",
@@ -68775,6 +68761,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
+"premium.js",
 "star.js",
 "starlife-lv.js",
 "starlife.js"
@@ -68789,8 +68776,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"premium.js"
+"lang-zh.js"
 ],
 "Tek seferlik satın alma.": [
 "lang-ar.js",
@@ -69161,7 +69147,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"premium.js"
+"premium.js",
+"star.js"
 ],
 "Yıldız transferi": [
 "lang-ar.js",
@@ -69666,9 +69653,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"premium.js",
-"star.js"
+"lang-zh.js"
 ],
 "StarFoot Premium App Store uygulamasında satın alınabilir.": [
 "lang-ar.js",
@@ -74192,7 +74177,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"lifex.js"
+"lifex.js",
+"paywall.js"
 ],
 "Her şeyimizi verdik. Desteğiniz için teşekkürler, bu daha başlangıç.": [
 "lang-ar.js",
@@ -79996,6 +79982,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Premium+ مفعّل": [
@@ -89664,6 +89651,18 @@
 "لديك Premium+: ترقَّ إلى Diamond بسعر مخفّض.": [
 "lang-ar.js"
 ],
+"Tek seferlik satın alma. Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "Abonelik yok, tüm cihazlarında geri yükleyebilirsin.": [
 "lang-ar.js",
 "lang-de.js",
@@ -89689,6 +89688,18 @@
 ],
 "يمكن شراء Diamond من تطبيق App Store وGoogle Play.": [
 "lang-ar.js"
+],
+"Çıkışa özel fiyat": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "💎 Altın koleksiyon saç": [
 "lang-ar.js",
@@ -89790,7 +89801,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"premium.js"
 ],
 "Included in Diamond": [
 "lang-ar.js",
@@ -242263,6 +242275,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "places.js"
 ],
 "Yıldız Token yetmiyor": [
@@ -242290,6 +242303,58 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
+],
+"Kendi evine taşındın": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Mevcut evin daha geniş": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Kirala": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
+"Rezidans dairesi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -406418,6 +406483,54 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"KENDİ EVİNE TAŞINDIN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MEVCUT EVİN DAHA GENİŞ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KİRALA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REZİDANS DAİRESİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -438577,6 +438690,19 @@
 "lang-ja.js",
 "lang-pt.js"
 ],
+"🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"starlife-lv.js"
+],
 "{} açıldı! {} kulüp seni istiyor. Teklifler {} hafta geçerli.": [
 "lang-ar.js",
 "lang-de.js",
@@ -438828,6 +438954,18 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js"
+],
+"{}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Takım arkadaşın {} bu akşam doğum günü partisi veriyor.": [
 "lang-ar.js",
@@ -447363,6 +447501,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"paywall.js",
 "premium.js"
 ],
 "Premium+ · her şey dahil{}": [
@@ -447862,8 +448001,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"value.js"
+"lang-zh.js"
 ],
 "Maç Sonu Röportajı · {} {} {}": [
 "lang-ar.js",
@@ -495141,6 +495279,18 @@
 "Diese Saison erledigt": [
 "lang-de.js"
 ],
+"Du bist in dein eigenes Zuhause gezogen": [
+"lang-de.js"
+],
+"Dein jetziges Zuhause ist größer": [
+"lang-de.js"
+],
+"Mieten": [
+"lang-de.js"
+],
+"Residenzwohnung": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -531009,6 +531159,18 @@
 "DIESE SAISON ERLEDIGT": [
 "lang-de.js"
 ],
+"DU BIST IN DEIN EIGENES ZUHAUSE GEZOGEN": [
+"lang-de.js"
+],
+"DEIN JETZIGES ZUHAUSE IST GRÖSSER": [
+"lang-de.js"
+],
+"MIETEN": [
+"lang-de.js"
+],
+"RESIDENZWOHNUNG": [
+"lang-de.js"
+],
 "– WIR HABEN UNS QUALIFIZIERT!": [
 "lang-de.js"
 ],
@@ -535542,6 +535704,9 @@
 "↩️ Du hast deine Transferanfrage an {} zurückgezogen.": [
 "lang-de.js"
 ],
+"🔑 {}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.": [
+"lang-de.js"
+],
 "{} ist geöffnet! {} Vereine wollen dich. Angebote gelten {} Wochen.": [
 "lang-de.js"
 ],
@@ -535600,6 +535765,9 @@
 "lang-de.js"
 ],
 "{} kontert schnell, {} schießt, {} hat ihn im Nachfassen.": [
+"lang-de.js"
+],
+"{}: Du konntest die Miete nicht zahlen und bist in dein eigenes Zuhause zurückgezogen.": [
 "lang-de.js"
 ],
 "Du hast deine Ernährung und deinen Schlafrhythmus umgestellt. Ausdauer +{}": [
@@ -578557,6 +578725,18 @@
 "Done this season": [
 "lang-en.js"
 ],
+"You moved into your own home": [
+"lang-en.js"
+],
+"Your current home is bigger": [
+"lang-en.js"
+],
+"Rent": [
+"lang-en.js"
+],
+"Residence apartment": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -613679,6 +613859,18 @@
 "DONE THIS SEASON": [
 "lang-en.js"
 ],
+"YOU MOVED INTO YOUR OWN HOME": [
+"lang-en.js"
+],
+"YOUR CURRENT HOME IS BIGGER": [
+"lang-en.js"
+],
+"RENT": [
+"lang-en.js"
+],
+"RESIDENCE APARTMENT": [
+"lang-en.js"
+],
 "— WE QUALIFIED!": [
 "lang-en.js"
 ],
@@ -618171,6 +618363,9 @@
 "↩️ You withdrew your transfer request to {}.": [
 "lang-en.js"
 ],
+"🔑 {}: you couldn't pay the rent, so you moved back to your own home.": [
+"lang-en.js"
+],
 "{} is open! {} clubs want you. Offers are valid for {} weeks.": [
 "lang-en.js"
 ],
@@ -618229,6 +618424,9 @@
 "lang-en.js"
 ],
 "{} broke fast, {} shot, {} held it at the second attempt.": [
+"lang-en.js"
+],
+"{}: you couldn't pay the rent, so you moved back to your own home.": [
 "lang-en.js"
 ],
 "You changed your diet and sleep routine. Stamina +{}": [
@@ -661326,6 +661524,19 @@
 "Hecho esta temporada": [
 "lang-es.js"
 ],
+"Te mudaste a tu propia casa": [
+"lang-es.js"
+],
+"Tu casa actual es más grande": [
+"lang-es.js"
+],
+"Alquilar": [
+"lang-es.js"
+],
+"Apartamento residencial": [
+"lang-es.js",
+"lang-pt.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -696526,6 +696737,19 @@
 "HECHO ESTA TEMPORADA": [
 "lang-es.js"
 ],
+"TE MUDASTE A TU PROPIA CASA": [
+"lang-es.js"
+],
+"TU CASA ACTUAL ES MÁS GRANDE": [
+"lang-es.js"
+],
+"ALQUILAR": [
+"lang-es.js"
+],
+"APARTAMENTO RESIDENCIAL": [
+"lang-es.js",
+"lang-pt.js"
+],
 "— ¡NOS HEMOS CLASIFICADO!": [
 "lang-es.js"
 ],
@@ -701017,6 +701241,9 @@
 "↩️ Retiraste tu solicitud de traspaso a {}.": [
 "lang-es.js"
 ],
+"🔑 {}: no pudiste pagar el alquiler y volviste a tu propia casa.": [
+"lang-es.js"
+],
 "¡{} está abierto! {} clubes te quieren. Las ofertas son válidas durante {} semanas.": [
 "lang-es.js"
 ],
@@ -701075,6 +701302,9 @@
 "lang-es.js"
 ],
 "{} salió rápido, {} disparó y {} atrapó el balón en dos tiempos.": [
+"lang-es.js"
+],
+"{}: no pudiste pagar el alquiler y volviste a tu propia casa.": [
 "lang-es.js"
 ],
 "Cambiaste tu dieta y tu rutina de sueño. Resistencia +{}": [
@@ -743693,6 +743923,18 @@
 "Fait cette saison": [
 "lang-fr.js"
 ],
+"Tu as emménagé dans ta propre maison": [
+"lang-fr.js"
+],
+"Ta maison actuelle est plus grande": [
+"lang-fr.js"
+],
+"Louer": [
+"lang-fr.js"
+],
+"Appartement de standing": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -778303,6 +778545,18 @@
 "FAIT CETTE SAISON": [
 "lang-fr.js"
 ],
+"TU AS EMMÉNAGÉ DANS TA PROPRE MAISON": [
+"lang-fr.js"
+],
+"TA MAISON ACTUELLE EST PLUS GRANDE": [
+"lang-fr.js"
+],
+"LOUER": [
+"lang-fr.js"
+],
+"APPARTEMENT DE STANDING": [
+"lang-fr.js"
+],
 "— ON EST QUALIFIÉS !": [
 "lang-fr.js"
 ],
@@ -782664,6 +782918,9 @@
 "↩️ Tu as retiré ta demande de transfert à {}.": [
 "lang-fr.js"
 ],
+"🔑 {} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.": [
+"lang-fr.js"
+],
 "{} est ouvert ! {} clubs te veulent. Les offres sont valables {} semaines.": [
 "lang-fr.js"
 ],
@@ -782722,6 +782979,9 @@
 "lang-fr.js"
 ],
 "{} part vite, {} frappe, {} capte en deux temps.": [
+"lang-fr.js"
+],
+"{} : tu n'as pas pu payer le loyer, tu es retourné dans ta propre maison.": [
 "lang-fr.js"
 ],
 "Tu as changé ton alimentation et ton rythme de sommeil. Endurance +{}": [
@@ -824971,6 +825231,18 @@
 "Sudah dilakukan musim ini": [
 "lang-id.js"
 ],
+"Kamu pindah ke rumahmu sendiri": [
+"lang-id.js"
+],
+"Rumahmu sekarang lebih besar": [
+"lang-id.js"
+],
+"Sewa": [
+"lang-id.js"
+],
+"Apartemen residensial": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -859308,6 +859580,18 @@
 "SUDAH DILAKUKAN MUSIM INI": [
 "lang-id.js"
 ],
+"KAMU PINDAH KE RUMAHMU SENDIRI": [
+"lang-id.js"
+],
+"RUMAHMU SEKARANG LEBIH BESAR": [
+"lang-id.js"
+],
+"SEWA": [
+"lang-id.js"
+],
+"APARTEMEN RESIDENSIAL": [
+"lang-id.js"
+],
 "— KITA LOLOS!": [
 "lang-id.js"
 ],
@@ -863647,6 +863931,9 @@
 "↩️ Kamu menarik permintaan transfer ke {}.": [
 "lang-id.js"
 ],
+"🔑 {}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.": [
+"lang-id.js"
+],
 "{} dibuka! {} klub menginginkanmu. Tawaran berlaku {} minggu.": [
 "lang-id.js"
 ],
@@ -863705,6 +863992,9 @@
 "lang-id.js"
 ],
 "{} menyerang cepat, {} menembak, {} menangkap bola di percobaan kedua.": [
+"lang-id.js"
+],
+"{}: kamu tidak bisa membayar sewa, jadi kamu kembali ke rumahmu sendiri.": [
 "lang-id.js"
 ],
 "Kamu mengubah pola makan dan tidurmu. Stamina +{}": [
@@ -905954,6 +906244,18 @@
 "Fatto in questa stagione": [
 "lang-it.js"
 ],
+"Ti sei trasferito nella tua casa": [
+"lang-it.js"
+],
+"La tua casa attuale è più grande": [
+"lang-it.js"
+],
+"Affitta": [
+"lang-it.js"
+],
+"Appartamento in residence": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -940269,6 +940571,18 @@
 "FATTO IN QUESTA STAGIONE": [
 "lang-it.js"
 ],
+"TI SEI TRASFERITO NELLA TUA CASA": [
+"lang-it.js"
+],
+"LA TUA CASA ATTUALE È PIÙ GRANDE": [
+"lang-it.js"
+],
+"AFFITTA": [
+"lang-it.js"
+],
+"APPARTAMENTO IN RESIDENCE": [
+"lang-it.js"
+],
 "— CI SIAMO QUALIFICATI!": [
 "lang-it.js"
 ],
@@ -944601,6 +944915,9 @@
 "↩️ Hai ritirato la richiesta di trasferimento a {}.": [
 "lang-it.js"
 ],
+"🔑 {}: non hai potuto pagare l'affitto e sei tornato nella tua casa.": [
+"lang-it.js"
+],
 "{} è aperto! {} club ti vogliono. Le offerte valgono {} settimane.": [
 "lang-it.js"
 ],
@@ -944659,6 +944976,9 @@
 "lang-it.js"
 ],
 "{} riparte veloce, {} tira, {} blocca in due tempi.": [
+"lang-it.js"
+],
+"{}: non hai potuto pagare l'affitto e sei tornato nella tua casa.": [
 "lang-it.js"
 ],
 "Hai cambiato dieta e ritmo del sonno. Resistenza +{}": [
@@ -987884,6 +988204,15 @@
 "Feito nesta temporada": [
 "lang-pt.js"
 ],
+"Você se mudou para a sua própria casa": [
+"lang-pt.js"
+],
+"Sua casa atual é maior": [
+"lang-pt.js"
+],
+"Alugar": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -1021836,6 +1022165,15 @@
 "FEITO NESTA TEMPORADA": [
 "lang-pt.js"
 ],
+"VOCÊ SE MUDOU PARA A SUA PRÓPRIA CASA": [
+"lang-pt.js"
+],
+"SUA CASA ATUAL É MAIOR": [
+"lang-pt.js"
+],
+"ALUGAR": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -1026066,6 +1026404,9 @@
 "↩️ Você retirou seu pedido de transferência para {}.": [
 "lang-pt.js"
 ],
+"🔑 {}: você não conseguiu pagar o aluguel e voltou para a sua própria casa.": [
+"lang-pt.js"
+],
 "{} está aberta! {} clubes te querem. As ofertas valem por {} semanas.": [
 "lang-pt.js"
 ],
@@ -1026124,6 +1026465,9 @@
 "lang-pt.js"
 ],
 "{} saiu rápido, {} chutou e {} segurou em dois tempos.": [
+"lang-pt.js"
+],
+"{}: você não conseguiu pagar o aluguel e voltou para a sua própria casa.": [
 "lang-pt.js"
 ],
 "Você mudou sua dieta e sua rotina de sono. Resistência +{}": [
@@ -1049568,6 +1049912,36 @@
 "Görüşme tamam: {}/hafta{}{}": [
 "nego2.js"
 ],
+"Google Play ile güvenli ödeme": [
+"paywall.js"
+],
+"App Store ile güvenli ödeme": [
+"paywall.js"
+],
+"Tek seferlik satın alma": [
+"paywall.js"
+],
+"Abonelik yok": [
+"paywall.js",
+"tokens.js"
+],
+"Tüm kariyerlerinde geçerli": [
+"paywall.js",
+"tokens.js"
+],
+"Sende {h} token var. {m} token daha gerekiyor.": [
+"paywall.js",
+"places.js"
+],
+"Desteğin için teşekkürler!": [
+"paywall.js"
+],
+"Açılan ayrıcalıklar": [
+"paywall.js"
+],
+"Satın alımın tüm kariyerlerinde geçerli; telefon değiştirirsen geri yükleyebilirsin.": [
+"paywall.js"
+],
 "Aurum Edition": [
 "phone.js"
 ],
@@ -1056587,9 +1056961,6 @@
 "Moral +3 · Enerji +3": [
 "places.js"
 ],
-"Sende {h} token var. {m} token daha gerekiyor.": [
-"places.js"
-],
 "[data-p3],[data-p3act],[data-p3ui],[data-wd]": [
 "places.js"
 ],
@@ -1056642,8 +1057013,7 @@
 "premium.js"
 ],
 "{} Premium al{}": [
-"premium.js",
-"star.js"
+"premium.js"
 ],
 "⭐ Premium+ zaten sende.": [
 "premium.js"
@@ -1056657,10 +1057027,10 @@
 "Premium\\'un tamamı": [
 "premium.js"
 ],
-"{} Premium+": [
+"Premium+ sende! Tüm özellikler açık.": [
 "premium.js"
 ],
-"Premium+ sende! Tüm özellikler açık.": [
+"Premium’un tamamı ve daha fazlası, tek seferde.": [
 "premium.js"
 ],
 "18 yaşında seçtiğin milli takımla tek bir Dünya Şampiyonası\\'na odaklanan, kendi kaydı olan ayrı bir mod.": [
@@ -1056669,13 +1057039,7 @@
 "6 efsane hikâyesi: Arjantin, Portekiz, Brezilya ve Fransa\\'dan": [
 "premium.js"
 ],
-"{} Satın al{}": [
-"premium.js"
-],
 "{} Premium+ ile dahil": [
-"premium.js"
-],
-"💎 Diamond\\'da var": [
 "premium.js"
 ],
 "700 9px \"Barlow Semi Condensed\", sans-serif": [
@@ -1056876,9 +1057240,6 @@
 "Aras Barão": [
 "squads.js"
 ],
-"{} Yıldız gibi yaşa": [
-"star.js"
-],
 ".sp, .doc": [
 "star.js"
 ],
@@ -1056912,6 +1057273,9 @@
 ".doc-bars i": [
 "star.js"
 ],
+"{} Yıldız gibi yaşa": [
+"star.js"
+],
 "{} Lüks Yaşam Vitrini": [
 "star.js"
 ],
@@ -1056943,9 +1057307,6 @@
 "starlife-lv.js"
 ],
 "Kraliyet": [
-"starlife-lv.js"
-],
-"Rezidans dairesi": [
 "starlife-lv.js"
 ],
 "Haftalık görev ödülleri +%20 YP": [
@@ -1056984,25 +1057345,13 @@
 "Bonus hafta": [
 "starlife-lv.js"
 ],
-"Kendi evine taşındın": [
-"starlife-lv.js"
-],
 "Ev kademeleri 18 yaşından ve profesyonel sözleşmeden sonra açılır": [
-"starlife-lv.js"
-],
-"Mevcut evin daha geniş": [
 "starlife-lv.js"
 ],
 "Haftalık kira": [
 "starlife-lv.js"
 ],
-"Kirala": [
-"starlife-lv.js"
-],
 "Kira": [
-"starlife-lv.js"
-],
-"🔑 {}: kirayı ödeyemediğin için kendi evine geri taşındın.": [
 "starlife-lv.js"
 ],
 "kiralık daire": [
@@ -1057165,6 +1057514,12 @@
 "tokens.js"
 ],
 ".tk-bal b": [
+"tokens.js"
+],
+"+{n} Yıldız Token hesabına eklendi": [
+"tokens.js"
+],
+"Satın aldığın tokenler kaybolmaz": [
 "tokens.js"
 ],
 "{} Eğitime başla": [
