@@ -111,7 +111,8 @@ const Hub = {
   week(plan) {
     if (!plan) return '';
     const s = Game.state;
-    const log = (s.week && s.week.hub) || [];
+    // haritadaki / evdeki token aktiviteleri ('~' ile başlayan eski kayıtlar) aksiyon haklarıyla karışmasın
+    const log = ((s.week && s.week.hub) || []).filter((k) => String(k).charAt(0) !== '~');
     const n = Math.min(5, log.length + Math.max(0, s.ap));
     const slots = [];
     for (let i = 0; i < n; i++) {

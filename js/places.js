@@ -1405,7 +1405,6 @@ const Places = (() => {
     const src = Tokens.spend();
     if (!src) return false;
     res.unshift(`-1 ⭐ ${T2('Yıldız Token')}`);
-    if (typeof Hub !== 'undefined' && Hub.note && P) { const a0 = P.def.acts.find((z) => z.id === P.curAct); Hub.note(a0 ? a0.t : P.def.n); }
     return true;
   }
   function askAd(a) {

@@ -749,7 +749,6 @@ const Home3D = (() => {
       }
     }
     res.unshift(TK ? `-1 ⭐ ${T2('Yıldız Token')}` : `-1 ${T2('aksiyon')}`);
-    if (typeof Hub !== 'undefined' && Hub.note) Hub.note(a.t); // ana ekrandaki 'Bu Hafta' kutusuna
     used[a.k] = 1;
     R.pl.pose = a.ap || a.k === 'music' || a.k === 'game' || a.k === 'cook' ? 'busy' : a.k === 'trophy' || a.k === 'jersey' ? 'cheer' : null;
     R.pl.poseT = 2.2;
