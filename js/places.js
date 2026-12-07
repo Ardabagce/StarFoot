@@ -1341,9 +1341,12 @@ const Places = (() => {
   function useAct(a) {
     const u = used(), p = Game.p, st = Game.state;
     if (P.ui) return;
+    if (!a.open && !a.ui && onceDone(a)) return toast('Bunu zaten yaptın', 'bad');
     if (!a.open && !a.ui && u[P.def.k + '.' + a.id]) return toast('Bunu bu hafta zaten yaptın', 'bad');
     // her aktivite 1 Yıldız Token harcar (enerji/moral sınırsız doldurulamasın); arayüzlü olanlar (berber, terzi) uygularken harcar
-    if (!a.open && !a.ui && !canDo()) return askAd(a); // token bitti: bedava oyuncuya reklamla +1
+    // özel deneyimler a.tok kadar (ör. 3) harcar; a.tok === 0 ise ücretsizdir (ör. önceden ödenmiş seyahatin içindekiler)
+    const n = tokN(a);
+    if (!a.open && !a.ui && n > 0 && !canDo(n)) return n > 1 ? askTok(a, n) : askAd(a); // token yetmiyor: bedava oyuncuya reklamla +1
     if (a.train && p.injuryWeeks > 0) return toast('Sakatken antrenman yapamazsın', 'bad');
     if (a.train && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const c = actCost(a);
@@ -1381,10 +1384,12 @@ const Places = (() => {
   function finish(a, face) {
     const d = P.def, p = Game.p, st = Game.state, res = [];
     const c = actCost(a);
-    // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz)
-    if (!canDo()) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
+    // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz); çok tokenli deneyimde ya hepsi ya hiçbiri harcanır
+    const n = tokN(a);
+    if (n > 0 && !canDo(n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
-    P.curAct = a.id; spend(res);
+    P.curAct = a.id;
+    if (n > 0 && !spend(res, n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
     if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
     res.en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} +${v}`); };
     res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
@@ -1397,6 +1402,7 @@ const Places = (() => {
     };
     try { a.run(res); } catch (e) { console.error(e); }
     used()[d.k + '.' + a.id] = 1;
+    if (a.once) { const h = S(); if (!h.once || typeof h.once !== 'object') h.once = {}; h.once[d.k + '.' + a.id] = a.once === 'season' ? Game.state.season.year : 1; }
     // poz
     if (a.seat != null && typeof a.at === 'string' && a.at.indexOf('npc:') !== 0) {
       const it = d.items.find((x) => x.id === a.at), sw = seatWorld(it, a.seat);
@@ -1681,13 +1687,57 @@ const Places = (() => {
   }
   // ---------- Yıldız Token: her aktivite 1 token (js/tokens.js). Bitince bedava oyuncu reklamla +1 alır (haftada 2) ----------
   const TK = () => typeof Tokens !== 'undefined';
-  function canDo() { return TK() ? Tokens.has() : Game.state.ap > 0; }
-  function spend(res) {
-    if (!TK()) { if (Game.state.ap <= 0) return false; Game.state.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); return true; }
-    const src = Tokens.spend({ k: P ? P.def.k : '', a: P ? P.curAct : '' });
+  // aktivitenin token bedeli: a.tok (varsayılan 1, 0 = ücretsiz)
+  function tokN(a) { if (!a || a.tok == null) return 1; const v = Math.floor(+a.tok); return v > 0 ? v : 0; }
+  function canDo(n) { n = n == null ? 1 : n; if (n <= 0) return true; return TK() ? (n === 1 ? Tokens.has() : Tokens.left() >= n) : Game.state.ap >= n; }
+  // bir kez yapılan deneyim (a.once: true = kariyerde bir kez, 'season' = sezonda bir kez)
+  function onceDone(a) {
+    if (!a || !a.once || !P) return false;
+    const h = S(), v = h.once && h.once[P.def.k + '.' + a.id];
+    return a.once === 'season' ? v === Game.state.season.year : !!v;
+  }
+  // n token harcar: ya hepsi ya hiçbiri; tek bir 'sf:token' olayı ({ n }) gönderilir
+  let MUTE = false;
+  try { window.addEventListener('sf:token', (e) => { if (MUTE) e.stopImmediatePropagation(); }, true); } catch (e) { /* yok */ }
+  function spendN(n, ctx) {
+    n = Math.max(1, Math.floor(+n) || 1);
+    if (!TK()) { if (Game.state.ap < n) return false; Game.state.ap -= n; return 'ap'; }
+    if (n === 1) return Tokens.spend(ctx);
+    if (Tokens.left() < n) return false;
+    const srcs = {}; let first = false, got = 0;
+    MUTE = true;
+    try { for (let i = 0; i < n; i++) { const s = Tokens.spend(ctx); if (!s) break; got++; srcs[s] = (srcs[s] || 0) + 1; if (!first) first = s; } } finally { MUTE = false; }
+    if (!got) return false;
+    try { document.dispatchEvent(new CustomEvent('sf:token', { detail: Object.assign({ src: first, n: got, srcs }, ctx || {}) })); } catch (e) { /* yok */ }
+    return first;
+  }
+  function spend(res, n) {
+    n = n == null ? 1 : n;
+    if (!TK()) { if (Game.state.ap < n) return false; Game.state.ap -= n; res.unshift(`-${n} ${T2('aksiyon')}`); return true; }
+    const src = spendN(n, { k: P ? P.def.k : '', a: P ? P.curAct : '' });
     if (!src) return false;
-    res.unshift(`-1 ⭐ ${T2('Yıldız Token')}`);
+    res.unshift(`-${n} ⭐ ${T2('Yıldız Token')}`);
     return true;
+  }
+  // çok tokenli deneyim için token yetmiyor: kaç token gerektiği, reklam (varsa) ve token mağazası
+  function tokAskHTML(n) {
+    const have = TK() ? Tokens.left() : Game.state.ap, ad = TK() && Tokens.canAd();
+    return `<b>⭐ ${esc(T2('Bu deneyim için {n} Yıldız Token gerekiyor').replace('{n}', n))}</b><p>${esc(T2('Sende {h} token var. {m} token daha gerekiyor.').replace('{h}', have).replace('{m}', Math.max(0, n - have)))}</p>${ad ? `<small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small>` : ''}`;
+  }
+  function askTok(a, n) {
+    const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
+    const ad = TK() && Tokens.canAd(), shop = TK() && typeof Tokens.shop === 'function';
+    const d = document.createElement('div'); d.className = 'p3-ask';
+    d.innerHTML = `<div class="p3-card">${tokAskHTML(n)}${ad ? `<button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))} (+1)</button>` : ''}${shop ? `<button type="button" class="h3-btn${ad ? ' ghost' : ''}" data-p3="shop">🛒 ${esc(T2('Token satın al'))}</button>` : ''}<button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
+    v.appendChild(d); P.askAct = a.id;
+  }
+  // mekân dışında (ör. havalimanından açılan seyahat penceresi) çok tokenli harcama; after(): token kazanıldıysa
+  function askTokModal(n, after) {
+    if (!TK()) { if (Game.toast) Game.toast(T2('Bu hafta aksiyon hakkın kalmadı'), 'bad'); return; }
+    const btns = [{ t: T2('Vazgeç'), cls: 'btn-ghost' }];
+    if (typeof Tokens.shop === 'function') btns.push({ t: `🛒 ${T2('Token satın al')}`, cls: Tokens.canAd() ? 'btn-ghost' : 'btn-big', fn: () => setTimeout(() => Tokens.shop(), 60) });
+    if (Tokens.canAd()) btns.push({ t: `📺 ${T2('Reklam izle')} (+1)`, cls: 'btn-big', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } });
+    Game.modal(`<h2>⭐ ${esc(T2('Yıldız Token yetmiyor'))}</h2><div class="p3-askm">${tokAskHTML(n)}</div>`, btns);
   }
   function askAd(a) {
     if (!TK() || !Tokens.canAd()) { if (TK()) Tokens.ask(); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
@@ -1720,10 +1770,10 @@ const Places = (() => {
     bar.classList.toggle('p3-uibar', !!P.ui);
     if (P.ui) { keepScroll(bar, () => { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : P.ui.k === 'tattoo' ? tatHTML(P.ui) : wardHTML(P.ui.st); }); return; }
     const acts = actsNow().map((a) => {
-      const done = !a.open && !a.ui && !!u[P.def.k + '.' + a.id], c = actCost(a);
-      const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
-      const sub = a.open ? `<small>${esc(T2(a.d()))}</small>` : done ? `<small>${esc(T2('Bu hafta yapıldı'))}</small>` : `<small class="h3-cost">${esc(tag)}${c ? ' · ' + esc(money(c)) : ''}</small><small>${esc(T2(a.d()))}</small>`;
-      return `<button type="button" class="h3-act${done ? ' done' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b>${sub}</button>`;
+      const od = !a.open && !a.ui && onceDone(a), done = od || (!a.open && !a.ui && !!u[P.def.k + '.' + a.id]), c = actCost(a), n = tokN(a);
+      const tag = n === 0 ? T2(a.free || 'Ücretsiz') : canDo(n) ? (TK() ? `${n} ⭐ ${T2('token')}` : n === 1 ? T2('1 aksiyon') : `${n} ${T2('aksiyon')}`) : n > 1 ? `${n} ⭐ ${T2('token gerekli')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
+      const sub = a.open ? `<small>${esc(T2(a.d()))}</small>` : done ? `<small>${esc(T2(od ? (a.once === 'season' ? 'Bu sezon yapıldı' : 'Tamamlandı') : 'Bu hafta yapıldı'))}</small>` : `<small class="h3-cost">${esc(tag)}${c ? ' · ' + esc(money(c)) : ''}</small><small>${esc(T2(a.d()))}</small>`;
+      return `<button type="button" class="h3-act${done ? ' done' : ''}${n > 1 && !done && !a.open && !a.ui ? ' p3-big' : ''}" data-p3act="${a.id}"><i>${a.ic}</i><b>${esc(T2(a.t))}</b>${sub}</button>`;
     }).join('');
     bar.innerHTML = `<div class="h3-acts">${acts}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3="map">🗺️ ${esc(T2('Haritaya dön'))}</button><button type="button" class="h3-btn ghost" data-p3="home">🏠 ${esc(T2('Eve git'))}</button></div>`;
   }
@@ -1755,6 +1805,7 @@ const Places = (() => {
     const k = t.dataset.p3;
     if (k === 'ad') return watchAd();
     if (k === 'noad') { const q = P.el.querySelector('.p3-ask'); if (q) q.remove(); P.askAct = null; return; }
+    if (k === 'shop') { const q = P.el.querySelector('.p3-ask'); if (q) q.remove(); P.askAct = null; if (TK() && typeof Tokens.shop === 'function') setTimeout(() => Tokens.shop(), 60); return; }
     if (k === 'close') return close();
     if (k === 'map') { close(); K.backToPhone('map'); return; }
     if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }
@@ -1789,7 +1840,8 @@ const Places = (() => {
       + '.p3-ask{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(6,9,20,.55);padding:16px}'
       + '.p3-card{width:100%;max-width:320px;background:#161c36;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}'
       + '.p3-card b{font-size:17px}.p3-card p{margin:0;font-size:13px;opacity:.85}.p3-card small{font-size:12px;color:#ffcf3f}.p3-card .h3-btn{flex:none;padding:11px}'
-      + '.ad-ov{z-index:9600}'
+      + '.ad-ov{z-index:9600}.p3-askm b{display:block;font-size:16px;margin-bottom:6px}.p3-askm p{margin:0 0 4px}.p3-askm small{color:#ffcf3f;font-size:12px}'
+      + '.h3-act.p3-big{box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.55)}.h3-act.p3-big .h3-cost{color:#ffcf3f;font-weight:700}'
       // 3D görünüm açıkken oyun pencereleri (ör. token bitti / reklam) görünümün üstünde kalsın
       + 'html.h3-lock #modal{z-index:9500}'
       // berber / gardırop arayüzü
@@ -1854,14 +1906,16 @@ const Places = (() => {
     return out;
   }
   // yeni mekân dosyaları (js/places-*.js) için: tanım, yükleme yazısı ve model paketi kaydı
-  const util = { T2, S, life, gf, pro, adult, hasCar, risk, cost, money, esc: (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t)) };
+  const util = { T2, S, life, gf, pro, adult, hasCar, risk, cost, money, gfLook, esc: (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t)) };
+  // çok tokenli harcama (mekân dışında da): need(a) bedel, can(n) yeterli mi, spend(n, ctx) hepsi ya da hiçbiri (tek 'sf:token' olayı), ask(n, after) pencere
+  const tok = { need: tokN, can: (n) => canDo(n), spend: (n, ctx) => spendN(n, ctx), ask: (n, after) => askTokModal(n, after) };
   function addDefs(defs, loadt) {
     Object.keys(defs || {}).forEach((k) => { if (DEFS[k]) return; DEFS[k] = defs[k]; if (API.keys.indexOf(k) < 0) API.keys.push(k); });
     Object.assign(LOADT, loadt || {});
   }
   function addPack(src) { if (PACKS.indexOf(src) < 0) { PACKS.push(src); loadingP = null; } }
   const API = {
-    addDefs, addPack, util,
+    addDefs, addPack, util, tok,
     open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)
     charExtras, look3, wardOpen, wardHTML, wardClick, keepScroll, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
