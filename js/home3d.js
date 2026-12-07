@@ -155,6 +155,10 @@ const Home3D = (() => {
     const p = Game.state.player;
     let h = null;
     try { h = typeof Mall !== 'undefined' && Mall.homeOf ? Mall.homeOf() : null; } catch (e) { h = null; }
+    // Yıldız Hayatı ev kademesi (js/starlife-lv.js): Evim Emlak'taki evden büyükse o kullanılır
+    let sl = null;
+    try { sl = typeof StarLv !== 'undefined' && StarLv.house ? StarLv.house() : null; } catch (e) { sl = null; }
+    if (sl && !(h && ((h.spec && h.spec.m2) || 100) >= sl.m2)) return { key: sl.key, name: sl.name, m2: sl.m2, n: sl.n, v: sl.v, kid: false, rooms: planRooms(sl.n, false) };
     if (h) {
       const m2 = (h.spec && h.spec.m2) || 100, v = h.art ? h.art.v : 0;
       const n = m2 <= 100 ? 7 : m2 <= 150 ? 8 : m2 <= 230 ? 9 : m2 <= 450 ? 10 : 11;
