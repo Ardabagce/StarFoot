@@ -1402,7 +1402,7 @@ const Places = (() => {
   function canDo() { return TK() ? Tokens.has() : Game.state.ap > 0; }
   function spend(res) {
     if (!TK()) { if (Game.state.ap <= 0) return false; Game.state.ap -= 1; res.unshift(`-1 ${T2('aksiyon')}`); return true; }
-    const src = Tokens.spend();
+    const src = Tokens.spend({ k: P ? P.def.k : '', a: P ? P.curAct : '' });
     if (!src) return false;
     res.unshift(`-1 ⭐ ${T2('Yıldız Token')}`);
     return true;

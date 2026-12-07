@@ -968,246 +968,307 @@
       }
     },
     "starfoot_tok_10": {
-      "refName": "Star Tokens 10",
+      "refName": "Star Tokens 15",
       "type": "CONSUMABLE",
       "price": "0.99",
       "screenshot": "store/packs/tokens-review.png",
-      "reviewNote": "Consumable pack of 10 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window.",
+      "reviewNote": "Consumable pack of 15 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window. The very first token pack a player buys gives double tokens, and Premium owners get +20% (shown in the same window).",
       "locales": {
         "tr": [
-          "10 Yıldız Token",
-          "Mekân aktiviteleri için 10 token"
+          "15 Yıldız Token",
+          "Mekân aktiviteleri için 15 token"
         ],
         "en-US": [
-          "10 Star Tokens",
-          "10 tokens for city activities"
+          "15 Star Tokens",
+          "15 tokens for city activities"
         ],
         "en-GB": [
-          "10 Star Tokens",
-          "10 tokens for city activities"
+          "15 Star Tokens",
+          "15 tokens for city activities"
         ],
         "es-ES": [
-          "10 Tokens Estrella",
-          "10 tokens para actividades"
+          "15 Tokens Estrella",
+          "15 tokens para actividades"
         ],
         "es-MX": [
-          "10 Tokens Estrella",
-          "10 tokens para actividades"
+          "15 Tokens Estrella",
+          "15 tokens para actividades"
         ],
         "pt-BR": [
-          "10 Tokens Estrela",
-          "10 tokens para atividades"
+          "15 Tokens Estrela",
+          "15 tokens para atividades"
         ],
         "pt-PT": [
-          "10 Tokens Estrela",
-          "10 tokens para atividades"
+          "15 Tokens Estrela",
+          "15 tokens para atividades"
         ],
         "de-DE": [
-          "10 Star-Token",
-          "10 Token für Aktivitäten in der Stadt"
+          "15 Star-Token",
+          "15 Token für Aktivitäten in der Stadt"
         ],
         "fr-FR": [
-          "10 Jetons Étoile",
-          "10 jetons pour les activités"
+          "15 Jetons Étoile",
+          "15 jetons pour les activités"
         ],
         "it": [
-          "10 Token Stella",
-          "10 token per le attività in città"
+          "15 Token Stella",
+          "15 token per le attività in città"
         ],
         "id": [
-          "10 Token Bintang",
-          "10 token untuk aktivitas kota"
+          "15 Token Bintang",
+          "15 token untuk aktivitas kota"
         ],
         "ar-SA": [
-          "10 رمز نجمة",
-          "10 رمزًا لأنشطة المدينة"
+          "15 رمز نجمة",
+          "15 رمزًا لأنشطة المدينة"
         ],
         "ja": [
-          "スタートークン 10",
-          "街のアクティビティ用トークン 10"
+          "スタートークン 15",
+          "街のアクティビティ用トークン 15"
         ]
       }
     },
     "starfoot_tok_25": {
-      "refName": "Star Tokens 25",
+      "refName": "Star Tokens 35",
       "type": "CONSUMABLE",
       "price": "1.99",
       "screenshot": "store/packs/tokens-review.png",
-      "reviewNote": "Consumable pack of 25 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window.",
+      "reviewNote": "Consumable pack of 35 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window. The very first token pack a player buys gives double tokens, and Premium owners get +20% (shown in the same window).",
       "locales": {
         "tr": [
-          "25 Yıldız Token",
-          "Mekân aktiviteleri için 25 token"
+          "35 Yıldız Token",
+          "Mekân aktiviteleri için 35 token"
         ],
         "en-US": [
-          "25 Star Tokens",
-          "25 tokens for city activities"
+          "35 Star Tokens",
+          "35 tokens for city activities"
         ],
         "en-GB": [
-          "25 Star Tokens",
-          "25 tokens for city activities"
+          "35 Star Tokens",
+          "35 tokens for city activities"
         ],
         "es-ES": [
-          "25 Tokens Estrella",
-          "25 tokens para actividades"
+          "35 Tokens Estrella",
+          "35 tokens para actividades"
         ],
         "es-MX": [
-          "25 Tokens Estrella",
-          "25 tokens para actividades"
+          "35 Tokens Estrella",
+          "35 tokens para actividades"
         ],
         "pt-BR": [
-          "25 Tokens Estrela",
-          "25 tokens para atividades"
+          "35 Tokens Estrela",
+          "35 tokens para atividades"
         ],
         "pt-PT": [
-          "25 Tokens Estrela",
-          "25 tokens para atividades"
+          "35 Tokens Estrela",
+          "35 tokens para atividades"
         ],
         "de-DE": [
-          "25 Star-Token",
-          "25 Token für Aktivitäten in der Stadt"
+          "35 Star-Token",
+          "35 Token für Aktivitäten in der Stadt"
         ],
         "fr-FR": [
-          "25 Jetons Étoile",
-          "25 jetons pour les activités"
+          "35 Jetons Étoile",
+          "35 jetons pour les activités"
         ],
         "it": [
-          "25 Token Stella",
-          "25 token per le attività in città"
+          "35 Token Stella",
+          "35 token per le attività in città"
         ],
         "id": [
-          "25 Token Bintang",
-          "25 token untuk aktivitas kota"
+          "35 Token Bintang",
+          "35 token untuk aktivitas kota"
         ],
         "ar-SA": [
-          "25 رمز نجمة",
-          "25 رمزًا لأنشطة المدينة"
+          "35 رمز نجمة",
+          "35 رمزًا لأنشطة المدينة"
         ],
         "ja": [
-          "スタートークン 25",
-          "街のアクティビティ用トークン 25"
+          "スタートークン 35",
+          "街のアクティビティ用トークン 35"
         ]
       }
     },
     "starfoot_tok_70": {
-      "refName": "Star Tokens 70",
+      "refName": "Star Tokens 100",
       "type": "CONSUMABLE",
       "price": "4.99",
       "screenshot": "store/packs/tokens-review.png",
-      "reviewNote": "Consumable pack of 70 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window.",
+      "reviewNote": "Consumable pack of 100 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window. The very first token pack a player buys gives double tokens, and Premium owners get +20% (shown in the same window).",
       "locales": {
         "tr": [
-          "70 Yıldız Token",
-          "Mekân aktiviteleri için 70 token"
+          "100 Yıldız Token",
+          "Mekân aktiviteleri için 100 token"
         ],
         "en-US": [
-          "70 Star Tokens",
-          "70 tokens for city activities"
+          "100 Star Tokens",
+          "100 tokens for city activities"
         ],
         "en-GB": [
-          "70 Star Tokens",
-          "70 tokens for city activities"
+          "100 Star Tokens",
+          "100 tokens for city activities"
         ],
         "es-ES": [
-          "70 Tokens Estrella",
-          "70 tokens para actividades"
+          "100 Tokens Estrella",
+          "100 tokens para actividades"
         ],
         "es-MX": [
-          "70 Tokens Estrella",
-          "70 tokens para actividades"
+          "100 Tokens Estrella",
+          "100 tokens para actividades"
         ],
         "pt-BR": [
-          "70 Tokens Estrela",
-          "70 tokens para atividades"
+          "100 Tokens Estrela",
+          "100 tokens para atividades"
         ],
         "pt-PT": [
-          "70 Tokens Estrela",
-          "70 tokens para atividades"
+          "100 Tokens Estrela",
+          "100 tokens para atividades"
         ],
         "de-DE": [
-          "70 Star-Token",
-          "70 Token für Aktivitäten in der Stadt"
+          "100 Star-Token",
+          "100 Token für Aktivitäten in der Stadt"
         ],
         "fr-FR": [
-          "70 Jetons Étoile",
-          "70 jetons pour les activités"
+          "100 Jetons Étoile",
+          "100 jetons pour les activités"
         ],
         "it": [
-          "70 Token Stella",
-          "70 token per le attività in città"
+          "100 Token Stella",
+          "100 token per le attività in città"
         ],
         "id": [
-          "70 Token Bintang",
-          "70 token untuk aktivitas kota"
+          "100 Token Bintang",
+          "100 token untuk aktivitas kota"
         ],
         "ar-SA": [
-          "70 رمز نجمة",
-          "70 رمزًا لأنشطة المدينة"
+          "100 رمز نجمة",
+          "100 رمزًا لأنشطة المدينة"
         ],
         "ja": [
-          "スタートークン 70",
-          "街のアクティビティ用トークン 70"
+          "スタートークン 100",
+          "街のアクティビティ用トークン 100"
         ]
       }
     },
     "starfoot_tok_160": {
-      "refName": "Star Tokens 160",
+      "refName": "Star Tokens 220",
       "type": "CONSUMABLE",
       "price": "9.99",
       "screenshot": "store/packs/tokens-review.png",
-      "reviewNote": "Consumable pack of 160 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window.",
+      "reviewNote": "Consumable pack of 220 Star Tokens. Star Tokens are spent on activities in the 3D city places (1 token per activity); every player also gets free weekly tokens. Open the game, start a career, open Phone > Map, go to any place (e.g. Restaurant) and tap the yellow \"⭐ N token\" badge at the top right (or run out of tokens), then tap the price button. Tokens are added immediately and the balance updates in the same window. The very first token pack a player buys gives double tokens, and Premium owners get +20% (shown in the same window).",
       "locales": {
         "tr": [
-          "160 Yıldız Token",
-          "Mekân aktiviteleri için 160 token"
+          "220 Yıldız Token",
+          "Mekân aktiviteleri için 220 token"
         ],
         "en-US": [
-          "160 Star Tokens",
-          "160 tokens for city activities"
+          "220 Star Tokens",
+          "220 tokens for city activities"
         ],
         "en-GB": [
-          "160 Star Tokens",
-          "160 tokens for city activities"
+          "220 Star Tokens",
+          "220 tokens for city activities"
         ],
         "es-ES": [
-          "160 Tokens Estrella",
-          "160 tokens para actividades"
+          "220 Tokens Estrella",
+          "220 tokens para actividades"
         ],
         "es-MX": [
-          "160 Tokens Estrella",
-          "160 tokens para actividades"
+          "220 Tokens Estrella",
+          "220 tokens para actividades"
         ],
         "pt-BR": [
-          "160 Tokens Estrela",
-          "160 tokens para atividades"
+          "220 Tokens Estrela",
+          "220 tokens para atividades"
         ],
         "pt-PT": [
-          "160 Tokens Estrela",
-          "160 tokens para atividades"
+          "220 Tokens Estrela",
+          "220 tokens para atividades"
         ],
         "de-DE": [
-          "160 Star-Token",
-          "160 Token für Aktivitäten in der Stadt"
+          "220 Star-Token",
+          "220 Token für Aktivitäten in der Stadt"
         ],
         "fr-FR": [
-          "160 Jetons Étoile",
-          "160 jetons pour les activités"
+          "220 Jetons Étoile",
+          "220 jetons pour les activités"
         ],
         "it": [
-          "160 Token Stella",
-          "160 token per le attività in città"
+          "220 Token Stella",
+          "220 token per le attività in città"
         ],
         "id": [
-          "160 Token Bintang",
-          "160 token untuk aktivitas kota"
+          "220 Token Bintang",
+          "220 token untuk aktivitas kota"
         ],
         "ar-SA": [
-          "160 رمز نجمة",
-          "160 رمزًا لأنشطة المدينة"
+          "220 رمز نجمة",
+          "220 رمزًا لأنشطة المدينة"
         ],
         "ja": [
-          "スタートークン 160",
-          "街のアクティビティ用トークン 160"
+          "スタートークン 220",
+          "街のアクティビティ用トークン 220"
+        ]
+      }
+    },
+    "starfoot_starter": {
+      "refName": "Starter Pack",
+      "type": "NON_CONSUMABLE",
+      "price": "1.99",
+      "screenshot": "store/packs/tokens-review.png",
+      "reviewNote": "One-time (non-consumable) starter pack: grants 40 Star Tokens once and unlocks 4 outfit items (tuxedo, leather jacket, sunglasses, chain) in the tailor wardrobe of every career. Open the game, start a career, open Phone > Map, go to any place and tap the yellow \"⭐ N token\" badge at the top right; the Starter Pack is the first row. \"Restore purchases\" restores the outfit items.",
+      "locales": {
+        "tr": [
+          "Başlangıç paketi",
+          "40 token ve 4 şık kıyafet parçası"
+        ],
+        "en-US": [
+          "Starter Pack",
+          "40 tokens and 4 stylish outfit items"
+        ],
+        "en-GB": [
+          "Starter Pack",
+          "40 tokens and 4 stylish outfit items"
+        ],
+        "es-ES": [
+          "Pack de inicio",
+          "40 tokens y 4 prendas con estilo"
+        ],
+        "es-MX": [
+          "Paquete de inicio",
+          "40 tokens y 4 prendas con estilo"
+        ],
+        "pt-BR": [
+          "Pacote inicial",
+          "40 tokens e 4 peças de roupa"
+        ],
+        "pt-PT": [
+          "Pack inicial",
+          "40 tokens e 4 peças de roupa"
+        ],
+        "de-DE": [
+          "Starterpaket",
+          "40 Token und 4 stylische Outfit-Teile"
+        ],
+        "fr-FR": [
+          "Pack de départ",
+          "40 jetons et 4 tenues stylées"
+        ],
+        "it": [
+          "Pacchetto iniziale",
+          "40 token e 4 capi di stile"
+        ],
+        "id": [
+          "Paket Pemula",
+          "40 token dan 4 item pakaian keren"
+        ],
+        "ar-SA": [
+          "حزمة البداية",
+          "40 رمزًا و4 قطع ملابس أنيقة"
+        ],
+        "ja": [
+          "スターターパック",
+          "トークン40個とおしゃれな服4点"
         ]
       }
     }

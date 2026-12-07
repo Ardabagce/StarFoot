@@ -719,7 +719,7 @@ const Home3D = (() => {
     if (a.ap && p.energy < 12) return toast('Enerjin yetersiz', 'bad');
     const res = [];
     const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
-    if (TK) { if (!Tokens.spend()) return; } else st.ap -= 1;
+    if (TK) { if (!Tokens.spend({ k: 'home', a: a.k })) return; } else st.ap -= 1;
     const en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} ${v > 0 ? '+' : ''}${v}`); };
     const mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
     switch (a.k) {

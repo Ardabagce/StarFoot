@@ -56,12 +56,15 @@ const Tokens = {
   canAd() { return Tokens.adsLeft() > 0 && typeof Ads !== 'undefined' && !!Ads.show; },
 
   // 1 token harcar: önce haftalık, sonra reklamla kazanılan, en son satın alınan. Harcanamazsa false.
-  spend() {
+  // ctx: { k: mekân anahtarı ('home' = ev), a: aktivite } → 'sf:token' olayıyla diğer sistemlere (Yıldız Hayatı, görevler) bildirilir
+  spend(ctx) {
     const w = Tokens.wk();
-    if (Tokens.weekLeft() > 0) { w.used += 1; return 'week'; }
-    if (Tokens.adLeft() > 0) { w.adUsed += 1; return 'ad'; }
-    if (Tokens.bought() > 0) { const v = Tokens.rec(); v.used += 1; Tokens.putRec(v); return 'buy'; }
-    return false;
+    let src = false;
+    if (Tokens.weekLeft() > 0) { w.used += 1; src = 'week'; }
+    else if (Tokens.adLeft() > 0) { w.adUsed += 1; src = 'ad'; }
+    else if (Tokens.bought() > 0) { const v = Tokens.rec(); v.used += 1; Tokens.putRec(v); src = 'buy'; }
+    if (src) { try { document.dispatchEvent(new CustomEvent('sf:token', { detail: Object.assign({ src }, ctx || {}) })); } catch (e) { /* yok */ } }
+    return src;
   },
 
   // reklam izlet, tamamlanırsa +1 token (Promise<boolean>)
@@ -94,10 +97,20 @@ const Tokens = {
 
   // ---------- token paketleri (tekrar alınabilir, App Store / Google Play) ----------
   PACKS: {
-    s: { id: 'starfoot_tok_10', n: 10 },
-    m: { id: 'starfoot_tok_25', n: 25 },
-    l: { id: 'starfoot_tok_70', n: 70 },
-    x: { id: 'starfoot_tok_160', n: 160 },
+    s: { id: 'starfoot_tok_10', n: 15 },
+    m: { id: 'starfoot_tok_25', n: 35 },
+    l: { id: 'starfoot_tok_70', n: 100 },
+    x: { id: 'starfoot_tok_160', n: 220 },
+  },
+  // başlangıç paketi: bir kerelik (kalıcı ürün) 40 token + her kariyerde 4 şık parça
+  STARTER: { id: 'starfoot_starter', n: 40, items: ['tux', 'leather', 'sunglasses', 'chain'] },
+  STARTER_KEY: 'sf_starter',
+  // ilk token paketinde iki katı; Premium / Premium+ / Diamond sahiplerine her pakette +%20
+  bonusOf(v, base) {
+    let n = base, why = [];
+    if (!v.first) { n += base; why.push('x2'); }
+    if (Tokens.paid()) { const b = Math.ceil(base * 0.2); n += b; why.push('+20%'); }
+    return { n, why };
   },
   price: {},
   loaded: false,
@@ -106,8 +119,8 @@ const Tokens = {
     const P = Tokens.plugin();
     if (!P) return false;
     try {
-      const r = await P.getProducts({ productIdentifiers: Object.values(Tokens.PACKS).map((x) => x.id), productType: 'inapp' });
-      (r && r.products || []).forEach((pr) => { const k = Object.keys(Tokens.PACKS).find((q) => Tokens.PACKS[q].id === pr.identifier); if (k) Tokens.price[k] = { s: pr.priceString, n: Number(pr.price) || 0, c: pr.currencyCode || '' }; });
+      const r = await P.getProducts({ productIdentifiers: Object.values(Tokens.PACKS).map((x) => x.id).concat([Tokens.STARTER.id]), productType: 'inapp' });
+      (r && r.products || []).forEach((pr) => { const k = pr.identifier === Tokens.STARTER.id ? 'starter' : Object.keys(Tokens.PACKS).find((q) => Tokens.PACKS[q].id === pr.identifier); if (k) Tokens.price[k] = { s: pr.priceString, n: Number(pr.price) || 0, c: pr.currencyCode || '' }; });
       Tokens.loaded = true;
       return true;
     } catch (e) { return false; }
@@ -121,7 +134,7 @@ const Tokens = {
         const r = await F.readFile({ path: 'saves/tokens.txt', directory: SaveBak.DIR, encoding: 'utf8' });
         const b = JSON.parse(r.data);
         if (b && typeof b.got === 'number' && typeof b.used === 'number') {
-          v = { got: Math.max(v.got, b.got), used: Math.max(v.used, b.used), tx: Array.from(new Set((v.tx || []).concat(b.tx || []))) };
+          v = { got: Math.max(v.got, b.got), used: Math.max(v.used, b.used), tx: Array.from(new Set((v.tx || []).concat(b.tx || []))), first: v.first || b.first ? 1 : 0 };
         }
       }
     } catch (e) { /* yedek yok */ }
@@ -131,17 +144,43 @@ const Tokens = {
     } catch (e) { /* yok */ }
     if (v.tx.length > 400) v.tx = v.tx.slice(-400);
     Tokens.putRec(v);
+    Tokens.grantStarter();
   },
+  // bir mağaza işlemini sayar (aynı işlem bir kez); eklenen token sayısını döner (0 = eklenmedi)
   credit(v, pid, tid) {
+    if (pid === Tokens.STARTER.id) {
+      // başlangıç paketi tek seferlik: işlem numarası ne olursa olsun bir kez sayılır
+      try { localStorage.setItem(Tokens.STARTER_KEY, '1'); } catch (e) { /* yok */ }
+      if (v.tx.indexOf('starter') >= 0) return 0;
+      v.tx.push('starter');
+      v.got += Tokens.STARTER.n;
+      return Tokens.STARTER.n;
+    }
     const x = Object.values(Tokens.PACKS).find((q) => q.id === pid);
-    if (!x || !tid) return false;
-    if (v.tx.indexOf(String(tid)) >= 0) return false;
+    if (!x || !tid) return 0;
+    if (v.tx.indexOf(String(tid)) >= 0) return 0;
     v.tx.push(String(tid));
-    v.got += x.n;
-    return true;
+    const b = Tokens.bonusOf(v, x.n);
+    v.first = 1;
+    v.got += b.n;
+    return b.n;
+  },
+  starterOwned() { try { return localStorage.getItem(Tokens.STARTER_KEY) === '1'; } catch (e) { return false; } },
+  // başlangıç paketinin kıyafetleri: sahibi olunca her kariyerin gardırobuna eklenir
+  grantStarter() {
+    try {
+      if (!Tokens.starterOwned() || typeof Game === 'undefined' || !Game.state || !Game.p) return;
+      const p = Game.p;
+      if (!p.wardrobe || typeof p.wardrobe !== 'object') p.wardrobe = { own: {}, wear: null, acc: {} };
+      if (!p.wardrobe.own) p.wardrobe.own = {};
+      let add = false;
+      Tokens.STARTER.items.forEach((k) => { if (!p.wardrobe.own[k]) { p.wardrobe.own[k] = 1; add = true; } });
+      if (add) Game.save();
+    } catch (e) { /* yok */ }
   },
   async buy(k) {
-    const P = Tokens.plugin(), x = Tokens.PACKS[k];
+    const P = Tokens.plugin(), x = k === 'starter' ? Tokens.STARTER : Tokens.PACKS[k];
+    if (k === 'starter' && Tokens.starterOwned()) return false;
     const T2 = (q) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(q) : q);
     if (!P || !x || Premium.busy) return false;
     if (!Tokens.price[k]) { await Tokens.load(); if (!Tokens.price[k]) { Game.toast(T2('Token paketleri çok yakında!'), 'info'); return false; } }
@@ -153,8 +192,9 @@ const Tokens = {
       if (t) {
         const v = Tokens.rec();
         // işlem numarası yoksa (çok nadir) yine de bir kez sayılsın
-        if (!Tokens.credit(v, x.id, t.transactionId || ('l' + Date.now()))) { /* zaten sayılmış */ }
+        const added = Tokens.credit(v, x.id, t.transactionId || ('l' + Date.now()));
         Tokens.putRec(v);
+        if (k === 'starter') Tokens.grantStarter();
         ok = true;
         const pr = Tokens.price[k] || {};
         const m = { item_id: x.id, item_name: 'StarFoot Tokens ' + x.n };
@@ -163,7 +203,7 @@ const Tokens = {
         if (t.transactionId) m.transaction_id = String(t.transactionId);
         Premium.track('token_purchase', m);
         Premium.track('purchase', m);
-        Game.toast(`⭐ +${x.n} ${T2('Yıldız Token')}`, 'good');
+        Game.toast(`⭐ +${added || x.n} ${T2('Yıldız Token')}${k === 'starter' ? ' · ' + T2('Yeni kıyafetler gardırobunda') : ''}`, 'good');
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
@@ -183,16 +223,23 @@ const Tokens = {
     const esc = (t) => (typeof U !== 'undefined' && U.esc ? U.esc(t) : String(t));
     const can = !!Tokens.plugin();
     const w = Tokens.wk();
+    const rv = Tokens.rec();
+    const BONUS = { m: '+17%', l: '+33%', x: '+47%' };
     const rows = Object.keys(Tokens.PACKS).map((k) => {
-      const x = Tokens.PACKS[k], pr = Tokens.price[k];
-      const tag = k === 'l' ? `<span class="tk-tag">${esc(T2('En popüler'))}</span>` : k === 'x' ? `<span class="tk-tag">${esc(T2('En iyi değer'))}</span>` : '';
+      const x = Tokens.PACKS[k], pr = Tokens.price[k], bo = Tokens.bonusOf(rv, x.n);
+      const tag = k === 'l' ? `<span class="tk-tag">${esc(T2('En popüler'))} · ${BONUS[k]}</span>` : k === 'x' ? `<span class="tk-tag">${esc(T2('En iyi değer'))} · ${BONUS[k]}</span>` : BONUS[k] ? `<span class="tk-tag">${BONUS[k]}</span>` : '';
+      const extra = bo.n > x.n ? `<span class="tk-bonus">${esc(T2('Sana'))}: ⭐ ${bo.n}</span>` : '';
       const btn = !can ? '' : `<button type="button" class="btn btn-play tk-buy" data-tkbuy="${k}"${pr ? '' : ' disabled'}>${pr ? esc(pr.s) : esc(T2('Yakında'))}</button>`;
-      return `<div class="tk-row"><span class="tk-n">⭐ ${x.n}</span><span class="tk-l">${esc(T2('Yıldız Token'))}${tag}</span>${btn}</div>`;
+      return `<div class="tk-row"><span class="tk-n">⭐ ${x.n}</span><span class="tk-l">${esc(T2('Yıldız Token'))}${tag}${extra}</span>${btn}</div>`;
     }).join('');
+    const firstTxt = !rv.first ? `<div class="tk-first">🎁 ${esc(T2('İlk token alımında iki katı token!'))}</div>` : '';
+    const premTxt = Tokens.paid() ? `<div class="tk-prem">⭐ ${esc(T2('Premium ayrıcalığı: her pakette +%20 token'))}</div>` : '';
+    const st = Tokens.STARTER, spr = Tokens.price.starter;
+    const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-row tk-starter"><span class="tk-n">🎁</span><span class="tk-l"><b>${esc(T2('Başlangıç paketi'))}</b><small>⭐ ${st.n} ${esc(T2('Yıldız Token'))} + ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><span class="tk-tag">${esc(T2('Tek seferlik'))}</span></span><button type="button" class="btn btn-play tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;
     const m = Game.modal(`<h2>⭐ ${esc(T2('Yıldız Token'))}</h2>
       <p class="tk-bal">${esc(T2('Bakiye'))}: <b>${Tokens.left()}</b> · <small>${esc(T2('Bu hafta'))}: ${Tokens.weekLeft()}/${Tokens.weekly()}${w.ads - w.adUsed > 0 ? ` · ${esc(T2('Reklamla'))}: ${w.ads - w.adUsed}` : ''} · ${esc(T2('Satın alınan'))}: ${Tokens.bought()}</small></p>
       <p class="muted">${esc(T2('Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.'))}</p>
-      <div class="tk-list">${rows}</div>
+      ${firstTxt}${premTxt}<div class="tk-list">${starter}${rows}</div>
       ${can ? '' : `<p class="muted">${esc(T2('Token paketleri mağaza uygulamasında satın alınabilir.'))}</p>`}`, [{ t: T2('Kapat'), cls: 'btn-ghost' }]);
     const bind = (root) => {
       if (!root || !root.querySelectorAll) return;
@@ -201,14 +248,16 @@ const Tokens = {
     bind(m && m.nodeType ? m : document.getElementById('modal'));
     if (can && !Tokens.loaded) Tokens.load().then(() => {
       document.querySelectorAll('[data-tkbuy]').forEach((b) => { const pr = Tokens.price[b.dataset.tkbuy]; if (pr) { b.textContent = pr.s; b.disabled = false; } });
+      // başlangıç paketi fiyatı sonradan geldiyse pencereyi yeniden çiz
+      if (Tokens.price.starter && !Tokens.starterOwned() && !document.querySelector('[data-tkbuy="starter"]') && document.querySelector('.tk-list')) Tokens.shop();
     });
   },
 };
 // 3D ev ve mekânlardaki "⭐ N token" göstergesine dokununca token penceresi açılır
 try {
-  document.addEventListener('click', (e) => { const t = e.target && e.target.closest && e.target.closest('.h3-apb'); if (t && typeof Game !== 'undefined' && Game.state) Tokens.shop(); }, true);
+  document.addEventListener('click', (e) => { const t = e.target && e.target.closest && e.target.closest('.h3-apb'); if (t && typeof Game !== 'undefined' && Game.state) Tokens.shop(); if (Tokens.starterOwned()) Tokens.grantStarter(); }, true);
   const css = document.createElement('style');
-  css.textContent = '.h3-apb{cursor:pointer}.tk-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}.tk-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.tk-n{font-weight:800;color:#ffcf3f;min-width:64px}.tk-l{flex:1;min-width:0;display:flex;flex-direction:column}.tk-tag{font-size:11px;color:#7fe0a5}.tk-buy{flex:none;min-width:92px}.tk-bal b{color:#ffcf3f}';
+  css.textContent = '.h3-apb{cursor:pointer}.tk-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}.tk-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.tk-n{font-weight:800;color:#ffcf3f;min-width:64px}.tk-l{flex:1;min-width:0;display:flex;flex-direction:column}.tk-tag{font-size:11px;color:#7fe0a5}.tk-buy{flex:none;min-width:92px}.tk-bal b{color:#ffcf3f}.tk-bonus{font-size:12px;color:#ffd76a;font-weight:700}.tk-first,.tk-prem{background:rgba(255,207,63,.12);border:1px solid rgba(255,207,63,.35);color:#ffd76a;border-radius:10px;padding:8px 10px;font-weight:700;margin:6px 0}.tk-starter{border-color:rgba(127,224,165,.5);background:rgba(127,224,165,.08)}.tk-starter small{opacity:.8}';
   document.head.appendChild(css);
 } catch (e) { /* yok */ }
 // açılışta yedek ve mağaza kayıtlarından satın alınan tokenleri geri getir (mağaza bilgisi gelene kadar birkaç kez dener)
