@@ -523,6 +523,7 @@
 "lang-zh.js",
 "lifex.js",
 "lpath.js",
+"places.js",
 "plusx.js",
 "school.js",
 "star.js",
@@ -5470,6 +5471,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"places.js",
 "star.js"
 ],
 "Asker": [
@@ -5622,7 +5624,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"places.js"
 ],
 "Ten rengi": [
 "coach3.js",
@@ -5653,7 +5656,6 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"places.js",
 "profedit.js",
 "star.js"
 ],
@@ -8896,7 +8898,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
-"match.js"
+"match.js",
+"places.js"
 ],
 "Orta: dengeli, standart deneyim.": [
 "coachdiff.js",
@@ -68736,6 +68739,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"places.js",
 "star.js",
 "starlife.js"
 ],
@@ -142800,8 +142804,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"places.js"
+"lang-zh.js"
 ],
 "Bir saç modeli, renk ya da sakal seç; önizleme karakterinde görünür.": [
 "lang-ar.js",
@@ -142813,8 +142816,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"places.js"
+"lang-zh.js"
 ],
 "Yeni tarz, yeni enerji.": [
 "lang-ar.js",
@@ -143381,8 +143383,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"places.js"
+"lang-zh.js"
 ],
 "Bir yer ve desen seç; önizleme karakterinde görünür.": [
 "lang-ar.js",
@@ -143448,6 +143449,429 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js"
+],
+"Satın alınan": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Purchased": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Reklamla": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"From ads": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Every activity in city places and at home costs 1 token. Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Haritadaki mekânlarda ve evde her aktivite 1 token harcar.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Every activity in city places and at home costs 1 token.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Weekly tokens refresh every week; tokens you buy never expire and work in all your careers.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İlk token alımında iki katı token!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Double tokens on your first token purchase!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Premium ayrıcalığı: her pakette +%20 token": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Premium perk: +20% tokens in every pack": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Başlangıç paketi": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Starter Pack": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"tuxedo, leather jacket, sunglasses and chain (in every career)": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Tek seferlik": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"One-time": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Sana": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"You get": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"En popüler": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Most popular": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"En iyi değer": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Best value": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Token satın al": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Buy tokens": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Token paketleri çok yakında!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Token packs are coming soon!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Token paketleri mağaza uygulamasında satın alınabilir.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"Token packs can be bought in the store app.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"Yeni kıyafetler gardırobunda": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"tokens.js"
+],
+"New outfits are in your wardrobe": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -234528,6 +234952,270 @@
 "lang-zh.js"
 ],
 "YILDIZ DESENİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SATIN ALINAN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"PURCHASED": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"REKLAMLA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"FROM ADS": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"İLK TOKEN ALIMINDA İKİ KATI TOKEN!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DOUBLE TOKENS ON YOUR FIRST TOKEN PURCHASE!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BAŞLANGIÇ PAKETİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"STARTER PACK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TEK SEFERLİK": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ONE-TIME": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SANA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YOU GET": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"EN POPÜLER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"MOST POPULAR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"EN İYİ DEĞER": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BEST VALUE": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOKEN SATIN AL": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"BUY TOKENS": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOKEN PAKETLERİ ÇOK YAKINDA!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"TOKEN PACKS ARE COMING SOON!": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YENİ KIYAFETLER GARDIROBUNDA": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"NEW OUTFITS ARE IN YOUR WARDROBE": [
 "lang-ar.js",
 "lang-de.js",
 "lang-en.js",
@@ -367948,9 +368636,6 @@
 "lang-en.js"
 ],
 "DRIBBLED PAST HIS OPPONENTS!": [
-"lang-en.js"
-],
-"PURCHASED": [
 "lang-en.js"
 ],
 "KEEPY-UPS, NOT BAD": [
@@ -638165,6 +638850,30 @@
 "Moral +3 · Enerji +3": [
 "places.js"
 ],
+"Seçili": [
+"places.js"
+],
+"Kıvırcık & Örgü": [
+"places.js"
+],
+"Özel": [
+"places.js"
+],
+"Yeni görünümün hazır": [
+"places.js"
+],
+"Kel modelde uç boyası görünmez.": [
+"places.js"
+],
+"Bir model, renk ya da sakal seç; önizleme karakterinde görünür.": [
+"places.js"
+],
+"Dövmen hazır": [
+"places.js"
+],
+"Dövme kaldırıldı": [
+"places.js"
+],
 "[data-p3],[data-p3act],[data-p3ui],[data-wd]": [
 "places.js"
 ],
@@ -638610,55 +639319,10 @@
 "saves/tokens.txt": [
 "tokens.js"
 ],
-"Token satın al": [
-"tokens.js"
-],
-"Token paketleri çok yakında!": [
-"tokens.js"
-],
 "StarFoot Tokens": [
 "tokens.js"
 ],
-"Yeni kıyafetler gardırobunda": [
-"tokens.js"
-],
 ".tk-bal b": [
-"tokens.js"
-],
-"En popüler": [
-"tokens.js"
-],
-"En iyi değer": [
-"tokens.js"
-],
-"Sana": [
-"tokens.js"
-],
-"İlk token alımında iki katı token!": [
-"tokens.js"
-],
-"Premium ayrıcalığı: her pakette +%20 token": [
-"tokens.js"
-],
-"Başlangıç paketi": [
-"tokens.js"
-],
-"smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)": [
-"tokens.js"
-],
-"Tek seferlik": [
-"tokens.js"
-],
-"Reklamla": [
-"tokens.js"
-],
-"Satın alınan": [
-"tokens.js"
-],
-"Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.": [
-"tokens.js"
-],
-"Token paketleri mağaza uygulamasında satın alınabilir.": [
 "tokens.js"
 ],
 "{} Eğitime başla": [

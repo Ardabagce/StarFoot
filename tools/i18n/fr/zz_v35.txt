@@ -1,0 +1,8 @@
+12211|Bouclés et tresses
+12212|Spécial
+12213|Sélection
+12214|La coloration des pointes ne se voit pas sur un crâne rasé.
+12215|Ton nouveau look est prêt
+12216|Ton tatouage est prêt
+12217|Tatouage retiré
+12218|Choisis une coupe, une couleur ou une barbe ; l'aperçu s'affiche sur ton personnage.

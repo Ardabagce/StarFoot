@@ -1,0 +1,8 @@
+12211|Rizado y trenzas
+12212|Especial
+12213|Seleccionado
+12214|El tinte de puntas no se ve con la cabeza rapada.
+12215|Tu nuevo look está listo
+12216|Tu tatuaje está listo
+12217|Tatuaje eliminado
+12218|Elige un corte, color o barba; la vista previa aparece en tu personaje.

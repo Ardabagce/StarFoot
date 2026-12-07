@@ -643,9 +643,9 @@ const Home3D = (() => {
     const W = fr ? Math.max(fr.w, fr.d) + 1 : R.N, cx = fr ? fr.x + fr.w / 2 : R.N / 2 - 0.2, cz = fr ? fr.y + fr.d / 2 : R.N / 2 - 0.2;
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
     const fit = Math.max((W * 1.5 + 0.8) / 2 / Math.tan(hf / 2), (W * 0.95 + 1.6) / 2 / Math.tan(vf / 2));
-    const zoom = R.zoom || 1, follow = fr ? 0.1 : zoom < 0.95 ? 0.7 : 0.06;
+    const zoom = R.zoom || 1;
     R.dist = R.dist == null ? fit * zoom : R.dist + (Math.max(4, fit * zoom) - R.dist) * (R.gest ? 1 : t);
-    const pan = R.pan || { x: 0, z: 0 }, tx = cx + ((R.pl.x + 0.5) - cx) * follow + pan.x, tz = cz + ((R.pl.y + 0.5) - cz) * follow + pan.z;
+    const [tx, tz] = camAim(R, { cx, cz, x0: fr ? fr.x : 0, z0: fr ? fr.y : 0, x1: fr ? fr.x + fr.w : R.N, z1: fr ? fr.y + fr.d : R.N, base: fr ? 0.1 : 0.06, t, hf });
     const tt = R.gest ? 1 : t; // parmakla sürüklerken gecikmesiz
     R.camAt.x += (tx - R.camAt.x) * tt; R.camAt.z += (tz - R.camAt.z) * tt;
     const k = R.dist / 17.62;
@@ -671,6 +671,7 @@ const Home3D = (() => {
     if (path === null) { toast('Oraya yol yok', 'bad'); return; }
     if (Math.abs(R.pl.x - sx) > 0.01 || Math.abs(R.pl.y - sy) > 0.01) path.unshift([sx, sy]);
     R.pl.path = path; R.pl.cb = cb || null; R.pl.pose = null;
+    if (path.length) R.recenter = true; // yürürken kamera oyuncuya döner (kaydırma yavaşça sıfırlanır)
     if (!path.length && cb) cb();
   }
   function lerpAng(a, b, t) { const d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; }
@@ -823,7 +824,7 @@ const Home3D = (() => {
     R.el.querySelector('.h3-sub').textContent = `${R.info.name} · ${R.info.m2} m² · ${(typeof I18N !== 'undefined' && I18N.t ? I18N.t('Konfor') : 'Konfor')} ${comfort()}`;
     R.el.querySelector('.h3-ap').textContent = typeof Tokens !== 'undefined' ? Tokens.left() : Game.state.ap;
     bar.classList.toggle('p3-uibar', !!R.ward);
-    if (R.ward) { bar.innerHTML = Places.wardHTML(R.ward); return; }
+    if (R.ward) { const draw = () => { bar.innerHTML = Places.wardHTML(R.ward); }; if (Places.keepScroll) Places.keepScroll(bar, draw); else draw(); return; }
     if (R.deco.on) {
       const inv = R.lay.filter((o) => !o.placed), sel = R.lay.find((o) => o.id === R.deco.sel);
       bar.innerHTML = `<div class="h3-hint">${sel ? `<b>${esc(label(sel))}</b> <span>Taşımak için boş zemine dokun.</span>` : 'Taşımak istediğin eşyaya dokun, sonra boş zemine dokun.'}</div>
@@ -867,13 +868,32 @@ const Home3D = (() => {
   }
   // ---------- dokunma: tek parmak sürükle = gezin, iki parmak = yakınlaştır, dokun = seç/yürü ----------
   const ZMIN = 0.2, ZMAX = 1.25;
+  // kamera bakış noktası (3D ev ve mekânlar): yakınlaştıkça oyuncuyu daha sıkı takip eder; oyuncu yürüyünce
+  // parmakla kaydırma yavaşça sıfırlanır (boş alana kayıp kalmaz); bakış noktası oda sınırlarının içinde tutulur
+  // o: { cx, cz: oda merkezi, x0, z0, x1, z1: sınırlar, base: uzakken takip oranı, t: yumuşatma, hf: yatay görüş açısı }
+  function camAim(st, o) {
+    const z = st.zoom || 1, pan = st.pan || (st.pan = { x: 0, z: 0 });
+    if (st.recenter && !st.gest) {
+      const k = Math.min(1, o.t * 0.8); pan.x -= pan.x * k; pan.z -= pan.z * k;
+      if (Math.abs(pan.x) + Math.abs(pan.z) < 0.01) { pan.x = 0; pan.z = 0; st.recenter = false; }
+    }
+    const fl = z >= 1 ? o.base : o.base + (1 - o.base) * Math.min(1, (1 - z) / 0.45);
+    const bx = o.cx + (st.pl.x + 0.5 - o.cx) * fl, bz = o.cz + (st.pl.y + 0.5 - o.cz) * fl;
+    const vis = (st.dist || 10) * Math.tan(o.hf / 2) * 0.6;
+    const mx = Math.min((o.x1 - o.x0) / 2, Math.max(0.5, vis)), mz = Math.min((o.z1 - o.z0) / 2, Math.max(0.5, vis));
+    // oda tamamen sığıyorsa aralık merkeze (cx, cz) daralır: tam görünümün çerçevesi değişmez
+    const tx = Math.max(Math.min(o.x0 + mx, o.cx), Math.min(Math.max(o.x1 - mx, o.cx), bx + pan.x)), tz = Math.max(Math.min(o.z0 + mz, o.cz), Math.min(Math.max(o.z1 - mz, o.cz), bz + pan.z));
+    if (st.gest) { pan.x = tx - bx; pan.z = tz - bz; } // sınırda sürüklemeye devam edilirse kaydırma birikmesin
+    return [tx, tz];
+  }
   function gesture(cv, st, size, tap) {
     const pts = new Map(); let g = null;
     const clampPan = () => { const n = size() * 0.55; st.pan.x = Math.max(-n, Math.min(n, st.pan.x)); st.pan.z = Math.max(-n, Math.min(n, st.pan.z)); };
     const down = (e) => {
       try { cv.setPointerCapture(e.pointerId); } catch (x) { /* yok */ }
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pts.size === 1) g = { x: e.clientX, y: e.clientY, moved: false, multi: false, px: st.pan.x, pz: st.pan.z };
+      st.recenter = false; // parmak değince otomatik ortalama durur
+      if (pts.size === 1) g = { x: e.clientX, y: e.clientY, moved: false, multi: false, px: st.pan.x, pz: st.pan.z, yaw: st.yaw || 0, pitch: st.pitch || 0 };
       else if (pts.size === 2 && g) { const v = [...pts.values()]; g.multi = true; g.moved = true; g.d0 = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y); g.z0 = st.zoom || 1; }
     };
     const move = (e) => {
@@ -884,6 +904,8 @@ const Home3D = (() => {
       const dx = e.clientX - g.x, dy = e.clientY - g.y;
       if (!g.moved && Math.hypot(dx, dy) < 9) return;
       g.moved = true; st.gest = true;
+      // yakın çekim (berber / dövme / terzi): tek parmak sürükleme karakterin etrafında döndürür
+      if (st.orbit) { st.yaw = g.yaw - dx * 0.011; st.pitch = Math.max(-0.35, Math.min(0.75, g.pitch + dy * 0.005)); return; }
       // ekran sağı = dünya (1,0,-1)/√2, ekran yukarısı ≈ dünya (-1,0,-1)/√2 (eğik bakış payıyla)
       const h = cv.clientHeight || 1, wpp = 2 * (st.dist || 10) * Math.tan(st.cam.fov * Math.PI / 360) / h, s = wpp / Math.SQRT2, s2 = s * 1.6;
       st.pan.x = g.px - dx * s - dy * s2; st.pan.z = g.pz + dx * s - dy * s2;
@@ -1079,7 +1101,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
   return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();

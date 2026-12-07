@@ -1785,6 +1785,6 @@
     return ctl;
   }
 
-  var HomeChar = { make: make, HAIR: HAIR3.slice(), BEARDS: BEARD3.slice(), OUTFITS: Object.keys(FASH), FASH: FASH, ACC: ACC3.slice(), TATTOOS: TAT3.slice(), TAT_SLOTS: TATSLOTS.slice(), tat: tatOf };
+  var HomeChar = { make: make, HAIR: HAIR3.slice(), BEARDS: BEARD3.slice(), OUTFITS: Object.keys(FASH), FASH: FASH, ACC: ACC3.slice(), TATTOOS: TAT3.slice(), TAT_SLOTS: TATSLOTS.slice(), tat: tatOf, drawTat: drawTat };
   window.HomeChar = HomeChar;
 })();

@@ -82,10 +82,11 @@ const Places = (() => {
   function playerChar(forced, over) {
     const a = ageScale(), cc = clubCols();
     let ex = null; try { ex = charExtras(Game.p, over); } catch (e) { ex = null; }
-    const outfit = forced || 'casual';
-    const opts = { shirt: outfit === 'kit' ? cc[0] : outfit === 'swim' ? '#2e6fd0' : cc[0], shirt2: cc[1], number: outfit === 'kit' ? (Game.p.shirt || 10) : null, kid: a.kid, scale: a.scale, head: a.head, outfit, pants: '#2d3a55' };
-    if (ex && !forced && ex.wear) opts.wear = ex.wear;
-    if (ex && (!forced || forced === 'swim')) opts.acc = ex.acc;
+    const bare = !!(over && over.bare); // dövme önizlemesi: üst çıplak (kayıtlı kıyafet değişmez)
+    const outfit = bare ? 'swim' : forced || 'casual';
+    const opts = { shirt: outfit === 'kit' ? cc[0] : outfit === 'swim' ? (bare ? '#2d3a55' : '#2e6fd0') : cc[0], shirt2: cc[1], number: outfit === 'kit' ? (Game.p.shirt || 10) : null, kid: a.kid, scale: a.scale, head: a.head, outfit, pants: '#2d3a55' };
+    if (ex && !forced && !bare && ex.wear) opts.wear = ex.wear;
+    if (ex && (!forced || forced === 'swim' || bare)) opts.acc = ex.acc;
     const c = mkChar(ex ? ex.look : meLook(), opts);
     if (c) return c;
     const f = K.makeChar(); return f;
@@ -205,6 +206,165 @@ const Places = (() => {
   const itemCols = (k) => (OUT[k] ? OUT[k][3] : ACCS[k] ? ACCS[k][2] : []);
   const sameJ = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+  // ----- arayüz simgeleri: saç / sakal / dövme / kıyafet küçük çizimleri (canvas, ağ yok; önbellekli) -----
+  const ICO = new Map();
+  function icon(key, draw) {
+    if (ICO.has(key)) return ICO.get(key);
+    let u = '';
+    try { const c = document.createElement('canvas'); c.width = 96; c.height = 96; const g = c.getContext('2d'); if (g) { draw(g); u = c.toDataURL(); } } catch (e) { u = ''; }
+    if (ICO.size > 600) ICO.clear();
+    ICO.set(key, u); return u;
+  }
+  function tone(h, f) {
+    const n = parseInt(String(h || '#888888').slice(1, 7), 16); if (isNaN(n)) return h;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))));
+    return '#' + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => ch(v).toString(16).padStart(2, '0')).join('');
+  }
+  const ell = (g, x, y, rx, ry, r) => { g.beginPath(); g.ellipse(x, y, rx, ry, r || 0, 0, Math.PI * 2); g.fill(); };
+  // baş ve omuzlar (önden)
+  function bust(g, skin, big) {
+    const hy = big ? 46 : 52, ry = big ? 27 : 23, rx = big ? 23 : 19;
+    if (!big) { g.fillStyle = '#3a4566'; ell(g, 48, 100, 36, 20); g.fillStyle = tone(skin, 0.88); g.fillRect(41, 68, 14, 16); }
+    g.fillStyle = skin; ell(g, 48 - rx, hy + 2, 4, 6); ell(g, 48 + rx, hy + 2, 4, 6); ell(g, 48, hy, rx, ry);
+    g.fillStyle = '#20232b'; ell(g, 48 - rx * 0.4, hy + 1, 2.2, 2.6); ell(g, 48 + rx * 0.4, hy + 1, 2.2, 2.6);
+    g.strokeStyle = tone(skin, 0.6); g.lineWidth = 1.6; g.beginPath(); g.moveTo(48 - 5, hy + ry * 0.55); g.quadraticCurveTo(48, hy + ry * 0.62, 48 + 5, hy + ry * 0.55); g.stroke();
+    return { hy, rx, ry };
+  }
+  // saçın kafa üstü kısmı: t = tepe, s = yan alt, f = perçem, e = yan genişlik
+  function cap(g, t, s, f, e) {
+    e = e || 0;
+    g.beginPath(); g.moveTo(28 - e, s);
+    g.bezierCurveTo(26 - e, t + 4, 36, t, 48, t); g.bezierCurveTo(60, t, 70 + e, t + 4, 68 + e, s);
+    g.quadraticCurveTo(64, f - 3, 56, f); g.quadraticCurveTo(48, f + 1.5, 40, f); g.quadraticCurveTo(32, f - 3, 28 - e, s);
+    g.closePath(); g.fill();
+  }
+  function hairIcon(st, hc, skin, tips) {
+    return icon(['h', st, hc, skin, tips || ''].join('|'), (g) => {
+      const H = hc, D = tone(hc, 0.72), Lt = tone(hc, 1.35);
+      g.translate(48, 50); g.scale(1.28, 1.28); g.translate(-48, -50); // baş simgeyi doldursun
+      // arkada kalan saç
+      g.fillStyle = D;
+      if (st === 'long') { g.beginPath(); g.moveTo(26, 40); g.lineTo(22, 86); g.quadraticCurveTo(48, 94, 74, 86); g.lineTo(70, 40); g.fill(); }
+      if (st === 'mullet') { g.beginPath(); g.moveTo(29, 52); g.lineTo(30, 80); g.quadraticCurveTo(48, 86, 66, 80); g.lineTo(67, 52); g.fill(); }
+      if (st === 'afro') { g.fillStyle = H; ell(g, 48, 42, 33, 30); }
+      if (st === 'bun') { g.fillStyle = H; ell(g, 48, 20, 10, 9); }
+      if (st === 'topknot') { g.fillStyle = H; ell(g, 48, 18, 7, 7); }
+      if (st === 'pony') { g.fillStyle = H; g.beginPath(); g.moveTo(64, 34); g.quadraticCurveTo(84, 44, 76, 82); g.quadraticCurveTo(70, 60, 62, 46); g.fill(); }
+      bust(g, skin);
+      g.fillStyle = H;
+      const fade = (a) => { g.globalAlpha = a; cap(g, 28, 56, 36, 1); g.globalAlpha = 1; };
+      switch (st) {
+        case 'buzz': g.globalAlpha = 0.6; cap(g, 28, 50, 34); g.globalAlpha = 1; break;
+        case 'crew': cap(g, 25, 48, 35); g.fillRect(36, 25, 24, 5); break;
+        case 'fade': fade(0.4); cap(g, 24, 40, 35, -3); break;
+        case 'undercut': fade(0.35); g.beginPath(); g.moveTo(30, 42); g.bezierCurveTo(28, 18, 60, 12, 70, 28); g.quadraticCurveTo(68, 38, 60, 38); g.quadraticCurveTo(44, 30, 30, 42); g.fill(); break;
+        case 'quiff': cap(g, 26, 48, 36); ell(g, 46, 27, 15, 9, -0.25); g.fillStyle = Lt; ell(g, 44, 24, 6, 2.5, -0.3); break;
+        case 'pompadour': cap(g, 26, 48, 36); ell(g, 48, 24, 21, 12); g.fillStyle = Lt; ell(g, 46, 19, 9, 3, -0.15); break;
+        case 'slick': cap(g, 25, 48, 33); g.strokeStyle = Lt; g.lineWidth = 1.5; [40, 48, 56].forEach((x) => { g.beginPath(); g.moveTo(x, 34); g.quadraticCurveTo(x, 27, x + 2, 25); g.stroke(); }); break;
+        case 'side': cap(g, 26, 50, 37); g.strokeStyle = tone(skin, 0.95); g.lineWidth = 1.6; g.beginPath(); g.moveTo(38, 29); g.lineTo(37, 37); g.stroke(); break;
+        case 'crop': cap(g, 26, 48, 40); g.fillRect(34, 36, 28, 5); break;
+        case 'curly': case 'curltop':
+          if (st === 'curly') cap(g, 27, 52, 37); else fade(0.4);
+          for (let i = 0; i < 11; i++) { const a = Math.PI * (1.05 + i * 0.09), r = 20; ell(g, 48 + Math.cos(a) * r, 46 + Math.sin(a) * r * 1.05, 6.5, 6.5); }
+          if (st === 'curltop') ell(g, 48, 28, 14, 8);
+          break;
+        case 'afro': cap(g, 22, 54, 37, 4); break;
+        case 'dreads': cap(g, 27, 50, 36); g.strokeStyle = H; g.lineWidth = 5; g.lineCap = 'round'; [27, 32, 64, 69].forEach((x, i) => { g.beginPath(); g.moveTo(x, 44); g.lineTo(x + (i < 2 ? -3 : 3), 82); g.stroke(); }); break;
+        case 'braids': cap(g, 27, 50, 35); g.strokeStyle = D; g.lineWidth = 1.6; [36, 42, 48, 54, 60].forEach((x) => { g.beginPath(); g.moveTo(x, 35); g.lineTo(x + (x - 48) * 0.3, 28); g.stroke(); }); break;
+        case 'bun': cap(g, 27, 48, 35); break;
+        case 'topknot': cap(g, 27, 48, 34); break;
+        case 'long': cap(g, 26, 58, 38, 3); break;
+        case 'pony': cap(g, 27, 50, 35); break;
+        case 'mohawk': g.globalAlpha = 0.35; cap(g, 29, 52, 35); g.globalAlpha = 1; g.beginPath(); g.moveTo(42, 36); g.lineTo(41, 18); g.quadraticCurveTo(48, 8, 55, 18); g.lineTo(54, 36); g.fill(); break;
+        case 'fauxhawk': cap(g, 27, 48, 35); g.beginPath(); g.moveTo(36, 32); g.quadraticCurveTo(48, 6, 60, 32); g.fill(); break;
+        case 'spiky': cap(g, 27, 48, 35); for (let i = 0; i < 6; i++) { const x = 31 + i * 7; g.beginPath(); g.moveTo(x - 4, 31); g.lineTo(x + 1, 15 + (i % 2) * 4); g.lineTo(x + 6, 31); g.fill(); } break;
+        case 'mullet': cap(g, 26, 52, 35); break;
+        case 'bowl': cap(g, 24, 56, 42, 2); g.fillRect(31, 38, 34, 5); break;
+        case 'wavy': cap(g, 26, 50, 37, 1); for (let i = 0; i < 5; i++) ell(g, 34 + i * 7, 27 + (i % 2) * 2, 6, 5); break;
+        case 'flattop': cap(g, 26, 48, 35); g.fillRect(30, 17, 36, 14); break;
+        case 'design': g.globalAlpha = 0.6; cap(g, 28, 50, 34); g.globalAlpha = 1; g.strokeStyle = tone(skin, 1.1); g.lineWidth = 1.6; g.beginPath(); g.moveTo(30, 40); g.lineTo(34, 34); g.lineTo(38, 40); g.lineTo(42, 34); g.stroke(); break;
+        case 'bald': g.fillStyle = 'rgba(255,255,255,.35)'; ell(g, 42, 36, 7, 4, -0.4); break;
+        default: cap(g, 25, 50, 37);
+      }
+      if (tips && st !== 'bald' && st !== 'buzz' && st !== 'design') { g.fillStyle = tips; g.globalAlpha = 0.85; ell(g, 48, 27, 13, 4); g.globalAlpha = 1; }
+    });
+  }
+  function beardIcon(b, hc, skin) {
+    return icon(['b', b, hc, skin].join('|'), (g) => {
+      g.translate(48, 52); g.scale(1.12, 1.12); g.translate(-48, -52);
+      const o = bust(g, skin, true), H = hc, cy = o.hy, rx = o.rx, ry = o.ry;
+      g.fillStyle = tone(hc, 0.95);
+      cap(g, 16, 36, 24, 4);
+      g.fillStyle = H;
+      const jaw = (y0, a) => { g.save(); g.beginPath(); g.ellipse(48, cy, rx + 0.5, ry + 0.5, 0, 0, Math.PI * 2); g.clip(); g.globalAlpha = a; g.fillStyle = H; g.fillRect(0, y0, 96, 96); g.restore(); g.globalAlpha = 1; };
+      const mouth = () => { g.strokeStyle = tone(skin, 0.55); g.lineWidth = 1.8; g.beginPath(); g.moveTo(43, cy + 15); g.quadraticCurveTo(48, cy + 17, 53, cy + 15); g.stroke(); };
+      const mus = (w) => { g.fillStyle = H; g.beginPath(); g.moveTo(48 - w, cy + 14); g.quadraticCurveTo(48, cy + 7, 48 + w, cy + 14); g.quadraticCurveTo(48, cy + 11, 48 - w, cy + 14); g.fill(); };
+      const lip = () => { g.fillStyle = skin; ell(g, 48, cy + 15.5, 6, 2.6); mouth(); };
+      switch (b) {
+        case 'stubble': jaw(cy + 6, 0.35); mouth(); break;
+        case 'full': jaw(cy + 4, 1); lip(); break;
+        case 'short': jaw(cy + 8, 0.8); lip(); break;
+        case 'long': jaw(cy + 4, 1); g.fillStyle = H; ell(g, 48, cy + 30, 13, 12); lip(); break;
+        case 'goatee': g.fillStyle = H; ell(g, 48, cy + 22, 7, 6); mus(9); mouth(); break;
+        case 'vandyke': g.fillStyle = H; g.beginPath(); g.moveTo(42, cy + 18); g.lineTo(54, cy + 18); g.lineTo(48, cy + 32); g.fill(); mus(10); mouth(); break;
+        case 'mustache': mus(10); mouth(); break;
+        case 'handlebar': mus(11); g.strokeStyle = H; g.lineWidth = 2.4; g.beginPath(); g.arc(37, cy + 11, 3, 0.3, Math.PI * 1.4); g.stroke(); g.beginPath(); g.arc(59, cy + 11, 3, -0.4, Math.PI * 0.7, true); g.stroke(); mouth(); break;
+        case 'chinstrap': g.strokeStyle = H; g.lineWidth = 3.5; g.beginPath(); g.ellipse(48, cy, rx - 1.5, ry - 1.5, 0, 0.15, Math.PI - 0.15); g.stroke(); mouth(); break;
+        case 'chops': g.fillStyle = H; g.fillRect(48 - rx, cy - 8, 6, 20); g.fillRect(48 + rx - 6, cy - 8, 6, 20); mouth(); break;
+        case 'circle': g.strokeStyle = H; g.lineWidth = 3.4; g.beginPath(); g.ellipse(48, cy + 17, 8.5, 7, 0, 0, Math.PI * 2); g.stroke(); mus(9); g.fillStyle = H; ell(g, 48, cy + 24, 5, 3.5); mouth(); break;
+        case 'soul': mouth(); g.fillStyle = H; g.fillRect(45.5, cy + 19, 5, 5); break;
+        default: mouth();
+      }
+    });
+  }
+  function tatIcon(k, skin) {
+    return icon(['t', k, skin].join('|'), (g) => {
+      g.fillStyle = skin; ell(g, 48, 48, 44, 44);
+      if (!k) { g.strokeStyle = 'rgba(30,34,48,.55)'; g.lineWidth = 4; g.beginPath(); g.arc(48, 48, 20, 0, Math.PI * 2); g.moveTo(34, 62); g.lineTo(62, 34); g.stroke(); return; }
+      if (typeof HomeChar !== 'undefined' && HomeChar.drawTat) HomeChar.drawTat(g, k, 48, 48, 66, 66);
+    });
+  }
+  // kıyafet / aksesuar simgesi (önden siluet, ürünün rengiyle)
+  function wearIcon(k, c) {
+    return icon(['w', k, c].join('|'), (g) => {
+      const D = tone(c, 0.7), Lt = tone(c, 1.25);
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      if (ACCS[k]) {
+        g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 4;
+        if (k === 'sunglasses' || k === 'glasses') { g.lineWidth = 3.5; g.beginPath(); g.ellipse(32, 48, 13, 11, 0, 0, Math.PI * 2); g.moveTo(77, 48); g.ellipse(64, 48, 13, 11, 0, 0, Math.PI * 2); g.moveTo(45, 46); g.quadraticCurveTo(48, 42, 51, 46); g.moveTo(19, 44); g.lineTo(10, 40); g.moveTo(77, 44); g.lineTo(86, 40); g.stroke(); if (k === 'sunglasses') { g.fillStyle = 'rgba(20,22,30,.85)'; ell(g, 32, 48, 11, 9); ell(g, 64, 48, 11, 9); } }
+        else if (k === 'cap') { g.beginPath(); g.moveTo(20, 58); g.bezierCurveTo(20, 20, 76, 20, 76, 58); g.fill(); g.fillStyle = D; ell(g, 62, 60, 26, 7); g.fillStyle = Lt; ell(g, 48, 26, 4, 3); }
+        else if (k === 'beanie') { g.beginPath(); g.moveTo(20, 62); g.bezierCurveTo(20, 16, 76, 16, 76, 62); g.fill(); g.fillStyle = D; g.fillRect(18, 56, 60, 14); g.fillStyle = c; ell(g, 48, 18, 7, 7); }
+        else if (k === 'headband') { g.fillStyle = 'rgba(255,255,255,.12)'; ell(g, 48, 50, 28, 30); g.fillStyle = c; g.fillRect(18, 36, 60, 13); }
+        else if (k === 'chain') { g.lineWidth = 3; for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.12 + i * 0.063); g.beginPath(); g.ellipse(48 + Math.cos(a) * 30, 30 + Math.sin(a) * 34, 3.5, 2.5, a, 0, Math.PI * 2); g.stroke(); } }
+        else if (k === 'watch') { g.fillStyle = '#2b2b2e'; g.fillRect(38, 8, 20, 80); g.fillStyle = c; ell(g, 48, 48, 17, 17); g.fillStyle = '#e9edf2'; ell(g, 48, 48, 12, 12); g.strokeStyle = '#333'; g.lineWidth = 2; g.beginPath(); g.moveTo(48, 48); g.lineTo(48, 40); g.moveTo(48, 48); g.lineTo(54, 50); g.stroke(); }
+        else if (k === 'earrings') { g.lineWidth = 3; g.beginPath(); g.arc(32, 50, 9, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(64, 50, 9, 0, Math.PI * 2); g.stroke(); ell(g, 32, 38, 3, 3); ell(g, 64, 38, 3, 3); }
+        return;
+      }
+      const F = (typeof HomeChar !== 'undefined' && HomeChar.FASH && HomeChar.FASH[k]) || {}, ls = !!F.ls, lo = F.coat ? 92 : 84;
+      g.fillStyle = c; g.strokeStyle = D; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(38, 12); g.lineTo(26, 18); g.lineTo(14, 26);
+      if (ls) { g.lineTo(8, 74); g.lineTo(19, 76); g.lineTo(26, 40); } else { g.lineTo(8, 44); g.lineTo(20, 50); g.lineTo(27, 40); }
+      g.lineTo(27, lo); g.lineTo(69, lo); g.lineTo(69, 40);
+      if (ls) { g.lineTo(77, 76); g.lineTo(88, 74); g.lineTo(82, 26); } else { g.lineTo(76, 50); g.lineTo(88, 44); g.lineTo(82, 26); }
+      g.lineTo(70, 18); g.lineTo(58, 12); g.quadraticCurveTo(48, 18, 38, 12); g.closePath(); g.fill(); g.stroke();
+      if (F.puff) { g.strokeStyle = D; g.lineWidth = 1.6; [30, 44, 58, 72].forEach((y) => { g.beginPath(); g.moveTo(28, y); g.lineTo(68, y); g.stroke(); }); }
+      if (F.stripe) { g.strokeStyle = '#ffffff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(16, 28); g.lineTo(10, 72); g.moveTo(80, 28); g.lineTo(86, 72); g.stroke(); }
+      if (F.col === 'lapel') {
+        g.fillStyle = F.in || '#f2f2ee'; g.beginPath(); g.moveTo(39, 13); g.lineTo(48, 40); g.lineTo(57, 13); g.quadraticCurveTo(48, 18, 39, 13); g.fill();
+        if (F.tie) { g.fillStyle = F.tie; g.beginPath(); g.moveTo(46, 18); g.lineTo(50, 18); g.lineTo(51, 34); g.lineTo(48, 38); g.lineTo(45, 34); g.fill(); }
+        if (F.bow) { g.fillStyle = F.bow; g.beginPath(); g.moveTo(42, 16); g.lineTo(48, 19); g.lineTo(54, 16); g.lineTo(54, 23); g.lineTo(48, 20); g.lineTo(42, 23); g.fill(); }
+        g.strokeStyle = D; g.lineWidth = 2; g.beginPath(); g.moveTo(39, 13); g.lineTo(44, 30); g.lineTo(48, 40); g.moveTo(57, 13); g.lineTo(52, 30); g.lineTo(48, 40); g.stroke();
+        g.fillStyle = D; ell(g, 48, 52, 1.8, 1.8); ell(g, 48, 62, 1.8, 1.8);
+      } else if (F.col === 'hood') { g.fillStyle = D; g.beginPath(); g.moveTo(36, 13); g.quadraticCurveTo(48, 30, 60, 13); g.quadraticCurveTo(48, 6, 36, 13); g.fill(); g.strokeStyle = Lt; g.lineWidth = 1.5; g.beginPath(); g.moveTo(45, 22); g.lineTo(45, 34); g.moveTo(51, 22); g.lineTo(51, 34); g.stroke(); }
+      else if (F.col === 'shirt' || F.col === 'polo') { g.fillStyle = F.in || Lt; g.beginPath(); g.moveTo(38, 12); g.lineTo(46, 22); g.lineTo(40, 24); g.closePath(); g.moveTo(58, 12); g.lineTo(50, 22); g.lineTo(56, 24); g.closePath(); g.fill(); g.strokeStyle = D; g.lineWidth = 1.4; g.beginPath(); g.moveTo(48, 18); g.lineTo(48, F.col === 'polo' ? 32 : lo); g.stroke(); }
+      else if (F.col === 'turtle') { g.fillStyle = D; g.fillRect(39, 6, 18, 10); }
+      else if (F.col === 'rib') { g.strokeStyle = Lt; g.lineWidth = 1.6; g.beginPath(); g.moveTo(48, 16); g.lineTo(48, lo); g.stroke(); g.fillStyle = D; g.fillRect(27, lo - 6, 42, 6); }
+      else { g.strokeStyle = D; g.lineWidth = 3; g.beginPath(); g.moveTo(39, 13); g.quadraticCurveTo(48, 21, 57, 13); g.stroke(); }
+      if (F.tex === 'graphic') { g.fillStyle = Lt; ell(g, 48, 48, 10, 10); }
+      if (F.tex === 'floral') { g.fillStyle = Lt; [[38, 40], [56, 52], [42, 66], [60, 74], [34, 78]].forEach(([x, y]) => ell(g, x, y, 4, 4)); }
+    });
+  }
+
   // ----- gardırop arayüzü (terzi: satın al / dene / giy; ev: yalnız sahip olunanlar, ücretsiz) -----
   // hooks: { preview(over), done(saved), tok(cb) (yalnız terzi: ziyaret başına 1 token), say(msg, type) }
   function wardOpen(mode, hooks) {
@@ -217,33 +377,43 @@ const Places = (() => {
   function wardHTML(st) {
     const p = Game.p, w = WD(p), own = (k) => !!w.own[k], home = st.mode === 'home';
     const worn = (k) => (OUT[k] ? !!(st.d.wear && st.d.wear.o === k) : !!st.d.acc[k]);
+    const colOf = (k) => (worn(k) ? (OUT[k] ? st.d.wear.c : st.d.acc[k]) : OUT[k] ? (w.wear && w.wear.o === k ? w.wear.c : itemCols(k)[0]) : (w.acc[k] || itemCols(k)[0]));
     const cats = home ? [['own', 'Kıyafetlerim'], ['acc', 'Aksesuar']] : WCATS;
     let keys;
     if (st.cat === 'acc') keys = Object.keys(ACCS).filter((k) => !home || own(k));
     else if (st.cat === 'own') keys = Object.keys(OUT).filter(own);
     else keys = Object.keys(OUT).filter((k) => OUT[k][2] === st.cat);
-    const rows = keys.map((k) => {
-      const on = worn(k), have = own(k), pr = itemPrice(k);
-      const col = on ? (OUT[k] ? st.d.wear.c : st.d.acc[k]) : null;
-      const sw = on ? `<div class="p3-sw">${itemCols(k).map((c) => `<button type="button" class="${c === col ? 'on' : ''}" style="background:${c}" data-wd="col:${k}:${c}" aria-label="${c}"></button>`).join('')}</div>` : '';
-      const btn = on ? `<button type="button" class="h3-btn ghost" data-wd="off:${k}">${esc(T2('Çıkar'))}</button>`
-        : `<button type="button" class="h3-btn ghost" data-wd="on:${k}">${esc(T2(have ? 'Giy' : 'Dene'))}</button>`;
-      const buy = !have && !home ? `<button type="button" class="h3-btn" data-wd="buy:${k}" ${p.money < pr ? 'disabled' : ''}>${esc(money(pr))}</button>` : '';
-      return `<div class="p3-it${on ? ' on' : ''}"><span><b>${esc(T2(itemName(k)))}</b><small>${have ? `✓ ${esc(T2('Sende var'))}` : esc(money(pr))}</small></span>${btn}${buy}${sw}</div>`;
-    }).join('') || `<p class="p3-note">${esc(T2(home ? 'Gardırobun boş. Terziden kıyafet ve aksesuar alabilirsin.' : 'Bu bölümde ürün yok.'))}</p>`;
+    const cards = keys.map((k) => {
+      const on = worn(k), have = own(k);
+      return `<button type="button" class="p3-card p3-wc${on ? ' on' : ''}${st.sel === k ? ' sel' : ''}" data-wd="${on ? 'sel' : 'on'}:${k}" aria-pressed="${on}"><img src="${wearIcon(k, colOf(k))}" alt=""><span>${esc(T2(itemName(k)))}</span><small class="${have ? 'own' : ''}">${have ? '✓ ' + esc(T2('Sende var')) : esc(money(itemPrice(k)))}</small></button>`;
+    }).join('');
+    const body = cards ? `<div class="p3-grid p3-wg">${cards}</div>` : `<p class="p3-note">${esc(T2(home ? 'Gardırobun boş. Terziden kıyafet ve aksesuar alabilirsin.' : 'Bu bölümde ürün yok.'))}</p>`;
+    // seçili ürün: renk seçimi, çıkar / giy / satın al
+    const sk = st.sel && keys.indexOf(st.sel) >= 0 ? st.sel : null;
+    let panel = '';
+    if (sk) {
+      const on = worn(sk), have = own(sk), pr = itemPrice(sk), col = colOf(sk);
+      panel = `<div class="p3-selp"><div class="p3-selh"><b>${esc(T2(itemName(sk)))}</b>`
+        + (on ? `<button type="button" class="h3-btn ghost" data-wd="off:${sk}">${esc(T2('Çıkar'))}</button>` : `<button type="button" class="h3-btn ghost" data-wd="on:${sk}">${esc(T2(have ? 'Giy' : 'Dene'))}</button>`)
+        + (!have && !home ? `<button type="button" class="h3-btn" data-wd="buy:${sk}" ${p.money < pr ? 'disabled' : ''}>${esc(T2('Satın al'))} · ${esc(money(pr))}</button>` : '') + '</div>'
+        + (on ? `<div class="p3-sws sm">${itemCols(sk).map((c) => `<button type="button" class="p3-swc${c === col ? ' on' : ''}" style="--c:${c}" data-wd="col:${sk}:${c}" aria-label="${c}"></button>`).join('')}</div>` : '') + '</div>';
+    }
     const changed = !sameJ(st.d, st.o);
     const unowned = (st.d.wear && !own(st.d.wear.o)) || Object.keys(st.d.acc).some((k) => !own(k));
-    const note = home ? T2('Evde kıyafet değiştirmek ücretsiz.') : st.paid ? T2('Bu ziyaretin tokeni ödendi: dilediğin kadar alışveriş yap.') : T2('İlk alışverişte ya da kayıtta bu ziyaret için 1 ⭐ Yıldız Token harcanır.');
-    return `<div class="p3-ui"><div class="p3-uh"><b>${home ? '👔 ' + esc(T2('Gardırop')) : '🧵 ' + esc(T2('Terzi'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
-      <div class="p3-tabs">${cats.map(([k, n]) => `<button type="button" class="${st.cat === k ? 'on' : ''}" data-wd="cat:${k}">${esc(T2(n))}</button>`).join('')}<button type="button" class="${st.d.wear ? '' : 'on'}" data-wd="kit">⚽ ${esc(T2('Kulüp kıyafeti'))}</button></div>
-      <div class="p3-list">${rows}</div><p class="p3-note">${esc(note)}${unowned ? ' · ' + esc(T2('Denediğin ürünleri kaydetmek için önce satın al.')) : ''}</p>
-      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-wd="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-wd="save" ${!changed || unowned ? 'disabled' : ''}>${esc(T2('Kaydet'))}</button></div></div>`;
+    const note = unowned ? T2('Denediğin ürünleri kaydetmek için önce satın al.') : home ? T2('Evde kıyafet değiştirmek ücretsiz.') : st.paid ? T2('Bu ziyaretin tokeni ödendi: dilediğin kadar alışveriş yap.') : T2('İlk alışverişte ya da kayıtta bu ziyaret için 1 ⭐ Yıldız Token harcanır.');
+    const tabs = cats.map(([k, n]) => [k, n]);
+    return `<div class="p3-ui p3x">${home ? `<div class="p3-uh"><b>👔 ${esc(T2('Gardırop'))}</b></div>` : `<div class="p3-uh"><b>🧵 ${esc(T2('Terzi'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>`}
+      <div class="p3-seg" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${st.cat === k}" class="${st.cat === k ? 'on' : ''}" data-wd="cat:${k}">${esc(T2(n))}</button>`).join('')}<button type="button" class="p3-kit${st.d.wear ? '' : ' on'}" data-wd="kit" aria-pressed="${!st.d.wear}">⚽ ${esc(T2('Kulüp kıyafeti'))}</button></div>
+      <div class="p3-body" data-keep="w-${st.cat}">${body}</div>
+      <div class="p3-foot">${panel}<div class="p3-sum"><span class="p3-hint${unowned ? ' bad' : ''}">${esc(note)}</span></div>
+      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-wd="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-wd="save" ${!changed || unowned ? 'disabled' : ''}>${esc(T2('Kaydet'))}</button></div></div></div>`;
   }
   // bir düğme: true dönerse arayüz yeniden çizilmeli
   function wardClick(st, v) {
     const p = Game.p, w = WD(p), H = st.hooks, prev = () => { if (H.preview) H.preview({ wear: st.d.wear, acc: st.d.acc }); };
     const [cmd, k, c] = String(v || '').split(':');
     if (cmd === 'cat') { st.cat = k; return true; }
+    if (cmd === 'sel') { if (!(OUT[k] || ACCS[k])) return false; st.sel = k; return true; }
     if (cmd === 'kit') { st.d.wear = null; prev(); return true; }
     if (cmd === 'on' || cmd === 'col') {
       if (st.mode === 'home' && !w.own[k]) return false;
@@ -261,7 +431,8 @@ const Places = (() => {
         if (w.own[k] || p.money < pr) return;
         p.money -= pr; w.own[k] = 1;
         try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2('Terzi'), -pr, T2(itemName(k))); } catch (e) { /* yok */ }
-        wardClick(st, 'on:' + k);
+        const tried = OUT[k] ? !!(st.d.wear && st.d.wear.o === k) : !!st.d.acc[k];
+        if (!tried) wardClick(st, 'on:' + k); // denenmekteyse seçilen renk korunur
         Game.save();
         if (H.say) H.say(`${T2(itemName(k))}: ${T2('gardırobuna eklendi')} · -${money(pr)}`, 'good');
         if (H.redraw) H.redraw();
@@ -896,7 +1067,7 @@ const Places = (() => {
     const el = document.createElement('div');
     el.className = 'h3 pl3';
     el.innerHTML = `<div class="h3-top"><button type="button" class="h3-x" data-p3="map" aria-label="Kapat">←</button><span class="h3-tt"><b>${esc(T2(def.n))}</b><span class="h3-sub">${esc(T2(def.sub))}</span></span><span class="h3-apb">${typeof Tokens !== 'undefined' ? `⭐ <span class="h3-ap">${Tokens.left()}</span> ${esc(T2('token'))}` : `⚡ <span class="h3-ap">${Game.state.ap}</span> ${esc(T2('aksiyon'))}`}</span></div>
-      <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
+      <div class="h3-view"><canvas></canvas><div class="h3-zm"><button type="button" data-p3="zin" aria-label="+">+</button><button type="button" data-p3="zout" aria-label="−">−</button><button type="button" class="p3-rot" data-p3="rl" aria-label="⟲">⟲</button><button type="button" class="p3-rot" data-p3="rr" aria-label="⟳">⟳</button></div><div class="h3-load"><div class="h3-ld"><div class="sf-ldlogo">STAR<span>FOOT</span></div><svg class="sf-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1b2246" stroke-width="2"/><path d="M20 11l7 5-2.7 8.2h-8.6L13 16z" fill="#1b2246"/><path d="M20 11V4M27 16l7-2M24.3 24.2l4.2 6M15.7 24.2l-4.2 6M13 16l-7-2" stroke="#1b2246" stroke-width="2"/></svg><b class="h3-lt"></b><div class="h3-pb"><i></i></div></div></div><div class="h3-toast"></div></div>
       <div class="h3-bar"></div>`;
     document.body.appendChild(el);
     el.addEventListener('click', onClick);
@@ -1001,26 +1172,100 @@ const Places = (() => {
   function resize() { if (!P || !P.ren) return; const w = P.cv.clientWidth, h = P.cv.clientHeight; if (!w || !h) return; P.ren.setSize(w, h, false); P.cam.aspect = w / h; P.cam.updateProjectionMatrix(); }
   function placeCam(t) {
     const d = P.def, cam = P.cam;
-    if (P.focus) { // berber / terzi önizlemesi: kamera karakterin yüzüne yaklaşır
-      const f = P.focus, tx = f.x + f.dx, ty = f.y + 0.42, tz = f.z + f.dz;
-      if (!P.fpos) P.fpos = cam.position.clone();
-      const k2 = P.gest ? 1 : Math.min(1, t * 1.4);
-      P.fpos.x += (tx - P.fpos.x) * k2; P.fpos.y += (ty - P.fpos.y) * k2; P.fpos.z += (tz - P.fpos.z) * k2;
-      cam.position.copy(P.fpos); cam.lookAt(f.x, f.y, f.z);
-      if (P.scene.fog) { P.scene.fog.near = 30; P.scene.fog.far = 80; }
-      return;
-    }
+    if (P.focus) { focusCam(t); return; }
     const vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
     const wd = (d.W + d.D) * 0.72 + 0.8, ht = (d.W + d.D) / 2 * 0.95 + 1.6;
     const fit = Math.max(wd / 2 / Math.tan(hf / 2), ht / 2 / Math.tan(vf / 2));
-    const z = P.zoom || 1, follow = z < 0.95 ? 0.7 : 0.08;
+    const z = P.zoom || 1;
     const tt = P.gest ? 1 : t; // parmakla sürüklerken/yakınlaştırırken gecikmesiz
     P.dist = P.dist == null ? fit * z : P.dist + (Math.max(4, fit * z) - P.dist) * tt;
-    const pan = P.pan || { x: 0, z: 0 }, cx = d.W / 2 - 0.2, cz = d.D / 2 - 0.2, tx = cx + ((P.pl.x + 0.5) - cx) * follow + pan.x, tz = cz + ((P.pl.y + 0.5) - cz) * follow + pan.z;
+    const [tx, tz] = K.camAim(P, { cx: d.W / 2 - 0.2, cz: d.D / 2 - 0.2, x0: 0, z0: 0, x1: d.W, z1: d.D, base: 0.08, t, hf });
     P.camAt.x += (tx - P.camAt.x) * tt; P.camAt.z += (tz - P.camAt.z) * tt;
     const k = P.dist / 17.62;
     cam.position.set(P.camAt.x + 10 * k, 10.6 * k + 0.4, P.camAt.z + 10 * k); cam.lookAt(P.camAt);
+    if (P.fout) { // yakın çekimden oda görünümüne yumuşak geçiş
+      const f = P.fout, w = Math.min(1, (performance.now() - f.t0) / 650), e = w * w * (3 - 2 * w);
+      const q2 = cam.quaternion.clone(); cam.position.lerpVectors(f.p, cam.position, e); cam.quaternion.copy(f.q).slerp(q2, e);
+      if (w >= 1) P.fout = null;
+    }
     if (P.scene.fog) { P.scene.fog.near = P.dist * 1.15; P.scene.fog.far = P.dist * 2.6; }
+  }
+  // ----- yakın çekim (berber: baş, dövme: seçilen yer, terzi: tüm vücut) -----
+  // P.focus = { k: 'head'|'body'|dövme yeri }; P.zoom yakınlık çarpanı, P.yaw / P.pitch parmakla ya da düğmeyle döndürme
+  const FZ = [0.5, 1.35];
+  const FOC = { head: [1.45, 0.5, 0.1], body: [3.7, 0.45, 0.08], arm: [0.95, 1.3, 0.3], arm2: [0.95, 1.3, 0.3], up: [1.25, 1.35, 0.18], neck: [1.05, 0.85, 0.1], chest: [1.35, 0.25, 0.05] }; // [uzaklık, açı, eğim]
+  let V1 = null, V2 = null, RAY = null;
+  function focusPoint(k, out) {
+    const ch = P.char, J = ch && ch.joints;
+    if (!J) { return out.set(ch.g.position.x, ch.g.position.y + (k === 'body' ? 0.9 : 1.1), ch.g.position.z); }
+    ch.g.updateMatrixWorld(true);
+    if (k === 'head') return J.head.localToWorld(out.set(0, 0.09, 0.01));
+    if (k === 'neck') return J.neck.localToWorld(out.set(0, 0.02, 0.02));
+    if (k === 'chest') return J.spine.localToWorld(out.set(0, 0.3, 0.06));
+    if (k === 'arm') return J.elbows[1].localToWorld(out.set(0, -0.12, 0));
+    if (k === 'arm2') return J.elbows[0].localToWorld(out.set(0, -0.12, 0));
+    if (k === 'up') return J.shoulders[1].localToWorld(out.set(0, -0.15, 0));
+    return J.spine.localToWorld(out.set(0, 0.12, 0));
+  }
+  // kolun hangi yanda olduğu (karakterin kendi ekseninde): kamera o yana döner
+  function armSide(k) {
+    const J = P.char && P.char.joints; if (!J) return 1;
+    const v = (k === 'arm2' ? J.elbows[0] : J.elbows[1]).getWorldPosition(new T.Vector3());
+    P.char.g.worldToLocal(v); return v.x >= 0 ? 1 : -1;
+  }
+  function setFocus(k) {
+    if (!P || !P.focus) return;
+    const f = P.focus; if (f.k === k && f.side != null) return;
+    f.k = FOC[k] ? k : 'head'; f.side = f.k === 'arm' || f.k === 'arm2' || f.k === 'up' ? armSide(f.k) : 1;
+    P.yaw = 0; P.pitch = 0;
+  }
+  function focusIn(k) {
+    const cam = P.cam;
+    P.zoomRoom = P.zoom; P.zoom = 1; P.yaw = 0; P.pitch = 0; P.orbit = true; P.fout = null;
+    P.focus = { k: 'head' }; setFocus(k);
+    P.fpos = cam.position.clone(); P.flook = P.camAt.clone();
+    cam.near = 0.05; cam.far = 60; cam.updateProjectionMatrix();
+    // kamerayla karakter arasına giren eşya ve kişiler yakın çekimde gizlenir
+    const sat = P.ui && P.ui.act && P.ui.act.at;
+    P.hideOcc = [];
+    Object.keys(P.objs).forEach((id) => { if (id === sat) return; const o = P.objs[id]; o.g.updateMatrixWorld(true); P.hideOcc.push({ o: o.g, box: new T.Box3().setFromObject(o.g) }); });
+    P.npcs.concat(P.comp.map((c) => c.npc || c)).forEach((n) => { const g = n && n.ch && n.ch.g; if (g && !P.hideOcc.some((x) => x.o === g)) { g.updateMatrixWorld(true); P.hideOcc.push({ o: g, box: new T.Box3().setFromObject(g) }); } });
+    P.el.classList.add('p3-focus');
+  }
+  function focusOut() {
+    const cam = P.cam;
+    if (P.hideOcc) P.hideOcc.forEach((x) => { x.o.visible = true; });
+    P.hideOcc = null; P.orbit = false; P.yaw = 0; P.pitch = 0;
+    if (P.zoomRoom != null) P.zoom = P.zoomRoom; P.zoomRoom = null;
+    if (P.focus) { P.fout = { p: cam.position.clone(), q: cam.quaternion.clone(), t0: performance.now() }; }
+    P.focus = null; P.fpos = null; P.flook = null;
+    cam.near = 0.8; cam.far = 160; cam.updateProjectionMatrix();
+    P.recenter = true;
+    P.el.classList.remove('p3-focus');
+  }
+  function focusCam(t) {
+    const cam = P.cam, f = P.focus, d = P.def, ch = P.char;
+    if (!V1) { V1 = new T.Vector3(); V2 = new T.Vector3(); RAY = new T.Ray(); }
+    P.zoom = Math.max(FZ[0], Math.min(FZ[1], P.zoom || 1));
+    const c = FOC[f.k] || FOC.head, tgt = focusPoint(f.k, V1);
+    const yaw = (ch ? ch.g.rotation.y : 0) + c[1] * (f.side || 1) + (P.yaw || 0), pitch = Math.max(-0.35, Math.min(0.75, c[2] + (P.pitch || 0)));
+    let dist = c[0] * P.zoom;
+    const pos = V2.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * dist, tgt.y + Math.sin(pitch) * dist, tgt.z + Math.cos(yaw) * Math.cos(pitch) * dist);
+    if (!d.outdoor) { pos.x = Math.max(0.25, Math.min(d.W - 0.25, pos.x)); pos.z = Math.max(0.25, Math.min(d.D - 0.25, pos.z)); }
+    pos.y = Math.max(0.3, Math.min(2.6, pos.y));
+    const k2 = P.gest ? Math.min(1, t * 4) : Math.min(1, t * 1.6);
+    P.fpos.lerp(pos, k2); P.flook.lerp(tgt, Math.min(1, t * 2.2));
+    cam.position.copy(P.fpos); cam.lookAt(P.flook);
+    // araya giren eşyaları gizle
+    if (P.hideOcc) {
+      const L = P.fpos.distanceTo(tgt); RAY.origin.copy(tgt); RAY.direction.copy(P.fpos).sub(tgt).normalize();
+      P.hideOcc.forEach((x) => {
+        if (x.o === ch.g) return;
+        const hit = x.box.containsPoint(P.fpos) || (!x.box.containsPoint(tgt) && RAY.intersectBox(x.box, V2) && V2.distanceTo(tgt) < L + 0.15);
+        x.o.visible = !hit;
+      });
+    }
+    if (P.scene.fog) { P.scene.fog.near = 30; P.scene.fog.far = 80; }
   }
 
   // ---------- hareket ----------
@@ -1030,6 +1275,7 @@ const Places = (() => {
     const path = findPath(sx, sy, tx, ty);
     if (path === null) { toast('Oraya yol yok', 'bad'); return false; }
     P.pl.path = path; P.pl.cb = cb || null; P.pl.speed = 3.1; P.pl.runPose = null;
+    if (path.length) P.recenter = true; // yürürken kamera oyuncuya döner (kaydırma yavaşça sıfırlanır)
     if (!path.length && cb) { P.pl.cb = null; cb(); }
     return true;
   }
@@ -1194,7 +1440,7 @@ const Places = (() => {
     const back = findPath(x1, y, x0, y) || [];
     walkTo(x0, y, () => {
       if (!P) return;
-      P.pl.path = go.concat(back); P.pl.speed = 5.2; P.pl.runPose = 'run';
+      P.pl.path = go.concat(back); P.pl.speed = 5.2; P.pl.runPose = 'run'; P.recenter = true;
       P.pl.cb = () => { if (!P) return; P.pl.speed = 3.1; P.pl.runPose = null; P.pl.face = Math.PI * 0.25; finish(Object.assign({}, a, { pose: 'cheer' }), Math.PI * 0.25); };
     });
   }
@@ -1222,25 +1468,30 @@ const Places = (() => {
     const stand = a.pose !== 'sit', h = stand ? (ud.standH || 0) : (sw.h || 0.45);
     if (!stand && P.char.setSeatHeight) P.char.setSeatHeight(h);
     P.pl.anchor = { x: sw.x, z: sw.z, y: stand ? h : 0, face: sw.face, pose: a.pose || 'idle', sh: stand ? null : h };
-    const fx = Math.sin(sw.face) + 0.7, fz = Math.cos(sw.face) + 0.7, fl = Math.hypot(fx, fz) || 1;
-    P.focus = { x: sw.x, y: stand ? h + 1.3 : h + 0.62, z: sw.z, dx: fx / fl * 2.7, dz: fz / fl * 2.7 };
     if (a.npc) { const n = P.npcs.find((x) => x.id === a.npc); if (n && n.ch) { P.uiNpc = { n, face: n.face, pose: n.pose }; n.face = Math.atan2(sw.x - n.x, sw.z - n.z); n.pose = a.npcPose || 'talk'; } }
-    if (a.ui === 'barber') { const c = barberCur(); P.ui = { k: 'barber', act: a, tab: 'hair', o: c, d: Object.assign({}, c) }; }
+    if (a.ui === 'barber') { const c = barberCur(); P.ui = { k: 'barber', act: a, tab: 'hair', cat: hairCat(c.style), o: c, d: Object.assign({}, c) }; }
     else if (a.ui === 'tattoo') { const c = tatCur(); P.ui = { k: 'tattoo', act: a, slot: 'arm', o: c, d: Object.assign({}, c) }; queuePreview(tatOver(c)); }
     else {
       const u = { k: 'ward', act: a };
       u.st = wardOpen('tailor', { preview: (over) => queuePreview(over), done: (saved) => closeUI(saved), tok: (cb) => uiTok(u, cb), say: (m, t) => toast(m, t), redraw: () => { if (P && P.ui === u) renderBar(); } });
       P.ui = u;
     }
+    focusIn(P.ui.k === 'barber' ? 'head' : P.ui.k === 'tattoo' ? P.ui.slot : 'body');
     renderBar();
   }
   function closeUI(applied) {
     if (!P || !P.ui) return;
-    P.ui = null; P.focus = null; P.fpos = null; clearTimeout(P.pvT);
+    P.ui = null; clearTimeout(P.pvT); clearTimeout(P.doneT);
+    focusOut();
     if (P.uiNpc) { const q = P.uiNpc; q.n.face = q.face; q.n.pose = q.pose; P.uiNpc = null; }
     rebuildChar();
     if (P.pl.anchor) P.pl.anchor.t = applied ? 3 : 0.5;
     renderBar();
+  }
+  // uygulandıktan sonra kısa bir onay görünümü: kamera yakında kalır, sonra arayüz kapanır
+  function showDone(u, ms) {
+    u.done = true; renderBar();
+    clearTimeout(P.doneT); P.doneT = setTimeout(() => { if (P && P.ui === u) closeUI(true); }, ms || 2600);
   }
   // mekân arayüzünde 1 Yıldız Token: bitmişse Tokens.ask (reklam / bilgi), kazanılırsa işlem kaldığı yerden sürer
   function uiTok(u, cb) {
@@ -1253,7 +1504,33 @@ const Places = (() => {
     toast(res.join(' · '), 'good');
     cb();
   }
+  // ----- ortak parçalar: sekmeler, kartlar, renk yuvarlakları, sabit alt çubuk -----
+  function uiTag() { return canDo() ? `1 ⭐ ${T2('token')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı'); }
+  function uiHead(ic, title) { return `<div class="p3-uh"><b>${ic} ${esc(T2(title))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(Game.p.money))}</small></div>`; }
+  function uiTabs(list, cur, pre, attr) { return `<div class="p3-seg" role="tablist">${list.map(([k, n, dot]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}" ${attr || 'data-p3ui'}="${pre}${k}">${esc(T2(n))}${dot ? '<i class="p3-dot"></i>' : ''}</button>`).join('')}</div>`; }
+  function uiCard(key, on, img, label, attr) { return `<button type="button" class="p3-card${on ? ' on' : ''}" ${attr || 'data-p3ui'}="${key}" aria-pressed="${on}">${img ? `<img src="${img}" alt="">` : ''}<span>${esc(T2(label))}</span></button>`; }
+  function uiSwatches(list, cur, pre) {
+    const sel = list.find((x) => x[0] === cur);
+    return `<div class="p3-sel">${esc(T2('Seçili'))}: <b>${esc(T2(sel ? sel[1] : '-'))}</b></div><div class="p3-sws">${list.map(([c, n]) => `<button type="button" class="p3-swc${c === cur ? ' on' : ''}${c ? '' : ' none'}"${c ? ` style="--c:${c}"` : ''} data-p3ui="${pre}${c}" aria-label="${esc(T2(n))}" title="${esc(T2(n))}"></button>`).join('')}</div>`;
+  }
+  function uiFoot(changes, c, extra, hint) {
+    const poor = c > 0 && Game.p.money < c, on = changes.length > 0;
+    const sum = on ? `<span>${esc(changes.join(' · '))}${extra ? `<small>${esc(extra)}</small>` : ''}</span><b class="${poor ? 'bad' : ''}">${poor ? esc(T2('Yeterli paran yok')) : `${esc(uiTag())}${c ? ' · ' + esc(money(c)) : ''}`}</b>`
+      : `<span class="p3-hint">${esc(T2(hint))}</span>`;
+    return `<div class="p3-foot"><div class="p3-sum">${sum}</div><div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3ui="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-p3ui="ok" ${on && !poor ? '' : 'disabled'}>${esc(T2('Uygula'))}</button></div></div>`;
+  }
+  function uiDone(ic, title, sub) {
+    return `<div class="p3-ui p3x"><div class="p3-done"><i>${ic}</i><b>✓ ${esc(T2(title))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div><div class="p3-foot"><div class="h3-tools"><button type="button" class="h3-btn" data-p3ui="close">${esc(T2('Tamam'))}</button></div></div></div>`;
+  }
   // ----- berber -----
+  const HCAT = [
+    ['short', 'Kısa', ['short', 'buzz', 'crew', 'fade', 'crop', 'flattop', 'undercut']],
+    ['mid', 'Orta', ['quiff', 'pompadour', 'slick', 'side', 'bowl', 'wavy', 'spiky']],
+    ['long', 'Uzun', ['long', 'pony', 'mullet', 'bun', 'topknot']],
+    ['curl', 'Kıvırcık & Örgü', ['curly', 'curltop', 'afro', 'dreads', 'braids']],
+    ['spec', 'Özel', ['mohawk', 'fauxhawk', 'design', 'bald']],
+  ];
+  const hairCat = (st) => (HCAT.find((c) => c[2].indexOf(st) >= 0) || HCAT[0])[0];
   function barberCur() {
     const L = look3(meLook()), b = beardKey(L.beard);
     return { style: HAIRMAP[L.style] ? L.style : 'short', hair: HEX.test(L.hair || '') ? L.hair : '#2b1d14', tips: L.tips || '', beard: BEARDMAP[b] ? b : '0' };
@@ -1265,24 +1542,28 @@ const Places = (() => {
   }
   function barberLook(d) { const L = meLook(); return { skin: L.skin, hair: d.hair, style: d.style, bald: d.style === 'bald', beard: d.beard === '0' ? false : d.beard, tips: d.tips || undefined, tat: L.tat }; }
   function barberHTML(u) {
-    const p = Game.p, d = u.d, c = barberPrice(u), changed = !sameJ(u.d, u.o);
-    const chip = (key, on, label) => `<button type="button" class="p3-chip${on ? ' on' : ''}" data-p3ui="${key}">${esc(T2(label))}</button>`;
+    const d = u.d, skin = HEX.test(meLook().skin || '') ? meLook().skin : '#dda67d';
+    if (u.done) return uiDone('💈', 'Yeni görünümün hazır', `${T2(HAIRMAP[d.style][1])}${d.beard !== '0' ? ' · ' + T2(BEARDMAP[d.beard][1]) : ''}`);
     let body = '';
-    if (u.tab === 'hair') body = `<div class="p3-chips">${HAIRC.map((h) => chip('st:' + h[0], d.style === h[0], h[1])).join('')}</div>`;
-    else if (u.tab === 'col') body = `<div class="p3-sw">${HCOLS.map((h) => `<button type="button" class="${d.hair === h[0] ? 'on' : ''}" style="background:${h[0]}" data-p3ui="hc:${h[0]}" aria-label="${esc(T2(h[1]))}" title="${esc(T2(h[1]))}"></button>`).join('')}</div>
-      <small class="p3-note">${esc(T2('Uç boyası'))}</small><div class="p3-chips">${TIPS.map((t) => chip('tp:' + t[0], d.tips === t[0], t[1])).join('')}</div>`;
-    else body = `<div class="p3-chips">${BEARDC.map((b) => chip('bd:' + b[0], d.beard === b[0], b[1])).join('')}</div>`;
-    const tag = canDo() ? `1 ⭐ ${T2('token')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
-    return `<div class="p3-ui"><div class="p3-uh"><b>💈 ${esc(T2('Berber koltuğu'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
-      <div class="p3-tabs">${[['hair', 'Saç modeli'], ['col', 'Saç rengi'], ['beard', 'Sakal']].map(([k, n]) => `<button type="button" class="${u.tab === k ? 'on' : ''}" data-p3ui="tab:${k}">${esc(T2(n))}</button>`).join('')}</div>
-      ${body}
-      <p class="p3-note">${changed ? `${esc(T2('Yeni görünüm'))}: ${esc(tag)} · ${esc(money(c))}${used()[P.def.k + '.' + u.act.id] ? '' : ' · ' + esc(T2('Moral +3'))}` : esc(T2('Bir saç modeli, renk ya da sakal seç; önizleme karakterinde görünür.'))}</p>
-      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3ui="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-p3ui="ok" ${changed && p.money >= c ? '' : 'disabled'}>${esc(T2('Uygula'))}</button></div></div>`;
+    if (u.tab === 'hair') {
+      const cat = HCAT.find((c) => c[0] === u.cat) || HCAT[0];
+      body = `<div class="p3-pills">${HCAT.map((c) => `<button type="button" class="${c[0] === cat[0] ? 'on' : ''}" data-p3ui="cat:${c[0]}">${esc(T2(c[1]))}${c[0] !== cat[0] && c[2].indexOf(d.style) >= 0 ? '<i class="p3-dot"></i>' : ''}</button>`).join('')}</div>
+        <div class="p3-grid">${cat[2].map((k) => uiCard('st:' + k, d.style === k, hairIcon(k, d.hair, skin, d.tips), HAIRMAP[k][1])).join('')}</div>`;
+    } else if (u.tab === 'col') body = uiSwatches(HCOLS, d.hair, 'hc:');
+    else if (u.tab === 'tips') body = uiSwatches(TIPS, d.tips, 'tp:') + (d.style === 'bald' ? `<p class="p3-note">${esc(T2('Kel modelde uç boyası görünmez.'))}</p>` : '');
+    else body = `<div class="p3-grid">${BEARDC.map((b) => uiCard('bd:' + b[0], d.beard === b[0], beardIcon(b[0], d.hair, skin), b[1])).join('')}</div>`;
+    const o = u.o, ch = [['style', 'Saç modeli'], ['hair', 'Renk'], ['beard', 'Sakal'], ['tips', 'Uç boyası']].filter(([k]) => d[k] !== o[k]).map((x) => T2(x[1]));
+    const tabs = [['hair', 'Saç modeli', d.style !== o.style], ['col', 'Renk', d.hair !== o.hair], ['beard', 'Sakal', d.beard !== o.beard], ['tips', 'Uç boyası', d.tips !== o.tips]];
+    return `<div class="p3-ui p3x">${uiHead('💈', 'Berber koltuğu')}${uiTabs(tabs, u.tab, 'tab:')}
+      <div class="p3-body" data-keep="b-${u.tab}-${u.cat}">${body}</div>
+      ${uiFoot(ch, barberPrice(u), used()[P.def.k + '.' + u.act.id] ? '' : T2('Moral +3'), 'Bir model, renk ya da sakal seç; önizleme karakterinde görünür.')}</div>`;
   }
   function barberClick(v) {
     const u = P && P.ui; if (!u || u.k !== 'barber') return;
     const i = v.indexOf(':'), cmd = i < 0 ? v : v.slice(0, i), val = i < 0 ? '' : v.slice(i + 1);
-    if (cmd === 'tab') { u.tab = val; renderBar(); return; }
+    if (u.done) { if (cmd === 'close' || cmd === 'cancel') closeUI(true); return; }
+    if (cmd === 'tab' && ['hair', 'col', 'beard', 'tips'].indexOf(val) >= 0) { u.tab = val; renderBar(); return; }
+    if (cmd === 'cat' && HCAT.some((c) => c[0] === val)) { u.cat = val; renderBar(); return; }
     if (cmd === 'cancel') { closeUI(false); return; }
     if (cmd === 'ok') { barberApply(); return; }
     if (cmd === 'st' && HAIRMAP[val]) u.d.style = val;
@@ -1294,7 +1575,7 @@ const Places = (() => {
     renderBar();
   }
   function barberApply() {
-    const u = P && P.ui; if (!u || u.k !== 'barber' || sameJ(u.d, u.o)) return;
+    const u = P && P.ui; if (!u || u.k !== 'barber' || u.done || sameJ(u.d, u.o)) return;
     const p = Game.p, c = barberPrice(u);
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
     if (!canDo()) { if (TK()) Tokens.ask(() => { if (P && P.ui === u) barberApply(); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
@@ -1319,7 +1600,8 @@ const Places = (() => {
     u.o = Object.assign({}, u.d);
     toast(`${T2(u.act.t)}: ${res.join(' · ')}`, 'good');
     Game.save();
-    closeUI(true);
+    P.yaw = 0; P.pitch = 0;
+    showDone(u, 2600);
   }
   // ----- dövme stüdyosu: yer + desen seç, karakterde canlı önizleme; p.look.tat'ta saklanır -----
   const TATS = [['', 'Yok'], ['rose', 'Gül'], ['lion', 'Aslan başı'], ['script', 'Yazı'], ['roman', 'Roma rakamı'], ['tribal', 'Tribal'], ['star', 'Yıldız deseni'], ['ball', 'Futbol topu'], ['crown', 'Taç'], ['anchor', 'Çapa']];
@@ -1330,35 +1612,31 @@ const Places = (() => {
     return o;
   }
   function tatClean(d) { const o = {}; TSLOTS.forEach(([k]) => { if (d[k]) o[k] = d[k]; }); return o; }
-  // önizlemede kollar görünsün: uzun kollu kıyafet giyiliyse geçici olarak kulüp tişörtü
-  function tatOver(d) {
-    const over = { look: Object.assign({}, meLook(), { tat: tatClean(d) }) };
-    try { const w = WD(Game.p).wear, F = w && typeof HomeChar !== 'undefined' && HomeChar.FASH ? HomeChar.FASH[w.o] : null; if (F && F.ls) over.wear = null; } catch (e) { /* yok */ }
-    return over;
-  }
+  // önizlemede üst çıplak (kol, boyun, göğüs görünsün); kayıtlı kıyafet değişmez, arayüz kapanınca geri gelir
+  function tatOver(d) { return { look: Object.assign({}, meLook(), { tat: tatClean(d) }), bare: true }; }
   function tatPrice(u) {
     let usd = 0;
     TSLOTS.forEach(([k]) => { if (u.d[k] !== u.o[k]) usd += u.d[k] ? (u.act.usd || 150) : 60; });
     return usd ? cost(usd, u.act.wk || 0.01) : 0;
   }
+  const tatName = (k) => (TATS.find((t) => t[0] === k) || TATS[0])[1];
+  const slotName = (k) => (TSLOTS.find((t) => t[0] === k) || TSLOTS[0])[1];
   function tatHTML(u) {
-    const p = Game.p, d = u.d, c = tatPrice(u), changed = !sameJ(u.d, u.o);
-    const chip = (key, on, label) => `<button type="button" class="p3-chip${on ? ' on' : ''}" data-p3ui="${key}">${esc(T2(label))}</button>`;
-    const tag = canDo() ? `1 ⭐ ${T2('token')}` : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
-    const tabs = TSLOTS.map(([k, n]) => `<button type="button" class="${u.slot === k ? 'on' : ''}" data-p3ui="ts:${k}">${esc(T2(n))}${d[k] ? ' •' : ''}</button>`).join('');
-    const note = changed ? `${esc(T2('Yeni dövme'))}: ${esc(tag)} · ${esc(money(c))}${used()[P.def.k + '.' + u.act.id] ? '' : ' · ' + esc(T2('Moral +4'))}`
-      : esc(T2('Bir yer ve desen seç; önizleme karakterinde görünür.'));
-    const hint = u.slot === 'chest' ? `<small class="p3-note">${esc(T2('Göğüs dövmesi yalnız üstün çıplakken (sahil, havuz) görünür.'))}</small>` : '';
-    return `<div class="p3-ui"><div class="p3-uh"><b>🖋️ ${esc(T2('Dövme koltuğu'))}</b><small>${esc(T2('Bakiye'))}: ${esc(money(p.money))}</small></div>
-      <div class="p3-tabs">${tabs}</div>
-      <div class="p3-chips">${TATS.map((t) => chip('td:' + t[0], d[u.slot] === t[0], t[1])).join('')}</div>${hint}
-      <p class="p3-note">${note}</p>
-      <div class="h3-tools"><button type="button" class="h3-btn ghost" data-p3ui="cancel">${esc(T2('Vazgeç'))}</button><button type="button" class="h3-btn" data-p3ui="ok" ${changed && p.money >= c ? '' : 'disabled'}>${esc(T2('Uygula'))}</button></div></div>`;
+    const d = u.d, skin = HEX.test(meLook().skin || '') ? meLook().skin : '#dda67d';
+    if (u.done) return uiDone('🖋️', u.added ? 'Dövmen hazır' : 'Dövme kaldırıldı', u.added ? `${T2(tatName(d[u.slot]))} · ${T2(slotName(u.slot))}` : '');
+    const tabs = TSLOTS.map(([k, n]) => [k, n, !!d[k]]);
+    const body = `<div class="p3-grid">${TATS.map((t) => uiCard('td:' + t[0], d[u.slot] === t[0], tatIcon(t[0], skin), t[1])).join('')}</div>`
+      + (u.slot === 'chest' ? `<p class="p3-note">${esc(T2('Göğüs dövmesi yalnız üstün çıplakken (sahil, havuz) görünür.'))}</p>` : '');
+    const ch = TSLOTS.filter(([k]) => d[k] !== u.o[k]).map(([k, n]) => `${T2(n)}: ${T2(tatName(d[k]))}`);
+    return `<div class="p3-ui p3x">${uiHead('🖋️', 'Dövme koltuğu')}${uiTabs(tabs, u.slot, 'ts:')}
+      <div class="p3-body" data-keep="t-${u.slot}">${body}</div>
+      ${uiFoot(ch, tatPrice(u), used()[P.def.k + '.' + u.act.id] ? '' : T2('Moral +4'), 'Bir yer ve desen seç; önizleme karakterinde görünür.')}</div>`;
   }
   function tatClick(v) {
     const u = P && P.ui; if (!u || u.k !== 'tattoo') return;
     const i = v.indexOf(':'), cmd = i < 0 ? v : v.slice(0, i), val = i < 0 ? '' : v.slice(i + 1);
-    if (cmd === 'ts' && TSLOTS.some((x) => x[0] === val)) { u.slot = val; renderBar(); return; }
+    if (u.done) { if (cmd === 'close' || cmd === 'cancel') closeUI(true); return; }
+    if (cmd === 'ts' && TSLOTS.some((x) => x[0] === val)) { u.slot = val; setFocus(val); renderBar(); return; }
     if (cmd === 'cancel') { closeUI(false); return; }
     if (cmd === 'ok') { tatApply(); return; }
     if (cmd !== 'td' || !TATS.some((t) => t[0] === val)) return;
@@ -1367,7 +1645,7 @@ const Places = (() => {
     renderBar();
   }
   function tatApply() {
-    const u = P && P.ui; if (!u || u.k !== 'tattoo' || sameJ(u.d, u.o)) return;
+    const u = P && P.ui; if (!u || u.k !== 'tattoo' || u.done || sameJ(u.d, u.o)) return;
     const p = Game.p, c = tatPrice(u);
     if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
     if (!canDo()) { if (TK()) Tokens.ask(() => { if (P && P.ui === u) tatApply(); }); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
@@ -1379,7 +1657,7 @@ const Places = (() => {
     if (Object.keys(t).length) L.tat = t; else delete L.tat;
     p.look = L;
     const key = P.def.k + '.' + u.act.id, wk = used();
-    const added = TSLOTS.some(([k]) => u.d[k] && u.d[k] !== u.o[k]);
+    const newly = TSLOTS.find(([k]) => u.d[k] && u.d[k] !== u.o[k]), added = !!newly;
     if (!wk[key] && added) {
       wk[key] = 1;
       res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
@@ -1388,7 +1666,11 @@ const Places = (() => {
     u.o = Object.assign({}, u.d);
     toast(`${T2(u.act.t)}: ${res.join(' · ')}`, 'good');
     Game.save();
-    closeUI(true);
+    // onay görünümü: yeni dövmenin olduğu yere yakın çekim
+    u.added = added; if (newly) { u.slot = newly[0]; setFocus(newly[0]); }
+    P.yaw = 0; P.pitch = 0;
+    queuePreview(tatOver(u.d));
+    showDone(u, 3200);
   }
   // ---------- arayüz ----------
   function toast(msg, type) {
@@ -1425,12 +1707,18 @@ const Places = (() => {
       const a = actsNow().find((z) => z.id === id); if (a) useAct(a);
     });
   }
+  // yeniden çizimde kaydırılan listeler yerinde kalsın (aynı sekmede)
+  function keepScroll(root, fn) {
+    const m = {}; root.querySelectorAll('[data-keep]').forEach((e) => { m[e.dataset.keep] = [e.scrollLeft, e.scrollTop]; });
+    fn();
+    root.querySelectorAll('[data-keep]').forEach((e) => { const v = m[e.dataset.keep]; if (v) { e.scrollLeft = v[0]; e.scrollTop = v[1]; } });
+  }
   function renderBar() {
     if (!P) return;
     const st = Game.state, u = used(), ap = P.el.querySelector('.h3-ap'); if (ap) ap.textContent = TK() ? Tokens.left() : st.ap;
     const bar = P.el.querySelector('.h3-bar');
     bar.classList.toggle('p3-uibar', !!P.ui);
-    if (P.ui) { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : P.ui.k === 'tattoo' ? tatHTML(P.ui) : wardHTML(P.ui.st); return; }
+    if (P.ui) { keepScroll(bar, () => { bar.innerHTML = P.ui.k === 'barber' ? barberHTML(P.ui) : P.ui.k === 'tattoo' ? tatHTML(P.ui) : wardHTML(P.ui.st); }); return; }
     const acts = actsNow().map((a) => {
       const done = !a.open && !a.ui && !!u[P.def.k + '.' + a.id], c = actCost(a);
       const tag = canDo() ? (TK() ? `1 ⭐ ${T2('token')}` : T2('1 aksiyon')) : TK() && Tokens.canAd() ? `📺 ${T2('Reklam izle')}` : T2('Token kalmadı');
@@ -1471,6 +1759,7 @@ const Places = (() => {
     if (k === 'map') { close(); K.backToPhone('map'); return; }
     if (k === 'home') { close(); setTimeout(() => { if (typeof Home3D !== 'undefined') Home3D.open({ from: 'map' }); }, 40); return; }
     if (k === 'zin' || k === 'zout') P.zoom = Math.max(K.ZMIN, Math.min(K.ZMAX, (P.zoom || 1) + (k === 'zin' ? -0.15 : 0.15)));
+    if ((k === 'rl' || k === 'rr') && P.focus) P.yaw = (P.yaw || 0) + (k === 'rl' ? -0.7 : 0.7);
   }
   function onWinResize() { if (P && K.fitTabs) K.fitTabs(P.el); }
   function close() {
@@ -1505,6 +1794,36 @@ const Places = (() => {
       + 'html.h3-lock #modal{z-index:9500}'
       // berber / gardırop arayüzü
       + '.h3-bar.p3-uibar{max-height:52vh}.p3-ui{display:flex;flex-direction:column;gap:7px}'
+      // yakın çekim: döndürme düğmeleri yalnız arayüz açıkken
+      + '.p3-rot{display:none}.pl3.p3-focus .p3-rot{display:block}.pl3.p3-focus .h3-zm{top:10px;bottom:auto}.pl3.p3-focus .h3-zm button{width:36px;height:36px;font-size:18px}'
+      // düzenli arayüz: sekmeler, kart ızgarası, renk yuvarlakları, sabit alt çubuk
+      + '.h3-bar.p3-uibar{overflow:hidden;padding-top:8px;height:50vh}.p3x{flex:1;min-height:0;gap:8px}'
+      + '@media (max-height:700px){.h3-bar.p3-uibar{height:54vh;max-height:54vh}.p3x .p3-uh{display:none}.p3x{gap:6px}.p3-card img{width:38px;height:38px}.p3-foot .h3-btn{padding:9px 12px}}'
+      + '.p3x .p3-uh b{font-size:14px}'
+      + '.p3-seg{display:flex;gap:3px;background:rgba(255,255,255,.06);border-radius:11px;padding:3px;overflow-x:auto;scrollbar-width:none;flex:none}.p3-seg::-webkit-scrollbar{display:none}'
+      + '.p3-seg button{flex:1 0 auto;position:relative;background:transparent;color:rgba(255,255,255,.78);border:0;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:700;white-space:nowrap}'
+      + '.p3-seg button.on{background:#ffcf3f;color:#1b1400}.p3-seg button.p3-kit{flex:none;margin-left:2px}.p3-seg button.p3-kit.on{background:transparent;color:#3ddc84;box-shadow:inset 0 0 0 1.5px #3ddc84}'
+      + '.p3-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3ddc84;margin-left:5px;vertical-align:middle}'
+      + '.p3-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:1px}'
+      + '.p3-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;padding-bottom:1px}.p3-pills::-webkit-scrollbar{display:none}'
+      + '.p3-pills button{flex:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 11px;font-size:12px;white-space:nowrap}'
+      + '.p3-pills button.on{border-color:#ffcf3f;color:#ffcf3f;background:rgba(255,207,63,.1)}'
+      + '.p3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}'
+      + '.p3-card{display:flex;flex-direction:column;align-items:center;gap:3px;background:#1b2246;border:1.5px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 4px 7px;color:#fff;min-width:0;position:relative}'
+      + '.p3-card img{width:44px;height:44px;display:block}.p3-card span{font-size:11px;line-height:1.2;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;min-height:2.4em}'
+      + '.p3-card.on{border-color:#ffcf3f;background:rgba(255,207,63,.12)}.p3-card.on::after{content:"✓";position:absolute;top:3px;right:5px;font-size:11px;font-weight:800;color:#ffcf3f}'
+      + '.p3-card small{font-size:10.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.p3-card small.own{color:#3ddc84;opacity:1}.p3-wc.sel{box-shadow:0 0 0 2px rgba(255,207,63,.45)}'
+      + '.p3-wg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.p3-wg .p3-card span{min-height:0}'
+      + '.p3-sel{font-size:12px;opacity:.85}.p3-sel b{color:#ffcf3f}'
+      + '.p3-sws{display:flex;flex-wrap:wrap;gap:10px;padding:2px}.p3-swc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.25);padding:0;background:var(--c,#333);position:relative}'
+      + '.p3-swc.on{border-color:#fff;box-shadow:0 0 0 3px #ffcf3f}.p3-swc.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;text-shadow:0 0 3px #000}'
+      + '.p3-swc.none{background:repeating-linear-gradient(135deg,#2a3150 0 6px,#1b2246 6px 12px)}.p3-sws.sm{gap:8px}.p3-sws.sm .p3-swc{width:30px;height:30px}.p3-sws.sm .p3-swc.on::after{font-size:12px}'
+      + '.p3-foot{flex:none;display:flex;flex-direction:column;gap:7px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}'
+      + '.p3-sum{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;min-height:18px}.p3-sum>span{min-width:0;overflow-wrap:anywhere}.p3-sum small{display:block;opacity:.65;font-size:11px}'
+      + '.p3-sum b{white-space:nowrap;color:#ffd76a;font-size:12.5px}.p3-sum b.bad,.p3-hint.bad{color:#ff7a7f}.p3-hint{opacity:.7;font-size:11.5px}'
+      + '.p3-foot .h3-tools{flex-wrap:nowrap}.p3-foot .h3-btn{padding:11px 12px;font-size:14px}'
+      + '.p3-selp{display:flex;flex-direction:column;gap:7px;background:#1b2246;border-radius:12px;padding:8px}.p3-selh{display:flex;align-items:center;gap:6px}.p3-selh b{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p3-selh .h3-btn{flex:none;padding:7px 10px;font-size:12px}'
+      + '.p3-done{flex:1;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 2px;text-align:center}.p3-done i{font-style:normal;font-size:26px}.p3-done b{font-size:16px;color:#3ddc84}.p3-done small{font-size:12px;opacity:.8}'
       + '.p3-uh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.p3-uh b{font-size:15px}.p3-uh small{font-size:12px;opacity:.75}'
       + '.p3-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.p3-tabs::-webkit-scrollbar{display:none}'
       + '.p3-tabs button{flex:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}'
@@ -1545,7 +1864,7 @@ const Places = (() => {
     addDefs, addPack, util,
     open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)
-    charExtras, look3, wardOpen, wardHTML, wardClick, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
+    charExtras, look3, wardOpen, wardHTML, wardClick, keepScroll, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
   };
   return API;
 })();

@@ -1,0 +1,8 @@
+12211|Ricci e trecce
+12212|Speciale
+12213|Selezionato
+12214|Le punte colorate non si vedono con la testa rasata.
+12215|Il tuo nuovo look è pronto
+12216|Il tuo tatuaggio è pronto
+12217|Tatuaggio rimosso
+12218|Scegli taglio, colore o barba; l'anteprima appare sul tuo personaggio.
