@@ -949,6 +949,7 @@
 "plusx.js",
 "profedit.js",
 "star.js",
+"starlife-lv.js",
 "starlife.js",
 "tokens.js",
 "value.js",
@@ -2499,6 +2500,7 @@
 "cloud.js",
 "mall.js",
 "sfa.js",
+"starlife-lv.js",
 "util.js"
 ],
 "{} TARAFTAR": [
@@ -4500,6 +4502,7 @@
 "plusx.js",
 "premium.js",
 "star.js",
+"starlife-lv.js",
 "tokens.js",
 "value.js",
 "wc.js",
@@ -5610,7 +5613,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "Renk": [
 "coach3.js",
@@ -10786,7 +10790,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "😠 {} sözleşme görüşmelerini bu sezonluk kesti.": [
 "coachlive2.js",
@@ -37304,7 +37309,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "Altın Gece": [
 "diamond2.js",
@@ -38159,7 +38165,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "Tekrar dene": [
 "diamond2.js",
@@ -41509,7 +41516,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "Ünün {}'e ulaştı": [
 "extras.js",
@@ -48640,6 +48648,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
+"starlife-lv.js",
 "tokens.js"
 ],
 "Hoca": [
@@ -55636,7 +55645,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"starlife-lv.js"
 ],
 "700 {}px Barlow, sans-serif": [
 "home3d.js"
@@ -55772,6 +55782,7 @@
 "lang-pt.js",
 "lang-zh.js",
 "places.js",
+"starlife-lv.js",
 "tokens.js"
 ],
 "Tüm ev": [
@@ -55943,7 +55954,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"places.js"
+"places.js",
+"starlife-lv.js"
 ],
 "Mobilya": [
 "home3d.js",
@@ -56038,7 +56050,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"starlife-lv.js"
 ],
 "Evin hazırlanıyor…": [
 "home3d.js",
@@ -66094,6 +66107,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"starlife-lv.js",
 "wc.js",
 "wcx.js"
 ],
@@ -68741,6 +68755,7 @@
 "lang-zh.js",
 "places.js",
 "star.js",
+"starlife-lv.js",
 "starlife.js"
 ],
 "Tek seferlik satın alma. Reklam yok, tüm cihazlarında geri yükleyebilirsin.": [
@@ -71026,7 +71041,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"star.js"
+"star.js",
+"starlife-lv.js"
 ],
 "[değiştir]": [
 "lang-ar.js",
@@ -82910,7 +82926,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "phonemap.js",
-"socialart.js"
+"socialart.js",
+"starlife-lv.js"
 ],
 "Hazır ol": [
 "lang-ar.js",
@@ -102614,7 +102631,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"phone.js"
+"phone.js",
+"starlife-lv.js"
 ],
 "Burada yaşıyorsun": [
 "lang-ar.js",
@@ -113262,7 +113280,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "mall.js",
-"places.js"
+"places.js",
+"starlife-lv.js"
 ],
 "Mücevher": [
 "lang-ar.js",
@@ -113708,7 +113727,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"mall.js"
+"mall.js",
+"starlife-lv.js"
 ],
 "Özel ada": [
 "lang-ar.js",
@@ -118564,7 +118584,8 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
-"mall.js"
+"mall.js",
+"starlife-lv.js"
 ],
 "Yatırım geliri": [
 "lang-ar.js",
@@ -143873,6 +143894,110 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"Kıvırcık & Örgü": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Özel": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Seçili": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Kel modelde uç boyası görünmez.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Yeni görünümün hazır": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dövmen hazır": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Dövme kaldırıldı": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
+"Bir model, renk ya da sakal seç; önizleme karakterinde görünür.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places.js"
+],
 "(Asist)": [
 "lang-ar.js",
 "lang-de.js",
@@ -144199,7 +144324,8 @@
 "lang-pt.js",
 "lang-zh.js",
 "life.js",
-"phone.js"
+"phone.js",
+"starlife-lv.js"
 ],
 "Akdeniz": [
 "lang-ar.js",
@@ -235227,6 +235353,90 @@
 "lang-pt.js",
 "lang-zh.js"
 ],
+"KIVIRCIK & ÖRGÜ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"ÖZEL": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"SEÇİLİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"KEL MODELDE UÇ BOYASI GÖRÜNMEZ.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"YENİ GÖRÜNÜMÜN HAZIR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DÖVMEN HAZIR": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DÖVME KALDIRILDI": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -302655,6 +302865,30 @@
 "Stern": [
 "lang-de.js"
 ],
+"Locken & Zöpfe": [
+"lang-de.js"
+],
+"Spezial": [
+"lang-de.js"
+],
+"Ausgewählt": [
+"lang-de.js"
+],
+"Bei Glatze sind gefärbte Spitzen nicht sichtbar.": [
+"lang-de.js"
+],
+"Dein neuer Look ist fertig": [
+"lang-de.js"
+],
+"Dein Tattoo ist fertig": [
+"lang-de.js"
+],
+"Tattoo entfernt": [
+"lang-de.js"
+],
+"Wähle Frisur, Farbe oder Bart – die Vorschau erscheint an deiner Figur.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -321680,6 +321914,27 @@
 "lang-de.js"
 ],
 "STERN": [
+"lang-de.js"
+],
+"LOCKEN & ZÖPFE": [
+"lang-de.js"
+],
+"SPEZIAL": [
+"lang-de.js"
+],
+"AUSGEWÄHLT": [
+"lang-de.js"
+],
+"BEI GLATZE SIND GEFÄRBTE SPITZEN NICHT SICHTBAR.": [
+"lang-de.js"
+],
+"DEIN NEUER LOOK IST FERTIG": [
+"lang-de.js"
+],
+"DEIN TATTOO IST FERTIG": [
+"lang-de.js"
+],
+"TATTOO ENTFERNT": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -347957,6 +348212,30 @@
 "Lion head": [
 "lang-en.js"
 ],
+"Curly & braids": [
+"lang-en.js"
+],
+"Special": [
+"lang-en.js"
+],
+"Selected": [
+"lang-en.js"
+],
+"Tip dye doesn't show on a bald cut.": [
+"lang-en.js"
+],
+"Your new look is ready": [
+"lang-en.js"
+],
+"Your tattoo is ready": [
+"lang-en.js"
+],
+"Tattoo removed": [
+"lang-en.js"
+],
+"Pick a style, colour or beard; the preview shows on your character.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -366171,6 +366450,28 @@
 "lang-en.js"
 ],
 "LION HEAD": [
+"lang-en.js"
+],
+"CURLY & BRAIDS": [
+"lang-en.js"
+],
+"SPECIAL": [
+"lang-en.js",
+"places-models.js"
+],
+"SELECTED": [
+"lang-en.js"
+],
+"TIP DYE DOESN'T SHOW ON A BALD CUT.": [
+"lang-en.js"
+],
+"YOUR NEW LOOK IS READY": [
+"lang-en.js"
+],
+"YOUR TATTOO IS READY": [
+"lang-en.js"
+],
+"TATTOO REMOVED": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -392599,6 +392900,31 @@
 "Estrella": [
 "lang-es.js"
 ],
+"Rizado y trenzas": [
+"lang-es.js"
+],
+"Especial": [
+"lang-es.js",
+"lang-pt.js"
+],
+"Seleccionado": [
+"lang-es.js"
+],
+"El tinte de puntas no se ve con la cabeza rapada.": [
+"lang-es.js"
+],
+"Tu nuevo look está listo": [
+"lang-es.js"
+],
+"Tu tatuaje está listo": [
+"lang-es.js"
+],
+"Tatuaje eliminado": [
+"lang-es.js"
+],
+"Elige un corte, color o barba; la vista previa aparece en tu personaje.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -410940,6 +411266,28 @@
 "lang-es.js"
 ],
 "ESTRELLA": [
+"lang-es.js"
+],
+"RIZADO Y TRENZAS": [
+"lang-es.js"
+],
+"ESPECIAL": [
+"lang-es.js",
+"lang-pt.js"
+],
+"SELECCIONADO": [
+"lang-es.js"
+],
+"EL TINTE DE PUNTAS NO SE VE CON LA CABEZA RAPADA.": [
+"lang-es.js"
+],
+"TU NUEVO LOOK ESTÁ LISTO": [
+"lang-es.js"
+],
+"TU TATUAJE ESTÁ LISTO": [
+"lang-es.js"
+],
+"TATUAJE ELIMINADO": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -436902,6 +437250,27 @@
 "Étoile": [
 "lang-fr.js"
 ],
+"Bouclés et tresses": [
+"lang-fr.js"
+],
+"Spécial": [
+"lang-fr.js"
+],
+"La coloration des pointes ne se voit pas sur un crâne rasé.": [
+"lang-fr.js"
+],
+"Ton nouveau look est prêt": [
+"lang-fr.js"
+],
+"Ton tatouage est prêt": [
+"lang-fr.js"
+],
+"Tatouage retiré": [
+"lang-fr.js"
+],
+"Choisis une coupe, une couleur ou une barbe ; l'aperçu s'affiche sur ton personnage.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -454671,6 +455040,24 @@
 "lang-fr.js"
 ],
 "ÉTOILE": [
+"lang-fr.js"
+],
+"BOUCLÉS ET TRESSES": [
+"lang-fr.js"
+],
+"SPÉCIAL": [
+"lang-fr.js"
+],
+"LA COLORATION DES POINTES NE SE VOIT PAS SUR UN CRÂNE RASÉ.": [
+"lang-fr.js"
+],
+"TON NOUVEAU LOOK EST PRÊT": [
+"lang-fr.js"
+],
+"TON TATOUAGE EST PRÊT": [
+"lang-fr.js"
+],
+"TATOUAGE RETIRÉ": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -480163,6 +480550,30 @@
 "Bintang": [
 "lang-id.js"
 ],
+"Keriting & kepang": [
+"lang-id.js"
+],
+"Spesial": [
+"lang-id.js"
+],
+"Dipilih": [
+"lang-id.js"
+],
+"Cat ujung rambut tidak terlihat pada kepala botak.": [
+"lang-id.js"
+],
+"Penampilan barumu siap": [
+"lang-id.js"
+],
+"Tatomu sudah jadi": [
+"lang-id.js"
+],
+"Tato dihapus": [
+"lang-id.js"
+],
+"Pilih gaya, warna, atau janggut; pratinjau muncul pada karaktermu.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -497680,6 +498091,27 @@
 "lang-id.js"
 ],
 "BINTANG": [
+"lang-id.js"
+],
+"KERITING & KEPANG": [
+"lang-id.js"
+],
+"SPESIAL": [
+"lang-id.js"
+],
+"DIPILIH": [
+"lang-id.js"
+],
+"CAT UJUNG RAMBUT TIDAK TERLIHAT PADA KEPALA BOTAK.": [
+"lang-id.js"
+],
+"PENAMPILAN BARUMU SIAP": [
+"lang-id.js"
+],
+"TATOMU SUDAH JADI": [
+"lang-id.js"
+],
+"TATO DIHAPUS": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -523125,6 +523557,30 @@
 "Stella": [
 "lang-it.js"
 ],
+"Ricci e trecce": [
+"lang-it.js"
+],
+"Speciale": [
+"lang-it.js"
+],
+"Selezionato": [
+"lang-it.js"
+],
+"Le punte colorate non si vedono con la testa rasata.": [
+"lang-it.js"
+],
+"Il tuo nuovo look è pronto": [
+"lang-it.js"
+],
+"Il tuo tatuaggio è pronto": [
+"lang-it.js"
+],
+"Tatuaggio rimosso": [
+"lang-it.js"
+],
+"Scegli taglio, colore o barba; l'anteprima appare sul tuo personaggio.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -540609,6 +541065,27 @@
 "lang-it.js"
 ],
 "STELLA": [
+"lang-it.js"
+],
+"RICCI E TRECCE": [
+"lang-it.js"
+],
+"SPECIALE": [
+"lang-it.js"
+],
+"SELEZIONATO": [
+"lang-it.js"
+],
+"LE PUNTE COLORATE NON SI VEDONO CON LA TESTA RASATA.": [
+"lang-it.js"
+],
+"IL TUO NUOVO LOOK È PRONTO": [
+"lang-it.js"
+],
+"IL TUO TATUAGGIO È PRONTO": [
+"lang-it.js"
+],
+"TATUAGGIO RIMOSSO": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -566905,6 +567382,24 @@
 "Estrela": [
 "lang-pt.js"
 ],
+"Cacheado e tranças": [
+"lang-pt.js"
+],
+"Selecionado": [
+"lang-pt.js"
+],
+"A tinta nas pontas não aparece com a cabeça raspada.": [
+"lang-pt.js"
+],
+"Sua tatuagem está pronta": [
+"lang-pt.js"
+],
+"Tatuagem removida": [
+"lang-pt.js"
+],
+"Escolha um corte, cor ou barba; a prévia aparece no seu personagem.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -584022,6 +584517,21 @@
 "lang-pt.js"
 ],
 "ESTRELA": [
+"lang-pt.js"
+],
+"CACHEADO E TRANÇAS": [
+"lang-pt.js"
+],
+"SELECIONADO": [
+"lang-pt.js"
+],
+"A TINTA NAS PONTAS NÃO APARECE COM A CABEÇA RASPADA.": [
+"lang-pt.js"
+],
+"SUA TATUAGEM ESTÁ PRONTA": [
+"lang-pt.js"
+],
+"TATUAGEM REMOVIDA": [
 "lang-pt.js"
 ],
 "— NOS CLASSIFICAMOS!": [
@@ -637344,9 +637854,6 @@
 "TOP 50": [
 "places-models.js"
 ],
-"SPECIAL": [
-"places-models.js"
-],
 "AGENTS": [
 "places-models.js"
 ],
@@ -638850,30 +639357,6 @@
 "Moral +3 · Enerji +3": [
 "places.js"
 ],
-"Seçili": [
-"places.js"
-],
-"Kıvırcık & Örgü": [
-"places.js"
-],
-"Özel": [
-"places.js"
-],
-"Yeni görünümün hazır": [
-"places.js"
-],
-"Kel modelde uç boyası görünmez.": [
-"places.js"
-],
-"Bir model, renk ya da sakal seç; önizleme karakterinde görünür.": [
-"places.js"
-],
-"Dövmen hazır": [
-"places.js"
-],
-"Dövme kaldırıldı": [
-"places.js"
-],
 "[data-p3],[data-p3act],[data-p3ui],[data-wd]": [
 "places.js"
 ],
@@ -639201,6 +639684,297 @@
 ],
 "Attığın golü ağır çekimde yeniden izle. \"Geç\" ile atla ya da Ayarlar’dan kapat.": [
 "star.js"
+],
+"2 farklı mekânda aktivite yap": [
+"starlife-lv.js"
+],
+"3 farklı mekânda aktivite yap": [
+"starlife-lv.js"
+],
+"Sevgilinle bir aktivite yap": [
+"starlife-lv.js"
+],
+"Spor salonunda, yogada ya da antrenman tesisinde çalış": [
+"starlife-lv.js"
+],
+"Daha önce gitmediğin bir mekânı keşfet": [
+"starlife-lv.js"
+],
+"Evinde bir aktivite yap": [
+"starlife-lv.js"
+],
+"Kendine bak: berber, spa, terzi, fizyoterapi, beslenme ya da psikolog": [
+"starlife-lv.js"
+],
+"Eğlenceye çık: sinema, oyun salonu, konser, sahil ya da arena": [
+"starlife-lv.js"
+],
+"Taraftarlarınla ya da çocuklarla buluş": [
+"starlife-lv.js"
+],
+"Medya günü: TV stüdyosu, fotoğraf çekimi ya da reklam": [
+"starlife-lv.js"
+],
+"Şık bir gün: restoran, golf ya da yat kulübü": [
+"starlife-lv.js"
+],
+"Gece mavisi": [
+"starlife-lv.js"
+],
+"Zümrüt": [
+"starlife-lv.js"
+],
+"Bordo kadife": [
+"starlife-lv.js"
+],
+"Şampanya": [
+"starlife-lv.js"
+],
+"Gece moru": [
+"starlife-lv.js"
+],
+"Gül altını": [
+"starlife-lv.js"
+],
+"Buz mavisi": [
+"starlife-lv.js"
+],
+"Altın simli": [
+"starlife-lv.js"
+],
+"Okyanus": [
+"starlife-lv.js"
+],
+"Kar beyazı": [
+"starlife-lv.js"
+],
+"Siyah inci": [
+"starlife-lv.js"
+],
+"Kraliyet": [
+"starlife-lv.js"
+],
+"Efsane altını": [
+"starlife-lv.js"
+],
+"Rezidans dairesi": [
+"starlife-lv.js"
+],
+"Bahçeli villa": [
+"starlife-lv.js"
+],
+"Ev kirasında %10 indirim": [
+"starlife-lv.js"
+],
+"Haftalık görev ödülleri +%20 YP": [
+"starlife-lv.js"
+],
+"Her hafta Moral +1": [
+"starlife-lv.js"
+],
+"Ev kirasında %20 indirim": [
+"starlife-lv.js"
+],
+"Ün daha yavaş azalır (her hafta Ün +0,03)": [
+"starlife-lv.js"
+],
+"Yeni yüz": [
+"starlife-lv.js"
+],
+"Şehrin konuşulanı": [
+"starlife-lv.js"
+],
+"Yükselen yıldız": [
+"starlife-lv.js"
+],
+"Sosyete misafiri": [
+"starlife-lv.js"
+],
+"Kırmızı halı müdavimi": [
+"starlife-lv.js"
+],
+"Şehrin yıldızı": [
+"starlife-lv.js"
+],
+"Jet sosyete": [
+"starlife-lv.js"
+],
+"İkon": [
+"starlife-lv.js"
+],
+"Efsane yaşam": [
+"starlife-lv.js"
+],
+"Altın kuşak": [
+"starlife-lv.js"
+],
+"Yaşayan efsane": [
+"starlife-lv.js"
+],
+"Aktivite": [
+"starlife-lv.js"
+],
+"Haftalık görev": [
+"starlife-lv.js"
+],
+"Haftalık görevler tamam": [
+"starlife-lv.js"
+],
+"Bonus hafta": [
+"starlife-lv.js"
+],
+"Kiralık daireye taşındın": [
+"starlife-lv.js"
+],
+"Ev kademeleri 18 yaşından ve profesyonel sözleşmeden sonra açılır": [
+"starlife-lv.js"
+],
+"yeni evine taşındın": [
+"starlife-lv.js"
+],
+"Yıldız Hayatı seviyesi gerekli": [
+"starlife-lv.js"
+],
+"Haftalık kira": [
+"starlife-lv.js"
+],
+"Kira her lig haftası hesabından düşer. Paran yetmezse kiralık daireye geri dönersin. İstediğin an çıkabilirsin.": [
+"starlife-lv.js"
+],
+"Kirala": [
+"starlife-lv.js"
+],
+"kiraladın, yeni evin hayırlı olsun!": [
+"starlife-lv.js"
+],
+"Satın alma bedeli": [
+"starlife-lv.js"
+],
+"Satın aldığın ev kariyerin boyunca senin olur; kira ödemezsin.": [
+"starlife-lv.js"
+],
+"{}: yeni evimin anahtarlarını aldım! 🏡": [
+"starlife-lv.js"
+],
+"tapun hazır, yeni evin hayırlı olsun!": [
+"starlife-lv.js"
+],
+"Kira": [
+"starlife-lv.js"
+],
+"kiralık daire": [
+"starlife-lv.js"
+],
+"🔑 {}: kirayı ödeyemediğin için {}ye geri taşındın.": [
+"starlife-lv.js"
+],
+".h3 .h3-view": [
+"starlife-lv.js"
+],
+"YP": [
+"starlife-lv.js"
+],
+"Görev tamam": [
+"starlife-lv.js"
+],
+"Yıldız Hayatı": [
+"starlife-lv.js"
+],
+"Unvan": [
+"starlife-lv.js"
+],
+"Özel renk": [
+"starlife-lv.js"
+],
+"Ev dekoru": [
+"starlife-lv.js"
+],
+"Ev kademesi": [
+"starlife-lv.js"
+],
+"Ayrıcalık": [
+"starlife-lv.js"
+],
+"Seviye": [
+"starlife-lv.js"
+],
+"Sv": [
+"starlife-lv.js"
+],
+"En yüksek seviye": [
+"starlife-lv.js"
+],
+"Bu hafta aktivitelerden": [
+"starlife-lv.js"
+],
+"Üçünü de tamamla": [
+"starlife-lv.js"
+],
+"Bu haftanın görevleri": [
+"starlife-lv.js"
+],
+"Görevler her lig haftası yenilenir": [
+"starlife-lv.js"
+],
+"Diamond: kıyafet, renk ve dekor ödülleri 5 seviye erken açılır. Unvanlar, ev kademeleri ve ayrıcalıklar herkes gibi seviyeyle gelir.": [
+"starlife-lv.js"
+],
+"Çocukluk odası": [
+"starlife-lv.js"
+],
+"gençlikte": [
+"starlife-lv.js"
+],
+"Şu an": [
+"starlife-lv.js"
+],
+"ücretsiz": [
+"starlife-lv.js"
+],
+"Taşın": [
+"starlife-lv.js"
+],
+"Evim Emlak’tan aldığın daha büyük ev 3D evinde kullanılıyor": [
+"starlife-lv.js"
+],
+"Evin": [
+"starlife-lv.js"
+],
+"Büyük ev daha geniş odalar, daha çok konfor ve yeni odalar (mutfak, banyo, spor ve çalışma odası) demektir. Kira her lig haftası ödenir.": [
+"starlife-lv.js"
+],
+"Evini aç": [
+"starlife-lv.js"
+],
+"Nasıl YP kazanırım?": [
+"starlife-lv.js"
+],
+"Haritadaki mekânlarda ve evinde yaptığın her aktivite (lüks mekânlar daha çok verir)": [
+"starlife-lv.js"
+],
+"Bir mekânı ilk kez keşfetmek": [
+"starlife-lv.js"
+],
+"Haftalık şehir görevleri": [
+"starlife-lv.js"
+],
+"Ün eşikleri": [
+"starlife-lv.js"
+],
+"Aynı aktiviteyi aynı hafta tekrarlamak daha az puan verir ve aktivitelerden haftada en fazla": [
+"starlife-lv.js"
+],
+"kazanılır. Yıldız Hayatı yavaş ilerler: 50. seviye uzun bir kariyerin ödülüdür.": [
+"starlife-lv.js"
+],
+"Bilgi": [
+"starlife-lv.js"
+],
+"görev": [
+"starlife-lv.js"
+],
+"linear-gradient(140deg,#ffd76a,#ff8a3d 55%,#c2416b)": [
+"starlife-lv.js"
 ],
 "Moral {}{}": [
 "starlife.js"
