@@ -17,14 +17,15 @@ const Diamond = {
   },
   owned(list) { return (list || []).some((t) => t && DIA_ALL.includes(t.productIdentifier) && !/pending|refund|revok/i.test(String(t.purchaseState || ''))); },
   // sahip olunanların değeri (USD): Premium+ kapsamı en fazla 3.99, Teknik Direktör 3.99
-  owned() {
+  // (adı ownedVal: önceden owned() adını taşıyordu ve yukarıdaki owned(list) kontrolünün yerine geçiyordu)
+  ownedVal() {
     const raw = (k) => { try { return localStorage.getItem(Packs.key(k)) === '1'; } catch (e) { return false; } };
     const plus = typeof Plus !== 'undefined' && Plus.active;
     const base = plus ? 3.99 : Math.min(3.99, (Premium.active ? 1.99 : 0) + (raw('wc') ? 1.99 : 0) + (raw('legends') ? 1.99 : 0));
     return base + (raw('coach') ? 3.99 : 0);
   },
   ideal() {
-    const r = 7.99 - Diamond.owned();
+    const r = 7.99 - Diamond.ownedVal();
     return r > 7 ? 'full' : r > 5 ? 'u599' : r > 3 ? 'upg' : r > 1.5 ? 'u199' : 'u099';
   },
   // mağazada henüz açılmamış (onay bekleyen) kademe varsa bir üst kademe kullanılır; satın alma hiç kırılmaz
