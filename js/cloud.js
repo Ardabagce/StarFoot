@@ -9,7 +9,10 @@ const Cloud = {
   LIMIT: 960 * 1024, // Apple sınırı 1 MB; pay bırak
   pl: null, ok: false, busy: false, dirty: new Set(), timer: 0, lastPush: 0, note: '',
   // yedeğe girmeyen anahtarlar: kariyer slotları (ayrı yazılır), cihaza özel olanlar
-  skipMeta: (k) => k.startsWith('starfoot_slot_') || k.startsWith('starfoot_sum_') || k.startsWith('starfoot_cloud') || ['starfoot_rc_synced', 'starfoot_save_v1', 'starfoot_whatsnew', 'sf_notif', 'sf_notif_asked', 'sf_review'].includes(k),
+  // satın alma sahiplikleri de yedeğe girmez: kaynağı mağazadır (App Store hesabı iCloud hesabından farklı olabilir;
+  // başka cihazdaki eski bir sürüm kapatılmış bir sahipliği geri yazmasın). Token ve destek kayıtları yedeklenir.
+  skipMeta: (k) => k.startsWith('starfoot_slot_') || k.startsWith('starfoot_sum_') || k.startsWith('starfoot_cloud') || ['starfoot_rc_synced', 'starfoot_save_v1', 'starfoot_whatsnew', 'sf_notif', 'sf_notif_asked', 'sf_review'].includes(k)
+    || /^(starfoot_(premium|plus|diamond|founder)|starfoot_pack_.+|sf_starter|sf_seen_own|sf_own_miss)$/.test(k),
 
   plugin(name) {
     const C = window.Capacitor;

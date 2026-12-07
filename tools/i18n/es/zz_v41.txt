@@ -1,0 +1,3 @@
+19569|El pago está pendiente de aprobación. Se añadirá automáticamente cuando se apruebe.
+19570|El pago está pendiente de aprobación.
+19571|Se añadirá automáticamente cuando se apruebe.

@@ -29,11 +29,16 @@ const Tokens = {
   rec() {
     try {
       const v = JSON.parse(localStorage.getItem(Tokens.REC_KEY) || 'null');
-      if (v && typeof v.got === 'number' && typeof v.used === 'number') { v.tx = Array.isArray(v.tx) ? v.tx : []; return v; }
+      if (v && typeof v.got === 'number' && typeof v.used === 'number') {
+        v.tx = Array.isArray(v.tx) ? v.tx : []; v.pend = Array.isArray(v.pend) ? v.pend : [];
+        // idv yok: önceki sürümün kaydı (yalnız mağaza numaraları); dolu ise ilk eşitlemede taşınır (IapTx.sync)
+        if (!v.idv && !v.mig) { if (v.got > 0 || v.tx.length) v.mig = 1; else v.idv = 2; }
+        return v;
+      }
     } catch (e) { /* yok */ }
     // eski sürüm: yalnız bakiye sayısı vardı
     let old = 0; try { old = Math.max(0, parseInt(localStorage.getItem(Tokens.BUY_KEY) || '0', 10) || 0); } catch (e) { old = 0; }
-    return { got: old, used: 0, tx: [] };
+    return old > 0 ? { got: old, used: 0, tx: [], pend: [], mig: 1 } : { got: 0, used: 0, tx: [], pend: [], idv: 2 };
   },
   putRec(v) {
     try { localStorage.setItem(Tokens.REC_KEY, JSON.stringify(v)); } catch (e) { /* yok */ }
@@ -131,41 +136,51 @@ const Tokens = {
       return true;
     } catch (e) { return false; }
   },
-  // dosya yedeği ve mağaza kayıtlarından alınan paketleri geri getirir (sayılmış işlem tekrar sayılmaz)
+  isMine(pid) { return pid === Tokens.STARTER.id || Object.values(Tokens.PACKS).some((q) => q.id === pid); },
+  // dosya yedeği ve mağaza kayıtlarından alınan paketleri geri getirir (sayılmış işlem tekrar sayılmaz; bkz. IapTx)
   async restore() {
-    let v = Tokens.rec();
+    let b = null;
     try {
       const F = typeof SaveBak !== 'undefined' && SaveBak.fs && SaveBak.fs();
       if (F) {
         const r = await F.readFile({ path: 'saves/tokens.txt', directory: SaveBak.DIR, encoding: 'utf8' });
-        const b = JSON.parse(r.data);
-        if (b && typeof b.got === 'number' && typeof b.used === 'number') {
-          v = { got: Math.max(v.got, b.got), used: Math.max(v.used, b.used), tx: Array.from(new Set((v.tx || []).concat(b.tx || []))), first: v.first || b.first ? 1 : 0 };
-        }
+        const x = JSON.parse(r.data);
+        if (x && typeof x.got === 'number' && typeof x.used === 'number') b = x;
       }
     } catch (e) { /* yedek yok */ }
+    // dosya okuması bitti: kayıt şimdi okunup aynı adımda yazılır (araya giren satın alma / harcama kaybolmaz)
+    const v = Tokens.rec();
+    if (b) {
+      v.got = Math.max(v.got, b.got); v.used = Math.max(v.used, b.used);
+      if (b.first) v.first = 1;
+      IapTx.merge(v, b);
+      if (IapTx.oldData(b, b.got)) { v.mig = 1; delete v.idv; }
+    }
     try {
       const info = typeof RCStore !== 'undefined' && RCStore.info;
-      ((info && info.nonSubscriptionTransactions) || []).forEach((t) => Tokens.credit(v, t && t.productIdentifier, t && t.transactionIdentifier));
+      IapTx.sync(v, info, Tokens.isMine, (pid, ids) => Tokens.credit(v, pid, ids), (pid) => pid === Tokens.STARTER.id);
     } catch (e) { /* yok */ }
-    if (v.tx.length > 400) v.tx = v.tx.slice(-400);
     Tokens.putRec(v);
     Tokens.grantStarter();
   },
-  // bir mağaza işlemini sayar (aynı işlem bir kez); eklenen token sayısını döner (0 = eklenmedi)
+  // bir mağaza işlemini sayar (aynı işlem bir kez); tid: numara ya da numaralar (RevenueCat + mağaza).
+  // eklenen token sayısını döner (0 = eklenmedi)
   credit(v, pid, tid) {
+    IapTx.norm(v);
+    const ids = (Array.isArray(tid) ? tid : [tid]).filter(Boolean).map(String);
     if (pid === Tokens.STARTER.id) {
       // başlangıç paketi tek seferlik: işlem numarası ne olursa olsun bir kez sayılır
       try { localStorage.setItem(Tokens.STARTER_KEY, '1'); } catch (e) { /* yok */ }
+      IapTx.add(v, ids);
       if (v.tx.indexOf('starter') >= 0) return 0;
-      v.tx.push('starter');
+      IapTx.add(v, ['starter']);
       v.got += Tokens.STARTER.n;
       return Tokens.STARTER.n;
     }
     const x = Object.values(Tokens.PACKS).find((q) => q.id === pid);
-    if (!x || !tid) return 0;
-    if (v.tx.indexOf(String(tid)) >= 0) return 0;
-    v.tx.push(String(tid));
+    if (!x || !ids.length) return 0;
+    if (ids.some((id) => IapTx.has(v, id))) { IapTx.add(v, ids); return 0; }
+    IapTx.add(v, ids);
     const b = Tokens.bonusOf(v, x.n);
     v.first = 1;
     v.got += b.n;
@@ -189,16 +204,21 @@ const Tokens = {
     if (k === 'starter' && Tokens.starterOwned()) return false;
     const T2 = (q) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(q) : q);
     if (!P || !x || Premium.busy) return false;
-    if (!Tokens.price[k]) { await Tokens.load(); if (!Tokens.price[k]) { Game.toast(T2('Token paketleri çok yakında!'), 'info'); return false; } }
+    // meşgul işareti beklemeden önce: ürün yüklenirken ikinci dokunuş ikinci satın alma penceresi açmasın
     Premium.busy = true;
+    if (!Tokens.price[k]) { await Tokens.load(); if (!Tokens.price[k]) { Premium.busy = false; Game.toast(T2('Token paketleri çok yakında!'), 'info'); return false; } }
     let ok = false;
     try {
       Premium.track('token_tap', { item_id: x.id });
       const t = await P.purchaseProduct({ productIdentifier: x.id, productType: 'inapp', quantity: 1 });
       if (t) {
-        const v = Tokens.rec();
-        // işlem numarası yoksa (çok nadir) yine de bir kez sayılsın
-        const added = Tokens.credit(v, x.id, t.transactionId || ('l' + Date.now()));
+        const v = IapTx.norm(Tokens.rec());
+        // RevenueCat numarası (geri yüklemede görülen) + mağaza numarası birlikte kaydedilir
+        const ids = [t.rcId, t.storeId || t.transactionId].filter(Boolean).map(String);
+        const seen = ids.some((id) => IapTx.has(v, id));
+        // RevenueCat numarası bilinmiyorsa: bekleyen işaret; geri yüklemede bu ürünün ilk yeni işlemi onu tüketir
+        if (!t.rcId && k !== 'starter' && !seen) { if (!ids.length) ids.push('l' + Date.now()); v.pend.push({ pid: x.id, sid: ids[0], t: Date.now() }); }
+        const added = Tokens.credit(v, x.id, ids);
         Tokens.putRec(v);
         if (k === 'starter') Tokens.grantStarter();
         ok = true;
@@ -213,7 +233,7 @@ const Tokens = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (!/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? T2('Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.') : T2('Satın alma tamamlanamadı. Biraz sonra tekrar dene.'), 'bad'); }
+      if (!Premium.pendingMsg(msg, x.id) && !/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? T2('Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.') : T2('Satın alma tamamlanamadı. Biraz sonra tekrar dene.'), 'bad'); }
     }
     Premium.busy = false;
     Tokens.refreshUI();

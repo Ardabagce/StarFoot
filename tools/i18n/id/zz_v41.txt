@@ -1,0 +1,3 @@
+19569|Pembayaran menunggu persetujuan. Akan ditambahkan otomatis setelah disetujui.
+19570|Pembayaran menunggu persetujuan.
+19571|Akan ditambahkan otomatis setelah disetujui.

@@ -49,10 +49,11 @@ const Diamond = {
     if (Diamond.active) { Game.toast('💎 Diamond zaten sende.', 'good'); return true; }
     const P = Premium.plugin();
     if (!P || Premium.busy) return false;
+    // meşgul işareti her beklemeden önce konur: ürün yüklenirken ikinci dokunuş ikinci satın alma penceresi açmasın
+    Premium.busy = true;
     if (!Diamond.prices[Diamond.key()]) await Diamond.load();
     const k = Diamond.key();
-    if (!Diamond.prices[k]) { Game.toast('Diamond çok yakında!', 'info'); return false; }
-    Premium.busy = true;
+    if (!Diamond.prices[k]) { Premium.busy = false; Game.toast('Diamond çok yakında!', 'info'); return false; }
     let ok = false;
     const id = Diamond.prices[k].id;
     try {
@@ -71,7 +72,7 @@ const Diamond = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (!/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
+      if (!Premium.pendingMsg(msg, id) && !/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
     }
     Premium.busy = false;
     if (Game.state) Game.render();

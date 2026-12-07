@@ -44,21 +44,77 @@ const RCStore = {
         if (!synced) {
           try { await R.syncPurchases(); localStorage.setItem('starfoot_rc_synced', '1'); } catch (e) { /* sonra yeniden denenir */ }
         }
+        RCStore.listen();
       })();
       RCStore.cfg.catch(() => { RCStore.cfg = null; });
     }
     return RCStore.cfg;
   },
+  // satın almadan sonra / sonradan tamamlanan satın almalarda (Android bekleyen ödeme, iOS "Satın Almayı Sor")
+  // RevenueCat yeni müşteri bilgisini bildirir: sahiplik ve tüketilebilir ürünler yeniden eşitlenir.
+  // Tokenler ve destek puanları işlem numarasıyla tek kez sayıldığı için bu eşitleme ikinci kez eklemez.
+  listening: false,
+  listen() {
+    if (RCStore.listening) return;
+    const R = RCStore.rc();
+    if (!R || !R.addCustomerInfoUpdateListener) return;
+    RCStore.listening = true;
+    try { Promise.resolve(R.addCustomerInfoUpdateListener((ci) => RCStore.onInfo(ci))).catch(() => { RCStore.listening = false; }); } catch (e) { RCStore.listening = false; }
+  },
+  onInfo(ci) {
+    const info = ci && ci.customerInfo ? ci.customerInfo : ci;
+    if (!info || typeof info !== 'object') return;
+    RCStore.info = info;
+    clearTimeout(RCStore._t);
+    RCStore._t = setTimeout(function run() {
+      // satın alma sürerken bekle: o akış kendi kaydını yazar, sonra eşitlenir
+      if (Premium.busy) { RCStore._t = setTimeout(run, 3000); return; }
+      try {
+        Premium.grant(RCStore.list(RCStore.info));
+        if (typeof Tokens !== 'undefined') Tokens.restore();
+        if (typeof Support !== 'undefined') Support.restore();
+        if (typeof Game !== 'undefined' && Game.state && !document.getElementById('hub').classList.contains('hidden')) Game.render();
+      } catch (e) { /* yok */ }
+    }, 400);
+  },
+  // sahiplik ürünleri (tek seferlik, kalıcı). Tokenler ve destek paketleri (tüketilebilir) bu listede yoktur.
+  ownIds() {
+    return [PREMIUM_ID].concat(PLUS_ALL, Object.values(PACKS).map((x) => x.id), typeof DIA_ALL !== 'undefined' ? DIA_ALL : [], ['starfoot_starter']);
+  },
   // CustomerInfo -> eski biçimde satın alma listesi
   list(info) {
     const out = [];
     const seen = new Set();
+    const own = RCStore.ownIds();
+    const add = (id, date) => { if (id && own.indexOf(id) >= 0 && !seen.has(id)) { seen.add(id); out.push({ productIdentifier: id, purchaseState: 'purchased', date: date || null }); } };
     ((info && info.nonSubscriptionTransactions) || []).forEach((t) => {
       if (t && t.productIdentifier && !seen.has(t.productIdentifier)) { seen.add(t.productIdentifier); out.push({ productIdentifier: t.productIdentifier, transactionId: t.transactionIdentifier, purchaseState: 'purchased', date: t.purchaseDate || null }); }
     });
+    // iOS'ta Teknik Direktör "abonelik", Premium+ yükseltmesi "yenilenmeyen abonelik" türünde kaldı: işlem listesinde
+    // görünmeyebilirler. Satın alınmış ürün kimlikleri yalnız sahiplik ürünleri için okunur (token / destek asla).
+    const dates = (info && info.allPurchaseDates) || {};
+    ((info && info.allPurchasedProductIdentifiers) || []).forEach((raw) => { const id = String(raw || '').split(':')[0]; add(id, dates[raw] || dates[id]); });
+    // RevenueCat yetkileri: yetkiyi açan gerçek ürün kullanılır (yanlışlıkla bağlanmış bir bahşiş ya da token Premium açmaz);
+    // yalnız panelden verilen promosyon yetkisi (rc_promo_...) eşlenen ürüne çevrilir
     const act = (info && info.entitlements && info.entitlements.active) || {};
-    Object.entries(RC_ENT).forEach(([ent, pid]) => { if (act[ent] && !seen.has(pid)) { seen.add(pid); out.push({ productIdentifier: pid, purchaseState: 'purchased' }); } });
+    Object.entries(RC_ENT).forEach(([ent, pid]) => {
+      const e = act[ent];
+      if (!e) return;
+      const p = String(e.productIdentifier || '');
+      add(/^rc_promo/.test(p) ? pid : p.split(':')[0], e.latestPurchaseDate || null);
+    });
     return out;
+  },
+  // ödeme onay bekliyor mu (Android bekleyen ödeme kodu 20, iOS "Satın Almayı Sor" / ertelenen ödeme)
+  isPending(e) {
+    const d = (e && e.data) || {};
+    return String(e && e.code) === '20' || String(d.code) === '20' || /PAYMENT_PENDING/i.test(String(d.readableErrorCode || d.readable_error_code || '')) || /pending|deferred/i.test(String((e && e.message) || ''));
+  },
+  // satın almanın RevenueCat işlem numarası: önceki ve sonraki müşteri bilgisi farkından (geri yüklemede görülen numara budur;
+  // satın alma sonucundaki numara mağazanınkidir ve geri yüklemede görünmez)
+  newTx(info, productIdentifier, before) {
+    const l = ((info && info.nonSubscriptionTransactions) || []).filter((t) => t && t.productIdentifier === productIdentifier && t.transactionIdentifier && !before.has(t.transactionIdentifier));
+    return l.length ? l[l.length - 1] : null;
   },
   async getProducts({ productIdentifiers }) {
     await RCStore.ready();
@@ -92,11 +148,17 @@ const RCStore = {
     const before = RCStore.info ? txIds(RCStore.info) : null;
     try {
       const r = await RCStore.rc().purchaseStoreProduct({ product });
-      RCStore.info = r && r.customerInfo;
+      if (r && r.customerInfo) RCStore.info = r.customerInfo;
       const t = r && r.transaction;
-      return { productIdentifier, transactionId: t && t.transactionIdentifier };
+      const sid = t && t.transactionIdentifier ? String(t.transactionIdentifier) : '';
+      // iki numara birlikte döner: rcId (geri yüklemede görülen) ve storeId (mağaza); tokenler ikisini de kaydeder
+      const nt = before && r && r.customerInfo ? RCStore.newTx(r.customerInfo, productIdentifier, before) : null;
+      const rid = nt ? String(nt.transactionIdentifier) : '';
+      return { productIdentifier, transactionId: sid || rid, storeId: sid, rcId: rid };
     } catch (e) {
       if (e && (e.userCancelled || (e.data && e.data.userCancelled) || String(e.code) === '1' || /cancel/i.test(String(e.message || '')))) throw new Error('cancelled');
+      // ödeme onay bekliyor: satın alma başarısız sayılmaz, tamamlanınca dinleyici (listen) ürünü ekler
+      if (RCStore.isPending(e)) throw new Error('pending');
       // Ödeme mağazada geçmiş ama RevenueCat'e bildirilememiş olabilir (ör. "Error performing request."):
       // kısa aralıklarla müşteri bilgisini yenile; bu ürün için yeni bir işlem görünürse satın alma başarılıdır
       if (before) {
@@ -107,7 +169,7 @@ const RCStore = {
             const info = ci && ci.customerInfo;
             if (info) RCStore.info = info;
             const nt = ((info && info.nonSubscriptionTransactions) || []).find((t) => t && t.productIdentifier === productIdentifier && t.transactionIdentifier && !before.has(t.transactionIdentifier));
-            if (nt) { try { Premium.track('purchase_recovered', { item_id: productIdentifier }); } catch (e3) { /* yok */ } return { productIdentifier, transactionId: nt.transactionIdentifier, recovered: true }; }
+            if (nt) { try { Premium.track('purchase_recovered', { item_id: productIdentifier }); } catch (e3) { /* yok */ } return { productIdentifier, transactionId: nt.transactionIdentifier, rcId: String(nt.transactionIdentifier), storeId: '', recovered: true }; }
           } catch (e2) { /* bir sonraki denemede */ }
         }
       }
@@ -126,14 +188,52 @@ const RCStore = {
     return { purchases: RCStore.list(RCStore.info) };
   },
 };
+// Tüketilebilir ürünlerin (token, destek puanı) işlemleri tek kez sayılır. Kayıt: { tx: [numaralar], pend: [işaretler], idv: 2 }
+//  • satın almada RevenueCat ve mağaza numarası birlikte kaydedilir; geri yüklemede ikisinden biri kayıtlıysa işlem atlanır
+//  • RevenueCat numarası satın almada bulunamadıysa bekleyen işaret { pid, sid, t } yazılır: geri yüklemede o ürünün
+//    kayıtsız ilk RevenueCat işlemi işareti tüketir (yeniden sayılmaz)
+//  • eski sürümün kaydı (mig: yalnız mağaza numaraları tutuyordu) ilk eşitlemede taşınır: mağazadaki mevcut işlemler
+//    eklenmeden "sayıldı" olarak işaretlenir (önceki sürüm onları zaten saymıştı)
+const IapTx = {
+  MAX: 5000,
+  has(v, id) { return !!id && v.tx.indexOf(String(id)) >= 0; },
+  add(v, ids) {
+    (ids || []).forEach((id) => { if (id && !IapTx.has(v, id)) v.tx.push(String(id)); });
+    // çok uzun listede en eskiler düşer; tek seferlik 'starter' işareti asla düşmez
+    if (v.tx.length > IapTx.MAX) { const keep = v.tx.filter((x) => x === 'starter'); v.tx = keep.concat(v.tx.filter((x) => x !== 'starter').slice(-(IapTx.MAX - keep.length))); }
+  },
+  norm(v) { v.tx = Array.isArray(v.tx) ? v.tx : []; v.pend = Array.isArray(v.pend) ? v.pend : []; return v; },
+  // eski yedek (idv yok) birleştirildiyse taşıma gerekir
+  oldData(b, n) { return !!b && !b.idv && (n > 0 || (Array.isArray(b.tx) && b.tx.length > 0)); },
+  merge(v, b) { IapTx.add(v, b.tx || []); (Array.isArray(b.pend) ? b.pend : []).forEach((p) => { if (p && !v.pend.some((q) => q.sid === p.sid)) v.pend.push(p); }); },
+  // info: RevenueCat müşteri bilgisi; mine(pid): bu kayda ait ürün mü; credit(pid, ids): yeni işlemi sayar;
+  // always(pid): taşımada bile sayılacak ürün (tek seferlik başlangıç paketi kendi işaretiyle korunur)
+  sync(v, info, mine, credit, always) {
+    IapTx.norm(v);
+    const list = (info && info.nonSubscriptionTransactions) || null;
+    if (!list) return; // mağaza bilgisi yok: taşıma da beklenir
+    const mig = !!v.mig && !v.idv;
+    delete v.mig; v.idv = 2;
+    list.forEach((t) => {
+      if (!t || !t.transactionIdentifier || !mine(t.productIdentifier)) return;
+      const ids = [String(t.transactionIdentifier)].concat(t.storeTransactionIdentifier ? [String(t.storeTransactionIdentifier)] : []);
+      if (ids.some((id) => IapTx.has(v, id))) { IapTx.add(v, ids); v.pend = v.pend.filter((p) => ids.indexOf(p.sid) < 0); return; }
+      if (mig && !(always && always(t.productIdentifier))) { IapTx.add(v, ids); return; }
+      const pi = v.pend.findIndex((p) => p && p.pid === t.productIdentifier);
+      if (pi >= 0) { v.pend.splice(pi, 1); IapTx.add(v, ids); return; }
+      credit(t.productIdentifier, ids);
+    });
+    if (mig) v.pend = [];
+  },
+};
 const Premium = {
   active: !!window.SF_PLUS_PREVIEW || (PREMIUM_ENABLED && (() => { try { return localStorage.getItem('starfoot_premium') === '1'; } catch (e) { return false; } })()),
   price: '',
   plugin() {
     const C = window.Capacitor;
     if (!C || !C.isNativePlatform || !C.isNativePlatform() || !PREMIUM_PLATFORMS.includes(C.getPlatform && C.getPlatform())) return null;
-    if (C.Plugins && C.Plugins.Purchases) return RCStore;
-    return C.Plugins && C.Plugins.NativePurchases ? C.Plugins.NativePurchases : null;
+    // yalnız RevenueCat (eski NativePurchases eklentisi kaldırıldı: satın alma durumları farklı biçimdeydi)
+    return C.Plugins && C.Plugins.Purchases ? RCStore : null;
   },
   available() { return PREMIUM_ENABLED && !!Premium.plugin(); },
   // Firebase Analytics'e olay gönderir (Realtime ekranında anında görünür). Hata oyunu etkilemez.
@@ -190,16 +290,63 @@ const Premium = {
     if (!(await Premium.loadProduct())) setTimeout(() => Premium.loadProduct().then((ok) => { if (ok && Game.state) Game.render(); }), 8000);
     try {
       const r = await P.getPurchases({ productType: 'inapp' });
-      if (Premium.owned(r && r.purchases)) Premium.set(true);
-      if (Plus.owned(r && r.purchases)) Plus.set(true);
-      Packs.sync(r && r.purchases);
-      if (typeof Diamond !== 'undefined' && Diamond.owned(r && r.purchases)) Diamond.set(true);
+      Premium.grant(r && r.purchases);
+      // iade / geri alma denetimi yalnız açılışta (her açılış bir sayım)
+      Premium.audit(r && r.purchases);
     } catch (e) { /* yok */ }
     if (typeof Diamond !== 'undefined') Diamond.load();
     if (typeof Support !== 'undefined') Support.restore();
     Packs.load();
     Plus.load();
     if (typeof Game !== 'undefined' && Game.state && !document.getElementById('hub').classList.contains('hidden')) Game.render();
+  },
+  // mağaza listesine göre sahiplik verir (yalnız açar; kapatma audit'te)
+  grant(list) {
+    if (Premium.owned(list)) Premium.set(true);
+    if (Plus.owned(list)) Plus.set(true);
+    const packs = Packs.sync(list);
+    const dia = typeof Diamond !== 'undefined' && Diamond.owned(list);
+    if (dia) Diamond.set(true);
+    return { packs, dia };
+  },
+  // ---------- iade / geri alma ----------
+  // Mağazada en az bir kez görülmüş bir sahiplik ürünü, ayrı açılışlardaki iki güvenilir (boş olmayan, RevenueCat
+  // eşitlemesi yapılmış) listede üst üste yoksa iade edilmiş sayılır ve yalnız onun tek başına verdiği kapsam kapanır.
+  // Mağazada hiç görülmemiş bir sahiplik (ör. eski sürümün hataen verdiği Diamond) asla kapatılmaz.
+  SEEN_KEY: 'sf_seen_own',
+  MISS_KEY: 'sf_own_miss',
+  jget(k) { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } },
+  jput(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* yok */ } },
+  audit(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    try { if (localStorage.getItem('starfoot_rc_synced') !== '1') return; } catch (e) { return; }
+    const has = new Set(list.filter((t) => t && !/pending|refund|revok/i.test(String(t.purchaseState || ''))).map((t) => t.productIdentifier));
+    const seen = Premium.jget(Premium.SEEN_KEY), miss = Premium.jget(Premium.MISS_KEY);
+    RCStore.ownIds().forEach((id) => { if (has.has(id)) { seen[id] = 1; delete miss[id]; } else if (seen[id]) miss[id] = (miss[id] || 0) + 1; });
+    Premium.jput(Premium.SEEN_KEY, seen); Premium.jput(Premium.MISS_KEY, miss);
+    const gone = (id) => !!seen[id] && (miss[id] || 0) >= 2;
+    // kapsamı veren ürünlerden biri iade edildi ve hiçbiri listede değil
+    const lost = (ids) => ids.some(gone) && !ids.some((id) => has.has(id));
+    const DIA = typeof DIA_ALL !== 'undefined' ? DIA_ALL : [];
+    const out = [];
+    if (typeof Diamond !== 'undefined' && Diamond.active && lost(DIA)) {
+      Diamond.set(false);
+      try { localStorage.removeItem('starfoot_founder'); } catch (e) { /* yok */ }
+      out.push('diamond');
+    }
+    const dia = typeof Diamond !== 'undefined' && Diamond.active;
+    if (Plus.active && !dia && lost(PLUS_ALL.concat(DIA))) { Plus.set(false); out.push('plus'); }
+    if (Premium.active && !dia && !Plus.active && lost([PREMIUM_ID].concat(PLUS_ALL, DIA))) { Premium.set(false); out.push('premium'); }
+    if (!dia) Object.entries(PACKS).forEach(([k, x]) => { if (Packs.bought(k) && lost([x.id].concat(DIA))) { try { localStorage.removeItem(Packs.key(k)); } catch (e) { /* yok */ } out.push(k); } });
+    if (out.length) Premium.track('entitlement_revoked', { items: out.join(',') });
+    return out;
+  },
+  // satın alma onay bekliyor (Android bekleyen ödeme, iOS "Satın Almayı Sor"): başarısız denmez; tamamlanınca dinleyici ekler
+  pendingMsg(msg, id) {
+    if (msg !== 'pending') return false;
+    Premium.track('purchase_pending', { item_id: id });
+    Game.toast('Ödeme onay bekliyor. Onaylanınca otomatik eklenecek.', 'info');
+    return true;
   },
   async buy() {
     // zaten sahip olunan kapsam bir daha satın alınmasın (Premium+ ve Diamond, Premium'u içerir)
@@ -226,7 +373,7 @@ const Premium = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (/cancel/i.test(msg)) Premium.track('premium_cancel');
+      if (Premium.pendingMsg(msg, PREMIUM_ID)) { /* onay bekliyor */ } else if (/cancel/i.test(msg)) Premium.track('premium_cancel');
       else { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: PREMIUM_ID }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
     }
     Premium.busy = false;
@@ -354,7 +501,7 @@ const Plus = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (/cancel/i.test(msg)) Premium.track('plus_cancel');
+      if (Premium.pendingMsg(msg, id)) { /* onay bekliyor */ } else if (/cancel/i.test(msg)) Premium.track('plus_cancel');
       else { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
     }
     Premium.busy = false;
@@ -467,7 +614,7 @@ const Packs = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (!/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
+      if (!Premium.pendingMsg(msg, x.id) && !/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
     }
     Premium.busy = false;
     return ok;

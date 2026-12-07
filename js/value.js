@@ -310,7 +310,18 @@ const SUP_RANKS = [
 const Support = {
   KEY: 'starfoot_vip',
   price: {},
-  get() { try { const v = JSON.parse(localStorage.getItem(Support.KEY) || 'null'); if (v && typeof v.p === 'number') return v; } catch (e) { /* yok */ } return { p: 0, tx: [] }; },
+  get() {
+    try {
+      const v = JSON.parse(localStorage.getItem(Support.KEY) || 'null');
+      if (v && typeof v.p === 'number') {
+        IapTx.norm(v);
+        // idv yok: önceki sürümün kaydı (yalnız mağaza numaraları); dolu ise ilk eşitlemede taşınır (IapTx.sync)
+        if (!v.idv && !v.mig) { if (v.p > 0 || v.tx.length) v.mig = 1; else v.idv = 2; }
+        return v;
+      }
+    } catch (e) { /* yok */ }
+    return { p: 0, tx: [], pend: [], idv: 2 };
+  },
   put(v) {
     try { localStorage.setItem(Support.KEY, JSON.stringify(v)); } catch (e) { /* yok */ }
     const F = typeof SaveBak !== 'undefined' && SaveBak.fs();
@@ -322,24 +333,32 @@ const Support = {
   has(k) { const r = Support.rank(); return !!r && SUP_RANKS.indexOf(r) >= SUP_RANKS.findIndex((x) => x.k === k); },
   // Açılışta: dosya yedeğinden ve mağaza kayıtlarından puanları geri getir (aynı işlem iki kez sayılmaz)
   async restore() {
-    let v = Support.get();
+    let b = null;
     const F = typeof SaveBak !== 'undefined' && SaveBak.fs();
     if (F) {
-      try { const r = await F.readFile({ path: 'saves/vip.txt', directory: SaveBak.DIR, encoding: 'utf8' }); const b = JSON.parse(r.data); if (b && b.p > v.p) v = b; } catch (e) { /* yok */ }
+      try { const r = await F.readFile({ path: 'saves/vip.txt', directory: SaveBak.DIR, encoding: 'utf8' }); const x = JSON.parse(r.data); if (x && typeof x.p === 'number') b = x; } catch (e) { /* yok */ }
+    }
+    // dosya okuması bitti: kayıt şimdi okunup aynı adımda yazılır (araya giren satın alma kaybolmaz)
+    const v = Support.get();
+    if (b) {
+      if (b.p > v.p) v.p = b.p;
+      IapTx.merge(v, b);
+      if (IapTx.oldData(b, b.p)) { v.mig = 1; delete v.idv; }
     }
     try {
       const info = typeof RCStore !== 'undefined' && RCStore.info;
-      ((info && info.nonSubscriptionTransactions) || []).forEach((t) => Support.add(v, t.productIdentifier, t.transactionIdentifier));
+      IapTx.sync(v, info, (pid) => Object.values(SUPPORT).some((q) => q.id === pid), (pid, ids) => Support.add(v, pid, ids));
     } catch (e) { /* yok */ }
     Support.put(v);
   },
+  // bir destek işlemini sayar (aynı işlem bir kez); tid: numara ya da numaralar (RevenueCat + mağaza)
   add(v, pid, tid) {
     const x = Object.values(SUPPORT).find((q) => q.id === pid);
     if (!x) return false;
-    v.tx = v.tx || [];
-    if (tid && v.tx.includes(String(tid))) return false;
-    if (tid) v.tx.push(String(tid));
-    if (v.tx.length > 300) v.tx = v.tx.slice(-300);
+    IapTx.norm(v);
+    const ids = (Array.isArray(tid) ? tid : [tid]).filter(Boolean).map(String);
+    if (ids.some((id) => IapTx.has(v, id))) { IapTx.add(v, ids); return false; }
+    IapTx.add(v, ids);
     v.p += x.pts;
     return true;
   },
@@ -360,7 +379,11 @@ const Support = {
       const t = await P.purchaseProduct({ productIdentifier: x.id, productType: 'inapp', quantity: 1 });
       if (t) {
         const v = Support.get(), before = Support.rank(v.p);
-        Support.add(v, x.id, t.transactionId || ('l' + Date.now()));
+        const ids = [t.rcId, t.storeId || t.transactionId].filter(Boolean).map(String);
+        const seen = ids.some((id) => IapTx.has(v, id));
+        // RevenueCat numarası bilinmiyorsa: bekleyen işaret; geri yüklemede bu ürünün ilk yeni işlemi onu tüketir
+        if (!t.rcId && !seen) { if (!ids.length) ids.push('l' + Date.now()); v.pend.push({ pid: x.id, sid: ids[0], t: Date.now() }); }
+        Support.add(v, x.id, ids);
         Support.put(v);
         const pr = Support.price[k] || {};
         const m = { item_id: x.id, item_name: 'StarFoot Support' };
@@ -376,7 +399,7 @@ const Support = {
       }
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || e);
-      if (!/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
+      if (!Premium.pendingMsg(msg, x.id) && !/cancel/i.test(msg)) { Premium.track('premium_fail', { reason: msg.slice(0, 90), item_id: x.id }); Game.toast(/not found|network|offline|internet|çevrimdışı/i.test(msg) ? 'Mağazaya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.' : 'Satın alma tamamlanamadı. Biraz sonra tekrar dene.', 'bad'); }
     }
     Premium.busy = false;
   },
