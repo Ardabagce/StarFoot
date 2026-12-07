@@ -1250,6 +1250,7 @@ def main():
     ap.add_argument('--iap', action='store_true')
     ap.add_argument('--iap-setup', action='store_true')
     ap.add_argument('--packs', action='store_true')
+    ap.add_argument('--packs-prefix', default='')
     ap.add_argument('--submit-packs', action='store_true')
     ap.add_argument('--iap-resubmit', action='store_true')
     ap.add_argument('--unsubmit-packs', action='store_true')
@@ -1286,7 +1287,12 @@ def main():
         iap_setup(asc, app['id'], meta.get('premium') or {})
         return iap_report(asc, app['id'])
     if a.packs:
-        pack_setup(asc, app['id'], meta.get('packs') or {}, a.replace_screens)
+        packs = meta.get('packs') or {}
+        # --packs-prefix: yalnız bu önekle başlayan ürünler (diğer ürünlere hiç dokunulmaz)
+        if a.packs_prefix:
+            packs = {k: v for k, v in packs.items() if k.startswith(a.packs_prefix)}
+            print(f'Yalnız {a.packs_prefix}* ürünleri: {", ".join(packs) or "yok"}')
+        pack_setup(asc, app['id'], packs, a.replace_screens)
         return iap_report(asc, app['id'])
     if a.unsubmit_packs:
         unsubmit_packs(asc, app['id'])

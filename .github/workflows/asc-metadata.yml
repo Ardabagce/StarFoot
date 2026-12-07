@@ -97,6 +97,7 @@ jobs:
           case "${{ inputs.iap }}" in sale:*) V2="${{ inputs.iap }}"; ARGS="$ARGS --iap-sale ${V2#sale:}";; esac
           [ "${{ inputs.iap }}" = "setup" ] && ARGS="$ARGS --iap-setup"
           [ "${{ inputs.iap }}" = "packs" ] && ARGS="$ARGS --packs"
+          case "${{ inputs.iap }}" in packs:*) V3="${{ inputs.iap }}"; ARGS="$ARGS --packs --packs-prefix ${V3#packs:}";; esac
           [ "${{ inputs.iap }}" = "submit" ] && ARGS="$ARGS --submit-packs"
           [ "${{ inputs.iap }}" = "resubmit" ] && ARGS="$ARGS --iap-resubmit"
           [ "${{ inputs.iap }}" = "unsubmit" ] && ARGS="$ARGS --unsubmit-packs"
