@@ -142,23 +142,12 @@ cp store/v2/play/shots/{tr,en,es}-[1-8].png store/play/shots/
 Then run **Actions → "Play" (`.github/workflows/play.yml`)** with `action` = `listing`. Set `confirm_review_reset` = `yes` only if no Play review is pending, because it cancels a pending review.
 This action also re-uploads the icon, the feature graphic (unchanged) and the listing texts.
 
-## Things to fix in the game first (seen while capturing)
+## Translation gaps (fixed 2026-12-08)
 
-Some Turkish strings are not translated in any language, and a few of them are visible in these screenshots:
+The untranslated strings found while capturing are fixed in the game (`tools/i18n/zz_v42`, `v42.json`), and all screens and both videos were re-captured.
+Root causes: a `{} yıl{}` pattern split words such as "yıldız"; follower counts used Turkish "B/Mn"; ja/zh dates repeated the day number.
 
-- "SEVİYE" on the Star Life level badge, and the "Bilgi" tab
-- "Unvan:", "Ev dekoru:", "Ev kademesi:" and "Gece mavisi" in the Star Life rewards. "Yükselen yrsdız" also has a typo.
-- "Riskli" on activity cards. It is visible small on the EN yacht club, shot 01.
-- "Ev & Aile" and "Futbol" chips on the map
-- "Evin:" on the Star Life home tab
-- "Sv" on the 3D level chip. That chip is hidden in these captures.
-- "Gala salonu", "Piyano dinle" and "5 token gerekli…"
-- Weekly mission texts "Kendine bak: …" and "Şık bir gün: …". These missions were avoided by setting other weekly missions.
-- "Sit down with your agent" stays English in DE/ES/FR/IT/PT/ID/AR/JA
-- In EN, follower counts under 1 M show "B" (Turkish "bin")
-- pt "Bahçeli villa" is translated as "Mansão com jardim"
-
-If these are fixed, re-running the scripts gives fully clean screens.
+The App Store set is in `store/premium/ios` and `store/premium/ios-1206x2622`: JPEG at quality 93, 8 languages (tr, en, es, pt, de, fr, ja, zh).
 
 ## Not done
 

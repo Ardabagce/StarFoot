@@ -21,7 +21,7 @@ const SCENES = [
   { id: 'moment', layout: 'single', main: 'moment', accent: '#7ee0a8', glow: 'rgba(80,220,140,.40)', stars: true },
   { id: 'journey', layout: 'panels', imgs: ['street', 'offers', 'golden'], cy: [330, 235, 425], hs: [0.40, 0.28, 0.32], accent: '#ffb45c', glow: 'rgba(255,170,80,.42)' },
   { id: 'home', layout: 'single', main: 'home_z1', accent: '#ffcf3f', glow: 'rgba(255,207,63,.40)' },
-  { id: 'slv', layout: 'single', main: 'slv', accent: '#ff8a3d', glow: 'rgba(255,120,80,.42)', badge: true },
+  { id: 'slv', layout: 'single', main: 'slv', chip0: 0.6, accent: '#ff8a3d', glow: 'rgba(255,120,80,.42)', badge: true },
   { id: 'phone', layout: 'duo', imgs: ['phone', 'feed'], accent: '#8fb8ff', glow: 'rgba(120,170,255,.45)' },
   { id: 'transfer', layout: 'single', main: 'nego', accent: '#46e08f', glow: 'rgba(70,224,143,.38)' },
   { id: 'trophy', layout: 'single', main: 'trophy', accent: '#ffcf3f', glow: 'rgba(255,200,60,.55)', confetti: true },
@@ -54,7 +54,7 @@ function html(sc, l, F) {
     const x = Math.round((W - w) / 2);
     body += card(raw(sc.main), x, area0, w, '', 'main');
     const ch = T.chips || [];
-    if (ch[0]) body += `<div class="chip" style="left:12px;top:${area0 + Math.round(areaH * 0.24)}px"><i></i>${esc(ch[0])}</div>`;
+    if (ch[0]) body += `<div class="chip" style="left:12px;top:${area0 + Math.round(areaH * (sc.chip0 || 0.24))}px"><i></i>${esc(ch[0])}</div>`;
     if (ch[1]) body += `<div class="chip" style="right:12px;top:${area0 + Math.round(areaH * 0.86)}px"><i></i>${esc(ch[1])}</div>`;
   } else if (sc.layout === 'tiles') {
     const w = Math.min(F.maxW - 40, Math.round(areaH / SR));

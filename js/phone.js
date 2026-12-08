@@ -106,7 +106,9 @@
   }
   // bugün = sıradaki maçın günü (Maç Günü); sezon bittiyse son lig haftası
   const today = () => { const m = Game.state && Game.state.player ? nextMatch() : null; return m ? new Date(m.date) : roundDate(nRounds() - 1); };
-  const dateLbl = (d) => `<span>${WDL[mon(d)]}</span> <span>${d.getDate()}</span> <span>${MONTHS[d.getMonth()]}</span>`;
+  // Japonca/Çince: ay adı "8月" diye çevrilir; gün "8日" olarak arkasına gelir ("8 8月" tekrarı olmasın)
+  const cjk = () => typeof I18N !== 'undefined' && (I18N.lang === 'ja' || I18N.lang === 'zh');
+  const dateLbl = (d) => (cjk() ? `<span>${MONTHS[d.getMonth()]}</span><span>${d.getDate()}日</span> <span>${WDL[mon(d)]}</span>` : `<span>${WDL[mon(d)]}</span> <span>${d.getDate()}</span> <span>${MONTHS[d.getMonth()]}</span>`);
   // oyuncunun doğum günü: ay sabit (p.bm), gün isimden türetilir
   const hstr0 = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const bdayOf = (y) => { const p = Phone.p(); if (!p || p.bm == null) return null; return new Date(y, p.bm, (hstr0(Player.fullName(p)) % 28) + 1); };
@@ -753,7 +755,7 @@
       <div class="ph-mhead"><h3><span class="mn">${MONTHS[m.getMonth()]}</span> <span>${m.getFullYear()}</span></h3><div class="ph-mnav"><button type="button" data-ph-mon="-1" aria-label="Önceki ay">‹</button><button type="button" data-ph-mon="0">Bugün</button><button type="button" data-ph-mon="1" aria-label="Sonraki ay">›</button></div></div>
       <div class="ph-wkd">${WD.map((x) => `<span>${x}</span>`).join('')}</div>
       <div class="ph-mgrid">${cells}</div>
-      <div class="ph-agenda"><h4><span>${sdate.getDate()}</span> <span>${MONTHS[sdate.getMonth()]}</span> <span>${WDL[mon(sdate)]}</span>${sel === key(td) ? ' · <span>Bugün</span>' : ''}</h4>
+      <div class="ph-agenda"><h4>${cjk() ? `<span>${MONTHS[sdate.getMonth()]}</span><span>${sdate.getDate()}日</span>` : `<span>${sdate.getDate()}</span> <span>${MONTHS[sdate.getMonth()]}</span>`} <span>${WDL[mon(sdate)]}</span>${sel === key(td) ? ' · <span>Bugün</span>' : ''}</h4>
         ${list.length ? list.map((e) => `<div class="ph-ag"><span class="tm">${e.h || 'Tüm gün'}</span><div class="bx" style="background:${tint[e.k][0]};color:${tint[e.k][1]};border-left:4px solid ${tint[e.k][2]}">${e.k === 'match' || e.k === 'cup' || e.k === 'intl' ? `${esc(e.t)}${e.res ? ` <b class="${e.win > 0 ? 'w' : e.win < 0 ? 'l' : 'd'}">${e.res}</b>` : ''}` : esc(e.t)}<small>${esc(e.s)}</small></div></div>`).join('') : '<div class="ph-noev">Etkinlik yok. Dinlenme günü.</div>'}
       </div>
     </div></div>`;

@@ -22,8 +22,14 @@ EDITABLE = {'PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADAT
 SCREENS = {'APP_IPHONE_67': 'store/premium/ios', 'APP_IPHONE_61': 'store/premium/ios-1206x2622',
            'APP_IPAD_PRO_3GEN_129': 'store/premium/ipad'}
 # dil -> görsel dosya öneki (yoksa İngilizce)
-# TR, ES ve MX kendi dilinde; diğer tüm diller İngilizce görseller
-SHOT_PREFIX = {'tr': 'tr', 'es-ES': 'es', 'es-MX': 'es', 'de-DE': 'de'}
+# kendi dilinde görseli olan diller; diğerleri (en-US, en-GB, nl-NL) İngilizce görseller
+SHOT_PREFIX = {'tr': 'tr', 'es-ES': 'es', 'es-MX': 'es', 'de-DE': 'de', 'fr-FR': 'fr', 'pt-BR': 'pt', 'pt-PT': 'pt', 'ja': 'ja', 'zh-Hans': 'zh'}
+
+
+def shot_files(folder, pre):
+    # PNG ya da JPEG (App Store ikisini de kabul eder); dosya adına göre sıralı
+    d = ROOT / folder
+    return sorted([*d.glob(f'{pre}-*.png'), *d.glob(f'{pre}-*.jpg')], key=lambda f: f.name)
 
 
 class ASC:
@@ -298,7 +304,7 @@ def upload_shots(asc, vloc_id, loc, replace):
             asc.get(f'/v1/appStoreVersionLocalizations/{vloc_id}/appScreenshotSets', limit=50)['data']} if vloc_id != 'DRY' else {}
     pre = SHOT_PREFIX.get(loc, 'en')
     for dtype, folder in SCREENS.items():
-        files = sorted((ROOT / folder).glob(f'{pre}-*.png')) or sorted((ROOT / folder).glob('en-*.png'))
+        files = shot_files(folder, pre) or shot_files(folder, 'en')
         if not files:
             continue
         s = sets.get(dtype)
