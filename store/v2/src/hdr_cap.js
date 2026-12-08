@@ -20,7 +20,7 @@ async function shot(pg, k) {
   const pg = await open(b, 'en', { w: W, h: H, dpr: 2, seed: 11 });
   await star(pg);
   await pg.evaluate(() => { const w = Game.p.wardrobe || (Game.p.wardrobe = {}); w.own = { linen: 1, tux: 1, leather: 1, blazer: 1 }; w.wear = { o: 'linen', c: '#e6dcc6' }; w.acc = { sunglasses: '#1c1c22', watch: '#d8b25a', chain: '#d8b25a' }; Game.save(); });
-  const scenes = [['marina', 1], ['club', 1], ['cars', 1], ['concert', 1], ['c_gala', 1], ['golf', 1], ['beach', 1]];
+  const scenes = [['stadium', 1], ['train', 1], ['pitch', 1], ['arena', 1], ['marina', 1], ['club', 1], ['cars', 1], ['concert', 1], ['c_gala', 1], ['golf', 1], ['beach', 1]];
   for (const [k, z] of scenes) {
     if (ONLY.length && !ONLY.includes(k)) continue;
     await pg.evaluate((k) => { if (Places.isOpen()) Places.close(); if (Home3D.isOpen()) Home3D.close(); Places.open(k); }, k);

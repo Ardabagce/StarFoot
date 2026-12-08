@@ -21,8 +21,8 @@ const img = (n) => 'file://' + path.join(RAW, n + '.png');
 
 // kart: sahnenin ilgi çekici kısmı (background-position yüzdesi ve ölçek)
 const CARDS = [
+  { n: 'train', pos: '45% 35%', size: '150%' },
   { n: 'club', pos: '42% 45%', size: '190%' },
-  { n: 'cars', pos: '50% 48%', size: '175%' },
   { n: 'home', pos: '50% 50%', size: '165%' },
 ];
 
@@ -31,9 +31,9 @@ function html(l, kind) {
   const wide = kind === 'header';
   const W = wide ? 1920 : 960, H = wide ? 823 : 640;
   const cards = wide
-    ? [{ x: 1050, y: 470, w: 330, h: 205, r: -4 }, { x: 1405, y: 520, w: 330, h: 205, r: 3 }, { x: 1560, y: 250, w: 300, h: 190, r: -2 }]
+    ? [{ x: 1000, y: 430, w: 400, h: 250, r: -4 }, { x: 1440, y: 520, w: 320, h: 200, r: 3 }, { x: 1560, y: 250, w: 300, h: 190, r: -2 }]
     : [{ x: 26, y: 330, w: 300, h: 250, r: -4 }, { x: 634, y: 330, w: 300, h: 250, r: 4 }, { x: 250, y: 300, w: 460, h: 300, r: 0 }];
-  const SET = wide ? CARDS : [CARDS[0], CARDS[2], { n: 'marina', pos: '62% 40%', size: '150%' }];
+  const SET = wide ? CARDS : [{ n: 'train', pos: '30% 40%', size: '240%' }, CARDS[2], { n: 'marina', pos: '62% 40%', size: '150%' }]; // arama: sol antrenman, sağ malikâne, orta yat kulübü
   const cardHtml = cards.map((c, i) => `<div class="card" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;transform:rotate(${c.r}deg)"><div class="im" style="background-image:url('${img(SET[i].n)}');background-size:${SET[i].size} auto;background-position:${SET[i].pos}"></div></div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${fontCss}
