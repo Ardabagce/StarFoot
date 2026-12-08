@@ -499,6 +499,50 @@ def _upload_preview_set(asc, vloc_id, s, ptype, f):
     print(f'      {ptype}: tanıtım videosu yüklendi ({f.name})')
 
 
+# ---------- Ürün sayfası başlığı ve arama sonucu görselleri (App Asset Library, API 4.5.1) ----------
+CREATIVE_DIR = 'store/premium/header-3d'
+
+
+def creative(asc, app_id, mode, want):
+    lib = asc.get(f'/v1/apps/{app_id}/assetLibrary')['data']
+    lib = lib[0] if isinstance(lib, list) else lib
+    print(f"Varlık kitaplığı: {lib.get('id')}")
+    if mode == 'list':
+        # yalnız okur: Apple'ın yerleşim türleri, profil grupları ve görsel özellikleri (başlık/arama ile ilgili olanlar)
+        for f in ('placementTypes', 'placementProfileGroups', 'imageSpecs', 'displayClasses'):
+            r = probe_raw(asc, '/v1/appAssetLibraryRefData', **{'fields[appAssetLibraryRefData]': f})
+            txt = json.dumps(r, ensure_ascii=False)
+            print(f'--- refData {f} ({len(txt)} karakter)')
+            print(txt[:25000])
+        vs = probe(asc, f'/v1/apps/{app_id}/appStoreVersions', **{'filter[platform]': 'IOS', 'limit': 5})
+        for v in vs:
+            if want and v['attributes']['versionString'] != want:
+                continue
+            print(f"• sürüm {v['attributes']['versionString']} {v['attributes']['appStoreState']}")
+            for loc in probe(asc, f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations", limit=50):
+                pl = probe_raw(asc, f"/v1/appStoreVersionLocalizations/{loc['id']}/placements", limit=50)
+                rows = [(p['attributes'].get('placementType'), p['attributes'].get('placementGroup'), p['attributes'].get('state')) for p in pl.get('data', [])]
+                kinds = sorted(set(r[0] for r in rows))
+                print(f"   {loc['attributes']['locale']}: {len(rows)} yerleşim {kinds}")
+                for r in rows:
+                    if r[0] not in ('APP_SCREENSHOT', 'APP_PREVIEW'):
+                        print(f'      {r}')
+        imgs = probe_raw(asc, f"/v1/appAssetLibraries/{lib.get('id')}/images", **{'filter[category]': 'CREATIVE_ASSETS', 'limit': 50})
+        for i in imgs.get('data', []):
+            a = i['attributes']
+            print(f"   yaratıcı görsel {a.get('referenceName') or a.get('fileName')} {a.get('state')} spec={a.get('specId')}")
+        return
+
+
+def probe_raw(asc, path, **params):
+    r = requests.get(API + path, params=params, timeout=120, headers={'Authorization': 'Bearer ' + asc.token()})
+    print(f'   GET {path} -> {r.status_code}')
+    if r.status_code >= 400:
+        print('      ' + r.text[:800])
+        return {}
+    return r.json() if r.content else {}
+
+
 def probe(asc, path, **params):
     # yalnız okur; her isteği bir kez dener ve durum kodunu yazar
     r = requests.get(API + path, params=params, timeout=120, headers={'Authorization': 'Bearer ' + asc.token()})
@@ -1267,6 +1311,7 @@ def main():
     ap.add_argument('--prepare-only', action='store_true')
     ap.add_argument('--previews', action='store_true')
     ap.add_argument('--sales', default='')
+    ap.add_argument('--creative', default='', choices=['', 'list', 'upload'])
     ap.add_argument('--iap-sale', default='')
     ap.add_argument('--days', type=int, default=30)
     ap.add_argument('--ppo', default='', choices=['', 'list', 'shots', 'icons'])
@@ -1281,6 +1326,8 @@ def main():
     print(f"Uygulama: {app['attributes']['name']} ({app['id']}), ana dil: {app['attributes'].get('primaryLocale')}")
     if a.sales:
         return sales(asc, a.sales, a.days)
+    if a.creative:
+        return creative(asc, app['id'], a.creative, a.version)
     if a.ppo:
         return ppo(asc, app['id'], a.ppo)
     if a.diagnose:

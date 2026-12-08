@@ -61,6 +61,10 @@ on:
         description: 'Ürün sayfası A/B testi: list = mevcut testler, shots = hikaye sırası ekran görüntüleri, icons = alternatif ikonlar (dry_run ile önce dene)'
         required: false
         default: ''
+      creative:
+        description: 'Ürün sayfası başlığı ve arama sonucu görselleri (store/premium/header-3d): list = yalnız oku, upload = sürüme yükle (dry_run ile önce dene)'
+        required: false
+        default: ''
       remove_locales:
         description: 'Düzenlenen sürümden silinecek diller (ör. it,id,ar-SA)'
         required: false
@@ -103,5 +107,6 @@ jobs:
           [ "${{ inputs.iap }}" = "unsubmit" ] && ARGS="$ARGS --unsubmit-packs"
           [ -n "${{ inputs.sales }}" ] && ARGS="$ARGS --sales ${{ inputs.sales }}"
           [ -n "${{ inputs.ppo }}" ] && ARGS="$ARGS --ppo ${{ inputs.ppo }}"
+          [ -n "${{ inputs.creative }}" ] && ARGS="$ARGS --creative ${{ inputs.creative }}"
           [ -n "${{ inputs.remove_locales }}" ] && ARGS="$ARGS --remove-locales ${{ inputs.remove_locales }}"
           python -u tools/asc/asc.py $ARGS
