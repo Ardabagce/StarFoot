@@ -532,6 +532,73 @@ def creative(asc, app_id, mode, want):
             a = i['attributes']
             print(f"   yaratıcı görsel {a.get('referenceName') or a.get('fileName')} {a.get('state')} spec={a.get('specId')}")
         return
+    # upload: düzenlenebilir sürümün her diline başlık + arama görseli (dosya: <önek>-header.png / <önek>-search.jpg)
+    import time
+    KINDS = (('PRODUCT_PAGE_HEADER_ASSET', 'header.png'), ('APP_STORE_SEARCH_RESULTS_ASSET', 'search.jpg'))
+    vs = asc.get(f'/v1/apps/{app_id}/appStoreVersions', **{'filter[platform]': 'IOS', 'limit': 10})['data']
+    ver = next((v for v in vs if v['attributes']['versionString'] == want and v['attributes']['appStoreState'] in EDITABLE), None)
+    if not ver:
+        sys.exit(f'{want} düzenlenebilir sürüm değil')
+    locs = asc.get(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations", limit=50)['data']
+    pres = sorted({SHOT_PREFIX.get(l['attributes']['locale'], 'en') for l in locs})
+    for pre in pres:
+        for _, suf in KINDS:
+            if not (ROOT / CREATIVE_DIR / f'{pre}-{suf}').exists():
+                sys.exit(f'eksik dosya: {CREATIVE_DIR}/{pre}-{suf}')
+    tag = time.strftime('%Y%m%d-%H%M')
+    # 1) görselleri kitaplığa yükle (her dosya bir kez; aynı dili kullanan yerelleştirmeler paylaşır)
+    ids = {}
+    for pre in pres:
+        for pt, suf in KINDS:
+            f = ROOT / CREATIVE_DIR / f'{pre}-{suf}'
+            blob = f.read_bytes()
+            d = asc.req('POST', '/v1/appAssetLibraryImages', write=True, body={'data': {
+                'type': 'appAssetLibraryImages',
+                'attributes': {'fileName': f.name, 'fileSize': len(blob), 'category': 'CREATIVE_ASSETS', 'referenceName': f'{want} {pre}-{suf.split(".")[0]} {tag}'},
+                'relationships': {'assetLibrary': {'data': {'type': 'appAssetLibraries', 'id': lib.get('id')}}}}})['data']
+            ids[(pre, pt)] = d['id']
+            if asc.dry:
+                continue
+            for op in d['attributes']['uploadOperations']:
+                part = blob[op['offset']:op['offset'] + op['length']]
+                r = requests.request(op['method'], op['url'], data=part, timeout=300,
+                                     headers={h['name']: h['value'] for h in op.get('requestHeaders', [])})
+                r.raise_for_status()
+            asc.req('PATCH', f"/v1/appAssetLibraryImages/{d['id']}", write=True, body={'data': {
+                'type': 'appAssetLibraryImages', 'id': d['id'], 'attributes': {'uploaded': True}}})
+            print(f'   yüklendi: {f.name}')
+    # 2) Apple işleyene kadar bekle
+    if not asc.dry:
+        left = dict(ids)
+        for _ in range(60):
+            for k, iid in list(left.items()):
+                a = asc.get(f'/v1/appAssetLibraryImages/{iid}')['data']['attributes']
+                st = a.get('state')
+                if st == 'FAILED':
+                    sys.exit(f'{k} işlenemedi: {json.dumps(a.get("stateDetails"), ensure_ascii=False)[:600]}')
+                if st not in ('AWAITING_UPLOAD', 'UPLOAD_COMPLETE'):
+                    print(f'   hazır: {k[0]} {k[1]} ({st}, spec {a.get("specId")})')
+                    left.pop(k)
+            if not left:
+                break
+            time.sleep(10)
+        if left:
+            sys.exit(f'işlenmeyi bekleyen görseller kaldı: {list(left)}')
+    # 3) her dilde eski başlık/arama yerleşimini kaldır, yenisini bağla
+    for loc in locs:
+        lc = loc['attributes']['locale']
+        pre = SHOT_PREFIX.get(lc, 'en')
+        cur = asc.get(f"/v1/appStoreVersionLocalizations/{loc['id']}/placements", limit=200)['data']
+        for pt, _ in KINDS:
+            for p in cur:
+                if p['attributes'].get('placementType') == pt:
+                    asc.req('DELETE', f"/v1/appAssetLibraryPlacements/{p['id']}", write=True)
+            asc.req('POST', '/v1/appAssetLibraryPlacements', write=True, body={'data': {
+                'type': 'appAssetLibraryPlacements', 'attributes': {'placementType': pt, 'placementGroup': 'DEFAULT_PROFILE'},
+                'relationships': {'image': {'data': {'type': 'appAssetLibraryImages', 'id': ids[(pre, pt)]}},
+                                  'appStoreVersionLocalization': {'data': {'type': 'appStoreVersionLocalizations', 'id': loc['id']}}}}})
+        print(f'   {lc}: başlık ve arama görseli bağlandı ({pre})')
+    print('Bitti.')
 
 
 def probe_raw(asc, path, **params):
