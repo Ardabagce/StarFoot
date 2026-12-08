@@ -1,0 +1,113 @@
+19619|Livello
+19620|Info
+19714|Soprannome
+19621|Arredo casa
+19622|Livello casa
+19623|Blu notte
+19624|Velluto bordeaux
+19625|Viola notte
+19626|Blu ghiaccio
+19627|Oceano
+19628|Perla nera
+19629|Reale
+19630|Stella nascente
+19631|Ospite dell'alta società
+19632|Stella della città
+19633|Jet set
+19634|Vita leggendaria
+19635|Casa tua
+19636|Lv
+19715|Attività in città
+19716|Affitto di casa
+19637|Prenditi cura di te: barbiere, spa, sarto, fisioterapia, nutrizione o psicologo
+19638|Una giornata chic: ristorante, golf o yacht club
+19639|La fama cala più lentamente (Fama +0,03 ogni settimana)
+19640|I livelli casa si sbloccano dopo i 18 anni e un contratto da professionista
+19641|Missioni settimanali in città
+19642|Traguardi di fama
+19643|Rischioso
+19644|Casa e famiglia
+19717|Calcio e allenamento
+19645|Categorie
+19646|Sala di gala
+19647|Stai andando alla sala di gala…
+19648|Sala lanci
+19649|Stai andando alla sala lanci…
+19650|Serata di gala
+19651|Ascoltare il pianoforte
+19652|token necessari
+19653|Token rimasti
+19654|Momento indimenticabile
+19655|Incluso nel viaggio
+19656|Baia della Lavanda
+19657|Picco del Gelo
+19658|Atterraggio a Baia della Lavanda…
+19659|Atterraggio a Picco del Gelo…
+19660|Pausa limonata
+19661|Compra un regalo al mercato
+19662|Case bianche, porte blu.
+19712|Cena al tramonto a Baia della Lavanda con {}.
+19713|Davanti al fuoco con {}, sotto la neve.
+19711|Cena sotto le stelle nel cuore del deserto con {}.
+19663|Con la mia famiglia e le persone che amo, alla stessa tavola.
+19664|Passerella
+19665|Stasera eravamo noi le star della passerella.
+19666|Soldi · Tifosi +6 · Fama +1 · Possibile sponsor
+19667|Sostegno duraturo dei tifosi
+19668|Donazioni record al gala annuale della nostra fondazione.
+19669|Diventa la star del festival
+19670|Assaggia lo street food
+19671|Che giornata al festival della città!
+19672|Grazie a tutti.
+19673|Buon anno!
+19674|Tanti gol e tanta salute nel nuovo anno.
+19675|Festeggia con la famiglia
+19676|La domanda della tua vita
+19677|Giorno di ritiro
+19678|Giorno di torneo
+19679|Sbagliato!
+19680|Calcio d'angolo
+19681|OCCASIONE!
+19682|Ingrandisci
+19683|Riduci
+19684|Classifica completa
+19685|Mese precedente
+19686|Applausi
+19687|Memoria piena: potresti dover eliminare una carriera che non usi.
+19688|Premio post-partita
+19689|Grafico del valore di mercato
+19690|Quando quest'estate potrai guidare, il primo giro lo fai con me, vero?
+19691|Come va vivere da solo a casa tua?
+19692|Non abbatterti così, questa partita non è la fine del mondo.
+19693|Lo so, mamma, domani è un altro giorno
+19694|Grazie papà, abbiamo vinto per te
+19695|Mi è dispiaciuto vedervi perdere oggi, ma domani è un altro giorno.
+19696|Cosa farai per il vostro anniversario di matrimonio?
+19697|Torniamo all'hotel della luna di miele per il nostro anniversario?
+19698|Stiamo insieme da un anno, ti senti ancora come il primo giorno?
+19699|Hai mai pensato di andare a vivere insieme?
+19700|Piantiamo un ulivo, vive a lungo
+19701|Viviamo come coinquilini. Questa settimana voglio una serata romantica.
+19702|Vieni a vivere da noi
+19703|L'associazione crescerà grazie a te.
+19704|Sono dieci anni dal diploma, facciamo una rimpatriata.
+19705|Amico, cosa regalo al mio partner per l'anniversario di matrimonio?
+19706|Lascia che la promozione arrivi dal tuo lavoro
+19707|Finalmente! Al matrimonio ballo io
+19709|I clienti cominciano ad arrivare!
+19710|Ora anche lei è una stella.
+7389|Il tuo intervento duro in allenamento ha scatenato una discussione.
+7391|I tuoi consigli ai giovani sono sulla bocca di tutti nello spogliatoio.
+7393|In una brutta settimana, la tua calma ha ricompattato la squadra.
+7395|I tuoi allenamenti extra hanno attirato l'attenzione del mister.
+7397|Hai criticato online la decisione del mister. I tifosi sono con te.
+7402|Hai detto apertamente di avere obiettivi più grandi. I club hanno drizzato le orecchie.
+7831|Come ti vedono
+7326|vuole un nuovo contratto
+10389|azioni rimaste
+5783|Premium+ in arrivo
+10251|Siediti con il tuo agente
+19718|Affitto settimanale
+19720|{} ⭐ token necessari
+19722|PS
+19723|Ricompense delle missioni settimanali +20% PS

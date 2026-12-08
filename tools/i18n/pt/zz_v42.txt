@@ -1,0 +1,114 @@
+19619|Nível
+19620|Info
+19714|Apelido
+19621|Decoração
+19622|Nível de casa
+19623|Azul-meia-noite
+19624|Veludo bordô
+19625|Roxo-meia-noite
+19626|Azul-gelo
+19627|Oceano
+19628|Pérola negra
+19629|Real
+19630|Estrela em ascensão
+19631|Convidado da alta sociedade
+19632|Estrela da cidade
+19633|Jet set
+19634|Vida lendária
+19635|Sua casa
+19636|Nv
+19715|Atividade na cidade
+19716|Aluguel da casa
+19637|Cuide-se: barbeiro, spa, alfaiate, fisioterapia, nutrição ou psicólogo
+19638|Um dia chique: restaurante, golfe ou iate clube
+19639|A fama cai mais devagar (Fama +0,03 por semana)
+19640|Os níveis de casa liberam após os 18 anos e um contrato profissional
+19641|Missões semanais na cidade
+19642|Marcos de fama
+19643|Arriscado
+19644|Casa e família
+19717|Futebol e treino
+19645|Categorias
+19646|Salão de gala
+19647|Indo ao salão de gala…
+19648|Salão de lançamentos
+19649|Indo ao salão de lançamentos…
+19650|Noite de gala
+19651|Ouvir o piano
+19652|tokens necessários
+19653|Tokens restantes
+19654|Momento inesquecível
+19655|Incluído na viagem
+19656|Baía da Lavanda
+19657|Pico Geada
+19658|Pousando na Baía da Lavanda…
+19659|Pousando no Pico Geada…
+19660|Pausa para limonada
+19661|Comprar um presente na feira
+19662|Casas brancas, portas azuis.
+19712|Jantar ao pôr do sol na Baía da Lavanda com {}.
+19713|Ao pé da lareira com {}, sob a neve.
+19711|Jantar sob as estrelas no meio do deserto com {}.
+19663|Com minha família e quem eu amo, todos à mesma mesa.
+19664|Passarela
+19665|Hoje à noite fomos as estrelas da passarela.
+19666|Dinheiro · Torcida +6 · Fama +1 · Chance de patrocínio
+19667|Apoio duradouro da torcida
+19668|Doações recordes na gala anual da nossa fundação.
+19669|Seja a estrela do festival
+19670|Provar a comida de rua
+19671|Que dia incrível no festival da cidade!
+19672|Obrigado a todos.
+19673|Feliz Ano Novo!
+19674|Muitos gols e muita saúde no ano novo.
+19675|Comemorar com a família
+19676|A pergunta da sua vida
+19677|Dia de concentração
+19678|Dia de torneio
+19679|Perdeu!
+19680|Escanteio
+19681|CHANCE!
+19682|Aproximar
+19683|Afastar
+19684|Classificação completa
+19685|Mês anterior
+19686|Aplausos
+19687|Armazenamento cheio: talvez você precise apagar uma carreira que não usa.
+19688|Prêmio pós-jogo
+19689|Gráfico de valor de mercado
+19690|Quando você tiver idade para dirigir neste verão, o primeiro passeio é meu, né?
+19691|Como está sendo morar sozinho na sua casa?
+19692|Não fique assim, esse jogo não é o fim do mundo.
+19693|Eu sei, mãe, amanhã é outro dia
+19694|Valeu, pai, vencemos por você
+19695|Doeu ver vocês perderem hoje, mas amanhã é outro dia.
+19696|O que você vai fazer no aniversário de casamento?
+19697|Vamos voltar ao hotel da lua de mel no nosso aniversário de casamento?
+19698|Faz um ano que estamos juntos, você ainda sente o mesmo do primeiro dia?
+19699|Você já pensou em morarmos juntos?
+19700|Vamos plantar uma oliveira, elas vivem muito
+19701|Estamos vivendo como colegas de quarto. Quero um encontro esta semana.
+19702|Venha morar com a gente
+19703|A associação vai prosperar graças a você.
+19704|São dez anos da nossa formatura do ensino médio, vamos fazer um reencontro.
+19705|Mano, o que eu dou pro meu cônjuge no aniversário de casamento?
+19706|Deixe a promoção vir pelo seu próprio mérito
+19707|Finalmente! No casamento eu vou dançar
+19709|Os clientes estão começando a chegar!
+19710|Agora ela também é uma estrela.
+7389|Sua entrada dura no treino gerou uma discussão.
+7391|Seus conselhos aos jovens são o assunto do vestiário.
+7393|Numa semana ruim, sua calma uniu o time.
+7395|Seus treinos extras chamaram a atenção do treinador.
+7397|Você criticou a decisão do treinador nas redes. A torcida está com você.
+7402|Você disse abertamente que tem objetivos maiores. Os clubes perceberam.
+7831|Como te veem
+7326|quer um novo contrato
+10389|ações restantes
+5783|Premium+ em breve
+10251|Sente-se com seu empresário
+19718|Aluguel semanal
+19720|{} ⭐ tokens necessários
+19722|PE
+19723|Recompensas das missões semanais +20% PE
+19306|Vila com jardim

@@ -1,0 +1,113 @@
+19619|Nivel
+19620|Info
+19714|Apodo
+19621|Decoración
+19622|Nivel de casa
+19623|Azul medianoche
+19624|Terciopelo burdeos
+19625|Morado medianoche
+19626|Azul hielo
+19627|Océano
+19628|Perla negra
+19629|Real
+19630|Estrella en ascenso
+19631|Invitado de la alta sociedad
+19632|Estrella de la ciudad
+19633|Jet set
+19634|Vida legendaria
+19635|Tu casa
+19636|Nv
+19715|Actividad en la ciudad
+19716|Alquiler de casa
+19637|Cuídate: barbería, spa, sastre, fisio, nutrición o psicólogo
+19638|Un día con estilo: restaurante, golf o club náutico
+19639|La fama baja más despacio (Fama +0,03 cada semana)
+19640|Los niveles de casa se desbloquean a partir de los 18 años y con contrato profesional
+19641|Misiones semanales en la ciudad
+19642|Hitos de fama
+19643|Arriesgado
+19644|Casa y familia
+19717|Fútbol y entrenamiento
+19645|Categorías
+19646|Salón de gala
+19647|Vas al salón de gala…
+19648|Salón de presentaciones
+19649|Vas al salón de presentaciones…
+19650|Noche de gala
+19651|Escuchar el piano
+19652|tokens necesarios
+19653|Tokens restantes
+19654|Momento inolvidable
+19655|Incluido en el viaje
+19656|Bahía Lavanda
+19657|Pico Escarcha
+19658|Aterrizando en Bahía Lavanda…
+19659|Aterrizando en Pico Escarcha…
+19660|Pausa de limonada
+19661|Comprar un regalo en el mercado
+19662|Casas blancas, puertas azules.
+19712|Cena al atardecer en Bahía Lavanda con {}.
+19713|Junto al fuego con {}, bajo la nieve.
+19711|Cena bajo las estrellas en medio del desierto con {}.
+19663|Con mi familia y mis seres queridos, en la misma mesa.
+19664|Pasarela
+19665|Esta noche fuimos las estrellas de la pasarela.
+19666|Dinero · Afición +6 · Fama +1 · Opción de patrocinio
+19667|Apoyo duradero de la afición
+19668|Donaciones récord en la gala anual de nuestra fundación.
+19669|Sé la estrella del festival
+19670|Probar la comida callejera
+19671|¡Qué gran día en el festival de la ciudad!
+19672|Gracias a todos.
+19673|¡Feliz Año Nuevo!
+19674|Muchos goles y mucha salud en el nuevo año.
+19675|Celebrar en familia
+19676|La pregunta de tu vida
+19677|Día de concentración
+19678|Día de torneo
+19679|¡Fallado!
+19680|Saque de esquina
+19681|¡OCASIÓN!
+19682|Acercar
+19683|Alejar
+19684|Clasificación completa
+19685|Mes anterior
+19686|Aplausos
+19687|Almacenamiento lleno: puede que tengas que borrar una carrera que no uses.
+19688|Premio del partido
+19689|Gráfico de valor de mercado
+19690|Cuando tengas edad para conducir este verano, el primer paseo es para mí, ¿no?
+19691|¿Qué tal vivir solo en tu propia casa?
+19692|No te pongas así, este partido no es el fin del mundo.
+19693|Lo sé, mamá, mañana será otro día
+19694|Gracias, papá, ganamos por ti
+19695|Me dolió verte perder hoy, pero mañana será otro día.
+19696|¿Qué vas a hacer en vuestro aniversario de boda?
+19697|¿Volvemos al hotel de la luna de miel por nuestro aniversario?
+19698|Llevamos un año juntos, ¿sigues sintiendo lo mismo que el primer día?
+19699|¿Has pensado alguna vez en vivir juntos?
+19700|Plantemos un olivo, viven mucho tiempo
+19701|Vivimos como compañeros de piso. Esta semana quiero una cita.
+19702|Vente a vivir con nosotros
+19703|La asociación saldrá adelante gracias a ti.
+19704|Se cumplen diez años de nuestra graduación del instituto, hacemos un reencuentro.
+19705|Tío, ¿qué le regalo a mi pareja por nuestro aniversario de boda?
+19706|Que el ascenso llegue por tus propios méritos
+19707|¡Por fin! En la boda bailo yo
+19709|¡Empiezan a llegar clientes!
+19710|Ahora ella también es una estrella.
+7389|Tu entrada dura en el entrenamiento provocó una discusión.
+7391|Tus consejos a los jóvenes son la comidilla del vestuario.
+7393|En una mala semana, tu calma unió al equipo.
+7395|Tus entrenamientos extra llamaron la atención del entrenador.
+7397|Criticaste la decisión del entrenador en redes. La afición te apoya.
+7402|Dijiste abiertamente que tienes metas más grandes. Los clubes tomaron nota.
+7831|Cómo te ven
+7326|quiere un nuevo contrato
+10389|acciones restantes
+5783|Premium+ muy pronto
+10251|Siéntate con tu agente
+19718|Alquiler semanal
+19720|{} ⭐ tokens necesarios
+19722|PE
+19723|Recompensas de misiones semanales +20 % PE

@@ -51,7 +51,8 @@ const I18N = {
       I18N.pats = D.pats.map(([k, v]) => {
         const lits = k.split('{}');
         // "{}-{}" skor kalıbı: iki tarafı da sayı
-        const re = new RegExp('^' + lits.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)').replace(/\(\.\+\?\)-\(\.\+\?\)/g, '(\\d+)-(\\d+)') + '$', 's');
+        // Harfle biten parçadan hemen sonraki yer tutucu harfle başlayamaz: "{} yıl{}" kalıbı "yıldız" kelimesini bölmesin
+        const re = new RegExp('^' + lits.map((s, i) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (i < lits.length - 1 && /[A-Za-zÇĞİŞÖÜçğışöü]$/.test(s) ? '(?![A-Za-zÇĞİŞÖÜçğışöü])' : '')).join('(.+?)').replace(/\(\.\+\?\)-\(\.\+\?\)/g, '(\\d+)-(\\d+)') + '$', 's');
         const hint = lits.reduce((a, b) => (b.length > a.length ? b : a), '');
         return { re, v, hint, adj: k.includes('{}{}') };
       });

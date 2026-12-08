@@ -127,7 +127,7 @@
   // i: simge (ICO). Listede olmayan (yeni eklenen) yer "Diğer"e düşer.
   const CATS = [
     { k: 'home', n: 'Ev & Aile', c: '#ff8a3d', i: 'home', ks: ['home', 'family'] },
-    { k: 'foot', n: 'Futbol', c: '#2fae6b', i: 'pitch', ks: ['stadium', 'train', 'pitch', 'arena'] },
+    { k: 'foot', n: 'Futbol & Antrenman', c: '#2fae6b', i: 'pitch', ks: ['stadium', 'train', 'pitch', 'arena'] },
     { k: 'care', n: 'Sağlık & Bakım', c: '#3fb6c9', i: 'physio', ks: ['physio', 'spa', 'psych', 'diet', 'yoga', 'gym', 'barber', 'tailor', 'tattoo'] },
     { k: 'fun', n: 'Eğlence', c: '#e04f8a', i: 'concert', ks: ['food', 'club', 'cinema', 'concert', 'gaming', 'marina', 'golf', 'beach', 'event', 'wedding'] },
     { k: 'biz', n: 'İş & Şöhret', c: '#c9a227', i: 'agent', ks: ['agent', 'studio', 'photo', 'charity', 'cars', 'mall', 'runway', 'launch', 'gala'] },

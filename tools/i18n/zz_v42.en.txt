@@ -1,0 +1,114 @@
+19619|Level
+19620|Info
+19714|Nickname
+19621|Home decor
+19622|Home tier
+19623|Midnight blue
+19624|Burgundy velvet
+19625|Midnight purple
+19626|Ice blue
+19627|Ocean
+19628|Black pearl
+19629|Royal
+19630|Rising star
+19631|High-society guest
+19632|Star of the city
+19633|Jet set
+19634|Legendary life
+19635|Your home
+19636|Lv
+19715|City activity
+19716|Home rent
+19637|Self-care: barber, spa, tailor, physio, nutrition or psychologist
+19638|A classy day: restaurant, golf or yacht club
+19639|Fame fades more slowly (Fame +0.03 every week)
+19640|Home tiers unlock after age 18 and a professional contract
+19641|Weekly city missions
+19642|Fame milestones
+19643|Risky
+19644|Home & Family
+19717|Football & Training
+19645|Categories
+19646|Gala hall
+19647|Heading to the gala hall…
+19648|Launch hall
+19649|Heading to the launch hall…
+19650|Gala night
+19651|Listen to the piano
+19652|tokens needed
+19653|Tokens left
+19654|Unforgettable moment
+19655|Included in the trip
+19656|Lavender Bay
+19657|Frost Peak
+19658|Landing at Lavender Bay…
+19659|Landing at Frost Peak…
+19660|Lemonade break
+19661|Buy a gift at the market
+19662|White houses, blue doors.
+19712|Sunset dinner at Lavender Bay with {}.
+19713|By the fire with {}, snow falling outside.
+19711|Dinner under the stars in the middle of the desert with {}.
+19663|With my family and loved ones, all at one table.
+19664|Runway
+19665|Tonight we were the stars of the runway.
+19666|Money · Fans +6 · Fame +1 · Sponsor chance
+19667|Lasting fan support
+19668|Record donations at our foundation's annual gala.
+19669|Be the star of the festival
+19670|Try the street food
+19671|What a day at the city festival!
+19672|Thanks, everyone.
+19673|Happy New Year!
+19674|Lots of goals and good health in the new year.
+19675|Celebrate with your family
+19676|The question of a lifetime
+19677|Camp day
+19678|Tournament day
+19679|Missed!
+19680|Corner kick
+19681|CHANCE!
+19682|Zoom in
+19683|Zoom out
+19684|Full standings
+19685|Previous month
+19686|Applause
+19687|Storage is full: you may need to delete a career you don't use.
+19688|Post-match award
+19689|Market value chart
+19690|When you're old enough to drive this summer, I get the first ride, right?
+19691|How's living alone in your own place going?
+19692|Don't be so down, this match isn't the end of the world.
+19693|I know, Mum, tomorrow's a new day
+19694|Thanks, Dad, we won it for you
+19695|It hurt to see you lose today, but tomorrow's a new day.
+19696|What are you doing for your wedding anniversary?
+19697|Shall we go back to our honeymoon hotel for our anniversary?
+19698|We've been together a year. Do you still feel like on day one?
+19699|Have you ever thought about living together?
+19700|Let's plant an olive tree, they live a long time
+19701|We've started living like flatmates. I want a date night this week.
+19702|Move in with us, let's live together
+19703|The charity will thrive thanks to you.
+19704|It's ten years since we finished high school, so we're having a reunion.
+19705|Mate, what should I get my partner for our wedding anniversary?
+19706|Let the promotion come from your own work
+19707|Finally! I'll be dancing at the wedding
+19709|Customers are starting to come in!
+19710|She's a star now too.
+7389|Your hard tackle in training sparked an argument.
+7391|Your advice to the young players is the talk of the dressing room.
+7393|In a bad week, your calm pulled the team together.
+7395|Your extra training caught the coach's eye.
+7397|You criticised the coach's decision online. The fans are with you.
+7402|You openly said you have bigger goals. Clubs took notice.
+7831|How they see you
+7326|wants a new contract
+10389|actions left
+5783|Premium+ coming very soon
+10251|Sit down with your agent
+19718|Weekly rent
+19720|{} ⭐ tokens needed
+19722|SP
+19723|Weekly mission rewards +20% SP
+19306|Villa with garden

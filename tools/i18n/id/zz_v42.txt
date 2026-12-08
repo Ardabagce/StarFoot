@@ -1,0 +1,113 @@
+19619|Level
+19620|Info
+19714|Julukan
+19621|Dekorasi rumah
+19622|Tingkat rumah
+19623|Biru tengah malam
+19624|Beludru merah marun
+19625|Ungu tengah malam
+19626|Biru es
+19627|Samudra
+19628|Mutiara hitam
+19629|Kerajaan
+19630|Bintang yang naik daun
+19631|Tamu kalangan atas
+19632|Bintang kota
+19633|Kaum jet set
+19634|Hidup legendaris
+19635|Rumahmu
+19636|Lv
+19715|Aktivitas kota
+19716|Sewa rumah
+19637|Rawat diri: tukang cukur, spa, penjahit, fisioterapi, gizi, atau psikolog
+19638|Hari yang berkelas: restoran, golf, atau klub yacht
+19639|Ketenaran turun lebih lambat (Ketenaran +0,03 tiap minggu)
+19640|Tingkat rumah terbuka setelah usia 18 dan kontrak profesional
+19641|Misi kota mingguan
+19642|Tonggak ketenaran
+19643|Berisiko
+19644|Rumah & Keluarga
+19717|Sepak bola & Latihan
+19645|Kategori
+19646|Aula gala
+19647|Menuju aula gala…
+19648|Aula peluncuran
+19649|Menuju aula peluncuran…
+19650|Malam gala
+19651|Dengarkan piano
+19652|token diperlukan
+19653|Sisa token
+19654|Momen tak terlupakan
+19655|Termasuk dalam perjalanan
+19656|Teluk Lavender
+19657|Puncak Beku
+19658|Mendarat di Teluk Lavender…
+19659|Mendarat di Puncak Beku…
+19660|Santai minum limun
+19661|Beli hadiah di pasar
+19662|Rumah putih, pintu biru.
+19712|Makan malam saat matahari terbenam di Teluk Lavender bersama {}.
+19713|Di dekat perapian bersama {}, di bawah salju.
+19711|Makan malam di bawah bintang di tengah gurun bersama {}.
+19663|Bersama keluarga dan orang-orang tersayang di satu meja.
+19664|Panggung peragaan
+19665|Malam ini kami jadi bintang panggung peragaan.
+19666|Uang · Fans +6 · Ketenaran +1 · Peluang sponsor
+19667|Dukungan fans yang bertahan
+19668|Donasi rekor di gala tahunan yayasan kami.
+19669|Jadilah bintang festival
+19670|Cicipi jajanan kaki lima
+19671|Hari yang luar biasa di festival kota!
+19672|Terima kasih semuanya.
+19673|Selamat Tahun Baru!
+19674|Banyak gol dan sehat selalu di tahun baru.
+19675|Rayakan bersama keluarga
+19676|Pertanyaan seumur hidup
+19677|Hari pemusatan latihan
+19678|Hari turnamen
+19679|Gagal!
+19680|Tendangan sudut
+19681|PELUANG!
+19682|Perbesar
+19683|Perkecil
+19684|Klasemen lengkap
+19685|Bulan sebelumnya
+19686|Tepuk tangan
+19687|Penyimpanan penuh: kamu mungkin perlu menghapus karier yang tidak dipakai.
+19688|Penghargaan usai laga
+19689|Grafik nilai pasar
+19690|Kalau musim panas ini kamu sudah cukup umur menyetir, aku yang pertama diajak jalan, kan?
+19691|Bagaimana rasanya tinggal sendiri di rumahmu?
+19692|Jangan terlalu sedih, pertandingan ini bukan akhir dunia.
+19693|Aku tahu, Bu, besok hari yang baru
+19694|Makasih, Yah, kami menang untukmu
+19695|Sedih melihat kalian kalah hari ini, tapi besok hari yang baru.
+19696|Apa rencanamu untuk ulang tahun pernikahan kalian?
+19697|Bagaimana kalau ke hotel bulan madu kita saat ulang tahun pernikahan?
+19698|Sudah setahun kita bersama, apa perasaanmu masih seperti hari pertama?
+19699|Pernah terpikir untuk tinggal bersama?
+19700|Ayo tanam pohon zaitun, umurnya panjang
+19701|Kita mulai hidup seperti teman serumah. Minggu ini aku mau kencan.
+19702|Pindah ke tempat kami, ayo tinggal bersama
+19703|Yayasan ini akan berkembang berkat kamu.
+19704|Sepuluh tahun sejak lulus SMA, kami mengadakan reuni.
+19705|Bro, aku harus kasih apa ke pasanganku untuk ulang tahun pernikahan?
+19706|Biarkan promosi datang dari kerja kerasmu sendiri
+19707|Akhirnya! Di pernikahan nanti aku yang berdansa
+19709|Pelanggan mulai berdatangan!
+19710|Sekarang dia juga jadi bintang.
+7389|Tekel kerasmu saat latihan memicu perdebatan.
+7391|Saranmu untuk pemain muda jadi bahan obrolan di ruang ganti.
+7393|Di minggu yang buruk, ketenanganmu menyatukan tim.
+7395|Latihan tambahanmu menarik perhatian pelatih.
+7397|Kamu mengkritik keputusan pelatih di media sosial. Fans mendukungmu.
+7402|Kamu terang-terangan bilang punya target lebih besar. Klub-klub mulai memperhatikan.
+7831|Cara mereka melihatmu
+7326|ingin kontrak baru
+10389|aksi tersisa
+5783|Premium+ segera hadir
+10251|Duduk bersama agenmu
+19718|Sewa mingguan
+19720|{} ⭐ token diperlukan
+19722|PB
+19723|Hadiah misi mingguan +20% PB

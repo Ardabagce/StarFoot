@@ -169,7 +169,7 @@ const PlacesC = (() => {
           run: (r) => { addFame(r, 0.4); fans(r, 2); post('daily', pickOne([T2('Lavanta Koyu sokaklarında kaybolmak gibisi yok.'), T2('Beyaz evler, mavi kapılar. Hafta sonu kaçamağı!'), T2('Deniz, güneş ve limonata. Şarj olduk.')]), 1.6); } },
         { id: 'market', t: 'Pazardan hediye al', ic: '🎁', at: 'st2', pose: 'talk', tok: 0, free: FREE, usd: 60, wk: 0.01, d: () => 'Aile +5 · Moral +2', run: (r) => { fam(r, 5); r.mo(2); } },
         { id: 'dinner', t: 'Sevgilinle deniz kenarında akşam yemeği', ic: '🍽️', at: 'cafe3', seat: 0, pose: 'eat', with: [['gf', 1]], ok: withGf, tok: 0, free: FREE, d: () => 'İlişki +8 · Moral +5',
-          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', `${g.name} ${T2('ile Lavanta Koyu’nda gün batımı yemeği.')}`, 1.6); } },
+          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', T2('{} ile Lavanta Koyu’nda gün batımı yemeği.').replace('{}', () => g.name), 1.6); } },
       ],
     },
     // ---------- Ayaz Tepe: kar dağ evi ----------
@@ -199,7 +199,7 @@ const PlacesC = (() => {
         { id: 'man', t: 'Kardan adamla fotoğraf', ic: '⛄', at: 'man', pose: 'selfie', tok: 0, free: FREE, d: () => 'Ün +0.4 · Taraftar +2 · Paylaşım',
           run: (r) => { addFame(r, 0.4); fans(r, 2); post('daily', pickOne([T2('Ayaz Tepe’den kar manzarası!'), T2('Kardan adamımız hazır. Kim yaptı sence?'), T2('Karlı zirvelerde bir hafta sonu.')]), 1.6); } },
         { id: 'fire', t: 'Ateş başında sevgilinle', ic: '🔥', at: 'fire', seat: 0, pose: 'sittalk', with: [['gf', 1]], ok: withGf, tok: 0, free: FREE, d: () => 'İlişki +8 · Moral +5',
-          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', `${g.name} ${T2('ile ateş başında, karlar altında.')}`, 1.6); } },
+          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', T2('{} ile ateş başında, karlar altında.').replace('{}', () => g.name), 1.6); } },
       ],
     },
     // ---------- Serap Vahası: çöl ----------
@@ -227,7 +227,7 @@ const PlacesC = (() => {
         { id: 'pool', t: 'Havuz başında dinlen', ic: '🏊', at: 'l1', seat: 0, pose: 'sunbathe', lie: true, tok: 0, free: FREE, d: () => 'Enerji +8 · Moral +3', run: (r) => { r.en(8); r.mo(3); } },
         { id: 'sunset', t: 'Kumulda gün batımı', ic: '🌇', at: [12, 1], face: PI, pose: 'idle', tok: 0, free: FREE, d: () => 'Moral +6', run: (r) => { r.mo(6); tripLove(r, 3); } },
         { id: 'dinner', t: 'Çadırda akşam yemeği', ic: '🏕️', at: 'tent', seat: 0, pose: 'eat', with: [['gf', 1]], ok: withGf, tok: 0, free: FREE, d: () => 'İlişki +8 · Moral +5',
-          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', `${g.name} ${T2('ile çölün ortasında yıldızların altında akşam yemeği.')}`, 1.6); } },
+          run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', T2('{} ile çölün ortasında yıldızların altında akşam yemeği.').replace('{}', () => g.name), 1.6); } },
       ],
     },
   };

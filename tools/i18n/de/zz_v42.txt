@@ -1,0 +1,113 @@
+19619|Level
+19620|Info
+19714|Spitzname
+19621|Wohndeko
+19622|Wohnstufe
+19623|Mitternachtsblau
+19624|Bordeaux-Samt
+19625|Mitternachtslila
+19626|Eisblau
+19627|Ozean
+19628|Schwarze Perle
+19629|Königlich
+19630|Aufsteigender Star
+19631|Gast der feinen Gesellschaft
+19632|Star der Stadt
+19633|Jetset
+19634|Legendäres Leben
+19635|Dein Zuhause
+19636|Lv
+19715|Aktivität in der Stadt
+19716|Wohnungsmiete
+19637|Self-Care: Barbier, Spa, Schneider, Physio, Ernährung oder Psychologe
+19638|Ein schicker Tag: Restaurant, Golf oder Yachtclub
+19639|Ruhm sinkt langsamer (jede Woche Ruhm +0,03)
+19640|Wohnstufen werden ab 18 Jahren und mit einem Profivertrag freigeschaltet
+19641|Wöchentliche Stadtaufgaben
+19642|Ruhm-Meilensteine
+19643|Riskant
+19644|Zuhause & Familie
+19717|Fußball & Training
+19645|Kategorien
+19646|Galasaal
+19647|Du gehst zum Galasaal…
+19648|Launch-Halle
+19649|Du gehst zur Launch-Halle…
+19650|Galaabend
+19651|Dem Klavier lauschen
+19652|Tokens nötig
+19653|Verbleibende Tokens
+19654|Unvergesslicher Moment
+19655|Im Trip enthalten
+19656|Lavendelbucht
+19657|Frostgipfel
+19658|Landung in der Lavendelbucht…
+19659|Landung am Frostgipfel…
+19660|Limonadenpause
+19661|Auf dem Markt ein Geschenk kaufen
+19662|Weiße Häuser, blaue Türen.
+19712|Abendessen bei Sonnenuntergang in der Lavendelbucht mit {}.
+19713|Mit {} am Kamin, draußen fällt Schnee.
+19711|Abendessen unter Sternen mitten in der Wüste mit {}.
+19663|Mit meiner Familie und meinen Liebsten an einem Tisch.
+19664|Laufsteg
+19665|Heute Abend waren wir die Stars auf dem Laufsteg.
+19666|Geld · Fans +6 · Ruhm +1 · Sponsor-Chance
+19667|Dauerhafte Fan-Unterstützung
+19668|Rekordspenden bei der jährlichen Gala unserer Stiftung.
+19669|Werde der Star des Festivals
+19670|Streetfood probieren
+19671|Was für ein Tag beim Stadtfest!
+19672|Danke an alle.
+19673|Frohes neues Jahr!
+19674|Viele Tore und viel Gesundheit im neuen Jahr.
+19675|Mit der Familie feiern
+19676|Die Frage deines Lebens
+19677|Trainingslagertag
+19678|Turniertag
+19679|Verschossen!
+19680|Eckstoß
+19681|CHANCE!
+19682|Vergrößern
+19683|Verkleinern
+19684|Ganze Tabelle
+19685|Vorheriger Monat
+19686|Applaus
+19687|Speicher voll: Du musst eventuell eine Karriere löschen, die du nicht nutzt.
+19688|Auszeichnung nach dem Spiel
+19689|Marktwert-Diagramm
+19690|Wenn du diesen Sommer den Führerschein machen darfst, fährst du zuerst mich, oder?
+19691|Wie läuft's, allein in der eigenen Wohnung?
+19692|Sei nicht so traurig, das Spiel ist nicht das Ende der Welt.
+19693|Ich weiß, Mama, morgen ist ein neuer Tag
+19694|Danke, Papa, wir haben für dich gewonnen
+19695|Es tat weh, euch heute verlieren zu sehen, aber morgen ist ein neuer Tag.
+19696|Was machst du zu eurem Hochzeitstag?
+19697|Sollen wir zum Hochzeitstag in unser Flitterwochenhotel fahren?
+19698|Wir sind seit einem Jahr zusammen. Fühlst du noch wie am ersten Tag?
+19699|Hast du schon mal ans Zusammenziehen gedacht?
+19700|Lass uns einen Olivenbaum pflanzen, die leben lange
+19701|Wir leben wie in einer WG. Ich will diese Woche einen Date-Abend.
+19702|Zieh zu uns, lass uns zusammenwohnen
+19703|Der Verein wird dank dir aufblühen.
+19704|Zehn Jahre nach unserem Schulabschluss machen wir ein Klassentreffen.
+19705|Kumpel, was schenke ich meinem Partner zum Hochzeitstag?
+19706|Lass die Beförderung durch deine eigene Leistung kommen
+19707|Endlich! Auf der Hochzeit tanze ich
+19709|Die ersten Kunden kommen!
+19710|Jetzt ist sie auch ein Star.
+7389|Dein hartes Foul im Training hat einen Streit ausgelöst.
+7391|Deine Tipps für die jungen Spieler sind Gesprächsthema in der Kabine.
+7393|In einer schlechten Woche hat deine Ruhe das Team zusammengeschweißt.
+7395|Dein Extratraining ist dem Trainer aufgefallen.
+7397|Du hast die Entscheidung des Trainers online kritisiert. Die Fans stehen hinter dir.
+7402|Du hast offen gesagt, dass du größere Ziele hast. Die Klubs horchen auf.
+7831|Wie sie dich sehen
+7326|will einen neuen Vertrag
+10389|Aktionen übrig
+5783|Premium+ kommt sehr bald
+10251|Setz dich mit deinem Berater zusammen
+19718|Wochenmiete
+19720|{} ⭐ Tokens nötig
+19722|SP
+19723|Wöchentliche Aufgabenbelohnungen +20 % SP

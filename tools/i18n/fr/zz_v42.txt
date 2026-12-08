@@ -1,0 +1,113 @@
+19619|Niveau
+19620|Infos
+19714|Surnom
+19621|Déco maison
+19622|Niveau de logement
+19623|Bleu nuit
+19624|Velours bordeaux
+19625|Violet nuit
+19626|Bleu glacier
+19627|Océan
+19628|Perle noire
+19629|Royal
+19630|Étoile montante
+19631|Invité de la jet-set
+19632|Star de la ville
+19633|Jet-set
+19634|Vie de légende
+19635|Ta maison
+19636|Niv
+19715|Activité en ville
+19716|Loyer du logement
+19637|Prends soin de toi : barbier, spa, tailleur, kiné, nutrition ou psy
+19638|Une journée chic : restaurant, golf ou yacht-club
+19639|La célébrité baisse plus lentement (Célébrité +0,03 par semaine)
+19640|Les niveaux de logement se débloquent après 18 ans et un contrat pro
+19641|Missions hebdomadaires en ville
+19642|Paliers de célébrité
+19643|Risqué
+19644|Maison & famille
+19717|Football & entraînement
+19645|Catégories
+19646|Salle de gala
+19647|Tu vas à la salle de gala…
+19648|Salle de lancement
+19649|Tu vas à la salle de lancement…
+19650|Soirée de gala
+19651|Écouter le piano
+19652|jetons nécessaires
+19653|Jetons restants
+19654|Moment inoubliable
+19655|Inclus dans le voyage
+19656|Baie de la Lavande
+19657|Pic du Givre
+19658|Atterrissage à la Baie de la Lavande…
+19659|Atterrissage au Pic du Givre…
+19660|Pause limonade
+19661|Acheter un cadeau au marché
+19662|Maisons blanches, portes bleues.
+19712|Dîner au coucher du soleil à la Baie de la Lavande avec {}.
+19713|Au coin du feu avec {}, sous la neige.
+19711|Dîner sous les étoiles en plein désert avec {}.
+19663|Avec ma famille et ceux que j'aime, autour de la même table.
+19664|Podium
+19665|Ce soir, on était les stars du podium.
+19666|Argent · Supporters +6 · Célébrité +1 · Chance de sponsor
+19667|Soutien durable des supporters
+19668|Dons record au gala annuel de notre fondation.
+19669|Deviens la star du festival
+19670|Goûter la street food
+19671|Quelle journée au festival de la ville !
+19672|Merci à tous.
+19673|Bonne année !
+19674|Plein de buts et une bonne santé pour la nouvelle année.
+19675|Fêter en famille
+19676|La question de ta vie
+19677|Jour de stage
+19678|Jour de tournoi
+19679|Raté !
+19680|Corner
+19681|OCCASION !
+19682|Zoom avant
+19683|Zoom arrière
+19684|Classement complet
+19685|Mois précédent
+19686|Applaudissements
+19687|Stockage plein : tu devras peut-être supprimer une carrière que tu n'utilises pas.
+19688|Récompense d'après-match
+19689|Graphique de la valeur marchande
+19690|Quand tu auras l'âge de conduire cet été, c'est moi que tu promènes en premier, hein ?
+19691|Alors, vivre seul chez toi, ça donne quoi ?
+19692|Ne sois pas si triste, ce match n'est pas la fin du monde.
+19693|Je sais, maman, demain est un autre jour
+19694|Merci papa, on a gagné pour toi
+19695|Ça m'a fait mal de vous voir perdre aujourd'hui, mais demain est un autre jour.
+19696|Tu prévois quoi pour votre anniversaire de mariage ?
+19697|Et si on retournait à l'hôtel de notre lune de miel pour notre anniversaire ?
+19698|Ça fait un an qu'on est ensemble, tu ressens toujours la même chose qu'au premier jour ?
+19699|Tu as déjà pensé à ce qu'on vive ensemble ?
+19700|Plantons un olivier, ça vit longtemps
+19701|On vit comme des colocs. Je veux un dîner en amoureux cette semaine.
+19702|Viens t'installer chez nous
+19703|L'association va prospérer grâce à toi.
+19704|Dix ans après le lycée, on organise des retrouvailles.
+19705|Mon pote, je prends quoi à ma moitié pour notre anniversaire de mariage ?
+19706|Laisse la promotion venir de ton propre travail
+19707|Enfin ! Au mariage, c'est moi qui danse
+19709|Les clients commencent à arriver !
+19710|Elle aussi est devenue une star.
+7389|Ton tacle appuyé à l'entraînement a provoqué une dispute.
+7391|Tes conseils aux jeunes font parler dans le vestiaire.
+7393|Dans une semaine difficile, ton calme a ressoudé l'équipe.
+7395|Tes séances supplémentaires ont attiré l'attention du coach.
+7397|Tu as critiqué la décision du coach en ligne. Les supporters sont avec toi.
+7402|Tu as dit ouvertement viser plus haut. Les clubs ont tendu l'oreille.
+7831|Comment ils te voient
+7326|veut un nouveau contrat
+10389|actions restantes
+5783|Premium+ très bientôt
+10251|Assieds-toi avec ton agent
+19718|Loyer hebdomadaire
+19720|{} ⭐ jetons nécessaires
+19722|PE
+19723|Récompenses des missions hebdo +20 % PE

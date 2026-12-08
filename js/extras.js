@@ -590,6 +590,12 @@ const Social = {
   },
   fmt(n) {
     n = Math.round(n);
+    // Diğer dillerde dilin kendi kısa yazımı (1.2M, 85万): Türkçe "B/Mn" kısaltmaları çevirmende yanlış anlaşılıyordu
+    const L = typeof I18N !== 'undefined' ? I18N.lang : 'tr';
+    if (L !== 'tr' && n >= 1e3) { try { return new Intl.NumberFormat(L, { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch (e) {
+      const k = (v, s) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + s;
+      return n >= 1e9 ? k(n / 1e9, 'B') : n >= 1e6 ? k(n / 1e6, 'M') : k(n / 1e3, 'K');
+    } }
     if (n >= 1e9) return (n / 1e9).toFixed(1).replace('.', ',') + ' Mr';
     if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' Mn';
     if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',') + ' B';
