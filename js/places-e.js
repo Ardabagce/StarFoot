@@ -71,7 +71,7 @@
         { id: 'plantA', m: 'plant2', x: 8, y: 0 }, { id: 'bar', m: 'e_counter', x: 9, y: 0 }, { id: 'plantB', m: 'plant2', x: 13, y: 0 },
         { id: 'bs3', m: 'e_bshelf', x: 0, y: 2, r: 1, kind: 'b' }, { id: 'bs4', m: 'e_bshelf', x: 0, y: 5, r: 1, kind: 'c' },
         { id: 'plantC', m: 'pplant', x: 0, y: 8 }, { id: 'plantD', m: 'plant2', x: 0, y: 9 },
-        { id: 'rug', m: 'prug', x: 2, y: 3, walk: true }, { id: 'arm1', m: 'e_armchair', x: 2, y: 4, r: 1, col: '#6a2a24' }, { id: 'lt2', m: 'e_ltable', x: 3, y: 3 },
+        { id: 'rug', m: 'prug', x: 2, y: 3, walk: true }, { id: 'arm1', m: 'e_armchair', x: 2, y: 4, r: 1, col: '#3a1214' }, { id: 'lt2', m: 'e_ltable', x: 3, y: 3 },
         { id: 'arm2', m: 'e_armchair', x: 4, y: 4, r: 3, col: '#2f5a3a' },
         { id: 'bt1', m: 'e_btable', x: 6, y: 3, kind: 'a' }, { id: 'bt2', m: 'e_btable', x: 6, y: 6, kind: 'b' },
         { id: 'sd', m: 'e_sdesk', x: 2, y: 7 },
@@ -103,7 +103,7 @@
       // sanat galerisi: beyaz duvarlar, raylı spotlarla aydınlatılmış soyut eserler, iki yüzlü bölme duvar, kaidelerde heykeller,
       // büyük çelik halka heykel, açılış kokteyli masası (barmen + garson), banklar, küratör masası, sanatçı
       k: 'e_gallery', mk: 'e_gallery', n: 'Sanat galerisi', sub: 'Yeni sergi açılışı', W: 14, D: 10, spawn: [13, 9],
-      floor: ['wood', '#d8c6a6'], wall: '#f6f5f1', wain: '#e6e4de',
+      floor: ['concrete', '#c9c6c0'], wall: '#f6f5f1', wain: '#e6e4de',
       items: [
         { id: 'art1', m: 'e_art', x: 1, y: 0, kind: 'grid' }, { id: 'art2', m: 'e_art', x: 4, y: 0, kind: 'circles', style: 'sold' }, { id: 'art3', m: 'e_art', x: 7, y: 0, kind: 'blocks' },
         { id: 'cbar', m: 'e_cbar', x: 10, y: 0 }, { id: 'art4', m: 'e_art', x: 12, y: 0, kind: 'dots' },
@@ -140,7 +140,7 @@
       // tiyatro: alçak sahne (fon perdesi, dekor, sahne ışıkları), toplanmış kırmızı kadife perdeler ve sütunlar, üç sıra koltuk,
       // sağda mermer fuaye: büfe (barmen), bilet gişesi (gişe görevlisi), ayaklı masalar, oyun afişleri, kanepe
       k: 'e_theatre', mk: 'e_theatre', n: 'Tiyatro', sub: 'Perde açılıyor', W: 16, D: 12, spawn: [13, 11],
-      floor: ['carpet', '#5a1a24'], wall: '#3a1e24', wain: '#24121a', zones: [{ x: 11, y: 0, w: 5, d: 12, floor: ['marble', '#e9e3d8'] }],
+      floor: ['carpet', '#4a0e18'], wall: '#24100f', wain: '#140708', zones: [{ x: 11, y: 0, w: 5, d: 12, floor: ['marble', '#e9e3d8'] }],
       items: [
         { id: 'stage', m: 'e_stage', x: 2, y: 0, walk: true }, { id: 'wingL', m: 'e_wing', x: 1, y: 0 }, { id: 'wingR', m: 'e_wing', x: 10, y: 0, kind: 'R' },
         { id: 'spk', m: 'speakers', x: 0, y: 0 },
@@ -148,9 +148,9 @@
         { id: 'rB', m: 'e_trow', x: 1, y: 6, r: 2 }, { id: 'rB2', m: 'e_trow', x: 6, y: 6, r: 2 },
         { id: 'rC', m: 'e_trow', x: 1, y: 8, r: 2 }, { id: 'rC2', m: 'e_trow', x: 6, y: 8, r: 2 },
         { id: 'buf', m: 'e_buffet', x: 11, y: 0 }, { id: 'box', m: 'e_box', x: 14, y: 0 },
-        { id: 'ht1', m: 'e_htable', x: 12, y: 4, col: '#7a1424' }, { id: 'ht2', m: 'e_htable', x: 14, y: 6, col: '#7a1424' },
-        { id: 'ps1', m: 'e_poster', x: 15, y: 3, kind: 'a', r: 3 }, { id: 'ps2', m: 'e_poster', x: 15, y: 9, kind: 'b', r: 3 }, { id: 'ps3', m: 'e_poster', x: 11, y: 9, kind: 'c', r: 1 },
-        { id: 'sofa', m: 'leathersofa', x: 12, y: 10, col: '#7a1424' },
+        { id: 'ht1', m: 'e_htable', x: 12, y: 4, col: '#4a0a12' }, { id: 'ht2', m: 'e_htable', x: 14, y: 6, col: '#4a0a12' },
+        { id: 'ps1', m: 'e_poster', x: 15, y: 3, kind: 'a' }, { id: 'ps2', m: 'e_poster', x: 15, y: 9, kind: 'b' }, { id: 'ps3', m: 'e_poster', x: 11, y: 9, kind: 'c', r: 1 },
+        { id: 'sofa', m: 'leathersofa', x: 12, y: 10, col: '#3a0a10' },
       ],
       npcs: [
         { id: 'act1', seed: 2401, female: true, look: { skin: '#f1c8a4', hair: '#8a3a1e', style: 'long' }, opts: { outfit: 'dress', shirt: '#2a4a8a' }, x: 3, y: 1, face: 0.35, pose: 'talk' },

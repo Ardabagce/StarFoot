@@ -732,7 +732,7 @@
       var kn = k.add(g, new T.TorusKnotGeometry(.15, .045, 90, 10, 2, 3), '#c8322b', { r: .22, m: .35 }, 0, top + .26, 0); kn.rotation.set(.4, .3, 0);
       k.mm(g, 'e_skPin', k.mat('#1d1d20', .4, .6), function () { return [P.cy(.012, .012, .1, 0, top, 0, '#fff', 6)]; });
     } else if (kind === 'rings') {
-      k.mm(g, 'e_skRings', k.mat('#c0c4ca', .15, .95), function () { return [P.tor(.17, .03, 0, top + .24, 0, '#fff', [0, 0, 0], PI * 2, 28), P.tor(.17, .03, 0, top + .24, 0, '#fff', [0, PI / 2, 0], PI * 2, 28), P.tor(.17, .03, 0, top + .24, 0, '#fff', [PI / 2, 0, 0], PI * 2, 28)]; });
+      k.mm(g, 'e_skRings', k.mat('#b8bfc6', .22, .55), function () { return [P.tor(.17, .03, 0, top + .24, 0, '#fff', [0, 0, 0], PI * 2, 28), P.tor(.17, .03, 0, top + .24, 0, '#fff', [0, PI / 2, 0], PI * 2, 28), P.tor(.17, .03, 0, top + .24, 0, '#fff', [PI / 2, 0, 0], PI * 2, 28)]; });
       k.mm(g, 'e_skRingB', k.mat('#c9a24a', .2, .9), function () { return [P.sp(.06, 0, top + .24, 0, '#fff', 14), P.cy(.02, .03, .06, 0, top, 0, '#fff', 8)]; });
     } else if (kind === 'stack') {
       k.mm(g, 'e_skStack', k.vc(.4, .05), function () { return [P.sp(.16, 0, top + .09, 0, '#2b2b30', 14, [1.2, .55, 1]), P.sp(.12, .03, top + .24, 0, '#e9e2d0', 14, [1.25, .55, 1]), P.sp(.09, -.02, top + .36, .01, '#8a7a6a', 12, [1.3, .55, 1]), P.sp(.06, .02, top + .45, 0, '#f4f4f2', 10, [1.3, .6, 1])]; });
@@ -747,12 +747,12 @@
   M.e_bigsculpt = function (k, g, W, D, o) {
     var P = k.P;
     k.mm(g, 'e_bgBase', k.mat('#1d1d20', .35, .3), function () { return [P.cy(.72, .76, .12, 0, 0, 0, '#fff', 32)]; });
-    var r1 = k.mm(g, 'e_bgRing', k.mat('#d6dade', .12, .95), function () { return [P.tor(.78, .085, 0, 0, 0, '#fff', [0, 0, 0], PI * 2, 48)]; });
+    var r1 = k.mm(g, 'e_bgRing', k.mat('#b8bfc6', .22, .55), function () { return [P.tor(.78, .085, 0, 0, 0, '#fff', [0, 0, 0], PI * 2, 48)]; });
     r1.position.set(0, .95, 0); r1.rotation.set(0, .6, .12);
     var r2 = k.mm(g, 'e_bgRing2', k.mat('#c9a24a', .2, .9), function () { return [P.tor(.48, .05, 0, 0, 0, '#fff', [0, 0, 0], PI * 1.6, 40)]; });
     r2.position.set(0, .95, 0); r2.rotation.set(PI / 2.4, .9, 0);
     k.mm(g, 'e_bgCore', k.mat('#c8322b', .25, .3), function () { return [P.sp(.16, 0, .95, 0, '#fff', 18)]; });
-    k.mm(g, 'e_bgFoot', k.mat('#d6dade', .12, .95), function () { return [P.cy(.07, .1, .14, 0, .12, 0, '#fff', 12)]; });
+    k.mm(g, 'e_bgFoot', k.mat('#b8bfc6', .22, .55), function () { return [P.cy(.07, .1, .14, 0, .12, 0, '#fff', 12)]; });
   };
 
   /* e_cbar 2x2: opening-night drinks table (bartender stands at local z ≈ -0.5): white cloth, flutes, bottles in ice, canapés, flowers */
@@ -873,7 +873,7 @@
     });
     var lb = k.mm(g, 'e_stLampB', k.emis('#ffe6a8', '#ffcf6a', 2.2), function () { return [P.sp(.07, hw - .55, 2.0, -hd + .45, '#fff', 10)]; }); lb.castShadow = false;
     // üst saçak ve ışık borusu
-    var vl = k.mm(g, 'e_stVal', k.mat('#7a1424', .85), function () { var a = [P.box(W + .2, .36, .1, 0, 2.44, hd - .05)]; for (var x = -hw; x <= hw; x += .4) a.push(P.cy(.06, .06, .36, x, 2.44, hd, '#fff', 8)); return a; });
+    var vl = k.mm(g, 'e_stVal', k.mat('#4a0610', .85), function () { var a = [P.box(W + .2, .36, .1, 0, 2.44, hd - .05)]; for (var x = -hw; x <= hw; x += .4) a.push(P.cy(.06, .06, .36, x, 2.44, hd, '#fff', 8)); return a; });
     vl.castShadow = false;
     k.mm(g, 'e_stFringe', k.mat('#c9a24a', .35, .7), function () { return [P.box(W + .2, .05, .14, 0, 2.4, hd - .03)]; }).castShadow = false;
     k.mm(g, 'e_stBatten', k.mat('#1d1d20', .4, .5), function () {
@@ -892,7 +892,7 @@
   M.e_wing = function (k, g, W, D, o) {
     var P = k.P, sg = o.kind === 'R' ? -1 : 1, hd = D / 2;
     k.mm(g, 'e_wgLegs', k.mat('#141416', .95), function () { return [P.box(.7, 2.75, .05, -sg * .1, 0, -.3), P.box(.7, 2.75, .05, -sg * .1, 0, -1.1)]; });
-    k.mm(g, 'e_wgDrape' + sg, k.mat('#8a1424', .9), function () {
+    k.mm(g, 'e_wgDrape' + sg, k.mat('#4a0610', .85), function () {
       var a = [], n = 9;
       for (var i = 0; i < n; i++) {
         var t = i / (n - 1), zt = hd - .45 + (t - .5) * .5;
@@ -908,7 +908,7 @@
 
   /* e_trow 4x1: four velvet theatre seats (sitters face +z) with gilded armrests and an end panel */
   M.e_trow = function (k, g, W, D, o) {
-    var P = k.P, col = o.col || '#8a1c2a';
+    var P = k.P, col = o.col || '#4a0610';
     k.mm(g, 'e_trBase', k.mat('#241a16', .55, .2), function () {
       var a = [P.box(3.94, .05, .5, 0, 0, -.1)];
       for (var i = 0; i < 5; i++) { var x = -2 + i; a.push(P.box(.07, .6, .44, x, .05, -.1)); }

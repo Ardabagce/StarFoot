@@ -118,9 +118,9 @@
         { id: 'wall', m: 'd_twall', x: 17, y: 12 }, { id: 'bn3', m: 'mbench', x: 13, y: 12, r: 1 }, { id: 'tr4', m: 'b_tree', x: 15, y: 13 }, { id: 'tr5', m: 'b_tree', x: 21, y: 12 },
       ],
       npcs: [
-        { id: 'coach', seed: 3301, look: { skin: '#e0ac7e', hair: '#7c7c7c', style: 'short', beard: 'short' }, opts: { wear: { o: 'polo', c: '#2f5a3a' }, acc: { cap: '#f4f1ea' } }, x: 3, y: 7, face: PI / 2, pose: 'golf' },
-        { id: 'p1', seed: 3302, female: true, look: { skin: '#f1c8a4', hair: '#c8a25a', style: 'pony' }, opts: { wear: { o: 'polo', c: '#f4f1ea' }, acc: { cap: '#f4f1ea' } }, x: 2, y: 4, face: PI / 2, pose: 'run' },
-        { id: 'p2', seed: 3303, opts: { wear: { o: 'polo', c: '#eeeeea' }, acc: { sunglasses: '#1c1c22' } }, x: 12, y: 8, face: -PI / 2, pose: 'run' },
+        { id: 'coach', seed: 3301, look: { skin: '#e0ac7e', hair: '#7c7c7c', style: 'short', beard: 'short' }, opts: { wear: { o: 'polo', c: '#2f5a3a' }, acc: { cap: '#f4f1ea' } }, x: 3, y: 6, face: PI / 2, pose: 'golf' },
+        { id: 'p1', seed: 3302, female: true, look: { skin: '#f1c8a4', hair: '#c8a25a', style: 'pony' }, opts: { wear: { o: 'polo', c: '#f4f1ea' }, acc: { cap: '#f4f1ea' } }, on: 'pb1', seat: 0, pose: 'sit' },
+        { id: 'p2', seed: 3303, opts: { wear: { o: 'polo', c: '#eeeeea' }, acc: { sunglasses: '#1c1c22' } }, on: 'pb2', seat: 1, pose: 'sittalk' },
         { id: 'umpire', seed: 3304, opts: { outfit: 'shirt', shirt: '#2f5a3a', pants: '#e9e2d0', acc: { cap: '#f4f1ea' } }, on: 'ump', seat: 0, pose: 'sit' },
         { id: 'bt', seed: 3305, opts: { outfit: 'apron', shirt: '#2f7a4a' }, x: 0, y: 12, face: PI / 2, pose: 'idle' },
         { id: 'w1', seed: 3306, female: true, opts: { outfit: 'waiter' }, x: 8, y: 14, face: PI, pose: 'idle' },
@@ -168,7 +168,7 @@
       ],
       acts: [
         { id: 'bowl', t: 'Bowling oyna', ic: '🎳', at: 'L1', seat: 0, pose: 'cheer', usd: 15, wk: 0.002, d: () => 'Moral +3 · Enerji -2', run: (r) => { r.mo(3); tired(r, 2); } },
-        { id: 'tourney', t: 'Arkadaşlarınla turnuva', ic: '🏆', at: 'bs1', seat: 1, pose: 'clap', with: [['mate', 0], ['mate', 2]], usd: 30, wk: 0.003,
+        { id: 'tourney', t: 'Arkadaşlarınla turnuva', ic: '🏆', at: 'bs1', seat: 1, pose: 'sitclap', with: [['mate', 0], ['mate', 2]], usd: 30, wk: 0.003,
           d: () => (pro() ? 'Moral +5 · Takım +2' : 'Moral +5'), run: (r) => { r.mo(5); if (pro()) rel(r, 'team', 2, 'Takım'); } },
         { id: 'date', t: 'Sevgilinle bowling', ic: '💞', at: 'L2', seat: 0, pose: 'cheer', with: [['gf', 1]], ok: () => !!gf(), usd: 30, wk: 0.003, d: () => 'İlişki +4 · Moral +2',
           run: (r) => { love(r, 4); r.mo(2); } },
