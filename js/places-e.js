@@ -103,7 +103,7 @@
       // sanat galerisi: beyaz duvarlar, raylı spotlarla aydınlatılmış soyut eserler, iki yüzlü bölme duvar, kaidelerde heykeller,
       // büyük çelik halka heykel, açılış kokteyli masası (barmen + garson), banklar, küratör masası, sanatçı
       k: 'e_gallery', mk: 'e_gallery', n: 'Sanat galerisi', sub: 'Yeni sergi açılışı', W: 14, D: 10, spawn: [13, 9],
-      floor: ['concrete', '#c9c6c0'], wall: '#f6f5f1', wain: '#e6e4de',
+      floor: ['concrete', '#bfbab2'], wall: '#f6f5f1', wain: '#e6e4de',
       items: [
         { id: 'art1', m: 'e_art', x: 1, y: 0, kind: 'grid' }, { id: 'art2', m: 'e_art', x: 4, y: 0, kind: 'circles', style: 'sold' }, { id: 'art3', m: 'e_art', x: 7, y: 0, kind: 'blocks' },
         { id: 'cbar', m: 'e_cbar', x: 10, y: 0 }, { id: 'art4', m: 'e_art', x: 12, y: 0, kind: 'dots' },
@@ -128,7 +128,7 @@
       ],
       acts: [
         { id: 'look', t: 'Eserleri incele', ic: '🖼️', at: [8, 1], face: PI, pose: 'think', d: () => 'Moral +3', run: (r) => { r.mo(3); } },
-        { id: 'cocktail', t: 'Açılış kokteyli', ic: '🥂', at: 'cbar', pose: 'drink', ok: adult, usd: 20, wk: 0.002, d: () => 'Moral +3 · Enerji +1', run: (r) => { r.mo(3); r.en(1); } },
+        { id: 'cocktail', t: 'Açılış kokteyli', ic: '🥂', at: [10, 2], face: PI, pose: 'drink', ok: adult, usd: 20, wk: 0.002, d: () => 'Moral +3 · Enerji +1', run: (r) => { r.mo(3); r.en(1); } },
         { id: 'buy', t: 'Bir eser satın al', ic: '🎨', at: 'npc:cur', pose: 'shake', ok: adult, usd: 3000, wk: 0.1, d: () => 'Koleksiyonuna bir eser · Moral +4 · Ün +0.2',
           run: (r) => { collect(r); r.mo(4); addFame(r, 0.2); if (Math.random() < 0.5) post('life', pickOne(['Koleksiyonuma yeni bir eser kattım.', 'Sanatı desteklemek güzel.', 'Bu tabloyu görür görmez sevdim.']), 1.2); } },
         { id: 'artist', t: 'Sanatçıyla tanış', ic: '🤝', at: 'npc:art', pose: 'talk', d: () => 'Moral +2 · Ün +0.1', run: (r) => { r.mo(2); addFame(r, 0.1); } },

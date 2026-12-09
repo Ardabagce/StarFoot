@@ -877,7 +877,7 @@
     vl.castShadow = false;
     k.mm(g, 'e_stFringe', k.mat('#c9a24a', .35, .7), function () { return [P.box(W + .2, .05, .14, 0, 2.4, hd - .03)]; }).castShadow = false;
     k.mm(g, 'e_stBatten', k.mat('#1d1d20', .4, .5), function () {
-      var a = [P.cy(.03, .03, W - .4, 0, 2.62, -.2, '#fff', 8, [0, 0, PI / 2])];
+      var a = [P.cy(.03, .03, W - .4, 0, 2.62 - (W - .4) / 2, -.2, '#fff', 8, [0, 0, PI / 2])];
       for (var i = 0; i < 7; i++) { var x = -hw + .8 + i * (W - 1.6) / 6; a.push(P.cy(.07, .09, .22, x, 2.4, -.1, '#fff', 10, [.5, 0, 0])); }
       return a;
     }).castShadow = false;

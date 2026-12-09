@@ -935,7 +935,7 @@
     // kepenk / tente (yukarı açık)
     var aw = stripes(k, 'f_tkAwn' + col, col, '#f4f1ea', 10, true);
     var am = k.tmat('f_tkAwnM' + col, function () { return new T.MeshStandardMaterial({ map: aw, transparent: true, alphaTest: .5, side: T.DoubleSide, roughness: .85 }); });
-    var a1 = k.add(g, new T.PlaneGeometry(xb - xa + .2, .75), '#fff', { mat: am }, (xa + xb) / 2, wy1 + .2, zf + .32); a1.rotation.x = -1.05; a1.castShadow = false;
+    var a1 = k.add(g, new T.PlaneGeometry(xb - xa + .2, .62), '#fff', { mat: am }, (xa + xb) / 2, wy1 + .1, zf + .3); a1.rotation.x = -PI / 2 + .3; a1.castShadow = false;
     // iç: arka raf, ocak, ekipman
     k.mm(g, 'f_tkIn' + kd, k.vc(.4, .4), function () {
       var a = [P.box(xb - xa - .2, .9, .4, (xa + xb) / 2, .1, zb + .26, '#c9ced4'), P.box(xb - xa - .2, .04, .3, (xa + xb) / 2, 1.5, zb + .2, '#c9ced4'), P.box(.5, .4, .3, xa + .5, 1.55, zb + .2, '#8a9098')];

@@ -76,7 +76,7 @@
   var SIDES = [1, -1]; // index 0 = left (+x), index 1 = right (-x)
   var KEYS = ['rpx', 'rpy', 'rpz', 'rrx', 'rry', 'rrz', 'px', 'py', 'pz', 'sx', 'sy', 'sz', 'nx', 'ny', 'nz', 'hx', 'hy', 'hz', 'gtr', 'ball', 'fork', 'cup', 'phone',
     // ek eşyalar (aktiviteye göre elde / önde görünür)
-    'book', 'bag', 'pen', 'paper', 'club', 'knife', 'mic', 'paddle', 'tray', 'snack', 'db', 'jug', 'lcup'];
+    'book', 'bag', 'pen', 'paper', 'club', 'knife', 'mic', 'paddle', 'tray', 'snack', 'db', 'jug', 'lcup', 'racket'];
   var OUTFITS = { kit: 1, casual: 1, shirt: 1, dress: 1, waiter: 1, swim: 1, apron: 1 };
   var MALE_ONLY = { short: 1, buzz: 1, side: 1, mohawk: 1, bald: 1 };
   // 3D saç modelleri (2D'dekiler de dahil; bilinmeyen -> short)
@@ -1465,6 +1465,14 @@
       var pd = M(new T.CylinderGeometry(0.075, 0.075, 0.008, 16), mWhite, paddle, 0, 0, 0.19); pd.rotation.z = PI / 2;
       M(new T.CylinderGeometry(0.05, 0.05, 0.01, 16), mRed, paddle, 0, 0, 0.19).rotation.z = PI / 2;
       PROPS.paddle = paddle;
+      // tenis raketi: sap başparmak yönünde (+z), oval baş avuç düzlemine dik
+      var racket = G(hold, 0.012, 0, 0);
+      M(new T.CylinderGeometry(0.014, 0.012, 0.2, 8), mBlack, racket, 0, 0, 0.04).rotation.x = PI / 2;
+      M(new T.CylinderGeometry(0.008, 0.008, 0.1, 6), MAT('#2b6cd6', 0.4), racket, 0, 0, 0.18).rotation.x = PI / 2;
+      var rh = M(new T.TorusGeometry(0.11, 0.009, 6, 22), MAT('#2b6cd6', 0.4), racket, 0, 0, 0.34); rh.rotation.y = PI / 2; rh.scale.set(1, 1, 1);
+      rh.scale.x = 1.3; // baş, sap doğrultusunda biraz uzun (oval)
+      var rs = M(new T.CircleGeometry(0.104, 20), new T.MeshStandardMaterial({ color: '#f2f2e8', transparent: true, opacity: 0.35, side: T.DoubleSide, roughness: 0.9 }), racket, 0, 0, 0.34); rs.rotation.y = PI / 2; rs.scale.x = 1.3;
+      PROPS.racket = racket;
       // tepsi: sol el üstünde, gövde önünde düz (garson)
       var tray = G(spine, 0.2, 0.43, 0.25);
       M(new T.CylinderGeometry(0.15, 0.15, 0.012, 18), MAT('#b9bcc2', 0.3, { metal: 0.6 }), tray, 0, 0, 0);
@@ -1889,6 +1897,24 @@
         SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.12; o['kx' + i] = 0.18; o['lx' + i] = -0.12; o['fx' + i] = -0.06; });
         o.rpy = -0.03;
         o.club = 1;
+      },
+      // tenis: hazır duruş, geri çekiş, forehand vuruş, takip; sol kol denge için önde
+      tennis: function (o, t) {
+        var u = (t % 2.8) / 2.8;
+        // sağ el yolu: hazır (yanda, bel) -> geri çekiş (arkada) -> vuruş (önde) -> takip (sol omuz)
+        var K = [[0, [-0.38, 0.04, 0.3, 0]], [0.25, [-0.38, 0.04, 0.3, 0]], [0.5, [-0.5, 0.12, 0.08, 0.7]], [0.6, [-0.32, 0.06, 0.38, -0.1]], [0.72, [0.16, 0.3, 0.3, -0.7]], [0.86, [0.16, 0.3, 0.3, -0.7]], [1, [-0.38, 0.04, 0.3, 0]]];
+        var a = K[0], b = K[K.length - 1];
+        for (var q = 0; q < K.length - 1; q++) if (u >= K[q][0] && u <= K[q + 1][0]) { a = K[q]; b = K[q + 1]; break; }
+        var f = b[0] > a[0] ? (u - a[0]) / (b[0] - a[0]) : 0; f = f * f * (3 - 2 * f);
+        var P = [0, 1, 2, 3].map(function (k) { return a[1][k] + (b[1][k] - a[1][k]) * f; });
+        var turn = P[3]; // gövde dönüşü: geri çekişte sağa, takipte sola
+        o.sy = turn * 0.55; o.py = turn * 0.25; o.sx = 0.16; o.nx = 0.06; o.hy = -turn * 0.4;
+        ik(o, 1, P[0], P[1], P[2], -1, -0.4, -0.4);
+        o.wx1 = 0.9; o.wz1 = 0.3;
+        ik(o, 0, 0.26, 0.12 + Math.max(0, turn) * 0.1, 0.3, 1, -0.8, -0.3); o.wx0 = 0.1;
+        SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.14; o['kx' + i] = 0.32; o['lx' + i] = -0.2; o['fx' + i] = -0.1; });
+        o.rpy = -0.05;
+        o.racket = 1;
       },
       // esneme: yukarı uzan, yanlara eğil, öne eğil
       stretch: function (o, t) {
