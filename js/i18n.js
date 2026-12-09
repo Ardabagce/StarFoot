@@ -125,6 +125,9 @@ const I18N = {
     if (d > 7 || !/[A-Za-zÇĞİŞÖÜçğışöü]/.test(s)) return null;
     const ex = I18N.exact.get(s);
     if (ex !== undefined) return ex;
+    // Tırnak içindeki cümle ("…"): önce içini çevir (kalıplar tırnaklı metni yanlış bölüyordu)
+    const qm = s.match(/^(["“„«])([\s\S]+)(["”»])$/);
+    if (qm && !/["“”„«»]/.test(qm[2])) { const y = I18N.tr(qm[2], d + 1); if (y != null) return qm[1] + y + qm[3]; }
     for (const p of I18N.pats) {
       if (p.hint && !s.includes(p.hint)) continue;
       // yan yana "{}{}" ayraçlı metinde parçayı yanlış böler ("YER"+"DEN"); ayraçla bölme daha doğru çalışır
