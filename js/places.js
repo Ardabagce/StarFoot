@@ -1055,6 +1055,117 @@ const Places = (() => {
   }
   function setPose(ch, p) { if (!ch || ch.cur === p) return; ch.cur = p; if (ch.setPose) ch.setPose(p); }
 
+  // ---------- yaşayan NPC'ler ----------
+  // Mekândaki NPC'ler sabit durmaz: garson masalar arasında tepsiyle dolaşır, barmen tezgâhta hazırlık yapar, oturanlar
+  // yemek/içecek/sohbet arasında geçer, ayaktakiler etrafa bakar; mekân başına en çok bir müşteri gezinir.
+  // Aktivite hedefi olan ya da oyuncuya eşlik eden NPC'lere (aile, takım, sevgili, npc: hedefleri) dokunulmaz.
+  // Hafif modda (zayıf telefon) kimse yürümez, yalnız poz değişir.
+  const LIFE_NOSEAT = { barber: 1, tattoo: 1, physio: 1, spa: 1, psych: 1, gym: 1, yoga: 1, charity: 1, arena: 1, concert: 1, photo: 1 };
+  const LIFE_DESK = /^(desk|ctrl|counter|pod|piano|floor|tea)$/;
+  const LIFE_SEAT = { cinema: ['sit', 'sit', 'sitsnack'], school: ['sit', 'sitsign', 'sit'], airport: ['sit', 'sittalk', 'sitread', 'sit'], c_runway: ['sit', 'sitclap', 'sittalk', 'sit'] };
+  const lrand = (a, b) => a + Math.random() * (b - a);
+  const lpick = (a) => a[Math.floor(Math.random() * a.length)];
+  function lifeTargets() {
+    const t = new Set();
+    (P.def.acts || []).forEach((a) => { if (String(a.at).indexOf('npc:') === 0) t.add(a.at.slice(4)); if (a.npc) t.add(a.npc); (a.with || []).forEach((w) => t.add(w[0])); });
+    return t;
+  }
+  function lifeInit() {
+    const d = P.def, tg = lifeTargets(); let walker = !P.lite;
+    P.npcs.forEach((n) => {
+      if (!n.ch || n.kind || n.lie || n.sitLounger || tg.has(n.id)) return;
+      const base = n.pose || 'idle', outfit = (n.opts && n.opts.outfit) || '';
+      if (n.on) {
+        if (LIFE_NOSEAT[d.k] || LIFE_DESK.test(n.on)) return;
+        const set = LIFE_SEAT[d.k] || (base === 'eat' ? ['eat', 'eat', 'sitdrink', 'sittalk'] : base === 'sittalk' ? ['sittalk', 'sittalk', 'sitdrink', 'sit'] : base === 'sit' ? ['sit', 'sittalk', 'sitdrink'] : null);
+        if (set) n.life = { k: 'seat', set, t: lrand(3, 12) };
+        return;
+      }
+      if ((outfit === 'waiter' || outfit === 'apron') && /^(bt|bart|bartender|bar|barista)$/.test(n.id)) { n.life = { k: 'bar', set: ['barista', 'barista', 'idle', 'tray'], t: lrand(2, 6) }; return; }
+      if (outfit === 'waiter') { n.life = { k: 'waiter', t: lrand(2, 6), walk: !P.lite }; return; }
+      if (base === 'idle' || base === 'talk') {
+        const staff = outfit === 'shirt' || outfit === 'apron';
+        const set = base === 'talk' ? ['talk', 'talk', 'idle', 'look'] : staff ? ['idle', 'look', 'idle', 'think'] : ['idle', 'look', 'phone', 'idle'];
+        n.life = { k: 'stand', set, t: lrand(3, 10) };
+        // gezinen müşteri: mekân başına bir kişi, personel değil, kalabalık mekânların dışında da olur
+        if (walker && !staff && base === 'idle') { n.life.k = 'stroll'; n.life.walk = true; walker = false; }
+      }
+    });
+  }
+  // masaların / oturakların yanındaki boş kareler (garsonun servis noktaları)
+  function lifeSpots() {
+    if (P.lifeSpots) return P.lifeSpots;
+    const out = [];
+    P.def.items.forEach((it) => {
+      const o = P.objs[it.id]; if (!o || !o.model || !o.model.userData || !o.model.userData.seats || LIFE_DESK.test(it.id)) return;
+      const f = fpOf(it);
+      for (let x = f.x - 1; x <= f.x + f.w; x++) for (let y = f.y - 1; y <= f.y + f.d; y++) {
+        const inside = x >= f.x && x < f.x + f.w && y >= f.y && y < f.y + f.d, edge = (x === f.x - 1 || x === f.x + f.w) !== (y === f.y - 1 || y === f.y + f.d);
+        if (!inside && edge && free(x, y)) out.push({ x, y, cx: f.x + f.w / 2, cz: f.y + f.d / 2 });
+      }
+    });
+    P.lifeSpots = out;
+    return out;
+  }
+  function lifeGo(n, tx, ty) {
+    const sx = Math.floor(n.x), sy = Math.floor(n.z);
+    const path = findPath(sx, sy, tx, ty);
+    if (!path || !path.length || path.length > 14) return false;
+    if (n.tile) { P.occ.delete(n.tile[0] + ',' + n.tile[1]); n.tile = null; }
+    n.life.path = path.map(([x, y]) => [x + 0.5, y + 0.5]);
+    return true;
+  }
+  function lifeTick(n, dt) {
+    const L = n.life;
+    if (L.path && L.path.length) {
+      const [tx, tz] = L.path[0], dx = tx - n.x, dz = tz - n.z, d = Math.hypot(dx, dz), sp = (L.k === 'waiter' ? 1.25 : 1.0) * dt;
+      if (d > 0.001) n.face = Math.atan2(dx, dz);
+      if (d <= sp) { n.x = tx; n.z = tz; L.path.shift(); } else { n.x += dx / d * sp; n.z += dz / d * sp; }
+      n.ch.g.position.set(n.x, 0, n.z);
+      n.pose = L.k === 'waiter' ? 'traywalk' : 'walk';
+      if (!L.path.length) {
+        L.path = null;
+        if (L.face != null) n.face = L.face;
+        n.pose = L.stopPose || 'idle'; L.t = lrand(L.k === 'waiter' ? 3 : 4, L.k === 'waiter' ? 6 : 8);
+        if (L.home) { L.home = false; n.face = n.home.face; n.pose = n.home.pose; n.tile = [Math.floor(n.home.x), Math.floor(n.home.z)]; P.occ.add(n.tile[0] + ',' + n.tile[1]); L.t = lrand(6, 14); }
+      }
+      return;
+    }
+    L.t -= dt;
+    if (L.t > 0) return;
+    if (L.k === 'seat' || L.k === 'bar' || L.k === 'stand') {
+      const p = lpick(L.set); n.pose = p;
+      if (L.k === 'stand') n.face = n.home.face + (p === 'look' ? lrand(-0.7, 0.7) : lrand(-0.25, 0.25));
+      L.t = lrand(5, 12);
+      return;
+    }
+    // yürüyenler: dışarıdayken eve dön, evdeyken bir hedef seç
+    const atHome = Math.hypot(n.x - n.home.x, n.z - n.home.z) < 0.05;
+    if (!L.walk) { n.pose = L.k === 'waiter' ? lpick(['idle', 'tray', 'idle']) : lpick(['idle', 'look', 'phone']); L.t = lrand(5, 10); return; }
+    if (!atHome) {
+      if (lifeGo(n, Math.floor(n.home.x), Math.floor(n.home.z))) { L.home = true; L.stopPose = n.home.pose; L.face = null; } else L.t = lrand(2, 4);
+      return;
+    }
+    if (L.k === 'waiter') {
+      const s = lifeSpots().filter((q) => Math.hypot(q.x - n.home.x, q.y - n.home.z) < 9);
+      const q = s.length ? lpick(s) : null;
+      if (q && lifeGo(n, q.x, q.y)) { L.stopPose = 'tray'; L.face = Math.atan2(q.cx - (q.x + 0.5), q.cz - (q.y + 0.5)); return; }
+      n.pose = lpick(['idle', 'tray']); L.t = lrand(4, 8); return;
+    }
+    // gezinen müşteri: evin 2–4 kare çevresinde boş bir kare
+    for (let i = 0; i < 8; i++) {
+      const tx = Math.floor(n.home.x) + Math.round(lrand(-4, 4)), ty = Math.floor(n.home.z) + Math.round(lrand(-4, 4));
+      if (Math.abs(tx - n.home.x) + Math.abs(ty - n.home.z) < 2.5 || !free(tx, ty)) continue;
+      if (lifeGo(n, tx, ty)) { L.stopPose = lpick(['look', 'phone', 'idle']); L.face = n.face + lrand(-1.2, 1.2); return; }
+    }
+    L.t = lrand(4, 8);
+  }
+  function lifeStep(dt) {
+    if (!P.lifeOn) { P.lifeOn = true; try { lifeInit(); } catch (e) { console.error(e); } }
+    if (P.ui) return; // berber/terzi yakın çekiminde herkes yerinde kalır
+    P.npcs.forEach((n) => { if (n.life && n.ch && !n.busy) { try { lifeTick(n, dt); } catch (e) { n.life = null; } } });
+  }
+
   // ---------- aç ----------
   const LOADT = { barber: 'Berbere gidiyorsun…', tailor: 'Terziye gidiyorsun…', spa: 'Spa merkezine gidiyorsun…', psych: 'Spor psikoloğuna gidiyorsun…', stadium: 'Stadyuma gidiyorsun…', mall: 'Alışveriş merkezine gidiyorsun…', cars: 'Galeriye gidiyorsun…', club: 'Gece kulübüne gidiyorsun…', school: 'Okula gidiyorsun…', airport: 'Havalimanına gidiyorsun…', rest: 'Masan hazırlanıyor…', beach: 'Sahile gidiyorsun…', family: 'Ailenin evine gidiyorsun…', train: 'Sahaya çıkıyorsun…', physio: 'Fizyoterapi merkezine gidiyorsun…', agent: 'Menajerinin ofisine gidiyorsun…' };
   function open(k) {
@@ -1314,6 +1425,7 @@ const Places = (() => {
       if (pl.anchor && pl.anchor.t != null && still) { pl.anchor.t -= dt; if (pl.anchor.t <= 0) pl.anchor = null; }
       ch.update(dt);
     }
+    lifeStep(dt);
     P.npcs.forEach((n) => { if (!n.ch) return; setPose(n.ch, n.pose || 'idle'); n.ch.g.rotation.y = lerpAng(n.ch.g.rotation.y, n.face || 0, Math.min(1, dt * 8)); n.ch.update(dt); });
     P.comp.forEach((c) => { if (c.ch && c.ch.update && !c.npc) { setPose(c.ch, c.pose); c.ch.update(dt); } });
     // beliren karakterler: küçükten büyür
@@ -1933,7 +2045,9 @@ const Places = (() => {
   function addPack(src) { if (PACKS.indexOf(src) < 0) { PACKS.push(src); loadingP = null; } }
   const API = {
     addDefs, addPack, util, tok,
-    open, close, isOpen: () => !!P, DEFS, keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
+    open, close, isOpen: () => !!P, DEFS,
+    // test/teşhis: NPC'lerin anlık yeri, pozu ve yaşam türü (yalnız okur)
+    npcState: () => (P ? P.npcs.map((n) => ({ id: n.id, x: +(n.x || 0).toFixed(2), z: +(n.z || 0).toFixed(2), pose: n.pose, life: n.life ? n.life.k : '' })) : []), keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)
     charExtras, look3, wardOpen, wardHTML, wardClick, keepScroll, wardrobe: WD, HAIRC, BEARDC, OUT, ACCS, ui: () => (P && P.ui ? P.ui.k : null),
   };
