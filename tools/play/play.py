@@ -205,6 +205,31 @@ def listing(a):
     print('TAMAM: mağaza sayfası güncellendi')
 
 
+def rollout(a):
+    """Üretimde süren aşamalı yayını tamamlar (%100). Yeni paket yüklemez; yalnız durum inProgress -> completed."""
+    s = session()
+    e = ok(s.post(f'{API}/{PKG}/edits'), 'edit')['id']
+    t = ok(s.get(f'{API}/{PKG}/edits/{e}/tracks/production'), 'production izi')
+    rels = t.get('releases', [])
+    live = [r for r in rels if r.get('status') == 'inProgress']
+    if not live:
+        s.delete(f'{API}/{PKG}/edits/{e}')
+        print('Süren aşamalı yayın yok:', [(r.get('name'), r.get('status')) for r in rels])
+        return
+    for r in live:
+        print(f"{r.get('name')}: %{round(float(r.get('userFraction', 0)) * 100)} -> %100")
+        r['status'] = 'completed'
+        r.pop('userFraction', None)
+    # tamamlanan yayın eskisinin yerini alır; eski 'completed' yayın listede kalmaz
+    keep = [r for r in rels if r.get('status') == 'completed' and r in live] + [r for r in rels if r.get('status') not in ('completed', 'inProgress')]
+    ok(s.put(f'{API}/{PKG}/edits/{e}/tracks/production', json={'track': 'production', 'releases': keep}), 'track')
+    r = s.post(f'{API}/{PKG}/edits/{e}:commit')
+    if r.status_code >= 300 and 'changesNotSentForReview' in r.text:
+        r = s.post(f'{API}/{PKG}/edits/{e}:commit?changesNotSentForReview=true')
+    ok(r, 'commit')
+    print('TAMAM: aşamalı yayın %100')
+
+
 def sale(a):
     """SALE='30:sku1,sku2' -> o ürünlerin fiyatını yüzde kadar indirir (normal fiyata dönüş: products)."""
     spec = os.environ.get('SALE', '').strip()
@@ -329,5 +354,6 @@ if __name__ == '__main__':
     sub.add_parser('datasafety')
     sub.add_parser('vitals')
     sub.add_parser('products_read')
+    sub.add_parser('rollout')
     a = ap.parse_args()
-    {'upload': upload, 'products': products, 'sale': sale, 'check': check, 'listing': listing, 'datasafety': datasafety, 'vitals': vitals, 'products_read': products_read}[a.cmd](a)
+    {'upload': upload, 'products': products, 'sale': sale, 'check': check, 'listing': listing, 'datasafety': datasafety, 'vitals': vitals, 'products_read': products_read, 'rollout': rollout}[a.cmd](a)
