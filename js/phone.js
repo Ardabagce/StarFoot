@@ -567,12 +567,19 @@
       return n;
     } catch (e) { console.error(e); return 0; }
   }
+  // önizleme satırı: HTML'deki her metin parçası ayrı çevrilir (başlık ve paragraf tek satırda birleşince çeviri eşleşmiyor, yarı Türkçe kalıyordu)
+  const plainTxt = (h) => {
+    const t = document.createElement('div'); t.innerHTML = h;
+    const out = [], w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const s = n.nodeValue.replace(/\s+/g, ' ').trim(); if (s) out.push(typeof I18N !== 'undefined' && I18N.t ? I18N.t(s) : s); }
+    return out.join(' ');
+  };
   const lastTxt = (k) => {
     const it = pending(k)[0];
-    if (it) { const t = document.createElement('div'); t.innerHTML = it.html; return t.textContent.trim(); }
+    if (it) return plainTxt(it.html);
     const l = logOf(k), e = l[l.length - 1];
     if (!e) return '';
-    if (e.h) { const t = document.createElement('div'); t.innerHTML = e.h; return t.textContent.trim(); }
+    if (e.h) return plainTxt(e.h);
     return e.t || (e.n || []).join(' · ');
   };
   function msgList() {

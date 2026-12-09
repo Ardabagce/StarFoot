@@ -24,7 +24,11 @@
   const rwUnits = [];
   if (hasNewRw) rwUnits.push({ id: testing ? TEST_RV : newRw, rwi: false });
   if (unit('rewarded')) rwUnits.push({ id: unit('rewarded'), rwi });
-  const st = { ready: false, canAds: false, privacy: false, rw: false, it: false, matches: 0, lastIt: 0, rwi, rwAt: 0, itAt: 0, showAt: 0, rwFail: 0, itFail: 0 };
+  const st = { ready: false, canAds: false, privacy: false, rw: false, it: false, matches: 0, lastIt: 0, rwi, rwAt: 0, itAt: 0, showAt: 0, rwFail: 0, itFail: 0, rwN: 0, itN: 0, rwNext: 0 };
+  // Reklam dolmazsa (no-fill) arka planda üst üste istek gönderilmez: art arda başarısızlıkta bekleme 30 sn → 1 → 2 → 5 → 10 dk.
+  // Oyuncu reklam düğmesine dokununca bekleme beklenmez, hemen denenir.
+  const BACKOFF = [30, 60, 120, 300, 600];
+  const waitOf = (n) => BACKOFF[Math.min(Math.max(n, 1), BACKOFF.length) - 1] * 1000;
   // AdMob'da yüklenmiş reklam ~1 saat sonra geçersiz olur: 50 dakikadan eski reklam yeniden yüklenir
   const MAX_AGE = 50 * 60 * 1000;
   let rwP = null, itP = null; // süren yükleme (aynı anda ikinci istek gönderilmez)
@@ -32,19 +36,21 @@
   const busy = () => !!st.showAt && Date.now() - st.showAt < 180000;
   const premium = () => typeof Premium !== 'undefined' && !!Premium.active;
 
-  const prepRewarded = () => {
+  // all: oyuncu dokundu, bütün birimler sırayla denenir; arka planda (all=false) her denemede tek birim, sırayla dönüşümlü
+  const prepRewarded = (all) => {
     if (st.rw && Date.now() - st.rwAt > MAX_AGE) st.rw = false;
     if (!st.canAds || st.rw || busy() || !rwUnits.length) return Promise.resolve(st.rw);
     if (rwP && Date.now() - rwP.t < 60000) return rwP.p;
+    const first = all ? 0 : st.rwNext % rwUnits.length, last = all ? rwUnits.length - 1 : first;
     const tryAt = (i) => {
       const u = rwUnits[i];
       const prep = u.rwi ? AdMob.prepareRewardInterstitialAd : AdMob.prepareRewardVideoAd;
       return prep.call(AdMob, { adId: u.id, isTesting: testing })
-        .then(() => { st.rw = true; st.rwi = u.rwi; st.rwAt = Date.now(); return true; })
-        .catch(() => { if (i + 1 < rwUnits.length) return tryAt(i + 1); st.rwFail = Date.now(); return (st.rw = false); });
+        .then(() => { st.rw = true; st.rwi = u.rwi; st.rwAt = Date.now(); st.rwN = 0; st.rwNext = 0; return true; })
+        .catch(() => { if (i < last) return tryAt(i + 1); st.rwFail = Date.now(); st.rwN++; if (!all) st.rwNext = first + 1; return (st.rw = false); });
     };
     const me = { t: Date.now() };
-    me.p = tryAt(0).then((r) => { if (rwP === me) rwP = null; return r; });
+    me.p = tryAt(first).then((r) => { if (rwP === me) rwP = null; return r; });
     rwP = me;
     return me.p;
   };
@@ -54,8 +60,8 @@
     if (itP && Date.now() - itP.t < 60000) return itP.p;
     const me = { t: Date.now() };
     me.p = AdMob.prepareInterstitial({ adId: unit('interstitial'), isTesting: testing })
-      .then(() => { st.it = true; st.itAt = Date.now(); return true; })
-      .catch(() => { st.itFail = Date.now(); return (st.it = false); })
+      .then(() => { st.it = true; st.itAt = Date.now(); st.itN = 0; return true; })
+      .catch(() => { st.itFail = Date.now(); st.itN++; return (st.it = false); })
       .then((r) => { if (itP === me) itP = null; return r; });
     itP = me;
     return me.p;
@@ -79,10 +85,10 @@
   const scan = () => {
     if (!st.ready || !st.canAds || busy() || premium()) return;
     if (document.visibilityState && document.visibilityState !== 'visible') return;
-    // yüklenemediyse (reklam yok) ekran değiştikçe üst üste istek gönderilmez: 30 sn bekle (dokunulunca yine hemen denenir)
+    // yüklenemediyse (reklam yok) ekran değiştikçe üst üste istek gönderilmez: artan bekleme (dokunulunca yine hemen denenir)
     const now = Date.now();
-    if (now - st.rwFail > 30000 && wantRw()) prepRewarded();
-    if (now - st.itFail > 30000 && wantIt()) prepInter();
+    if (now - st.rwFail > waitOf(st.rwN) && wantRw()) prepRewarded(false);
+    if (now - st.itFail > waitOf(st.itN) && wantIt()) prepInter();
   };
   let scanT = 0;
   const later = (ms) => { if (!scanT) scanT = setTimeout(() => { scanT = 0; scan(); }, ms); };
@@ -163,7 +169,7 @@
       try {
         if (!st.ready) await withTimeout(new Promise((r) => { const iv = setInterval(() => { if (st.ready) { clearInterval(iv); r(true); } }, 200); }), 6000);
         if (!st.canAds) return false;
-        if (!st.rw) await withTimeout(prepRewarded(), 8000);
+        if (!st.rw) await withTimeout(prepRewarded(true), 8000);
       } finally { done(); }
       if (!st.rw) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
       st.rw = false;

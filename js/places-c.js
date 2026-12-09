@@ -164,10 +164,10 @@ const PlacesC = (() => {
       acts: [
         { id: 'cafe', t: 'Limonata keyfi', ic: '🍋', at: 'cafe1', seat: 0, pose: 'drink', with: [['gf', 1]], tok: 0, free: FREE, d: () => 'Enerji +6 · Moral +4',
           run: (r) => { r.en(6); r.mo(4); tripLove(r, 2); } },
-        { id: 'view', t: 'Seyir terasında manzara', ic: '🌅', at: 'view', pose: 'idle', tok: 0, free: FREE, d: () => 'Moral +6 · Enerji +3', run: (r) => { r.mo(6); r.en(3); tripLove(r, 2); } },
+        { id: 'view', t: 'Seyir terasında manzara', ic: '🌅', at: 'view', pose: 'look', tok: 0, free: FREE, d: () => 'Moral +6 · Enerji +3', run: (r) => { r.mo(6); r.en(3); tripLove(r, 2); } },
         { id: 'post', t: 'Kasaba sokaklarında fotoğraf', ic: '📸', at: 'h2', pose: 'selfie', tok: 0, free: FREE, d: () => 'Ün +0.4 · Taraftar +2 · Paylaşım',
           run: (r) => { addFame(r, 0.4); fans(r, 2); post('daily', pickOne([T2('Lavanta Koyu sokaklarında kaybolmak gibisi yok.'), T2('Beyaz evler, mavi kapılar. Hafta sonu kaçamağı!'), T2('Deniz, güneş ve limonata. Şarj olduk.')]), 1.6); } },
-        { id: 'market', t: 'Pazardan hediye al', ic: '🎁', at: 'st2', pose: 'talk', tok: 0, free: FREE, usd: 60, wk: 0.01, d: () => 'Aile +5 · Moral +2', run: (r) => { fam(r, 5); r.mo(2); } },
+        { id: 'market', t: 'Pazardan hediye al', ic: '🎁', at: 'st2', pose: 'browse', tok: 0, free: FREE, usd: 60, wk: 0.01, d: () => 'Aile +5 · Moral +2', run: (r) => { fam(r, 5); r.mo(2); } },
         { id: 'dinner', t: 'Sevgilinle deniz kenarında akşam yemeği', ic: '🍽️', at: 'cafe3', seat: 0, pose: 'eat', with: [['gf', 1]], ok: withGf, tok: 0, free: FREE, d: () => 'İlişki +8 · Moral +5',
           run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', T2('{} ile Lavanta Koyu’nda gün batımı yemeği.').replace('{}', () => g.name), 1.6); } },
       ],
@@ -225,7 +225,7 @@ const PlacesC = (() => {
         { id: 'camel', t: 'Deveyle fotoğraf', ic: '🐪', at: 'camel', pose: 'selfie', tok: 0, free: FREE, d: () => 'Ün +0.4 · Taraftar +2 · Paylaşım',
           run: (r) => { addFame(r, 0.4); fans(r, 2); post('daily', pickOne([T2('Serap Vahası’ndan selamlar!'), T2('Yeni arkadaşım çok sakin bir deve.'), T2('Çölde gün batımı bambaşka.')]), 1.6); } },
         { id: 'pool', t: 'Havuz başında dinlen', ic: '🏊', at: 'l1', seat: 0, pose: 'sunbathe', lie: true, tok: 0, free: FREE, d: () => 'Enerji +8 · Moral +3', run: (r) => { r.en(8); r.mo(3); } },
-        { id: 'sunset', t: 'Kumulda gün batımı', ic: '🌇', at: [12, 1], face: PI, pose: 'idle', tok: 0, free: FREE, d: () => 'Moral +6', run: (r) => { r.mo(6); tripLove(r, 3); } },
+        { id: 'sunset', t: 'Kumulda gün batımı', ic: '🌇', at: [12, 1], face: PI, pose: 'look', tok: 0, free: FREE, d: () => 'Moral +6', run: (r) => { r.mo(6); tripLove(r, 3); } },
         { id: 'dinner', t: 'Çadırda akşam yemeği', ic: '🏕️', at: 'tent', seat: 0, pose: 'eat', with: [['gf', 1]], ok: withGf, tok: 0, free: FREE, d: () => 'İlişki +8 · Moral +5',
           run: (r) => { love(r, honey() ? 12 : 8); r.mo(5); const g = gf(); if (g) post('couple', T2('{} ile çölün ortasında yıldızların altında akşam yemeği.').replace('{}', () => g.name), 1.6); } },
       ],
@@ -279,7 +279,7 @@ const PlacesC = (() => {
         d: () => 'Hayatının en güzel günü · Moral +20 · Ün +2 · Aile +10', run: (r) => wedding(r) },
       { id: 'dance', t: 'İlk dans', ic: '💃', at: 'dance', seat: 0, pose: 'dance', with: [['gf', 1]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'İlişki +5 · Moral +6',
         run: (r) => { love(r, 5); r.mo(6); } },
-      { id: 'cake', t: 'Pastayı kes', ic: '🎂', at: 'cake', seat: 0, pose: 'cook', with: [['gf', 1]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Moral +4 · Paylaşım',
+      { id: 'cake', t: 'Pastayı kes', ic: '🎂', at: 'cake', seat: 0, pose: 'cut', with: [['gf', 1]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Moral +4 · Paylaşım',
         run: (r) => { r.mo(4); const g = gf(); post('couple', `${T2('Düğün pastamız!')} ${g ? g.name : ''} 🎂`, 1.8); } },
       { id: 'dinner', t: 'Ailenle düğün yemeği', ic: '🥂', at: 'table', seat: 0, pose: 'eat', with: [['gf', 1], ['mom', 2], ['dad', 3]], ok: wedThisWeek, tok: 0, free: 'Düğüne dahil', d: () => 'Aile +8 · Enerji +4',
         run: (r) => { fam(r, 8); r.en(4); post('family', T2('Ailemle, en sevdiklerimle aynı masada. Hayatımın en güzel günü.'), 1.6); } },
@@ -333,7 +333,7 @@ const PlacesC = (() => {
           story('👠', T2('Podyumun yıldızı!'), T2('Flaşlar patladı, ön sıra ayağa kalktı. Bu sezonun en çok konuşulan yürüyüşü seninkiydi.'), r.filter((x) => /sponsor/i.test(x)));
         } },
       { id: 'cast', t: 'Seçmelere katıl', ic: '📝', at: 'npc:des', pose: 'talk', ok: () => fame() < 30, d: () => 'Ün +0.2 · Ün 30 olunca podyum seni bekliyor', run: (r) => { addFame(r, 0.2); r.mo(2); } },
-      { id: 'front', t: 'Ön sırada defileyi izle', ic: '🪑', at: 'fl1', seat: 2, pose: 'sit', d: () => 'Moral +3 · Ün +0.2', run: (r) => { r.mo(3); addFame(r, 0.2); } },
+      { id: 'front', t: 'Ön sırada defileyi izle', ic: '🪑', at: 'fl1', seat: 2, pose: 'sitclap', d: () => 'Moral +3 · Ün +0.2', run: (r) => { r.mo(3); addFame(r, 0.2); } },
       { id: 'makeup', t: 'Kuliste hazırlan', ic: '💄', at: 'mk', seat: 0, pose: 'sit', d: () => 'Moral +2 · Enerji +2', run: (r) => { r.mo(2); r.en(2); } },
       { id: 'press', t: 'Fotoğrafçılara poz ver', ic: '📸', at: [6, 8], face: 0, pose: 'selfie', d: () => 'Ün +0.3 · Paylaşım', run: (r) => { addFame(r, 0.3); post('daily', T2('Moda haftasından kareler.'), 1.3); } },
     ],
@@ -368,7 +368,7 @@ const PlacesC = (() => {
       { id: 'press', seed: 2609, opts: { outfit: 'casual', shirt: '#3a3d44' }, x: 2, y: 8, face: PI * 0.75, pose: 'watch' },
     ],
     acts: [
-      { id: 'launch', t: 'Koleksiyonunu tanıt', ic: '👟', at: [7, 2], face: 0, pose: 'cheer', tok: 4, once: 'season', ok: () => fame() >= 25,
+      { id: 'launch', t: 'Koleksiyonunu tanıt', ic: '👟', at: [7, 2], face: 0, pose: 'mic', tok: 4, once: 'season', ok: () => fame() >= 25,
         d: () => 'Para · Taraftar +6 · Ün +1 · Sponsor şansı',
         run: (r) => {
           gain(r, 5000, 0.9, 'Lansman salonu', 'Koleksiyon lansmanı'); fans(r, 6); addFame(r, 1); r.mo(6); sponsor(r, 0.6);
@@ -376,9 +376,9 @@ const PlacesC = (() => {
           post('fans', T2('Kendi koleksiyonum çıktı! Krampon ve forma şimdi mağazalarda. Desteğiniz için teşekkürler!'), 2.2);
           story('👟', T2('Koleksiyonun tükendi!'), T2('Sahneye çıktığında salon alkıştan inledi. İlk seri saatler içinde satıldı; markalar kapında sıraya girdi.'));
         } },
-      { id: 'pitch', t: 'Markalarla görüş', ic: '🤝', at: 'npc:rep', pose: 'talk', ok: () => fame() < 25, d: () => 'Sponsor şansı · Ün 25 olunca kendi koleksiyonun', run: (r) => { r.mo(2); sponsor(r, 0.15); } },
-      { id: 'sign', t: 'Taraftarlara imza dağıt', ic: '✍️', at: 'sign', seat: 0, pose: 'sit', d: () => 'Taraftar +3 · Ün +0.2', run: (r) => { fans(r, 3); addFame(r, 0.2); } },
-      { id: 'press', t: 'Basın toplantısı', ic: '🎙️', at: 'cam', pose: 'talk', d: () => 'Ün +0.3 · Moral +2', run: (r) => { addFame(r, 0.3); r.mo(2); } },
+      { id: 'pitch', t: 'Markalarla görüş', ic: '🤝', at: 'npc:rep', pose: 'shake', ok: () => fame() < 25, d: () => 'Sponsor şansı · Ün 25 olunca kendi koleksiyonun', run: (r) => { r.mo(2); sponsor(r, 0.15); } },
+      { id: 'sign', t: 'Taraftarlara imza dağıt', ic: '✍️', at: 'sign', seat: 0, pose: 'sitsign', d: () => 'Taraftar +3 · Ün +0.2', run: (r) => { fans(r, 3); addFame(r, 0.2); } },
+      { id: 'press', t: 'Basın toplantısı', ic: '🎙️', at: 'cam', pose: 'mic', d: () => 'Ün +0.3 · Moral +2', run: (r) => { addFame(r, 0.3); r.mo(2); } },
       { id: 'boot', t: 'Dev kramponla fotoğraf', ic: '🤳', at: 'boot', pose: 'selfie', d: () => 'Taraftar +2 · Paylaşım', run: (r) => { fans(r, 2); post('daily', T2('Bu kramponun bir benzeri yok!'), 1.3); } },
     ],
   };
@@ -418,7 +418,7 @@ const PlacesC = (() => {
     deny: () => (adult() ? null : '18 yaşından küçükler giremez'),
     items: FOUND_IT, npcs: BALL_NPCS,
     acts: [
-      { id: 'found', t: 'Yardım vakfını kur', ic: '💝', at: [7, 1], face: 0, pose: 'talk', tok: 5, once: true, usd: 25000, wk: 2.5, ok: () => !found(),
+      { id: 'found', t: 'Yardım vakfını kur', ic: '💝', at: [7, 1], face: 0, pose: 'mic', tok: 5, once: true, usd: 25000, wk: 2.5, ok: () => !found(),
         d: () => 'Kalıcı taraftar desteği · Taraftar +10 · Ün +1.5',
         run: (r) => {
           const c = cx(); c.found = { y: st().season.year, n: `${Game.p.surname || Game.p.name || ''}`.trim() }; c.fw = wk(); // kalıcı destek bir sonraki haftadan başlar
@@ -427,7 +427,7 @@ const PlacesC = (() => {
           post('life', T2('Bugün yardım vakfımızı kurduk. Her çocuğun spor yapma hakkı var.'), 2.4);
           story('💝', T2('Vakfın kuruldu!'), T2('Salondaki herkes ayakta alkışladı. Vakfın, çocukların spor eğitimi için burs verecek.'), [T2('Bundan sonra taraftarların seni her hafta biraz daha çok sevecek.')]);
         } },
-      { id: 'annual', t: 'Yıllık bağış galası', ic: '🎗️', at: [7, 1], face: 0, pose: 'talk', tok: 2, once: 'season', usd: 4000, wk: 0.4, ok: () => !!found(),
+      { id: 'annual', t: 'Yıllık bağış galası', ic: '🎗️', at: [7, 1], face: 0, pose: 'mic', tok: 2, once: 'season', usd: 4000, wk: 0.4, ok: () => !!found(),
         d: () => 'Taraftar +4 · Ün +0.6 · Paylaşım',
         run: (r) => { fans(r, 4); addFame(r, 0.6); r.mo(4); post('life', T2('Vakfımızın yıllık galasında rekor bağış topladık. Teşekkürler!'), 1.8); } },
       { id: 'dine', t: 'Gala yemeği', ic: '🍽️', at: 't1', seat: 0, pose: 'eat', with: [['gf', 1]], usd: 120, wk: 0.02, d: () => 'Moral +4 · Enerji +3', run: (r) => { r.mo(4); r.en(3); love(r, 3); } },
@@ -495,7 +495,7 @@ const PlacesC = (() => {
         } },
       { id: 'fest_stage', t: 'Sahnede taraftarları selamla', ic: '🎤', at: [15, 7], face: PI, pose: 'wave', ok: pro, d: () => 'Taraftar +3 · Ün +0.3', run: (r) => { fans(r, 3); addFame(r, 0.3); } },
       { id: 'fest_wheel', t: 'Dönme dolaba bin', ic: '🎡', at: 'wheel', pose: 'cheer', d: () => 'Moral +5', run: (r) => { r.mo(5); love(r, 3); } },
-      { id: 'fest_food', t: 'Sokak lezzetlerini tat', ic: '🌭', at: 's1', pose: 'drink', usd: 10, wk: 0.002, d: () => 'Enerji +5 · Moral +2', run: (r) => { r.en(5); r.mo(2); } },
+      { id: 'fest_food', t: 'Sokak lezzetlerini tat', ic: '🌭', at: 's1', pose: 'snack', usd: 10, wk: 0.002, d: () => 'Enerji +5 · Moral +2', run: (r) => { r.en(5); r.mo(2); } },
     ],
   };
   const CMATCH = {
@@ -526,8 +526,8 @@ const PlacesC = (() => {
           story('💚', T2('İyilik için sahadaydın!'), T2('Tribünler doluydu; toplanan bağışlar çocuk hastanesine gidecek.'), got);
         } },
       { id: 'cm_pen', t: 'Çocuklarla penaltı at', ic: '⚽', at: [11, 3], face: PI, pose: 'kick', d: () => 'Taraftar +2 · Moral +3', run: (r) => { fans(r, 2); r.mo(3); } },
-      { id: 'cm_sign', t: 'Tribünde imza dağıt', ic: '✍️', at: 'sA', pose: 'talk', d: () => 'Taraftar +3', run: (r) => { fans(r, 3); } },
-      { id: 'cm_donate', t: 'Bağış yap', ic: '💝', at: 'don', pose: 'talk', usd: 500, wk: 0.1, ok: adult, d: () => 'Taraftar +3 · Ün +0.3', run: (r) => { fans(r, 3); addFame(r, 0.3); post('life', T2('Yardım maçı için bağışımı yaptım. Birlikte daha güçlüyüz.'), 1.4); } },
+      { id: 'cm_sign', t: 'Tribünde imza dağıt', ic: '✍️', at: 'sA', pose: 'sign', d: () => 'Taraftar +3', run: (r) => { fans(r, 3); } },
+      { id: 'cm_donate', t: 'Bağış yap', ic: '💝', at: 'don', pose: 'shake', usd: 500, wk: 0.1, ok: adult, d: () => 'Taraftar +3 · Ün +0.3', run: (r) => { fans(r, 3); addFame(r, 0.3); post('life', T2('Yardım maçı için bağışımı yaptım. Birlikte daha güçlüyüz.'), 1.4); } },
     ],
   };
   const NY = Object.assign({}, BALL_BASE, {
@@ -554,7 +554,7 @@ const PlacesC = (() => {
           post('daily', T2('Gala gecesinden. Şıklık da bir disiplin!'), 1.9);
           story('🌟', T2('Gecenin en şık ismi!'), T2('Kırmızı halıda flaşlar senin için patladı. Ertesi sabah tüm magazin sayfalarındaydın.'), got);
         } },
-      { id: 'gala_auction', t: 'Açık artırmaya katıl', ic: '🔨', at: [7, 1], face: 0, pose: 'talk', usd: 2000, wk: 0.3, ok: adult, d: () => 'Taraftar +4 · Ün +0.4', run: (r) => { fans(r, 4); addFame(r, 0.4); } },
+      { id: 'gala_auction', t: 'Açık artırmaya katıl', ic: '🔨', at: [7, 1], face: 0, pose: 'bid', usd: 2000, wk: 0.3, ok: adult, d: () => 'Taraftar +4 · Ün +0.4', run: (r) => { fans(r, 4); addFame(r, 0.4); } },
       { id: 'gala_dine', t: 'Gala yemeği', ic: '🍽️', at: 't1', seat: 0, pose: 'eat', with: [['gf', 1]], usd: 120, wk: 0.02, d: () => 'Moral +4 · Enerji +3', run: (r) => { r.mo(4); r.en(3); love(r, 3); } },
     ],
   });

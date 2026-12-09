@@ -65,7 +65,7 @@
           run: (r) => { love(r, 4); r.mo(3); } },
         { id: 'backstage', t: 'Kulise geç', ic: '🎸', at: 'sofa', seat: 0, pose: 'sittalk', with: [['singer', 1]], ok: () => pro() && fame() >= 10, d: () => 'Ün +0.4 · Moral +3 · Paylaşım',
           run: (r) => { addFame(r, 0.4); r.mo(3); post('daily', pickOne(['Konser sonrası kuliste güzel bir sohbet.', 'Sahne arkasında harika bir gece!', 'Müziğin enerjisi bambaşka.']), 1.4); } },
-        { id: 'merch', t: 'Konser hatırası al', ic: '👕', at: 'merch', pose: 'talk', usd: 35, wk: 0.003, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'merch', t: 'Konser hatırası al', ic: '👕', at: 'merch', pose: 'browse', usd: 35, wk: 0.003, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
       ],
     },
     studio: {
@@ -98,7 +98,7 @@
         { id: 'pod', t: 'Podcast kaydı', ic: '🎙️', at: 'pod', seat: 0, pose: 'sittalk', ok: () => pro() || fame() >= 10, d: () => 'Ün +0.3 · Moral +3 · Paylaşım',
           run: (r) => { addFame(r, 0.3); r.mo(3); post('daily', pickOne(['Yeni podcast bölümü yayında!', 'Kariyerimi ve hedeflerimi konuştuk.', 'Keyifli bir sohbetti, mutlaka dinleyin.']), 1.2); } },
         { id: 'makeup', t: 'Makyaj ve hazırlık', ic: '💄', at: 'makeup', seat: 0, pose: 'sit', usd: 20, wk: 0.002, d: () => 'Moral +2 · Enerji +2', run: (r) => { r.mo(2); r.en(2); } },
-        { id: 'tour', t: 'Stüdyoyu gez', ic: '🎬', at: [7, 4], face: -Math.PI * 0.75, pose: 'idle', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'tour', t: 'Stüdyoyu gez', ic: '🎬', at: [7, 4], face: -Math.PI * 0.75, pose: 'look', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
       ],
     },
     photo: {
@@ -126,7 +126,7 @@
         { id: 'shoot', t: 'Kişisel fotoğraf çekimi', ic: '🤳', at: [3, 1], face: 0.35, pose: 'cheer', usd: 80, wk: 0.006, d: () => 'Ün +0.3 · Moral +2 · Paylaşım',
           run: (r) => { addFame(r, 0.3); r.mo(2); post('daily', pickOne(['Yeni fotoğraflar geldi!', 'Bugün çekim günüydü.', 'Kamera karşısında da formdayız.']), 1.3); } },
         { id: 'style', t: 'Stil ve makyaj', ic: '💄', at: 'mk', seat: 0, pose: 'sit', usd: 25, wk: 0.003, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
-        { id: 'prints', t: 'Eski çekimlere göz at', ic: '🖼️', at: 'prints', pose: 'idle', d: () => 'Moral +1', run: (r) => { r.mo(1); } },
+        { id: 'prints', t: 'Eski çekimlere göz at', ic: '🖼️', at: 'prints', pose: 'read', d: () => 'Moral +1', run: (r) => { r.mo(1); } },
       ],
     },
     charity: {
@@ -154,8 +154,8 @@
         { id: 'visit', t: 'Hasta çocukları ziyaret et', ic: '🧸', at: 'bed1', pose: 'talk', d: () => 'Taraftar +3 · Ün +0.3 · Moral +4',
           run: (r) => { fans(r, 3); addFame(r, 0.3); r.mo(4); if (Math.random() < 0.5) post('life', pickOne(['Bugün çocuk hastanesindeydik. Gülümsemeleri her şeye değer.', 'Minik kahramanlarımızla güzel bir gün.']), 1.4); } },
         { id: 'play', t: 'Çocuklarla oyun oyna', ic: '🎈', at: [10, 4], face: Math.PI, pose: 'cheer', d: () => 'Moral +3 · Taraftar +1', run: (r) => { r.mo(3); fans(r, 1); } },
-        { id: 'sign', t: 'Formaları imzala', ic: '✍️', at: 'jt', pose: 'cook', ok: pro, d: () => 'Taraftar +2 · Ün +0.2 · Moral +2', run: (r) => { fans(r, 2); addFame(r, 0.2); r.mo(2); } },
-        { id: 'donate', t: 'Hastaneye bağış yap', ic: '💝', at: 'donate', pose: 'talk', ok: adult, usd: 500, wk: 0.1, d: () => 'Taraftar +4 · Ün +0.4 · Moral +3',
+        { id: 'sign', t: 'Formaları imzala', ic: '✍️', at: 'jt', pose: 'sign', ok: pro, d: () => 'Taraftar +2 · Ün +0.2 · Moral +2', run: (r) => { fans(r, 2); addFame(r, 0.2); r.mo(2); } },
+        { id: 'donate', t: 'Hastaneye bağış yap', ic: '💝', at: 'donate', pose: 'shake', ok: adult, usd: 500, wk: 0.1, d: () => 'Taraftar +4 · Ün +0.4 · Moral +3',
           run: (r) => { fans(r, 4); addFame(r, 0.4); r.mo(3); post('life', 'Çocuk hastanesine bağış yaptım. Her çocuk sağlıklı büyümeyi hak ediyor.', 1.5); } },
       ],
     },
@@ -184,14 +184,14 @@
         { id: 'd2', seed: 1508, female: true, opts: { outfit: 'dress', shirt: '#2f8f8a' }, on: 'pt2', seat: 2, pose: 'sittalk' },
       ],
       acts: [
-        { id: 'mgr', t: 'Menajerinle golf oyna', ic: '⛳', at: [10, 10], face: 2.03, pose: 'watch', ok: () => !!life().manager, usd: 120, wk: 0.01, d: () => 'Moral +4 · Ün +0.2 · Sponsor fırsatı',
+        { id: 'mgr', t: 'Menajerinle golf oyna', ic: '⛳', at: [10, 10], face: 2.03, pose: 'golf', ok: () => !!life().manager, usd: 120, wk: 0.01, d: () => 'Moral +4 · Ün +0.2 · Sponsor fırsatı',
           run: (r) => {
             r.mo(4); addFame(r, 0.2);
             try { const p = Game.p, L = life(), n0 = (L.offers || []).length; if (fame() >= 8 && n0 < 2 && Math.random() < 0.3 && typeof Life !== 'undefined') { Life.newSponsorOffer(p); if ((L.offers || []).length > n0) r.push(T2('Yeni sponsor teklifi')); } } catch (e) { /* yok */ }
           } },
-        { id: 'spon', t: 'Sponsorunla golf oyna', ic: '🏌️', at: [11, 9], face: Math.PI / 2, pose: 'watch', ok: () => ((life().sponsors || []).length > 0), d: () => 'Moral +3 · Ün +0.3',
+        { id: 'spon', t: 'Sponsorunla golf oyna', ic: '🏌️', at: [11, 9], face: Math.PI / 2, pose: 'golf', ok: () => ((life().sponsors || []).length > 0), d: () => 'Moral +3 · Ün +0.3',
           run: (r) => { r.mo(3); addFame(r, 0.3); } },
-        { id: 'range', t: 'Driving range', ic: '🏌️', at: [4, 4], face: Math.PI, pose: 'watch', usd: 20, wk: 0.002, d: () => 'Moral +3', run: (r) => { r.mo(3); } },
+        { id: 'range', t: 'Driving range', ic: '🏌️', at: [4, 4], face: Math.PI, pose: 'golf', usd: 20, wk: 0.002, d: () => 'Moral +3', run: (r) => { r.mo(3); } },
         { id: 'drink', t: 'Kulüp binasında içecek', ic: '🍹', at: 'club', seat: 1, pose: 'drink', seatH: 0.75, usd: 15, wk: 0.002, d: () => 'Enerji +3 · Moral +1', run: (r) => { r.en(3); r.mo(1); } },
       ],
     },

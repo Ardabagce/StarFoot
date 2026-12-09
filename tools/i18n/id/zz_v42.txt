@@ -112,3 +112,669 @@
 19722|PB
 19723|Hadiah misi mingguan +20% PB
 19724|64 Besar
+19725|Permintaan pindah akademi
+19726|Pasta tomat tahun ini enak sekali, mataharinya pas.
+19727|Tidak lebih enak dari Ibu, ingat itu.
+19728|Lain kali biar aku yang pegang pisaunya
+19729|Hebat, teruskan ya
+19730|Tetap jangan lewatkan pemeriksaan ya
+19731|Kamu cukup tidur? Matamu kelihatan capek terus.
+19734|Tahun ini Ibu mau vaksin flu, kamu juga ya.
+19735|Tapi hati-hati sama lututmu
+19736|Satu kampung berpesta!
+19737|Bagus, ditabung ya.
+19738|Kamu bikin kami jadi sungkan.
+19739|Bisa pakai surat kuasa?
+19740|Baiklah, tapi kabari Ibu ya.
+19741|Aku membacanya bersama pengacara
+19742|Tetap baca sendiri juga ya.
+19743|Selamat menikmati semuanya
+19744|Agak capek tapi senang
+19745|Istirahatlah, kamu pantas.
+19746|Jangan cemberut karena kalah, hidup terus berjalan.
+19747|Baiklah, tapi nanti telepon Ibu.
+19748|Butuh waktu sedikit
+19749|Semoga Tuhan melindungimu, tetap istirahat ya.
+19750|Tapi es buatan Ibu lebih penuh cinta.
+19751|Ibu bangga, hebat.
+19752|Setidaknya kabari, Ibu takut.
+19753|Tidak, Ibu taruh lagi di kotak.
+19754|Kadang terasa agak sepi
+19755|Tenang, aku hati-hati
+19756|Oke, kalau begitu aku hadiahkan liburan
+19757|Baiklah, tapi jangan tutup hatimu.
+19758|Wah! Siapa, siapa?
+19761|Perlu, ini tradisi.
+19762|Iya, iya, Ibu diam.
+19763|Ibu cuma mau kamu datang, itu cukup.
+19764|Tahun ini kita mau berkurban dan membagikan dagingnya, kamu ikut?
+19765|Ibu tahu, setidaknya telepon waktu sahur.
+19766|Hari ini peringatan pensiun ayahmu, sampaikan sesuatu padanya.
+19767|Siapa, Ibu? Tidak mungkin!
+19769|Berarti takdir
+19770|Ibu jadi melek teknologi
+19771|Kasih makan dia dari aku
+19772|Tidak apa, untuk jaga-jaga.
+19773|Waktunya sempit, tapi akan kucoba
+19774|Agak tua, tapi cukup
+19775|Ibu mau seduh kopi dulu!
+19776|Minggu depan aku datang, sabar ya
+19777|Setidaknya kirim pesan tiap hari.
+19778|Rekam ya, biar aku dengar
+19779|Sudah Ibu rekam, walau suaranya bergetar.
+19780|Rasanya seperti hari raya.
+19781|Ibu tahu, tapi tetap ingat ya.
+19782|Ibu tahu, hatimu selalu tulus.
+19783|Dan gol
+19784|Hahaha, dan gol.
+19785|Fans ingin mengikuti
+19786|Kalau begitu, cari keseimbangannya.
+19787|Kalau perlu, iya.
+19788|Ada postermu di dinding!
+19789|Bagus, semangati dia
+19790|Baru, ada nomormu juga.
+19791|Dia tahu dan menang uang.
+19792|Pertandingan bisa ditunda
+19793|Sepupuku lebih pandai menulis, tanya dia
+19794|Tomat diberi nama? Ya sudah.
+19796|Kita punya kucing, tapi malas.
+19797|Sudah tanya, ayahmu dapat yang lebih murah.
+19798|Ayah juga tidak tahu
+19799|Tetap jaga kepalamu ya.
+19800|Kami bahagia berkat kamu.
+19801|Sampaikan salam Ibu ke mereka.
+19802|Semua sibuk dengan urusan masing-masing
+19803|Biasanya aku tidur
+19804|Ibu sudah tidak sabar.
+19805|Sempat tidur sebentar, aku baik
+19806|Ayah jadi gaul di usia segitu?
+19807|Mau jadi pelatih Ibu?
+19808|Mengilap pula.
+19809|Tambahkan buku dariku juga
+19810|Kamu juga harus ke tukang cukur.
+19811|Kalau kamu datang, suaramu memenuhi rumah.
+19812|Dokter sudah periksa, Ibu sehat.
+19813|Ibu mau yang itu!
+19814|Suatu hari tunjukkan tempatnya
+19815|Ada keju dan sosis juga.
+19816|Disimpan saja sudah cukup.
+19817|Bagus, selamat tidur.
+19818|Janji, satu orang setiap minggu.
+19819|Semoga Tuhan melindungimu.
+19820|Para fans menganggapku milik mereka
+19821|Tapi ibumu cuma satu.
+19822|Janji? Sudah Ibu tulis di kalender.
+19823|Ibu tahu, kamu masih suka.
+19824|Ayah pasti bisa memperbaikinya
+19825|Ibu masukkan cukup untuk semua.
+19826|Biru, biar serasi dengan laut.
+19827|Aku tidak tahu itu
+19828|Minggu depan aku pasti datang
+19829|Tidak, Ibu mau semuanya.
+19830|Ayo pergi bersama saat aku pulang
+19831|Bagus, tutup lehermu juga.
+19832|Aku punya yang baru
+19833|Baiklah, biar di sini saja.
+19834|Tahun ini untuk pertama kalinya kami pasang pohon tahun baru di rumah.
+19835|Hati Ibu bersamamu.
+19836|Sejauh ini semuanya baik
+19837|Kamar mandiku bakal wangi
+19838|Berapa lilin yang harus Ibu pasang di kue ulang tahun ayahmu?
+19839|Ibu seperti ibu mereka semua.
+19840|Ibu buatkan kalender untukmu, tiap bulan fotomu berbeda.
+19841|Tidak cukup untuk semua.
+19842|Tidak, hanya hari yang indah.
+19843|Aku ingin datang
+19844|Di laga terakhir kamu banyak menurun di babak kedua, soal stamina?
+19845|Kalau begitu tambah sendiri sedikit.
+19846|Kadang perlu menggiring bola
+19847|Ayah, minggu ini kritiknya banyak sekali
+19848|Berapa gol targetmu musim ini? Sebutkan angkanya.
+19850|Tapi tidak berujung gol
+19851|Jangan malu, kamu pantas.
+19852|Senang bisa membuat Ayah bangga
+19853|Seusiamu Ayah tidak sedisiplin ini. Hebat.
+19854|Tanpa disiplin tidak akan bisa
+19855|Dari mana Ayah tahu?
+19856|Dua tahun lagi pensiun, Ayah belum tahu mau apa setelahnya.
+19857|Sudah tanya, dia juga tidak tahu.
+19858|Ayah tonton sebelum tidur.
+19859|Dengarkan lewat radio saja
+19860|Ayah taruh di kamarmu.
+19861|Kita putuskan bersama sekeluarga.
+19862|Perlu menikmati hidup juga
+19863|Nikmati, tapi tetap hemat.
+19864|Dia tidak akan dengar, kamu tahu.
+19865|Dia akan lega mendengar suaramu.
+19866|Diam-diam kita makan kebab yuk
+19867|Ibumu mau pasang pohon tahun baru di rumah, Ayah tidak setuju.
+19868|Baiklah, tapi bintang di puncaknya Ayah yang pasang.
+19869|Ayahku yang melek teknologi
+19870|Gambarnya goyang, tapi golnya kelihatan.
+19871|Langsung kufollow
+19872|Kamu pengikut pertama Ayah.
+19873|Lomba mingguan, yang kalah traktir makan.
+19874|Mirip punyaku?
+19875|Siap, pelatih.
+19876|Mungkin dua seminggu
+19877|Ayah berhenti merokok, hari ini hari ke-30!
+19878|Kapan-kapan ikutlah.
+19879|Suara itu semua orang dengar.
+19880|Ayah yang bayar, harga kebanggaan Ayah.
+19881|Masih terlalu dini, Ayah. Satu per satu
+19882|Terlena bisa bikin kalah.
+19883|Fans sangat suka
+19884|Pelatihmu juga suka padamu, kelihatan.
+19885|Dan fans juga tidak lupa.
+19886|Hari baru, laga baru
+19887|Diam kadang kabar baik.
+19888|Jawaban yang dewasa.
+19889|Gugup itu wajar, tapi jangan sampai merusak permainanmu.
+19890|Ya, tapi persaingan bagus untukku
+19891|Bersikaplah baik juga pada orang yang sulit.
+19892|Baiklah, tapi ibumu sudah tahu.
+19893|Cari uang itu mudah, menjaganya yang susah.
+19894|Haha, ide bagus.
+19895|Marah sehari saja, lalu kerja lagi.
+19896|Ayah kiper terbaikku
+19897|Kalau punggung Ayah kuat.
+19898|Jangan capek, naik kereta lebih baik
+19899|Bagus, jalan musim dingin itu serius.
+19900|Sudah ganti oli mobil? Kilometernya berapa?
+19902|Cek sekarang, jangan diabaikan.
+19903|Tinggal di karavan itu berat, Ayah
+19904|Bagus, keduanya masa depanmu.
+19905|Matematika susah
+19906|Keripiknya sembunyikan dari ibumu.
+19907|Bagus, hemat ya.
+19908|Kalau ditambah sedikit lebih baik
+19909|Habis sekolah kamu langsung latihan, sempat makan di sela-selanya?
+19910|Pakai helm, jangan lupa.
+19911|Lebih bagus, menambah stamina.
+19912|Bagus, olahragawan harus sopan.
+19913|Setidaknya beres-beres di akhir pekan.
+19914|Jangan sampai kena tilang nanti.
+19915|Aku tidak sempat masak
+19916|Menurutku masih terlalu dini
+19917|Bunga dan makan malam, klasik.
+19918|Dengarkan, jangan buru-buru menjawab.
+19919|Lebih baik dia tidak paham bola
+19920|Baiklah, tapi tanggung jawabmu sendiri.
+19921|Ayah capek tidak?
+19922|Kita berikan ke juaranya, mantap.
+19923|Aku datang kalau ada waktu
+19924|Pak RT senang bukan main.
+19925|Aku ikut, sekalian menenangkan pikiran
+19926|Rutinitas adalah sahabat terbaik atlet.
+19927|Kadang harus berani ambil risiko
+19928|Buat suaramu terdengar.
+19929|Saat menyerang, pikirkan ruang kosong di belakang, jaga keseimbangan.
+19930|Aku menjaga waktu istirahat
+19931|Pemain cerdas.
+19932|Ayah belikan teh chamomile untuk stresmu, Ayah kirim ya.
+19933|Kucingnya juga jadi fans
+19934|Baiklah, Ayah diam.
+19935|Tahun ini kebun di desa panen zaitun banyak, kita mau peras minyaknya.
+19936|Aku ingin ikut panen
+19937|Makan dua setiap pagi.
+19938|Cukup untuk semua.
+19939|Hadiahnya juga menyusul
+19940|Tidak perlu, kartunya cukup.
+19941|Punya target untuk tahun baru ini?
+19942|Boleh kalau aku ucapkan lewat pesan?
+19943|Telepon lebih baik, biar mereka dengar suaramu.
+19944|Ayah harus bantu teman yang sudah tua, dia pindahan.
+19945|Terima kasih, Nak, sangat membantu.
+19946|Kisah Ayah adalah kisahmu.
+19947|Tapi aku juga ingin istirahat
+19948|Baca yang penting, sisanya biarkan.
+19949|Ada sedikit ketegangan dengan seseorang
+19950|Tapi Ibu yang membersihkan
+19951|Ayah nonton diam-diam dari pinggir.
+19952|Ayo pergi setelah musim selesai
+19953|Ayah bangga.
+19954|Memberi beasiswa lebih mudah
+19955|Kami juga sayang dia.
+19956|Ibu suka semua orang
+19957|Jangan capek, nonton di TV saja
+19958|Boleh, itu membantuku
+19959|Hari ini Ayah ingat gol yang Ayah cetak seusiamu, samar-samar.
+19960|Gol itu makin indah setiap tahun
+19961|Kadang susah untuk menikmatinya
+19962|Hari ini pertama kalinya Ayah lihat buku tentangmu di toko buku, buku tahunan sepak bola.
+19963|Mungkin, tapi kerja kerasnya milikmu.
+19964|Ayah tahu, tapi tetap takut.
+19965|Tenang, Ayah sedang berhenti.
+19966|Hari ini Ayah merasa tua sekali, anak-anak seusiamu memanggil Ayah 'om'.
+19967|Walau bohong, rasanya enak didengar.
+19968|'Om' itu cuma sopan santun
+19969|Setidaknya panggil 'abang' kek.
+19970|Tidak ada yang meragukanmu.
+19971|Meneleponmu bikin aku rileks
+19972|Kalau begitu telepon, Ayah tunggu.
+19973|Pasti, Ayah punya firasat.
+19974|Ada dokter bagus di tempatmu tinggal, kalau perlu?
+19975|Para orang tua di kedai kopi membandingkanmu dengan legenda lama, Ayah bangga.
+19976|Legenda yang mana?
+19977|Hahaha, senang dengarnya
+19978|Semuanya jadi fans.
+19979|Menurutku tolak dengan sopan
+19980|Ukurannya pas?
+19981|Kamu harus sabar.
+19982|Minggu depan aku datang berkunjung
+19983|Kita rayakan.
+19984|Kita pantas mendapatkannya bersama.
+19985|Aku rehat sebentar
+19986|Ayah tahu, tapi tetap tenang di lapangan.
+19987|Agak keras, tapi bagus
+19988|Seusiamu, gaji Ayah tidak cukup untuk sepasang sepatu.
+19989|Di sepak bola selalu ada risiko
+19990|Ayah tahu, tetap hati-hati.
+19991|Tidak ada yang lebih paham permainanmu daripada Ayah, ingat itu.
+19992|Mungkin bukan sekarang, tapi suatu hari.
+19993|Lebih baik Ayah tetap menyamar
+19994|Ayah juga setuju, membanggakan.
+19995|Kalau kamu datang, pasti meriah.
+19996|Biar kutebak: gol pertama
+19997|Ayah jadi wasit di pinggir.
+19998|Hari ini Ayah temukan foto lama, seusiamu rambut Ayah masih lebat.
+19999|Ayah bintangnya kedai kopi
+20000|Cuma agak capek, itu saja
+20001|Ayah tahu, cuma berkhayal.
+20002|Berkat kamu Ayah jatuh cinta lagi pada sepak bola, kamu harus tahu.
+20003|Mantap, restorannya aku yang traktir
+20004|Turunkan termostatnya satu derajat
+20005|Jangan abaikan istirahat.
+20006|Kenangannya tetap hidup, Ayah
+20007|Kusimpan di kepala
+20008|Dia akan memainkanmu, sabar.
+20009|Katanya di kotamu ada restoran ikan enak, ayo ke sana kalau Ayah datang.
+20010|Aku yang pesan tempat
+20011|Ayah bilang 'Yes, my son', bangga.
+20012|Aku datang, sekalian bawa bola
+20013|Teruslah bermimpi
+20014|Janji? Yang cokelat ya.
+20016|Malam ini kita ke luar kota lihat bintang yuk?
+20017|Yang pertama lihat bintang jatuh boleh minta permohonan.
+20018|Aku capek, kita lihat dari teras saja
+20019|Tidak ada yang bisa mengalahkan kita!
+20020|Tapi aku jarang sempat membaca
+20021|Besok hari jadi kita, kamu tidak lupa kan?
+20022|Kuenya dariku
+20023|Tahun ini yang sederhana saja?
+20024|Tahun baru ini kita rayakan dengan keluarga siapa?
+20025|Tahun ini kita berdua saja
+20026|Tanganku gemetar
+20027|Sudah hafal, tapi tetap akan kutonton lagi.
+20028|Jangan baca majalah, mereka mengarang
+20029|Sedikit, tapi orangnya sopan.
+20030|Mau aku tolak?
+20031|Jangan dengarkan mereka
+20032|Kita makan kuenya bersama
+20033|Aku menemukan hotel pemandian air panas!
+20034|Kita istirahat saja di hotel air panas.
+20035|Mungkin, siapa tahu!
+20036|Aku ikut, udara segar bagus untukku
+20037|Tapi nenekku sudah tua, ingat itu.
+20038|Itu juga favoritku.
+20039|Aku perintahkan kamu menghapusnya!
+20040|Sederhana pun tak apa, asal bersama.
+20041|Tidak mungkin, semuanya perlu.
+20042|Sudah mendarat, aku selamat!
+20043|Biar sulit, aku ingin mencoba.
+20044|Ayo, mikrofonnya punyaku
+20045|Tidak akan tahu kalau belum mencoba.
+20046|Film aksi, yang ada ledakannya
+20047|Aku takut ketiduran di teater
+20048|Kalau tidur, kusikut kamu.
+20049|Kuberi waktu seminggu.
+20050|Hmm, baiklah.
+20051|Tidak akan kuizinkan!
+20052|Namanya 'Rumah Damai' saja
+20053|Di mana kamu melihat dirimu sepuluh tahun lagi?
+20054|Karierku belum pasti, tunggu sebentar
+20055|Kejutan! Malam ini aku datang ke laganmu, cari aku di tribun.
+20057|Lihat di laci dasbor!
+20058|Tapi jangan dipecahkan.
+20059|Kuperintahkan kamu menghapusnya
+20060|Aku mendaftarkan sebuah bintang di langit atas namamu.
+20061|Cuma dua jam, jangan berlebihan
+20062|Kamu selalu membela dia.
+20063|Tebusanmu harus bagus ya.
+20064|Tidak pernah, setiap pesan dariku
+20065|Mungkin, tapi jangan sampai kena sanksi.
+20066|Ide bagus, jam sembilan
+20067|Sepertinya pelatih tidak suka padaku
+20068|Gol itu untukmu
+20069|Haha, aku dengarkan.
+20070|Kekasihku yang disiplin.
+20071|Kita ucapkan selamat malam jam sepuluh
+20072|Kamu mau datang ke pesta kelulusan bersamaku?
+20073|Tapi fokus belajar ya
+20074|Sudah menunggumu.
+20075|Hari ini aku memberi tempat duduk di bus ke seorang nenek, dia menciumku.
+20076|Aku pakai yang itu!
+20077|Bisakah kita merawatnya tanpa membuatnya mati?
+20078|Curang, tapi boleh.
+20079|Aku akan mendukungmu sepenuhnya
+20080|Induknya datang, aku melihatnya.
+20081|Kalau kamu sentuh, induknya mungkin menolaknya
+20082|Aku pakai sarung tangan, tenang.
+20083|Kita punya telepati.
+20084|Hanya punyamu.
+20085|Jangan bersaing denganku!
+20086|Tunggu dulu, timbang situasinya
+20087|Peragaan busana dimulai!
+20088|Haha, kamu bikin aku takut.
+20089|Merah muda kalau begitu!
+20090|Dia jadi raja di sekolah!
+20091|Haha, baiklah.
+20092|Bahasaku sepak bola
+20093|Kamu juga milikku.
+20094|Tentu, temani dia
+20095|Aku tahu, nanti kuganti.
+20096|Haha, kalau begitu kuberikan ke ayahku.
+20097|Abaikan, selalu begitu
+20098|Nanti kamu baca.
+20099|Sudah kupotong!
+20100|Babak tambahan bikin kamu juga takut
+20101|Di posisi apa?
+20102|Baiklah, kubatalkan.
+20103|Aku jadi senang waktu ibumu datang.
+20104|Perusak suasana romantis!
+20105|Aku jadi ikon mode!
+20106|Ceritakan, aku penasaran
+20107|Tapi jangan pertanyaan sulit
+20108|Ibuku sayang sekali padamu.
+20109|Ide hammock bagus sekali
+20110|Baiklah, tapi pastikan beres.
+20111|Teknologi akan menyelamatkan kita.
+20112|Tapi ada trofi-trofinya!
+20113|Aku penasaran.
+20114|Kalau kuinjak pakai sepatu bola?
+20115|Mulai sekarang setiap Minggu aku di rumah
+20116|Pasti, setelah karierku selesai
+20117|Berarti mimpi kita ditunda dulu.
+20118|Tapi jauh dari tempat latihan
+20119|Kita baik-baik saja, tidak perlu
+20120|Kita jadi kolektor seni!
+20121|Aku sedang berkemas.
+20122|Setiap detikku milikmu.
+20123|Aku mabuk laut, kamu tahu
+20124|Hatiku meleleh.
+20125|Kita punya tempat rahasia sendiri.
+20126|Aku akan lebih tenang.
+20127|Hati di mana-mana!
+20128|Itu cuma gosip ruang ganti
+20129|Itu akan melindungimu.
+20130|Kadang perlu bersikap tegas
+20131|Sulit, tapi aku bisa.
+20132|Semua penasaran denganmu.
+20133|Kita belahan jiwa.
+20134|Balapan dimulai!
+20135|Kisah kita bisa jadi film
+20136|Aku keren sekali hari itu
+20137|Pose selebrasi golku?
+20138|Tepat pose itu!
+20139|Aku datang Minggu pagi.
+20140|Dan sekarang kamu bintang.
+20141|Hapus video itu sekarang
+20142|Tidak akan, ada di favoritku.
+20143|Kudengarkan berulang-ulang.
+20144|Aku menunggu dengan penasaran.
+20145|Karya bersama!
+20146|Hari ini aku lihat pasangan tua bergandengan tangan, semoga kita juga begitu.
+20147|Di usia delapan puluh pun akan kugenggam tanganmu
+20148|Malam ini kita masing-masing pilih satu bintang, lalu memandanginya saat berjauhan.
+20149|Yang paling terang milik kita
+20150|Kita bayangkan saja.
+20151|Langsung kuterima.
+20152|Pasti terjadi.
+20153|Terasa kok.
+20154|Misalnya yang mana?
+20155|Aku lihat rumah tua yang indah, impianku merenovasinya dan tinggal di sana.
+20156|Aku tahu, tapi bermimpi itu gratis.
+20157|Jangan bertaruh soal aku
+20158|Haha, aku sadar di detik terakhir.
+20159|Kamu akan mengantarku setiap minggu.
+20160|Tapi tidak akan ada waktu untuk kita
+20161|Sebuah restoran menyiapkan meja atas namamu, para pelayan sangat antusias.
+20162|Kamu bintang malam itu.
+20163|Senang sekali mendengarnya.
+20164|Akhirnya bahagia?
+20165|Aku merasakannya.
+20166|Kalau begitu menanglah!
+20167|Persis, tapi tanpa kiper.
+20168|Soal pekerjaan, tidak ada yang lain.
+20169|Kenalkan kami suatu hari
+20170|Tahun depan kita buat dua puluh
+20171|Menurutmu mana yang terbaik?
+20172|Haha, curang.
+20173|Voli pakai kaki?
+20174|Baiklah, jadi wasit saja.
+20175|Tapi kita juga kadang bertengkar
+20176|Laga besok
+20177|Sudah kuduga, pesepakbolaku.
+20178|Akhir bulan sudah di kalender.
+20179|Punyaku juga ulang tahunmu
+20180|Kamu dokterku.
+20181|Haha, mana bisa kutemukan!
+20182|Tidak ada bantuan telepon.
+20183|Pertanyaan apa?
+20184|Aku datang cuma untuk makan
+20185|Hari ini aku memberi petunjuk jalan ke seorang kakek, dia memakai jerseymu dan mendoakanmu.
+20186|Ada hubungannya dengan suara. Itu saja.
+20189|Di lapangan tidak pernah, dalam hidup kadang
+20190|Menurutmu setahun lagi kita akan ingat hari ini?
+20191|Baiklah, kita tunggu sebentar.
+20192|Berakhir bahagia?
+20193|Mungkin kabar baiknya dariku
+20194|Tidak romantis!
+20195|Aku agak kurang enak badan, minggu ini tidak bisa datang ke laganmu.
+20196|Hari ini teman lamaku menelepon setelah bertahun-tahun, cuma karena aku pacarmu.
+20197|Bekas lukanya masih ada
+20198|Bola itu masih di gudang bawah tanah ibuku
+20199|Kamu pelakunya, jangan mengelak!
+20200|Seperti kamu, bro.
+20201|Semua akan melihat kita.
+20202|Aku lupa gerakan terakhirnya
+20203|Pasti idemu!
+20204|Turnamen istana pasir!
+20205|Sejak musim panas itu aku belum masuk laut lagi
+20206|Berarti mereka takut
+20207|Haha, jadi komentator saja.
+20208|Tentu nomor sepuluh, raja.
+20209|Masih terlalu dini, nanti kalau pensiun
+20210|Kalah di gim pun bikin aku bete
+20211|Piala milik kita!
+20212|Aku bawa bet-ku
+20213|Haha, sudah kuduga!
+20214|Potongan pizza terakhir di malam gim milik siapa?
+20215|Baiklah, aku tidak jadi pergi.
+20216|Haha, tangkap saja aku.
+20217|Jarak
+20218|Video klipnya pakai cuplikanmu.
+20219|Pilihan artistik, bro.
+20220|Semua ingin bermain bersamamu.
+20221|Jangan bertengkar ya, haha.
+20222|Tentu, bahkan pakai sosis.
+20223|Ada roti bakar khusus pemain bola?
+20224|Ada latihan, tapi aku tonton videonya
+20225|Selalu, bro.
+20226|Jangan, bro, aku tidak tertarik
+20227|Oke, aku sudah cari alasan.
+20228|Film horor saja!
+20229|Aku datang, bawa bola
+20230|Aku datang, aku yang bayar
+20231|Aku lulus akademi polisi, kamu datang ke wisudaku?
+20232|Carikan, tapi tanpa komisi
+20233|Aku dinobatkan jadi pahlawan.
+20234|Kamu malaikat ya?
+20235|Semoga dia sepertimu.
+20236|Minggu itu aku ada laga tandang
+20237|Aku datang, hadiah pertamamu dariku
+20238|Mesin kopinya legendaris!
+20239|Aku berkunjung setelah musim selesai
+20240|Haha, kamu mau dia jadi pemain bola.
+20241|Kuenya dalam perjalanan.
+20242|Jadi penjamin itu berisiko, maaf
+20243|Langsung kublokir.
+20244|Aku liburan dengan keluarga, setelah itu?
+20245|Teman perjalanan terbaik.
+20246|Musim masih berjalan, aku tidak bisa ambil risiko
+20247|Termosnya aku yang bawa.
+20248|Musim sudah selesai, aku ikut
+20249|Aku datang untuk makan murbei.
+20250|Baiklah, tapi jangan lupa.
+20251|Kamu tidak punya jiwa petualang!
+20252|Main ski dilarang selama musim
+20253|Haha, kuberi tanda tangan palsu.
+20254|Kita memang seperti kembar.
+20255|Baiklah, posisi kedua juga boleh.
+20256|Kamu sportif, bro.
+20257|Pemilik kedai kopi menunggumu.
+20258|Senang mendengarnya
+20259|Pizzanya dalam perjalanan.
+20260|Matikan ponselmu, abaikan
+20261|Fansnya hebat, kami yang kurang
+20262|Siapa? Aku penasaran
+20264|Seorang nenek tujuh puluh tahun!
+20265|Haha, kita berdua payah.
+20266|Oke, kamu yang atur.
+20267|Suaramu membantu.
+20268|Kamu tidak pantas diperlakukan begitu, yang lebih baik akan datang
+20269|Ide bagus!
+20270|Bro, menurutmu aku terlalu tua untuk sepak bola profesional?
+20271|Mimpi tidak kenal usia, coba saja
+20272|Baiklah, tapi aku ingin kamu datang.
+20273|Aku tidak paham seni, tapi aku datang
+20274|Semua orang terharu.
+20275|Ayo, meja VIP milik kita
+20276|Aku menghargainya.
+20277|Bentrok dengan jadwal latihan
+20278|Satu dialog, tapi legendaris.
+20279|Oke, berdiri di latar belakang saja.
+20280|Aku datang, sudah bertahun-tahun
+20281|Semua menanyakanmu.
+20282|Datanglah hari Sabtu
+20283|Oke, aku penasaran.
+20284|Aku mengadopsi anjing, namanya Gol.
+20285|Dia langsung suka padamu.
+20286|Mereka menyayangimu, bro.
+20287|Coba saja, tapi hati-hati
+20288|Gol itu universal, bro.
+20289|Haha, sedikit.
+20290|Dia akan memajangnya di dinding.
+20291|Jadilah pemanduku.
+20292|Haha, kamu jadi keren.
+20293|Aku ikut kalau kamu pakai helm
+20294|Helmnya ada dua.
+20295|Aku datang untuk mencobanya
+20296|Aku mau jadi rekanan
+20297|Bro, bukannya iri, tapi kadang aku ingin menjalani hidupmu.
+20298|Tentu saja.
+20299|Acaranya apa?
+20300|Mulai sekarang kita berpakaian kembar
+20301|Rekor milik kita!
+20302|Di rumahku, semua datang
+20303|Kalkunnya dari kamu!
+20304|Tahun ini aku rayakan dengan tenang bersama keluarga
+20305|Tidak cocok dengan jadwal latihanku
+20306|Haha, sudah habis.
+20307|Aku jadi profesional!
+20308|Latihan juga boleh.
+20309|Organik total, dengan cinta.
+20310|Tahun depan.
+20311|Satu Kiper, satu Penyerang
+20312|Di dam pun aku menang.
+20313|Helmnya hadiah dariku.
+20314|Haha, datang diam-diam saja.
+20315|Bro sayuran.
+20316|Tidak bisa, bro, aku tidak makan malam-malam
+20317|Teladan kedisiplinan.
+20318|Ayo ke sana untuk berpamitan
+20319|Ayo minta resepnya agar tetap ada
+20320|Kafeinnya sedikit saja
+20321|Ada versi tanpa kafein juga.
+20322|Langkah raja!
+20323|Kamu pantas, bro.
+20324|Kamu profesional.
+20325|Bersama menyusuri jalan pantai!
+20326|Haha, alasan.
+20327|Jantungku hampir berhenti
+20328|Mimpiku jadi profesional!
+20329|Itulah semangat fair play!
+20330|Aku pasti datang
+20331|Bro, aku menemukan video pertandingan kampung dulu, kamu umur dua belas.
+20332|Bisakah aku mengimbangi kecepatanmu?
+20333|Aku gemetar ketakutan
+20334|Akhir pekan ini, bawa sarung tinjunya.
+20335|Bro, aku belajar berenang di usia tiga puluh!
+20336|Haha, minggu pertama iya.
+20337|Kalau begitu tunggu.
+20338|Tunggu, belum selesai.
+20339|Jangan lupa dialogmu
+20340|Sudah hafal, tenang.
+20341|Haha, sombong.
+20342|Haha, setia.
+20343|Mereka menunggumu.
+20344|Tepat momen itu!
+20345|Pertanyaan apa?
+20346|Usia berapa kamu mencetak gol pertama.
+20347|Haha, aku tahu, maafkan aku.
+20348|Ibumu jadi manajerku saja
+20349|Nanti kita bahas.
+20350|Aku selalu menemukan kesalahan di film sepak bola
+20351|Ayo beri selamat, membanggakan
+20352|Keuntungannya untuk kampung
+20353|Selamat, aku bangga
+20354|Kita video call setiap minggu.
+20355|Ada videonya, tonton!
+20356|Seperti mimpi buruk
+20357|Mungkin setelah pensiun
+20358|Pizzanya aku yang traktir.
+20359|Setiap orang punya pendapat sendiri
+20360|Haha, kurang tidur.
+20361|Pertanyaannya apa?
+20362|Usia berapa kamu jadi profesional.
+20363|Oke, lain hari.
+20364|Semua menunggumu.
+20365|Mungkin dia mau mendengarmu.
+20366|Jangan malu, semua bangga padamu.
+20367|Haha, jadi kiper di gim saja.
+20368|Ayo bawakan dia makanan
+20369|Haha, tidak bisa, punyaku!
+20370|Haha, dua orang awam.
+20371|Video pun bisa jadi promosi.
+20372|Makasih, bro.
+20373|Pelatih pun ikut menari
+20374|Hari ini aku bertemu fansmu, umurnya tujuh puluh dan selalu menonton laganmu.
+20375|Kadang kamu tidak meneleponku, tapi kamu baik
+20376|Haha, kamulah trennya.
+20377|Haha, sepeda saja kalau begitu.
+20378|Ayo melayat ke keluarganya
+20379|Hari ini ada bayi yang tertawa saat melihatmu di TV!
+20380|Kenapa, bro? Kenapa?
+20383|Profesional!
+20384|Haha, tetap kumakan
+20385|Nama siapa?
+20386|Jerseynya legendaris.
+20387|Sudah kuberitahu hotelnya.
+20388|Lucu, tapi menyeramkan.
+20389|Hari ini seorang nenek bercerita tentang kamu waktu main bola di kampung.
+20390|Nenek yang mana?
+20391|Maafkan aku, bro.
+20392|Bro, dengarkan aku!
+20393|Lututku tidak mengizinkan.
+20394|Jadi wasit saja.
+20395|Mungkin agak mengharukan.
+20396|Sudah kurekam, dengarkan.
+20397|Barbeque, barbeque biasa saja
+20398|Kamu pasti menemukanku, bro.
+20399|Hari ini di kampung dibuka warung teh dengan namamu!
+20400|Bro, lain kali kamu ke pemusatan latihan, tinggalkan pesan suara untukku.
+20401|Kubilang yang terbaik.
+20402|Ya, tapi sahabat membantuku menemukan jalan
+20403|Sepak bola selalu menjagaku di jalur
+20404|Aku datang, jadi pemanduku ya
+20405|Haha, dia ingin jadi kiper.

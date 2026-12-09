@@ -82,7 +82,7 @@
         { id: 'class', t: 'Yoga dersi', ic: '🧘', at: 'm3', seat: 0, pose: 'sunbathe', lie: true, usd: 25, wk: 0.004, d: () => 'Enerji +4 · Moral +3 · Dayanıklılık',
           run: (r) => { r.en(4); r.mo(3); soft(r, 'stamina', 0.3); } },
         { id: 'med', t: 'Meditasyon', ic: '🕯️', at: 'cush1', seat: 0, pose: 'sit', d: () => 'Moral +4', run: (r) => { r.mo(4); } },
-        { id: 'stretch', t: 'Esneme ve nefes', ic: '🤸', at: [11, 4], face: PI, pose: 'lift', d: () => 'Enerji +3 · Moral +1', run: (r) => { r.en(3); r.mo(1); } },
+        { id: 'stretch', t: 'Esneme ve nefes', ic: '🤸', at: [11, 4], face: PI, pose: 'stretch', d: () => 'Enerji +3 · Moral +1', run: (r) => { r.en(3); r.mo(1); } },
         { id: 'couple', t: 'Sevgilinle çift yogası', ic: '💞', at: 'duo', seat: 0, pose: 'sunbathe', lie: true, with: [['gf', 1]], ok: () => !!gf(), usd: 40, wk: 0.005, d: () => 'İlişki +3 · Moral +2',
           run: (r) => { love(r, 3); r.mo(2); } },
         { id: 'tea', t: 'Bitki çayı iç', ic: '🍵', at: 'tea', pose: 'drink', usd: 5, d: () => 'Enerji +2 · Moral +1', run: (r) => { r.en(2); r.mo(1); } },
@@ -116,7 +116,7 @@
             const fat = Math.max(6, Math.min(20, Math.round(22 - fit * 0.15)));
             r.push(`${T2('Yağ oranı')} %${fat}`); r.mo(2);
           } },
-        { id: 'snack', t: 'Sağlıklı atıştırmalık', ic: '🍎', at: 'shelf', pose: 'idle', usd: 10, d: () => 'Enerji +3', run: (r) => { r.en(3); } },
+        { id: 'snack', t: 'Sağlıklı atıştırmalık', ic: '🍎', at: 'shelf', pose: 'snack', usd: 10, d: () => 'Enerji +3', run: (r) => { r.en(3); } },
       ],
     },
     tattoo: {
@@ -141,7 +141,7 @@
       acts: [
         { id: 'ink', t: 'Dövme yaptır', ic: '🖋️', at: 'ch1', seat: 0, pose: 'sit', ui: 'tattoo', npc: 'ar', npcPose: 'cook', usd: 150, wk: 0.01, d: () => 'Yer ve desen seç · Moral +4 · Ün +0.2',
           run: (r) => { r.mo(4); fame(r, 0.2); post('daily', ['Yeni dövmem hazır. Anlamı bende saklı.', 'Mürekkep ve sabır: yeni dövme!', 'Bir hikâye daha tenimde.'], 1.3); } },
-        { id: 'designs', t: 'Desen kataloğuna bak', ic: '📖', at: 'flash', pose: 'idle', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'designs', t: 'Desen kataloğuna bak', ic: '📖', at: 'flash', pose: 'read', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
         { id: 'chat', t: 'Dövme sanatçısıyla sohbet et', ic: '💬', at: 'npc:ar', pose: 'talk', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
       ],
     },
@@ -169,9 +169,9 @@
         { id: 'team', t: 'Takım arkadaşlarınla oyna', ic: '🎮', at: 'sofa', seat: 1, pose: 'sit', with: [['mate', 0], ['mate', 2]], ok: pro, usd: 20, wk: 0.003, d: () => 'Takım +3 · Moral +3',
           run: (r) => { rel(r, 'team', 3, 'Takım'); r.mo(3); } },
         { id: 'friends', t: 'Arkadaşlarınla turnuva', ic: '🎮', at: 'sofa', seat: 1, pose: 'sit', with: [['mate', 0], ['mate', 2]], ok: () => !pro(), usd: 10, d: () => 'Moral +4', run: (r) => { r.mo(4); } },
-        { id: 'arcade', t: 'Atari makinesi', ic: '👾', at: 'arc1', pose: 'watch', usd: 3, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'arcade', t: 'Atari makinesi', ic: '👾', at: 'arc1', pose: 'arcade', usd: 3, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
         { id: 'race', t: 'Yarış simülatörü', ic: '🏎️', at: 'rs1', seat: 0, pose: 'sit', usd: 10, d: () => 'Moral +3 · Enerji -2', run: (r) => { r.mo(3); tired(r, 2); } },
-        { id: 'hockey', t: 'Hava hokeyi', ic: '🏒', at: 'ahock', pose: 'watch', usd: 3, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
+        { id: 'hockey', t: 'Hava hokeyi', ic: '🏒', at: 'ahock', pose: 'arcade', usd: 3, d: () => 'Moral +2', run: (r) => { r.mo(2); } },
       ],
     },
     cinema: {
@@ -203,7 +203,7 @@
         { id: 'solo', t: 'Film izle', ic: '🎬', at: 'rA', seat: 2, pose: 'sit', usd: 12, d: () => 'Moral +3 · Enerji +1', run: (r) => { r.mo(3); r.en(1); } },
         { id: 'vip', t: 'VIP koltukta film', ic: '🛋️', at: 'vip', seat: 0, pose: 'sit', with: [['gf', 1]], usd: 60, wk: 0.006, d: () => (gf() ? 'Moral +4 · Enerji +3 · İlişki +2' : 'Moral +4 · Enerji +3'),
           run: (r) => { r.mo(4); r.en(3); love(r, 2); } },
-        { id: 'popcorn', t: 'Mısır ve içecek al', ic: '🥤', at: 'pop', pose: 'drink', usd: 8, d: () => 'Enerji +2 · Moral +1', run: (r) => { r.en(2); r.mo(1); } },
+        { id: 'popcorn', t: 'Mısır ve içecek al', ic: '🥤', at: 'pop', pose: 'snack', usd: 8, d: () => 'Enerji +2 · Moral +1', run: (r) => { r.en(2); r.mo(1); } },
         { id: 'premiere', t: 'Film galasında kırmızı halı', ic: '🌟', at: [11, 9], face: 0, pose: 'wave', ok: pro, d: () => 'Ün +0.4 · Moral +2',
           run: (r) => { fame(r, 0.4); r.mo(2); post('daily', ['Gala gecesi! Harika bir filmdi.', 'Kırmızı halıda güzel bir akşam.', 'Sinema ve futbol: ikisi de tutku.'], 1.4); } },
       ],
@@ -244,7 +244,7 @@
         { id: 'hoops', t: 'Pota atışı yap', ic: '⛹️', at: [17, 7], face: PI / 2, pose: 'cheer', d: () => 'Moral +2', run: (r) => { r.mo(2); } },
         { id: 'meet', t: 'Basketbolcularla tanış', ic: '🤝', at: 'npc:p1', pose: 'talk', ok: () => pro() || fameOk(), d: () => 'Ün +0.2 · Moral +2',
           run: (r) => { fame(r, 0.2); r.mo(2); post('daily', ['Parkenin yıldızlarıyla tanıştım.', 'Spor her dalıyla güzel.'], 1.2); } },
-        { id: 'snack', t: 'Büfeden atıştırmalık', ic: '🌭', at: 'snack', pose: 'drink', usd: 8, d: () => 'Enerji +2 · Moral +1', run: (r) => { r.en(2); r.mo(1); } },
+        { id: 'snack', t: 'Büfeden atıştırmalık', ic: '🌭', at: 'snack', pose: 'snack', usd: 8, d: () => 'Enerji +2 · Moral +1', run: (r) => { r.en(2); r.mo(1); } },
       ],
     },
   };

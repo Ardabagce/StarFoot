@@ -93,6 +93,7 @@ const Home3D = (() => {
     sleep: { p: 'lie', on: true }, rest: { p: 'sit', on: true, dz: 0.08 }, game: { p: 'sit', on: true, dz: 0.05, only: ['gamechair'] },
     run: { p: 'run', on: true, only: ['treadmill'] }, lift: { p: 'lift' }, shoot: { p: 'kick' }, music: { p: 'play' }, trophy: { p: 'cheer' }, jersey: { p: 'cheer' },
     cook: { p: 'cook' }, breakfast: { p: 'cook' }, tv: { p: 'watch' }, calm: { p: 'watch' }, video: { p: 'watch' }, pool: { p: 'watch' }, speaker: { p: 'wave' },
+    eat: { p: 'snack' }, coffee: { p: 'drink' }, chess: { p: 'think' }, read: { p: 'read' }, dress: { p: 'dress' }, bar: { p: 'barista' }, shower: { p: 'shower' }, bath: { p: 'shower' }, ice: { p: 'cold' },
   };
   // eşyanın tercih ettiği oda
   const PREF = {

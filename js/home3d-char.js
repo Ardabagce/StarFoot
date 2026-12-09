@@ -74,7 +74,9 @@
   function rgb(h) { h = String(h || '#000000').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
   var SIDES = [1, -1]; // index 0 = left (+x), index 1 = right (-x)
-  var KEYS = ['rpx', 'rpy', 'rpz', 'rrx', 'rry', 'rrz', 'px', 'py', 'pz', 'sx', 'sy', 'sz', 'nx', 'ny', 'nz', 'hx', 'hy', 'hz', 'gtr', 'ball', 'fork', 'cup', 'phone'];
+  var KEYS = ['rpx', 'rpy', 'rpz', 'rrx', 'rry', 'rrz', 'px', 'py', 'pz', 'sx', 'sy', 'sz', 'nx', 'ny', 'nz', 'hx', 'hy', 'hz', 'gtr', 'ball', 'fork', 'cup', 'phone',
+    // ek eşyalar (aktiviteye göre elde / önde görünür)
+    'book', 'bag', 'pen', 'paper', 'club', 'knife', 'mic', 'paddle', 'tray', 'snack', 'db', 'jug', 'lcup'];
   var OUTFITS = { kit: 1, casual: 1, shirt: 1, dress: 1, waiter: 1, swim: 1, apron: 1 };
   var MALE_ONLY = { short: 1, buzz: 1, side: 1, mohawk: 1, bald: 1 };
   // 3D saç modelleri (2D'dekiler de dahil; bilinmeyen -> short)
@@ -1422,6 +1424,99 @@
     var cup = M(new T.CylinderGeometry(0.038, 0.032, 0.1, 14), MAT('#f4f1ea', 0.35), hold, 0.045, -0.005, 0.01); cup.rotation.x = PI / 2;
     var phone = M(new T.BoxGeometry(0.075, 0.008, 0.15), MAT('#141518', 0.3, { metal: 0.3 }), hold, 0.022, -0.01, 0.045); phone.rotation.z = PI / 2;
     fork.visible = cup.visible = phone.visible = false;
+    // --- ek eşyalar: sağ el (hold) ve sol el (hold0) tutucuları; büyük eşyalar gövde (spine) önünde ---
+    var hold0 = G(wr[0], 0, -0.065, 0);
+    var PROPS = {};
+    (function () {
+      var mPaper = MAT('#f3efe4', 0.8), mInk = MAT('#1d2b5a', 0.6), mMetal = MAT('#c8ccd2', 0.3, { metal: 0.7 }), mBlack = MAT('#18191c', 0.5);
+      var mGold = MAT('#d8b25a', 0.35, { metal: 0.6 }), mRed = MAT('#c8102e', 0.6), mWhite = MAT('#f4f1ea', 0.4);
+      // kitap: gövdenin önünde, yüze doğru eğik açık kitap (iki kapak + sayfalar)
+      var book = G(spine, 0, 0.3, 0.33); book.rotation.x = -1.0; book.scale.setScalar(1.3);
+      M(merge([[new T.BoxGeometry(0.115, 0.165, 0.008), mtx(0.058, 0, 0, 0, 0.18)], [new T.BoxGeometry(0.115, 0.165, 0.008), mtx(-0.058, 0, 0, 0, -0.18)]]), MAT('#1f4f86', 0.6), book, 0, 0, 0);
+      M(merge([[new T.BoxGeometry(0.105, 0.155, 0.012), mtx(0.055, 0, 0.008, 0, 0.18)], [new T.BoxGeometry(0.105, 0.155, 0.012), mtx(-0.055, 0, 0.008, 0, -0.18)]]), mPaper, book, 0, 0, 0);
+      PROPS.book = book;
+      // alışveriş poşeti: sol elden aşağı sarkar (sap + gövde)
+      var bag = G(hold0, 0, 0, 0);
+      M(new T.BoxGeometry(0.2, 0.23, 0.08), MAT('#e8c26a', 0.7), bag, 0, -0.17, 0);
+      M(new T.TorusGeometry(0.035, 0.006, 6, 12, PI), mBlack, bag, 0, -0.055, 0);
+      PROPS.bag = bag;
+      // kalem (sağ el) ve kâğıt (gövde önünde, sol elin üstünde)
+      var pen = G(hold, 0.01, 0, 0.0); M(new T.CylinderGeometry(0.006, 0.004, 0.13, 6), mInk, pen, 0, 0, 0.02).rotation.x = PI / 2; PROPS.pen = pen;
+      var paper = G(spine, 0.05, 0.24, 0.36); paper.rotation.x = -1.15; M(new T.BoxGeometry(0.18, 0.24, 0.004), mPaper, paper, 0, 0, 0); PROPS.paper = paper;
+      // golf sopası: başparmak yönünde (+z) uzanır
+      var club = G(hold, 0.012, 0, 0);
+      M(new T.CylinderGeometry(0.009, 0.006, 0.9, 6), mMetal, club, 0, 0, -0.42).rotation.x = PI / 2;
+      M(new T.CylinderGeometry(0.013, 0.013, 0.2, 6), mBlack, club, 0, 0, -0.04).rotation.x = PI / 2;
+      M(new T.BoxGeometry(0.1, 0.03, 0.05), mMetal, club, 0.03, 0, -0.87);
+      PROPS.club = club;
+      // pasta bıçağı
+      var knife = G(hold, 0.012, 0, 0);
+      M(new T.BoxGeometry(0.02, 0.02, 0.1), mWhite, knife, 0, 0, 0.0);
+      M(new T.BoxGeometry(0.004, 0.035, 0.2), mMetal, knife, 0, 0.005, -0.15);
+      PROPS.knife = knife;
+      // mikrofon
+      var mic = G(hold, 0.015, 0, 0);
+      M(new T.CylinderGeometry(0.016, 0.012, 0.16, 8), mBlack, mic, 0, 0, 0.03).rotation.x = PI / 2;
+      M(new T.SphereGeometry(0.026, 10, 8), MAT('#3a3d44', 0.4, { metal: 0.5 }), mic, 0, 0, 0.12);
+      PROPS.mic = mic;
+      // açık artırma küreği
+      var paddle = G(hold, 0.012, 0, 0);
+      M(new T.CylinderGeometry(0.008, 0.008, 0.16, 6), MAT('#8a5a2b', 0.6), paddle, 0, 0, 0.05).rotation.x = PI / 2;
+      var pd = M(new T.CylinderGeometry(0.075, 0.075, 0.008, 16), mWhite, paddle, 0, 0, 0.19); pd.rotation.z = PI / 2;
+      M(new T.CylinderGeometry(0.05, 0.05, 0.01, 16), mRed, paddle, 0, 0, 0.19).rotation.z = PI / 2;
+      PROPS.paddle = paddle;
+      // tepsi: sol el üstünde, gövde önünde düz (garson)
+      var tray = G(spine, 0.2, 0.43, 0.25);
+      M(new T.CylinderGeometry(0.15, 0.15, 0.012, 18), MAT('#b9bcc2', 0.3, { metal: 0.6 }), tray, 0, 0, 0);
+      M(new T.CylinderGeometry(0.022, 0.018, 0.08, 10), MAT('#d9eef5', 0.1), tray, 0.05, 0.045, 0.03);
+      M(new T.CylinderGeometry(0.022, 0.018, 0.08, 10), MAT('#e8a23a', 0.3), tray, -0.05, 0.045, -0.02);
+      PROPS.tray = tray;
+      // mısır / atıştırmalık kutusu (sol el önünde)
+      var snack = G(hold0, -0.075, -0.01, 0.0);
+      M(new T.CylinderGeometry(0.05, 0.038, 0.1, 10), mRed, snack, 0, 0, 0);
+      M(new T.SphereGeometry(0.048, 10, 6, 0, 2 * PI, 0, PI / 2), MAT('#f6e3a1', 0.8), snack, 0, 0.045, 0);
+      PROPS.snack = snack;
+      // dambıllar (iki el)
+      PROPS.db = [hold, hold0].map(function (h) {
+        var d = G(h, 0.01, 0, 0);
+        M(new T.CylinderGeometry(0.011, 0.011, 0.16, 6), mMetal, d, 0, 0, 0).rotation.x = PI / 2;
+        [-0.065, 0.065].forEach(function (z) { M(new T.CylinderGeometry(0.035, 0.035, 0.03, 10), mBlack, d, 0, 0, z).rotation.x = PI / 2; });
+        return d;
+      });
+      // sürahi (sağ el) ve tezgâhtaki bardak (barista)
+      var jug = G(hold, 0.08, -0.01, 0.0);
+      M(new T.CylinderGeometry(0.034, 0.038, 0.11, 12), mMetal, jug, 0, 0, 0);
+      M(new T.BoxGeometry(0.012, 0.03, 0.03), mMetal, jug, 0, 0.04, 0.04);
+      PROPS.jug = jug;
+      var lcup = G(hold0, -0.065, -0.005, 0.0);
+      M(new T.CylinderGeometry(0.036, 0.03, 0.085, 12), mWhite, lcup, 0, 0, 0);
+      PROPS.lcup = lcup;
+    })();
+    var _ha = new T.Vector3(), _hb = new T.Vector3();
+    // kitap/kâğıt her karede ellerin gerçek konumuna göre yerleşir: eller kenarı tutar, sayfaların içine girmez
+    var _q0 = new T.Quaternion();
+    // elde tutulan kap (mısır kutusu, bardak) elin açısı ne olursa olsun dik durur
+    function upright(obj) { obj.parent.getWorldQuaternion(_q0); obj.quaternion.copy(_q0.invert()); g.getWorldQuaternion(_q0); obj.quaternion.multiply(_q0); }
+    function propFit(o) {
+      if (o.snack > 0.5 || o.lcup > 0.5 || o.jug > 0.5) { g.updateMatrixWorld(true); if (o.snack > 0.5) upright(PROPS.snack); if (o.lcup > 0.5) upright(PROPS.lcup); if (o.jug > 0.5) upright(PROPS.jug); }
+      if (o.book <= 0.5 && o.paper <= 0.5) return;
+      g.updateMatrixWorld(true);
+      hold0.getWorldPosition(_ha); hold.getWorldPosition(_hb); spine.worldToLocal(_ha); spine.worldToLocal(_hb);
+      if (o.book > 0.5) {
+        var bk = PROPS.book, dx = _ha.x - _hb.x, dy = _ha.y - _hb.y, dz = _ha.z - _hb.z, dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        var w = clamp(dist - 0.012, 0.12, 0.36); // iki sayfanın toplam genişliği (eller kenarın hemen dışında)
+        bk.position.set((_ha.x + _hb.x) / 2, (_ha.y + _hb.y) / 2 + 0.035, (_ha.z + _hb.z) / 2 + 0.01);
+        bk.rotation.set(-1.0, 0, Math.atan2(dy, dx) * 0.5);
+        bk.scale.set(w / 0.23, 1.3, 1.3);
+      }
+      if (o.paper > 0.5) PROPS.paper.position.set(_ha.x - 0.11, _ha.y + 0.025, _ha.z + 0.01);
+    }
+    function propVis(o) {
+      Object.keys(PROPS).forEach(function (k) {
+        var on = o[k] > 0.5, p = PROPS[k];
+        if (Array.isArray(p)) p.forEach(function (x) { x.visible = on; }); else p.visible = on;
+      });
+    }
     var ballTex = ctex(128, 64, function (c, w, h) {
       c.fillStyle = '#f4f4f4'; c.fillRect(0, 0, w, h); c.fillStyle = '#1b1b1f';
       for (var yy = 0; yy < 3; yy++) for (var xx = 0; xx < 5; xx++) {
@@ -1513,8 +1608,11 @@
       o.hx = run ? 0 : -0.01 * b2;
       for (var j = 0; j < 2; j++) o['lx' + j] -= o.px;
     }
+    // oturan pelvisin oturak yüzeyinin üstündeki yüksekliği (gövde biriminde): kalça altı tam oturak yüzeyine gelir, içine gömülmez
+    var SIT_UP = 0.13;
     function sitLegs(o) {
-      var d = (seatH / K + 0.08), th = Math.asin(clamp((0.5 - d) / 0.43, -0.55, 0.9));
+      // yüksek oturak (bar taburesi, veranda bankı): uyluk oturağın ön kenarından aşağı inmez, baldır sarkar
+      var d = (seatH / K + SIT_UP), th = Math.asin(clamp((0.5 - d) / 0.43, -0.3, 0.9));
       o.rpy = d - 0.93; o.rpz = 0; o.px = 0;
       SIDES.forEach(function (s, i) {
         o['lx' + i] = -PI / 2 - th; o['kx' + i] = PI / 2 + th; o['fx' + i] = d > 0.5 ? Math.min(0.35, (d - 0.5) * 2) : 0;
@@ -1522,7 +1620,7 @@
       });
     }
     function handOnThigh(o, i) { var s = SIDES[i]; ik(o, i, s * 0.1, -0.015, 0.23, s * 0.8, -0.2, -0.5); o['wx' + i] = 0.25; }
-    function tableY() { return (seatH + 0.33 - (seatH + 0.08 * K) - 0.1 * K) / K; } // wrist y (spine space) just above a table at seatH+0.30
+    function tableY() { return (seatH + 0.33 - (seatH + SIT_UP * K) - 0.1 * K) / K; } // wrist y (spine space) just above a table at seatH+0.30
     function lieBase(o, t) {
       o.rrx = -PI / 2; o.rpy = lieH / K + 0.122; o.rpz = (kid ? 0.74 : 0.9) / K;
       var br = Math.sin(t * 1.3);
@@ -1622,6 +1720,7 @@
           o['ax' + i] = -0.12 - 0.15 * c; o['az' + i] = s * 0.22; o['ay' + i] = 0;
           o['ex' + i] = -0.25 - 2.05 * c; o['wx' + i] = -0.25 * c;
         });
+        o.db = 1;
       },
       play: function (o, t) {
         o.gtr = 1; o.nx = 0.3; o.hy = -0.15 + Math.sin(t * 2.2) * 0.04; o.hz = 0.1; o.sx = 0.05;
@@ -1684,6 +1783,233 @@
         o.hy = -0.12; o.hz = -0.06; o.sz = 0.04; o.nx = 0.05;
         o.az0 = 0.12; o.ex0 = -0.2; o.lz0 = 0.04; o.kx1 = 0.12; o.lx1 = -0.06;
       },
+      // ---------- aktivite pozları (eşyalarla) ----------
+      // kitap okuma: iki el kitabı tutar, baş aşağı, arada sayfa çevirir
+      read: function (o, t) {
+        POSES.idle(o, t);
+        var pg = kf((t % 6) / 6, [[0, 0], [0.82, 0], [0.88, 1], [0.95, 0], [1, 0]]);
+        o.hy *= 0.15; o.hx = 0.32; o.nx = 0.12; o.sx += 0.03;
+        ik(o, 0, 0.16, 0.22, 0.29, 1, -1, -0.4); o.wx0 = -0.3; o.wz0 = 0.5;
+        ik(o, 1, -0.16 + pg * 0.15, 0.22 + pg * 0.06, 0.29 + pg * 0.03, -1, -1, -0.4); o.wx1 = -0.3; o.wz1 = -0.5;
+        o.book = 1;
+      },
+      sitread: function (o, t) {
+        sitLegs(o);
+        var pg = kf((t % 6) / 6, [[0, 0], [0.82, 0], [0.88, 1], [0.95, 0], [1, 0]]);
+        o.sx = 0.06; o.nx = 0.12; o.hx = 0.32; o.hy = Math.sin(t * 0.2) * 0.05;
+        ik(o, 0, 0.16, 0.22, 0.29, 1, -1, -0.4); o.wx0 = -0.3; o.wz0 = 0.5;
+        ik(o, 1, -0.16 + pg * 0.15, 0.22 + pg * 0.06, 0.29 + pg * 0.03, -1, -1, -0.4); o.wx1 = -0.3; o.wz1 = -0.5;
+        o.book = 1;
+      },
+      // oturarak içme ve atıştırma (kafe sandalyesi, bar taburesi)
+      sitdrink: function (o, t) {
+        sitLegs(o);
+        var u = (t % 4.2) / 4.2, m = kf(u, [[0, 0], [0.45, 0], [0.6, 1], [0.78, 1], [0.92, 0], [1, 0]]);
+        o.sx = -0.04 - 0.04 * m; o.nx = 0.06; o.hx = -0.22 * m + 0.02; o.hy = Math.sin(t * 0.3) * 0.2 * (1 - m);
+        handOnThigh(o, 0);
+        ik(o, 1, -0.13 + m * 0.09, 0.12 + m * 0.36, 0.28 - m * 0.08, -0.7, -0.7, -0.2); o.wx1 = -0.1 - m * 0.5;
+        o.cup = 1;
+      },
+      sitsnack: function (o, t) {
+        sitLegs(o);
+        var u = (t % 3.2) / 3.2, m = kf(u, [[0, 0], [0.3, 0], [0.48, 1], [0.62, 1], [0.8, 0], [1, 0]]);
+        o.sx = -0.02; o.nx = 0.06; o.hx = 0.12 - m * 0.1;
+        ik(o, 0, 0.11, 0.13, 0.3, 1, -1, -0.3); o.wx0 = -0.5;
+        ik(o, 1, -0.02 + (1 - m) * 0.1, 0.22 + m * 0.24, 0.33 - m * 0.13, -1, -0.8, -0.3); o.wx1 = -0.4 - m * 0.4;
+        o.snack = 1;
+      },
+      // alışveriş: rafları süzer, arada bir ürüne uzanır; sol elde poşet
+      browse: function (o, t) {
+        POSES.idle(o, t);
+        var u = (t % 5) / 5, r = kf(u, [[0, 0], [0.45, 0], [0.6, 1], [0.8, 1], [0.95, 0], [1, 0]]);
+        o.hy = Math.sin(t * 0.5) * 0.45 * (1 - r) - r * 0.25; o.hx = 0.08 + r * 0.06; o.sy = -r * 0.12;
+        ik(o, 1, -0.16 + r * 0.04, -0.07 + r * 0.39, 0.07 + r * 0.41, -0.4, -1, 0); o.wx1 = -0.2 * r;
+        o.az0 = 0.16; o.ex0 = -0.12; o.ax0 = 0.02;
+        o.bag = 1;
+      },
+      // seyretme: eller arkada bağlı, yavaşça etrafa bakar
+      look: function (o, t) {
+        POSES.idle(o, t);
+        o.hy = Math.sin(t * 0.35) * 0.5; o.hx = -0.04 + Math.sin(t * 0.6) * 0.03; o.sx = -0.03;
+        ik(o, 0, 0.07, -0.04, -0.13, 1, 0, -1); o.wx0 = 0.2;
+        ik(o, 1, -0.07, -0.04, -0.13, -1, 0, -1); o.wx1 = 0.2;
+      },
+      // düşünme: el çenede, diğer kol göğüste
+      think: function (o, t) {
+        POSES.idle(o, t);
+        var tap = Math.max(0, Math.sin(t * 1.1)) * 0.015;
+        o.hx = 0.08; o.hy = Math.sin(t * 0.3) * 0.15; o.hz = 0.06;
+        ik(o, 1, -0.02, 0.47 + tap, 0.17, -1, -1, 0); o.wx1 = -0.6;
+        ik(o, 0, -0.06, 0.25, 0.17, 1, -1, 0.2); o.wx0 = 0.1;
+      },
+      // telefona bakma: iki elle tutar, başparmakla dokunur
+      phone: function (o, t) {
+        POSES.idle(o, t);
+        var tap = Math.max(0, Math.sin(t * 6)) * 0.012;
+        o.hy *= 0.15; o.hx = 0.3; o.nx = 0.1;
+        ik(o, 1, -0.03, 0.27 + tap, 0.3, -1, -1, -0.3); o.wx1 = -0.9; o.wz1 = -0.4;
+        ik(o, 0, 0.06, 0.25, 0.29, 1, -1, -0.3); o.wx0 = -0.5;
+        o.phone = 1;
+      },
+      // imza: sol el kâğıdı tutar, sağ el kalemle yazar
+      sign: function (o, t) {
+        POSES.idle(o, t);
+        var w = t * 7, wr2 = Math.floor(t / 2.6) % 2;
+        o.hy *= 0.1; o.hx = 0.35; o.nx = 0.1; o.sx += 0.08;
+        ik(o, 0, 0.1, 0.23, 0.36, 1, -1, -0.3); o.wx0 = -0.3;
+        ik(o, 1, -0.0 + Math.sin(w) * 0.03 + wr2 * 0.02, 0.27 + Math.cos(w * 1.3) * 0.012, 0.37, -1, -1, -0.2); o.wx1 = -0.8;
+        o.pen = 1; o.paper = 1;
+      },
+      sitsign: function (o, t) {
+        sitLegs(o);
+        var w = t * 7, ty = tableY();
+        o.sx = 0.12; o.nx = 0.1; o.hx = 0.3;
+        ik(o, 0, 0.12, ty + 0.02, 0.34, 1, -1, -0.3); o.wx0 = -0.3;
+        ik(o, 1, -0.03 + Math.sin(w) * 0.03, ty + 0.04 + Math.cos(w * 1.3) * 0.012, 0.36, -1, -1, -0.2); o.wx1 = -0.8;
+        o.pen = 1;
+      },
+      // pasta kesme: bıçak aşağı iner, sol el destek
+      cut: function (o, t) {
+        var u = (t % 2.6) / 2.6, d = kf(u, [[0, 0], [0.25, 0], [0.5, 1], [0.7, 1], [0.9, 0], [1, 0]]);
+        o.sx = 0.18 + d * 0.06; o.nx = 0.08; o.hx = 0.3;
+        ik(o, 1, -0.06, 0.26 - d * 0.14, 0.4, -1, -0.6, -0.2); o.wx1 = -0.4; o.wz1 = -0.2;
+        ik(o, 0, 0.13, 0.17, 0.36, 1, -1, -0.3); o.wx0 = -0.2;
+        SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.06; o['kx' + i] = 0.06; o['lx' + i] = -0.04; });
+        o.knife = 1;
+      },
+      // golf vuruşu: hazırlık, geri savuruş, vuruş, takip
+      golf: function (o, t) {
+        var u = (t % 4) / 4;
+        var sw = kf(u, [[0, 0], [0.2, 0], [0.45, 1], [0.55, 1], [0.62, 0], [0.7, -1], [0.92, -1], [1, 0]]); // -1 takip, 1 geri savuruş
+        var hx = sw > 0 ? -0.3 * sw : -0.3 * sw, hy = -0.02 + Math.abs(sw) * 0.52, hz = 0.3 - Math.abs(sw) * 0.2;
+        o.sy = -sw * 0.3; o.py = -sw * 0.34; o.sx = 0.32 - Math.abs(sw) * 0.18; o.nx = 0.05; o.hx = 0.25 - Math.min(0, sw) * -0.15;
+        o.hy = sw * 0.45;
+        ik(o, 1, hx - 0.02, hy, hz, -0.5, -1, -0.2); ik(o, 0, hx + 0.03, hy + 0.01, hz, 0.5, -1, -0.2);
+        o.wx0 = o.wx1 = -0.3; o.wz1 = 0.4; o.wz0 = -0.4;
+        SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.12; o['kx' + i] = 0.18; o['lx' + i] = -0.12; o['fx' + i] = -0.06; });
+        o.rpy = -0.03;
+        o.club = 1;
+      },
+      // esneme: yukarı uzan, yanlara eğil, öne eğil
+      stretch: function (o, t) {
+        var u = (t % 9) / 9;
+        var up = kf(u, [[0, 0], [0.08, 1], [0.6, 1], [0.7, 0], [1, 0]]), side = kf(u, [[0, 0], [0.15, 0], [0.27, 1], [0.38, 0], [0.47, -1], [0.58, 0], [1, 0]]);
+        var fold = kf(u, [[0, 0], [0.68, 0], [0.78, 1], [0.93, 1], [1, 0]]);
+        o.sz = side * 0.32; o.pz = -side * 0.05; o.sx = fold * 0.95; o.px = fold * 0.25; o.nx = fold * 0.3; o.hx = -0.05 + fold * 0.2;
+        SIDES.forEach(function (s, i) {
+          o['ax' + i] = -2.9 * up - 0.6 * fold; o['az' + i] = s * (0.12 + 0.1 * up); o['ex' + i] = -0.1;
+          o['lz' + i] = s * 0.05; o['kx' + i] = 0.03; o['lx' + i] = -fold * 0.15;
+        });
+      },
+      // atari / hava hokeyi: sol el joystick, sağ el tuşlar
+      arcade: function (o, t) {
+        POSES.idle(o, t);
+        var a = t * 4.2, tap = Math.max(0, Math.sin(t * 11)) * 0.025;
+        o.hy *= 0.1; o.hx = 0.24; o.sx += 0.1; o.nx = 0.08;
+        ik(o, 0, 0.12 + Math.cos(a) * 0.025, 0.12, 0.38 + Math.sin(a * 1.3) * 0.025, 1, -1, -0.2); o.wx0 = -0.4;
+        ik(o, 1, -0.1, 0.12 + tap, 0.4, -1, -1, -0.2); o.wx1 = -0.5;
+      },
+      // mikrofonla konuşma: mikrofon ağıza yakın, diğer el anlatır
+      mic: function (o, t) {
+        POSES.idle(o, t);
+        o.hy *= 0.5; o.hx = Math.pow(Math.max(0, Math.sin(t * 2.6)), 2) * 0.08 - 0.03;
+        ik(o, 1, -0.06, 0.42, 0.27, -1, -0.6, -0.4); o.wx1 = -0.9; o.wz1 = -0.3;
+        gesture(o, 0, t, 0.65 + 0.35 * Math.sin(t * 0.5));
+        o.mic = 1;
+      },
+      // el sıkışma: sağ el ileri, kısa salınım; arada sohbet
+      shake: function (o, t) {
+        POSES.idle(o, t);
+        var u = (t % 4) / 4, on = kf(u, [[0, 0], [0.1, 1], [0.55, 1], [0.65, 0], [1, 0]]), sh = Math.sin(t * 9) * 0.03 * on;
+        o.hy *= 0.3; o.sx += 0.04 * on;
+        ik(o, 1, -0.07, 0.12 + sh + (1 - on) * -0.1, 0.48 - (1 - on) * 0.25, -1, -1, 0); o.wx1 = 0.1; o.wz1 = -1.3 * on;
+        if (on < 0.5) gesture(o, 0, t, 0.5); else { o.az0 = 0.1; o.ex0 = -0.2; }
+      },
+      // alkış
+      clap: function (o, t) {
+        POSES.idle(o, t);
+        var op = Math.abs(Math.sin(t * 6.5));
+        o.hy *= 0.3;
+        SIDES.forEach(function (s, i) { ik(o, i, s * (0.025 + 0.075 * op), 0.33, 0.28, s, -1, -0.3); o['wz' + i] = s * 0.9; });
+      },
+      sitclap: function (o, t) {
+        sitLegs(o);
+        var on = Math.sin(t * 0.4) > 0 ? 1 : 0, op = Math.abs(Math.sin(t * 6.5));
+        o.sx = -0.04; o.nx = 0.06; o.hy = Math.sin(t * 0.3) * 0.2;
+        if (on) SIDES.forEach(function (s, i) { ik(o, i, s * (0.025 + 0.075 * op), 0.3, 0.28, s, -1, -0.3); o['wz' + i] = s * 0.9; });
+        else SIDES.forEach(function (s, i) { handOnThigh(o, i); });
+      },
+      // atıştırma: sol elde kutu, sağ el kutudan ağza
+      snack: function (o, t) {
+        POSES.idle(o, t);
+        var u = (t % 3.2) / 3.2, m = kf(u, [[0, 0], [0.3, 0], [0.48, 1], [0.62, 1], [0.8, 0], [1, 0]]);
+        var chew = m > 0.9 ? 0 : Math.max(0, Math.sin(t * 9)) * 0.02;
+        o.hy *= 0.3; o.hx = 0.12 - m * 0.1 + chew;
+        ik(o, 0, 0.11, 0.16, 0.31, 1, -1, -0.3); o.wx0 = -0.5;
+        ik(o, 1, -0.02 + (1 - m) * 0.1, 0.26 + m * 0.21, 0.34 - m * 0.13, -1, -0.8, -0.3); o.wx1 = -0.4 - m * 0.4;
+        o.snack = 1;
+      },
+      // üşüme (kriyoterapi / buz): kollar kenetli, titreme
+      cold: function (o, t) {
+        POSES.idle(o, t);
+        var sh = Math.sin(t * 38) * 0.012;
+        o.hy *= 0.2; o.hx = 0.14; o.sx += 0.06; o.sz += sh; o.nz = -sh;
+        ik(o, 0, -0.1, 0.36 + sh, 0.14, 1, -1, 0.3); o.wx0 = 0.2;
+        ik(o, 1, 0.1, 0.33 - sh, 0.16, -1, -1, 0.3); o.wx1 = 0.2;
+        SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.005; o['kx' + i] = 0.08 + Math.abs(sh) * 2; });
+      },
+      // barista / kokteyl: sürahiyle bardağa döker, sonra karıştırır
+      barista: function (o, t) {
+        var u = (t % 5) / 5, pour = kf(u, [[0, 0], [0.1, 1], [0.45, 1], [0.55, 0], [1, 0]]), st = u > 0.6 && u < 0.95 ? 1 : 0;
+        o.sx = 0.1; o.nx = 0.12; o.hx = 0.3;
+        ik(o, 1, 0.03 - st * 0.01 + st * Math.cos(t * 9) * 0.02, 0.17 + pour * 0.06, 0.44 + st * Math.sin(t * 9) * 0.02, -1, -1, -0.2);
+        o.wx1 = -0.2; o.wz1 = -pour * 0.9;
+        ik(o, 0, 0.1, 0.07, 0.43, 1, -1, -0.2); o.wx0 = -0.2;
+        SIDES.forEach(function (s, i) { o['lz' + i] = s * 0.06; o['kx' + i] = 0.05; o['lx' + i] = -0.03; });
+        o.jug = 1; o.lcup = 1;
+      },
+      // garson: tepsi sol elde (ayakta / yürürken)
+      tray: function (o, t) {
+        POSES.idle(o, t);
+        ik(o, 0, 0.2, 0.4, 0.22, 1, -1, -0.8); o.wx0 = 1.2; o.wz0 = 0.2;
+        o.az1 = -0.12; o.ex1 = -0.25;
+        o.tray = 1;
+      },
+      traywalk: function (o) {
+        walkCycle(o, walkPh, 1, false);
+        ik(o, 0, 0.2, 0.4, 0.22, 1, -1, -0.8); o.wx0 = 1.2; o.wz0 = 0.2;
+        o.tray = 1;
+      },
+      // giyinme / ayna: yaka ve kravat düzeltir, ceketi düzler
+      dress: function (o, t) {
+        POSES.idle(o, t);
+        var u = (t % 5) / 5, a = kf(u, [[0, 1], [0.5, 1], [0.6, 0], [0.9, 0], [1, 1]]);
+        o.hy *= 0.2; o.hx = 0.1 * a - 0.05;
+        SIDES.forEach(function (s, i) {
+          var jig = Math.sin(t * 6 + i) * 0.012 * a;
+          // a=1: yaka/kravat; a=0: ceketin önünü aşağı doğru düzler (eller gövdenin önünde, kollar yana açılmaz)
+          var sm = Math.sin(t * 2.2 + i) * 0.05 * (1 - a);
+          ik(o, i, s * (0.04 + (1 - a) * 0.06), 0.44 * a + (0.12 + sm) * (1 - a) + jig, 0.16 + (1 - a) * 0.02, s * 0.5, -1, 0.3);
+          o['wx' + i] = -0.6 * a + 0.2 * (1 - a);
+        });
+      },
+      // duş / banyo: eller başta, şampuan köpürtür
+      shower: function (o, t) {
+        POSES.idle(o, t);
+        o.hx = -0.12; o.hy = Math.sin(t * 0.8) * 0.1;
+        SIDES.forEach(function (s, i) {
+          var a = t * 7 + i * PI;
+          ik(o, i, s * (0.1 + Math.cos(a) * 0.02), 0.64 + Math.sin(a) * 0.02, 0.04, s, 1, -0.3); o['wx' + i] = 0.4;
+        });
+      },
+      // açık artırma: kürek kaldırır
+      bid: function (o, t) {
+        POSES.idle(o, t);
+        var u = (t % 4.5) / 4.5, up = kf(u, [[0, 0], [0.4, 0], [0.5, 1], [0.75, 1], [0.85, 0], [1, 0]]);
+        o.hy *= 0.3;
+        ik(o, 1, -0.2 + up * 0.04, 0.0 + up * 0.74, 0.2 + up * 0.08, -1, -0.5, -0.3); o.wx1 = 1.1 * (1 - up) - up * 1.2;
+        o.paddle = 1;
+      },
     };
 
     var cur = {}, prev = {}, tgt = {};
@@ -1707,6 +2033,7 @@
         skirt.rotation.x = al * 0.9; skirt.scale.set(1 - 0.08 * sq, 1 - Math.min(0.25, Math.abs(o.lx0 - o.lx1) * 0.12) - 0.3 * sq, 1 - 0.15 * sq);
       }
       fork.visible = o.fork > 0.5; cup.visible = o.cup > 0.5; phone.visible = o.phone > 0.5;
+      propVis(o); propFit(o);
       guitar.visible = o.gtr > 0.02; guitar.scale.setScalar(Math.max(0.02, o.gtr));
       ball.visible = o.ball > 0.02;
       if (ball.visible) {
@@ -1741,7 +2068,7 @@
       update: function (dt) {
         dt = clamp(+dt || 0, 0, 0.1);
         time += dt; poseT += dt;
-        var mv = pose === 'walk' || pose === 'run';
+        var mv = pose === 'walk' || pose === 'run' || pose === 'traywalk';
         // adım frekansı ve uzunluğu gerçek yer değiştirme hızına uyar: ayak kayması olmaz (setSpeed verilmişse o kullanılır)
         if (!manualHz && dt > 0) {
           var gp = g.position;

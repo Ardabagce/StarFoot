@@ -112,3 +112,669 @@
 19722|PS
 19723|Ricompense delle missioni settimanali +20% PS
 19724|Trentaduesimi di finale
+19725|Richiesta di trasferimento giovanile
+19726|La passata quest'anno è venuta benissimo, il sole ha fatto il suo.
+19727|Meglio di me no, sappilo.
+19728|La prossima volta il coltello lascialo a me
+19729|Bravi, continuate così
+19730|Comunque non saltare i controlli
+19731|Dormi abbastanza? Hai sempre gli occhi stanchi.
+19734|Quest'anno faccio il vaccino antinfluenzale, fallo anche tu.
+19735|Però attenta alle ginocchia
+19736|Tutto il quartiere fa festa!
+19737|Bravo, mettili da parte.
+19738|Ci hai messo in imbarazzo.
+19739|Posso fare una delega?
+19740|Va bene, ma tienimi aggiornata.
+19741|Lo sto leggendo con l'avvocato
+19742|Leggilo comunque anche tu.
+19743|Buon appetito a tutti
+19744|Un po' stanco ma felice
+19745|Riposati, te lo sei meritato.
+19746|Non fare il muso perché avete perso, la vita va avanti.
+19747|Va bene, ma poi chiamami.
+19748|Ci vorrà un po'
+19749|Che Dio ti protegga, riposati comunque.
+19750|Però il mio ghiaccio è più pieno d'amore.
+19751|Sono fiera di te, bravo.
+19752|Almeno avvisami, mi sono spaventata.
+19753|Non la butto, l'ho rimessa nella scatola.
+19754|A volte è un po' silenziosa
+19755|Tranquilla, sto attento
+19756|Va bene, allora ti regalo una vacanza
+19757|Va bene, ma non chiudere il cuore.
+19758|Oh! Chi è, chi è?
+19761|Serve eccome, è tradizione.
+19762|Va bene, va bene, sto zitta.
+19763|Voglio solo te, basta così.
+19764|Quest'anno vogliamo fare il sacrificio e distribuire la carne, partecipi?
+19765|Lo so, almeno chiama al suhur.
+19766|È l'anniversario della pensione di tuo padre, digli qualcosa.
+19767|Chi, io? Mai!
+19769|Allora è destino
+19770|Sei diventata una mamma tecnologica
+19771|Dalle da mangiare da parte mia
+19772|Non importa, per precauzione.
+19773|Non ho molto tempo, ma ci provo
+19774|Un po' vecchio, ma va bene
+19775|Vado a fare il caffè!
+19776|Vengo la settimana prossima, resisti
+19777|Almeno manda un messaggio ogni giorno.
+19778|Registrala così la ascolto
+19779|L'ho registrata, anche se mi tremava la voce.
+19780|Sarà una festa.
+19781|Lo so, ma ricordatelo comunque.
+19782|Lo so, hai sempre avuto un cuore puro.
+19783|E i gol
+19784|Ahahah, e i gol.
+19785|I tifosi vogliono seguirmi
+19786|Allora trova l'equilibrio.
+19787|Se serve, sì.
+19788|C'è un tuo poster sul muro!
+19789|Fantastico, incoraggiala
+19790|Nuovissima, con il tuo numero.
+19791|Ha indovinato e ha vinto soldi.
+19792|La partita potrebbe essere rinviata
+19793|Mio cugino scrive meglio, chiedi a lui
+19794|Un nome a un pomodoro? Va bene.
+19796|Abbiamo un gatto, ma è pigro.
+19797|Abbiamo chiesto, tuo padre ne ha trovato uno più economico.
+19798|Neanche papà lo sa
+19799|Comunque attento alla testa.
+19800|Siamo felici grazie a te.
+19801|Salutali da parte mia.
+19802|Ognuno pensa ai fatti suoi
+19803|Di solito dormo
+19804|Non vedo l'ora.
+19805|Ho dormito un po', sto bene
+19806|Papà diventa alla moda alla sua età?
+19807|Mi fai da allenatore?
+19808|E pure luccicante.
+19809|Aggiungi anche dei libri da parte mia
+19810|Aspetto anche te dal barbiere.
+19811|Se vieni, la tua voce riempirà la casa.
+19812|Il medico mi ha controllata, sto bene.
+19813|Voglio quella!
+19814|Un giorno mostrami dov'è
+19815|Ci sono anche formaggio e salame.
+19816|Basta che lo conservi.
+19817|Bravo, buonanotte.
+19818|Promesso, una persona ogni settimana.
+19819|Che Dio ti protegga.
+19820|I tifosi mi considerano uno di loro
+19821|Ma di mamma ce n'è una sola.
+19822|Promesso? L'ho segnato sul calendario.
+19823|Lo so, ti piacciono ancora.
+19824|Papà la aggiusterà
+19825|Ne ho messi abbastanza per tutti.
+19826|Blu, che si abbini al mare.
+19827|Non lo sapevo
+19828|La settimana prossima vengo di sicuro
+19829|Non le spengo, le voglio tutte.
+19830|Andiamoci insieme quando torno
+19831|Bravo, copriti anche il collo.
+19832|Ne ho uno nuovo
+19833|Va bene, resta qui.
+19834|Quest'anno abbiamo fatto l'albero a casa per la prima volta.
+19835|Il mio cuore è con te.
+19836|Per ora va tutto bene
+19837|Il mio bagno profumerà
+19838|Quante candeline metto sulla torta di compleanno di tuo padre?
+19839|Ero come la mamma di tutti.
+19840|Ti ho fatto fare un calendario, ogni mese una tua foto diversa.
+19841|Non ce ne sono per tutti.
+19842|No, solo una bella giornata.
+19843|Mi piacerebbe venire
+19844|Nell'ultima partita sei calato molto nel secondo tempo, è la condizione?
+19845|Allora aggiungi un po' per conto tuo.
+19846|A volte serve dribblare
+19847|Papà, questa settimana troppe critiche
+19848|Quanti gol punti a fare quest'anno? Dammi un numero.
+19850|Però non è finita in gol
+19851|Non vergognarti, te lo sei meritato.
+19852|È bello renderti orgoglioso
+19853|Alla tua età non ero così disciplinato, bravo.
+19854|Senza disciplina non si va da nessuna parte
+19855|Come facevi a saperlo?
+19856|Mancano due anni alla pensione e non so cosa farò dopo.
+19857|Gliel'ho chiesto, non lo sa neanche lui.
+19858|Lo guardo prima di dormire.
+19859|Allora ascoltala alla radio
+19860|L'ho messa in camera tua.
+19861|Decideremo in famiglia.
+19862|Bisogna anche vivere un po'
+19863|Vivi, ma con giudizio.
+19864|Non ascolta, lo sai.
+19865|Si tranquillizzerà sentendo la tua voce.
+19866|Andiamo di nascosto a mangiare un kebab
+19867|Tua madre vuole fare l'albero quest'anno, io sono contrario.
+19868|Va bene, ma la stella in cima la metto io.
+19869|Il mio papà tecnologico
+19870|L'immagine traballa, ma il gol si vede.
+19871|Ti seguo subito
+19872|Sei il mio primo follower.
+19873|Gara settimanale, chi perde offre la cena.
+19874|Somiglia alla mia?
+19875|Sissignore, mister.
+19876|Magari due a settimana
+19877|Ho smesso di fumare, oggi è il 30° giorno!
+19878|Vieni anche tu un giorno.
+19879|Quella voce la sentono tutti.
+19880|Offro io, è il prezzo del mio orgoglio.
+19881|È presto, papà, partita dopo partita
+19882|Rilassarsi fa perdere le partite.
+19883|Ai tifosi è piaciuto tantissimo
+19884|Anche il tuo allenatore ti apprezza, si vede.
+19885|E nemmeno i tifosi dimenticano.
+19886|Nuovo giorno, nuova partita
+19887|A volte il silenzio è una buona notizia.
+19888|Risposta matura.
+19889|L'emozione è normale, ma non rovinare il tuo gioco.
+19890|Sì, ma la concorrenza mi fa bene
+19891|Sii gentile anche con le persone difficili.
+19892|Va bene, ma tua madre lo sa già.
+19893|Guadagnare soldi è facile, tenerli è difficile.
+19894|Ahah, buona idea.
+19895|La rabbia dura un giorno, poi si lavora.
+19896|Eri il mio portiere migliore
+19897|Se la schiena me lo permette.
+19898|Non stancarti, meglio il treno
+19899|Bravo, le strade d'inverno non sono uno scherzo.
+19900|Hai cambiato l'olio alla macchina? Quanti chilometri ha?
+19902|Controlla subito, non trascurarlo.
+19903|Vivere in camper è dura, papà
+19904|Bravo, sono entrambe il tuo futuro.
+19905|La matematica è difficile
+19906|Le patatine, di nascosto da tua madre.
+19907|Bravo, sii parsimonioso.
+19908|Un po' di più non guasterebbe
+19909|Dopo la scuola vai all'allenamento, mangi qualcosa in mezzo?
+19910|Metti il casco, non dimenticarlo.
+19911|Ancora meglio, fa fiato.
+19912|Bravo, lo sportivo è un gentiluomo.
+19913|Almeno sistema nel weekend.
+19914|Poi non prenderti una multa.
+19915|Non ho tempo per cucinare
+19916|Secondo me è presto
+19917|Fiori e cena, il classico.
+19918|Ascolta, non avere fretta di rispondere.
+19919|Meglio che non capisca di calcio
+19920|Va bene, ma la responsabilità è tua.
+19921|Ti stanca?
+19922|La diamo al vincitore, ottimo.
+19923|Verrò quando posso
+19924|Il capo del quartiere è al settimo cielo.
+19925|Vengo, così stacco un po'
+19926|La routine è la migliore amica dell'atleta.
+19927|A volte bisogna rischiare
+19928|Fatti sentire.
+19929|Quando attacchi, pensa allo spazio dietro, mantieni l'equilibrio.
+19930|Sto attento al recupero
+19931|Giocatore intelligente.
+19932|Ti ho comprato della camomilla per lo stress, te la mando.
+19933|Anche il gatto è diventato tifoso
+19934|Va bene, sto zitto.
+19935|Il campo al paese ha dato tante olive quest'anno, faremo l'olio.
+19936|Mi piacerebbe venire per la raccolta
+19937|Mangiane due ogni mattina.
+19938|Ce n'è per tutti.
+19939|Arriva anche un regalo
+19940|Non serve, basta il biglietto.
+19941|Hai un obiettivo per quest'anno nuovo?
+19942|Va bene se faccio gli auguri per messaggio?
+19943|Meglio una telefonata, che sentano la tua voce.
+19944|Devo aiutare un amico anziano, trasloca.
+19945|Grazie, figliolo, mi hai aiutato molto.
+19946|La mia storia è la tua storia.
+19947|Però vorrei anche riposarmi
+19948|Leggi quello importante, lascia il resto.
+19949|C'è un po' di tensione con uno
+19950|Però li pulisce la mamma
+19951|Guarderò in silenzio da bordo campo.
+19952|Andiamo quando finisce la stagione
+19953|Sono orgoglioso di te.
+19954|Dare borse di studio è più facile
+19955|E noi lei.
+19956|La mamma vuole bene a tutti
+19957|Non stancarti, guardala in TV
+19958|Puoi scrivermi, mi fa bene
+19959|Oggi mi è tornato in mente un gol che segnai alla tua età, vagamente.
+19960|Quel gol diventa più bello ogni anno
+19961|A volte è difficile divertirsi
+19962|Oggi ho visto per la prima volta un libro su di te in libreria, un annuario del calcio.
+19963|Forse, ma la fatica è tua.
+19964|Lo so, ma ho comunque paura.
+19965|Tranquillo, ero fermo.
+19966|Oggi mi sono sentito vecchio, dei ragazzi della tua età mi hanno chiamato 'signore'.
+19967|Anche se è una bugia, mi ha fatto bene.
+19968|'Signore' è solo per educazione
+19969|Almeno avessero detto 'ragazzo'.
+19970|Nessuno dubita di te.
+19971|Chiamarti mi rilassa
+19972|Allora chiama, ti aspetto.
+19973|Succederà, me lo sento.
+19974|C'è un buon medico dove vivi, se servisse?
+19975|Gli anziani del bar ti paragonano alle vecchie leggende, sono orgoglioso.
+19976|Quale leggenda?
+19977|Ahahah, mi fa piacere
+19978|Sono diventati tutti tifosi.
+19979|Io rifiuterei gentilmente
+19980|Ti vanno bene di numero?
+19981|Dovrai avere pazienza.
+19982|La settimana prossima vengo a trovarvi
+19983|Faremo festa.
+19984|Ce lo siamo meritato insieme.
+19985|Mi sono preso una pausa
+19986|Lo so, ma in campo resta calmo.
+19987|Un po' duro, ma bravo
+19988|Alla tua età il mio stipendio non bastava per un paio di scarpe.
+19989|Nel calcio il rischio c'è sempre
+19990|Lo so, comunque stai attento.
+19991|Nessuno capisce il tuo calcio meglio di me, non dimenticarlo.
+19992|Forse non ora, ma un giorno.
+19993|Meglio che resti in incognito
+19994|Lo penso anch'io, mi rende orgoglioso.
+19995|Se vieni, sarà una festa.
+19996|Fammi indovinare: il primo gol
+19997|Faccio l'arbitro a bordo campo.
+19998|Oggi ho trovato una mia vecchia foto, alla tua età avevo tanti capelli.
+19999|Sei tu la star del bar, papà
+20000|Solo un po' stanco, tutto qui
+20001|Lo so, stavo solo sognando.
+20002|Grazie a te ho ricominciato ad amare il calcio, sappilo.
+20003|Fantastico, il ristorante lo offro io
+20004|Abbassate il termostato di un grado
+20005|Non trascurare il riposo.
+20006|I ricordi restano vivi, papà
+20007|Lo tengo a mente
+20008|Ti farà giocare, abbi pazienza.
+20009|Nella tua città c'è un buon ristorante di pesce, andiamoci quando vengo.
+20010|La prenotazione la faccio io
+20011|Ho detto 'Yes, my son', che orgoglio.
+20012|Arrivo, e porto il pallone
+20013|Continua a sognare
+20014|Promesso? Al cioccolato.
+20016|Usciamo dalla città stasera a guardare le stelle?
+20017|Chi vede per primo una stella cadente esprime un desiderio.
+20018|Sono stanco, guardiamole dal terrazzo
+20019|Nessuno può batterci!
+20020|Però non ho molto tempo per leggere
+20021|Domani è il nostro anniversario, non te ne sei dimenticato, vero?
+20022|La torta la porto io
+20023|Quest'anno facciamo qualcosa di semplice?
+20024|Con quale famiglia passiamo il Capodanno quest'anno?
+20025|Quest'anno solo noi due
+20026|Mi tremavano le mani
+20027|Lo so a memoria, ma lo riguarderò.
+20028|Non leggere le riviste, si inventano tutto
+20029|Un po', ma è stata gentile.
+20030|Vuoi che rifiuti?
+20031|Non dar loro retta
+20032|Mangiamo i biscotti insieme
+20033|Ho trovato un hotel termale!
+20034|Tanto ci riposiamo in un hotel termale.
+20035|Forse, chi lo sa!
+20036|Vengo, l'aria pulita mi farà bene
+20037|Però la nonna è anziana, non dimenticarlo.
+20038|È anche la mia preferita.
+20039|Ti ordino di cancellarla!
+20040|Anche semplice, basta stare insieme.
+20041|Mai, è tutto necessario.
+20042|Atterrata, sono viva!
+20043|Anche se è difficile, voglio provarci.
+20044|Andiamo, il microfono è mio
+20045|Se non provi, non lo saprai.
+20046|Un film d'azione, con esplosioni
+20047|Ho paura di addormentarmi a teatro
+20048|Se ti addormenti, ti do una gomitata.
+20049|Hai una settimana.
+20050|Mmh, va bene.
+20051|Non lo permetterò mai!
+20052|Chiamiamola 'Casa della Pace'
+20053|Dove ti vedi tra dieci anni?
+20054|La mia carriera è incerta, aspettiamo un po'
+20055|Sorpresa! Stasera vengo alla tua partita, cercami in tribuna.
+20057|Guarda nel cruscotto!
+20058|Però non farli scoppiare.
+20059|Ti ordino di cancellarle
+20060|Ho fatto registrare una stella in cielo a tuo nome.
+20061|Sono solo due ore, non esagerare
+20062|La difendi sempre.
+20063|Farai meglio a rimediare bene.
+20064|Mai, ogni messaggio è mio
+20065|Può darsi, ma non farti squalificare.
+20066|Ottima idea, alle nove
+20067|Credo che l'allenatore non mi sopporti
+20068|Quel gol era per te
+20069|Ahah, ti ascolto.
+20070|Il mio amore disciplinato.
+20071|Diamoci la buonanotte alle dieci
+20072|Vieni con me al ballo di fine anno?
+20073|Però concentrati sullo studio
+20074|Ti aspetta.
+20075|Oggi in autobus ho ceduto il posto a una signora anziana, mi ha dato un bacio.
+20076|Metto quello!
+20077|Riusciamo a tenerla in vita senza ucciderla?
+20078|È un imbroglio, ma va bene.
+20079|Ti sosterrò fino in fondo
+20080|È arrivata la mamma, ho guardato.
+20081|Se l'hai toccato, la mamma potrebbe rifiutarlo
+20082|Avevo i guanti, tranquillo.
+20083|Abbiamo la telepatia.
+20084|Solo il tuo.
+20085|Non metterti in gara con me!
+20086|Aspetta un po', valuta la situazione
+20087|Inizia la sfilata!
+20088|Ahah, mi hai spaventata.
+20089|Rosa, allora!
+20090|È diventato il re della scuola!
+20091|Ahah, va bene.
+20092|La mia lingua è il calcio
+20093|E tu il mio.
+20094|Certo, stalle vicino
+20095|Lo so, mi farò perdonare.
+20096|Ahah, allora lo do a mio padre.
+20097|Lascia perdere, succede sempre
+20098|Lo leggerai dopo.
+20099|Già fatto!
+20100|I supplementari hanno spaventato perfino te
+20101|In che ruolo?
+20102|Va bene, la disdico.
+20103|Quando è venuta tua madre mi sono tirata su.
+20104|Ammazza-romanticismo!
+20105|Sono diventata un'icona di stile!
+20106|Raccontami, sono curioso
+20107|Però niente domande difficili
+20108|Mia madre ti adora.
+20109|Un'amaca è un'ottima idea
+20110|Va bene, ma seguilo tu.
+20111|La tecnologia ci salverà.
+20112|Ci sono i trofei, però!
+20113|Sono curiosa.
+20114|E se ci cammino con i tacchetti?
+20115|D'ora in poi ogni domenica sono a casa
+20116|Di sicuro, quando finisce la mia carriera
+20117|Allora il nostro sogno aspetta.
+20118|Però sarebbe lontano dagli allenamenti
+20119|Stiamo bene, non serve
+20120|Siamo diventati collezionisti d'arte!
+20121|Sto già facendo la valigia.
+20122|Ogni mio secondo è tuo.
+20123|Soffro il mal di mare, lo sai
+20124|Mi si è sciolto il cuore.
+20125|Avremo i nostri posti segreti.
+20126|Così starei più tranquilla.
+20127|Cuori ovunque!
+20128|Sono pettegolezzi da spogliatoio
+20129|Ti proteggerà.
+20130|A volte bisogna essere duri
+20131|È difficile, ma ce la posso fare.
+20132|Sono tutti curiosi di conoscerti.
+20133|Siamo anime gemelle.
+20134|La gara è iniziata!
+20135|La nostra storia sarebbe un film
+20136|Quel giorno ero piuttosto figo
+20137|La posa dell'esultanza?
+20138|Proprio quella posa!
+20139|Arrivo domenica mattina.
+20140|E ora sei una star.
+20141|Cancella subito quel video
+20142|Mai, è nei miei preferiti.
+20143|La sto ascoltando di continuo.
+20144|Non vedo l'ora.
+20145|Un'opera a quattro mani!
+20146|Oggi ho visto una coppia di anziani mano nella mano, diventiamo così anche noi.
+20147|Ti terrò la mano anche a ottant'anni
+20148|Stasera scegliamo una stella ciascuno e guardiamola quando siamo lontani.
+20149|La più luminosa è la nostra
+20150|La immagineremo.
+20151|Accettato subito.
+20152|Succederà di sicuro.
+20153|L'ho sentito.
+20154|Tipo quali?
+20155|Ho visto una casa antica bellissima, il mio sogno è restaurarla e viverci.
+20156|Lo so, ma sognare è gratis.
+20157|Non scommettere su di me
+20158|Ahah, me ne sono accorta all'ultimo.
+20159|Mi accompagnerai ogni settimana.
+20160|Però non ci resterà tempo per noi
+20161|Un ristorante ha riservato un tavolo a tuo nome, i camerieri sono emozionatissimi.
+20162|Sei stato la star della serata.
+20163|Che bello sentirlo.
+20164|Aveva un lieto fine?
+20165|L'ho sentito.
+20166|Allora vinci!
+20167|Esatto, ma senza portiere.
+20168|Riguarda il lavoro, nient'altro.
+20169|Presentacelo un giorno
+20170|L'anno prossimo facciamone venti
+20171|Qual è stata la migliore per te?
+20172|Ahah, imbroglione.
+20173|Pallavolo con i piedi?
+20174|Va bene, allora fai l'arbitro.
+20175|Però a volte litighiamo anche noi
+20176|La partita di domani
+20177|Lo sapevo, il mio calciatore.
+20178|Fine mese è segnato in calendario.
+20179|Anche il mio è il tuo
+20180|Sei tu il mio dottore.
+20181|Ahah, non la troverei mai!
+20182|Non c'era l'aiuto da casa.
+20183|Qual era la domanda?
+20184|Vengo solo a mangiare
+20185|Oggi ho dato indicazioni a un anziano per strada, aveva la tua maglia e ha pregato per te.
+20186|Ha a che fare con il suono. Non dico altro.
+20189|In campo mai, nella vita a volte
+20190|Pensi che tra un anno ci ricorderemo di oggi?
+20191|Va bene, aspettiamo un po'.
+20192|Finisce bene?
+20193|Forse la bella notizia arriva da me
+20194|Zero romanticismo!
+20195|Mi sento un po' male, questa settimana non riesco a venire alla tua partita.
+20196|Oggi mi ha chiamata una vecchia amica, dopo anni, solo perché sono la tua ragazza.
+20197|Quella cicatrice c'è ancora
+20198|Quel pallone è ancora nella cantina di mia madre
+20199|Sei stato tu, non negarlo!
+20200|Come te, fratello.
+20201|Tutti ci guarderanno.
+20202|Ho dimenticato l'ultima mossa
+20203|Era sicuramente tua!
+20204|Torneo di castelli di sabbia!
+20205|Da quell'estate non sono più entrato in mare
+20206|Allora hanno avuto paura
+20207|Ahah, allora fai il telecronista.
+20208|Il dieci, ovvio, re.
+20209|È presto, quando mi ritirerò
+20210|Se perdo anche ai videogiochi mi deprimo
+20211|La coppa è nostra!
+20212|Porto la mia racchetta
+20213|Ahah, lo sapevo!
+20214|Di chi è l'ultima fetta di pizza alla serata giochi?
+20215|Va bene, allora non ci vado.
+20216|Ahah, arrestami.
+20217|La distanza
+20218|Il videoclip con le tue giocate.
+20219|Licenza artistica, fratello.
+20220|Tutti vogliono giocare con te.
+20221|Non litighiamo, ahah.
+20222|Certo, anche col salame.
+20223|Esiste il toast del calciatore?
+20224|Ho allenamento, ma guarderò il video
+20225|Sempre, fratello.
+20226|Non darglielo, fratello, non mi interessa
+20227|Va bene, ho trovato una scusa.
+20228|Che sia un horror!
+20229|Vengo, e porto un pallone
+20230|Arrivo, il conto lo pago io
+20231|Ho finito l'accademia di polizia, vieni alla cerimonia?
+20232|Trovamene una, ma senza provvigione
+20233|Mi hanno proclamato eroe.
+20234|Sei un angelo?
+20235|Che diventi come te.
+20236|Quella settimana ho una trasferta
+20237|Vengo, il primo regalo è mio
+20238|La macchina del caffè è leggendaria!
+20239|Passo quando finisce la stagione
+20240|Ahah, vuoi che diventi calciatrice.
+20241|La torta è in arrivo.
+20242|Fare da garante è rischioso, scusa
+20243|L'ho bloccato subito.
+20244|Vado in vacanza con la famiglia, dopo?
+20245|Il miglior compagno di viaggio.
+20246|La stagione continua, non posso rischiare
+20247|Il thermos lo porto io.
+20248|La stagione è finita, vengo
+20249|Vengo a mangiare i gelsi.
+20250|Va bene, ma non dimenticarlo.
+20251|Non hai spirito d'avventura!
+20252|Lo sci è vietato durante la stagione
+20253|Ahah, gli ho fatto un autografo falso.
+20254|Tanto siamo come gemelli.
+20255|Va bene, anche il secondo posto va bene.
+20256|Sei un signore, fratello.
+20257|Il barista ti aspetta.
+20258|Fa piacere sentirlo
+20259|Le pizze stanno arrivando.
+20260|Spegni il telefono, lascialo perdere
+20261|I tifosi sono stati grandi, noi no
+20262|Chi è? Sono curioso
+20264|Una signora di settant'anni!
+20265|Ahah, siamo due disastri.
+20266|Va bene, decidi tu.
+20267|La tua voce mi ha fatto bene.
+20268|Non te lo meriti, arriverà di meglio
+20269|Ottima idea!
+20270|Fratello, pensi che io sia troppo vecchio per il calcio professionistico?
+20271|I sogni non hanno età, provaci
+20272|Va bene, ma avrei voluto che venissi.
+20273|Non capisco d'arte, ma vengo
+20274|Tutti si sono commossi.
+20275|Andiamo, il tavolo VIP è nostro
+20276|Lo rispetto.
+20277|Coincide con l'allenamento
+20278|Una battuta, ma leggendaria.
+20279|Va bene, stai solo sullo sfondo.
+20280|Vengo, sono passati anni
+20281|Tutti chiedono di te.
+20282|Venite sabato
+20283|Va bene, sono curioso.
+20284|Ho adottato un cane, si chiama Gol.
+20285|Ti ha voluto bene subito.
+20286|Ti adorano, fratello.
+20287|Provaci, ma stai attento
+20288|Il gol è universale, fratello.
+20289|Ahah, un po'.
+20290|La appenderà al muro.
+20291|Fammi da guida.
+20292|Ahah, che figo sei diventato.
+20293|Salgo se metti il casco
+20294|I caschi sono due.
+20295|Vengo a provarla
+20296|Entro in società
+20297|Fratello, non è invidia, ma a volte vorrei vivere la tua vita.
+20298|Assolutamente.
+20299|Che programma è?
+20300|D'ora in poi vestiamoci come gemelli
+20301|Il record è nostro!
+20302|Da me, venite tutti
+20303|Il tacchino lo porti tu!
+20304|Quest'anno lo passo tranquillo con la mia famiglia
+20305|Non si incastra con gli orari degli allenamenti
+20306|Ahah, è già finita.
+20307|Sono diventato professionista!
+20308|Va bene anche l'allenamento.
+20309|Completamente bio, con amore.
+20310|L'anno prossimo.
+20311|Uno Portiere e uno Attaccante
+20312|Ti batto anche a dama.
+20313|Il casco te lo regalo io.
+20314|Ahah, vacci di nascosto.
+20315|Il fratello vegetariano.
+20316|Niente da fare, fratello, di notte non mangio
+20317|Un monumento alla disciplina.
+20318|Andiamo a salutarlo
+20319|Chiediamo la ricetta così continua a vivere
+20320|Poca caffeina
+20321|C'è anche la versione decaffeinata.
+20322|Mossa da re!
+20323|Te lo sei meritato, fratello.
+20324|Sei un professionista.
+20325|Insieme sulla strada costiera!
+20326|Ahah, scuse.
+20327|Mi hai fatto fermare il cuore
+20328|Il mio sogno di diventare professionista!
+20329|Questo è lo spirito del fair play!
+20330|Vengo di sicuro
+20331|Fratello, ho trovato un video delle vecchie partite di quartiere, avevi dodici anni.
+20332|Riuscirò a tenere il tuo ritmo?
+20333|Sto tremando di paura
+20334|Nel weekend, porta i guantoni.
+20335|Fratello, sto imparando a nuotare, a trent'anni!
+20336|Ahah, la prima settimana sì.
+20337|Allora aspetta.
+20338|Aspetta, non è finita.
+20339|Non dimenticare le battute
+20340|Le so a memoria, tranquillo.
+20341|Ahah, che presuntuoso.
+20342|Ahah, fedeltà.
+20343|Ti aspettano.
+20344|Proprio quel momento!
+20345|Quale domanda?
+20346|A che età hai segnato il primo gol.
+20347|Ahah, lo so, perdonami.
+20348|Tua madre dovrebbe farmi da procuratrice
+20349|Ne parliamo dopo.
+20350|Nei film sul calcio trovo sempre errori
+20351|Facciamogli i complimenti, che orgoglio
+20352|I guadagni vanno al quartiere
+20353|Complimenti, sono orgoglioso
+20354|Faremo una videochiamata ogni settimana.
+20355|C'è il video, guardalo!
+20356|Sembra un incubo
+20357|Forse quando mi ritirerò
+20358|La pizza la offro io.
+20359|Ognuno ha la sua opinione
+20360|Ahah, mancanza di sonno.
+20361|Qual era la domanda?
+20362|A che età sei diventato professionista.
+20363|Va bene, un'altra volta.
+20364|Ti aspettano tutti.
+20365|Forse a te darà retta.
+20366|Non vergognarti, sono tutti orgogliosi di te.
+20367|Ahah, allora nel gioco fai il portiere.
+20368|Portiamogli da mangiare
+20369|Ahah, no, è mia!
+20370|Ahah, due sprovveduti.
+20371|Anche un video fa pubblicità.
+20372|Grazie, fratello.
+20373|Perfino l'allenatore ha ballato
+20374|Oggi ho conosciuto una tua fan, ha settant'anni e guarda tutte le tue partite.
+20375|A volte non mi chiami, ma sei uno a posto
+20376|Ahah, la tendenza sei tu.
+20377|Ahah, in bici allora.
+20378|Andiamo a fare le condoglianze alla famiglia
+20379|Oggi un bimbo si è messo a ridere vedendoti in TV!
+20380|Perché, fratello? Perché?
+20383|Professionista!
+20384|Ahah, la mangio lo stesso
+20385|Che nome?
+20386|Le divise sono leggendarie.
+20387|Ho avvisato l'hotel.
+20388|Divertente, ma inquietante.
+20389|Oggi una signora anziana mi ha raccontato com'eri nelle partite di quartiere.
+20390|Quale signora?
+20391|Perdonami, fratello.
+20392|Fratello, ascoltami!
+20393|Il ginocchio non me l'ha permesso.
+20394|Allora fai l'arbitro.
+20395|Potrebbe essere un po' commovente.
+20396|L'ho registrato, ascolta.
+20397|Grigliata, una semplice grigliata
+20398|Mi troverai, fratello.
+20399|Oggi nel quartiere hanno aperto una sala da tè con il tuo nome!
+20400|Fratello, la prossima volta che vai in ritiro, lasciami un vocale.
+20401|Ho detto il migliore.
+20402|Sì, ma gli amici mi hanno aiutato a ritrovare la strada
+20403|Il calcio mi ha sempre tenuto sulla retta via
+20404|Vengo, fammi da guida
+20405|Ahah, vuole fare il portiere.

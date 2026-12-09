@@ -112,4 +112,670 @@
 19722|SP
 19723|Weekly mission rewards +20% SP
 19724|Round of 64
+19725|Academy transfer request
+19726|The tomato paste turned out great this year, the sun really did its job.
+19727|Not better than me, just so you know.
+19728|Leave the knife to me next time
+19729|Good for you two, keep it up
+19730|Still, don't skip your check-ups
+19731|Are you getting enough sleep? Your eyes always look tired.
+19734|I'm getting a flu shot this year, you should too.
+19735|Mind your knees though
+19736|The whole neighbourhood is celebrating!
+19737|Good, save it.
+19738|You've made us feel spoiled.
+19739|Can I give power of attorney?
+19740|All right, but keep me posted.
+19741|I'm reading it with the lawyer
+19742|Read it yourself too, though.
+19743|Enjoy, all of you
+19744|A bit tired, but happy
+19745|Rest up, you've earned it.
+19746|Don't sulk just because you lost, life goes on.
+19747|All right, but call me afterwards.
+19748|It'll take a while
+19749|God protect you, rest anyway.
+19750|My ice comes with more love, though.
+19751|I'm proud of you, well done.
+19752|At least let me know, you scared me.
+19753|I won't, I put it back in the box.
+19754|It feels a bit quiet sometimes
+19755|Don't worry, I'm careful
+19756|Fine, then I'll treat you to a holiday
+19757|All right, but don't close off your heart.
+19758|Ooh! Who is it, who is it?
+19761|It is necessary, it's tradition.
+19762|Okay, okay, I'll keep quiet.
+19763|I just want you here, that's enough.
+19764|We want to sacrifice an animal and share the meat this year, will you join in?
+19765|I know, at least call at the pre-dawn meal.
+19766|It's your dad's retirement anniversary, say something to him.
+19767|Who, me? Never!
+19769|Must be fate then
+19770|You've become a tech mum
+19771|Give her some food from me
+19772|Still, better safe than sorry.
+19773|I don't have much time but I'll try
+19774|A bit old, but it'll do
+19775|I'm off to brew the coffee!
+19776|I'm coming next week, hang in there
+19777|At least send a message every day.
+19778|Record it so I can listen
+19779|I recorded it, though my voice was shaking.
+19780|It'll feel like a holiday.
+19781|I know, but remember it anyway.
+19782|I know, your heart has always been pure.
+19783|And goals
+19784|Hahaha, and goals.
+19785|The fans want to follow along
+19786|Then find the balance.
+19787|If need be, we will.
+19788|There's a poster of you on the wall!
+19789|Great, encourage her
+19790|Brand new, with your number too.
+19791|They got it right and won money.
+19792|The game might be postponed
+19793|My cousin writes better, ask him
+19794|Naming a tomato? Well, all right.
+19796|We have a cat, but she's lazy.
+19797|We asked, your dad found a cheaper one.
+19798|Dad doesn't know either
+19799|Still, look after your head.
+19800|We're happy thanks to you.
+19801|Say hi to them from me.
+19802|Everyone's dealing with their own stuff
+19803|I usually sleep
+19804|I can't wait.
+19805|I got some sleep, I'm fine
+19806|Is Dad going trendy at his age?
+19807|Will you be my coach?
+19808|A shiny one, too.
+19809|Add some books from me
+19810|I'm expecting you at the barber's too.
+19811|If you come, your voice will fill the house.
+19812|The doctor checked me, I'm fine.
+19813|I want that one!
+19814|Show me where it is someday
+19815|There's cheese and sausage too.
+19816|Just keeping it is enough.
+19817|Good, good night.
+19818|Promise, one person every week.
+19819|May God protect you.
+19820|The fans think of me as one of their own
+19821|But you only have one mother.
+19822|Promise? I've put it on the calendar.
+19823|I know, you still love them.
+19824|Dad will fix it
+19825|I packed enough for everyone.
+19826|Blue, to match the sea.
+19827|I didn't know that
+19828|I'm definitely coming next week
+19829|I won't, I want all of them.
+19830|Let's go together when I'm back
+19831|Good, wrap up your neck too.
+19832|I've got a new one
+19833|All right, it can stay here.
+19834|This year we put up a Christmas tree at home for the first time.
+19835|My heart is with you.
+19836|Everything's fine for now
+19837|It'll make my bathroom smell lovely
+19838|How many candles should I put on your dad's birthday cake?
+19839|I was like everyone's mum.
+19840|I had a calendar made for you, a different photo of you each month.
+19841|There aren't enough for everyone.
+19842|No, just a lovely day.
+19843|I'd love to come
+19844|You dropped off a lot in the second half last match. Fitness?
+19845|Then add a bit on your own.
+19846|Sometimes you need to dribble
+19847|Dad, that's a lot of criticism this week
+19848|How many goals are you aiming for this season? Give me a number.
+19850|It didn't end in a goal, though
+19851|Don't be shy, you earned it.
+19852|It feels good to make you proud
+19853|At your age I wasn't this disciplined. Well done.
+19854|Nothing works without discipline
+19855|How did you know?
+19856|Two years to retirement, and I don't know what I'll do after.
+19857|I asked, he doesn't know either.
+19858|I'll watch it before bed.
+19859|Listen on the radio, then
+19860|I put it in your room.
+19861|We'll decide as a family.
+19862|You need to live a little, too
+19863|Live, but live wisely.
+19864|She won't listen, you know that.
+19865|She'll feel better hearing your voice.
+19866|Let's sneak off for a kebab
+19867|Your mum wants a Christmas tree at home this year. I'm against it.
+19868|Fine, but I'm putting the star on top.
+19869|My tech-savvy dad
+19870|The picture's shaky, but you can see the goal.
+19871|Following you right now
+19872|You're my first follower.
+19873|Weekly contest, loser buys dinner.
+19874|Does it look like mine?
+19875|Yes, coach.
+19876|Maybe two a week
+19877|I quit smoking, today's day 30!
+19878|Come along one day.
+19879|Everyone hears that voice.
+19880|My treat, the price of my pride.
+19881|Too early, Dad. One game at a time
+19882|Getting comfortable loses games.
+19883|The fans loved it
+19884|Your coach likes you too, it's obvious.
+19885|And the fans won't forget either.
+19886|New day, new game
+19887|Silence is sometimes good news.
+19888|A mature answer.
+19889|Nerves are normal, but don't let them spoil your game.
+19890|Yes, but competition is good for me
+19891|Be kind to difficult people too.
+19892|All right, but your mum already knows.
+19893|Making money is easy, keeping it is hard.
+19894|Haha, good idea.
+19895|Anger lasts a day, then back to work.
+19896|You were my best goalkeeper
+19897|If my back allows it.
+19898|Don't tire yourself out, the train is better
+19899|Good, winter roads are no joke.
+19900|Have you changed the oil in your car? What's the mileage?
+19902|Check it now, don't neglect it.
+19903|Living in a camper van is hard, Dad
+19904|Good, both of them matter for your future.
+19905|Maths is hard
+19906|The crisps are hidden from your mum.
+19907|Good, be thrifty.
+19908|A bit more would be nice
+19909|You go to training straight after class. Do you eat in between?
+19910|Wear a helmet, don't forget.
+19911|Even better, good for your fitness.
+19912|Good, a sportsman is a gentleman.
+19913|At least tidy up at the weekend.
+19914|Don't get fined later.
+19915|I don't have time to cook
+19916|I think it's too early
+19917|Flowers and dinner, the classic move.
+19918|Listen, don't rush to answer.
+19919|Better that he doesn't know football
+19920|All right, but it's on you.
+19921|Does it tire you out?
+19922|We'll give it to the winner, great.
+19923|I'll come when I can
+19924|The headman is over the moon.
+19925|I'll come and clear my head
+19926|Routine is an athlete's best friend.
+19927|Sometimes you have to take risks
+19928|Make yourself heard.
+19929|When you attack, think about the space behind you, keep your balance.
+19930|I'm making sure I rest
+19931|Smart player.
+19932|I bought you some chamomile tea for all your stress, I'm sending it over.
+19933|The cat's a fan now too
+19934|Fine, I'll keep quiet.
+19935|The olives on the village land did well this year, we're getting oil pressed.
+19936|I'd love to come for the harvest
+19937|Eat two every morning.
+19938|There's enough for everyone.
+19939|A present's on its way too
+19940|No need, the card is enough.
+19941|Do you have a goal for this New Year?
+19942|Is it okay if I send a message instead?
+19943|A call is better, let them hear your voice.
+19944|I need to help an elderly friend of mine, he's moving house.
+19945|Thanks, son, that was a big help.
+19946|My story is your story.
+19947|I'd like to rest too, though
+19948|Read the important ones, leave the rest.
+19949|There's a bit of tension with someone
+19950|But Mum cleans them
+19951|I'll watch quietly from the side.
+19952|Let's go when the season's over
+19953|I'm proud of you.
+19954|Giving scholarships is easier
+19955|And we love her.
+19956|Mum loves everyone
+19957|Don't tire yourself out, watch it on TV
+19958|You can, it helps
+19959|Today I remembered a goal I scored at your age, just vaguely.
+19960|That goal gets better every year
+19961|Enjoying it is hard sometimes
+19962|Today I saw a book about you at the bookshop for the first time, a football yearbook.
+19963|Maybe, but the hard work is yours.
+19964|I know, but I still get scared.
+19965|Don't worry, I was parked.
+19966|I felt really old today, kids your age called me 'uncle'.
+19967|Even if it's a lie, it helped.
+19968|'Uncle' is just being polite
+19969|They could at least have said 'big brother'.
+19970|Nobody doubts you.
+19971|Calling you helps me relax
+19972|Then call, I'm waiting.
+19973|It will, I can feel it.
+19974|Is there a good doctor where you live, in case you need one?
+19975|The old men at the café compare you to the legends of the past. I'm so proud.
+19976|Which legend?
+19977|Hahaha, I love that
+19978|They've all become fans.
+19979|I'd politely say no
+19980|Do they fit?
+19981|You'll have to be patient.
+19982|I'm coming to visit next week
+19983|We'll celebrate.
+19984|We earned it together.
+19985|I took a short break
+19986|I know, but stay calm on the pitch.
+19987|A bit tough, but good
+19988|At your age, my wages wouldn't even buy a pair of shoes.
+19989|There's always risk in football
+19990|I know, be careful anyway.
+19991|Nobody understands your football better than me, don't forget that.
+19992|Maybe not now, but one day.
+19993|Better you stay incognito
+19994|I agree, it makes me proud.
+19995|If you come, it'll be a celebration.
+19996|Let me guess: my first goal
+19997|I'll referee from the sideline.
+19998|Today I found an old photo of me, at your age I had such thick hair.
+19999|You're the star of the café, Dad
+20000|Just a bit tired, that's all
+20001|I know, I was just dreaming.
+20002|Thanks to you, I fell in love with football again. You should know that.
+20003|That'd be great, dinner's on me
+20004|Turn the thermostat down a degree
+20005|Don't neglect your rest.
+20006|The memories live on, Dad
+20007|I keep it in my head
+20008|He will, be patient.
+20009|There's supposed to be a great fish restaurant in your city. Let's go when I come.
+20010|I'll book a table
+20011|I said 'Yes, my son'. Proud moment.
+20012|I'm coming, and I'm bringing the ball
+20013|Keep dreaming
+20014|Promise? Make it chocolate.
+20016|Shall we drive out of town to watch the stars tonight?
+20017|Whoever sees a shooting star first makes a wish.
+20018|I'm tired, let's watch from the terrace
+20019|No one can beat us!
+20020|I don't really get time to read, though
+20021|Tomorrow's our anniversary, you didn't forget, right?
+20022|The cake's on me
+20023|Shall we keep it simple this year?
+20024|Whose family are we spending New Year's with this year?
+20025|Let's make it just the two of us this year
+20026|My hands were shaking
+20027|I know it by heart, but I'll watch it again.
+20028|Don't read magazines, they make things up
+20029|A little, but they were nice.
+20030|Do you want me to turn it down?
+20031|Don't listen to them
+20032|Let's eat the cookies together
+20033|I found a spa hotel!
+20034|We'll rest at a spa hotel anyway.
+20035|Maybe, who knows!
+20036|I'll go, the fresh air will do me good
+20037|Grandma's old though, don't forget.
+20038|That's my favourite too.
+20039|I order you to delete that one!
+20040|Simple is fine, as long as we're together.
+20041|Never, I need all of it.
+20042|Landed, I'm alive!
+20043|Even if it's hard, I want to try.
+20044|Let's go, I've got the mic
+20045|You won't know until you try.
+20046|An action film, with explosions
+20047|I'm afraid I'll fall asleep at the theatre
+20048|If you fall asleep, I'll elbow you.
+20049|You've got one week.
+20050|Hmm, if you say so.
+20051|I'll never allow it!
+20052|Let's call it 'Home of Peace'
+20053|Where do you see yourself in ten years?
+20054|My career's uncertain, let's wait a bit
+20055|Surprise! I'm coming to your match tonight, look for me in the stands.
+20057|Check the glovebox!
+20058|No popping them, though.
+20059|I order you to delete them
+20060|I had a star in the sky registered in your name.
+20061|It's only two hours, don't overdo it
+20062|You always protect her.
+20063|Your making it up to me had better be good.
+20064|Never, every message is from me
+20065|Maybe, but don't get booked.
+20066|Great idea, nine o'clock
+20067|I don't think the coach likes me
+20068|That goal was for you
+20069|Haha, I'm listening.
+20070|My disciplined love.
+20071|Let's say good night at ten
+20072|Will you come to the graduation ball with me?
+20073|Focus on your lessons, though
+20074|It's waiting for you.
+20075|Today I gave up my seat on the bus to an old lady, and she kissed me.
+20076|I'm wearing it!
+20077|Can we keep it alive without killing it?
+20078|That's cheating, but fine.
+20079|I'll support you all the way
+20080|Its mother came, I watched.
+20081|If you touched it, its mother might reject it
+20082|I wore gloves, don't worry.
+20083|We're telepathic.
+20084|Only yours.
+20085|Don't compete with me!
+20086|Wait a bit, weigh it up
+20087|The fashion show begins!
+20088|Haha, you scared me.
+20089|Pink, then!
+20090|He's king of the school now!
+20091|Haha, all right.
+20092|My language is football
+20093|And you're mine.
+20094|Of course, be there for her
+20095|I know, I'll make it up to you.
+20096|Haha, then I'll give it to my dad.
+20097|Ignore her, it happens all the time
+20098|You'll read it later.
+20099|Already done!
+20100|Extra time scared even you
+20101|Which position?
+20102|Fine, I'll cancel it.
+20103|I cheered up when your mum came over.
+20104|Romance killer!
+20105|I'm a fashion icon now!
+20106|Tell me, I'm curious
+20107|No hard questions, though
+20108|My mum loves you so much.
+20109|A hammock is a great idea
+20110|All right, but follow up on it.
+20111|Technology will save us.
+20112|There are the trophies, though!
+20113|I'm curious.
+20114|What if I step on it in boots?
+20115|From now on I'm home every Sunday
+20116|Definitely, once my career's over
+20117|Then our dream is on hold.
+20118|It'd be far from training, though
+20119|We're fine, no need
+20120|We're art collectors now!
+20121|I'm packing my suitcase.
+20122|Every second of mine is yours.
+20123|I get seasick, you know that
+20124|My heart melted.
+20125|We'll have our secret spots.
+20126|That would put me more at ease.
+20127|Hearts everywhere!
+20128|That's just dressing-room gossip
+20129|It'll protect you.
+20130|Sometimes you have to be tough
+20131|It's hard, but I can do it.
+20132|Everyone's curious about you.
+20133|We're soulmates.
+20134|The race is on!
+20135|Our story would make a film
+20136|I was pretty cool that day
+20137|My goal celebration pose?
+20138|Exactly that pose!
+20139|I'm coming Sunday morning.
+20140|And now you're a star.
+20141|Delete that video right now
+20142|Never, it's in my favourites.
+20143|I'm listening to it again and again.
+20144|I can't wait to see it.
+20145|A joint creation!
+20146|Today I saw an old couple walking hand in hand. Let's be like that.
+20147|I'll hold your hand even at eighty
+20148|Tonight let's each pick a star, and look at it when we're apart.
+20149|The brightest one is ours
+20150|We'll imagine it.
+20151|Accepted right away.
+20152|It will, for sure.
+20153|I felt it.
+20154|Like which ones?
+20155|I saw a beautiful old house. My dream is to restore it and live there.
+20156|I know, but dreaming is free.
+20157|Don't bet on me
+20158|Haha, I realised at the last second.
+20159|You'll be seeing me off every week.
+20160|We won't have any time left for us, though
+20161|A restaurant reserved a table in your name, the waiters are so excited.
+20162|You were the star of the evening.
+20163|That's wonderful to hear.
+20164|Was it a happy ending?
+20165|I felt that.
+20166|Then win!
+20167|Exactly, but there was no goalkeeper.
+20168|It's about work, nothing else.
+20169|Introduce us one day
+20170|Let's make it twenty next year
+20171|Which was the best one, do you think?
+20172|Haha, cheater.
+20173|Volleyball with your feet?
+20174|Fine, be the referee then.
+20175|We argue sometimes too, though
+20176|Tomorrow's match
+20177|I knew it, my footballer.
+20178|End of the month is on the calendar.
+20179|Mine's yours too
+20180|You're my doctor.
+20181|Haha, I'd never find her!
+20182|There was no phone-a-friend.
+20183|Which question was it?
+20184|I'll only come to eat
+20185|Today I gave an old man directions in the street. He was wearing your shirt, and he prayed for you.
+20186|It's to do with sound. That's all I'm saying.
+20189|Never on the pitch, sometimes in life
+20190|Do you think we'll remember today a year from now?
+20191|Okay, let's wait a little.
+20192|Does it have a happy ending?
+20193|Maybe the good news is coming from me
+20194|No romance at all!
+20195|I'm feeling a bit ill, I won't make it to your match this week.
+20196|An old friend of mine called today, years later, just because I'm your girlfriend.
+20197|That scar's still there
+20198|That ball's still in my mum's basement
+20199|It was you, don't deny it!
+20200|Solid, just like you, mate.
+20201|Everyone will be looking at us.
+20202|I've forgotten the last move
+20203|It was definitely yours!
+20204|Sandcastle tournament!
+20205|I haven't been in the sea since that summer
+20206|So they got scared
+20207|Haha, be the commentator then.
+20208|Number ten, of course, king.
+20209|Too early, when I retire
+20210|If I lose even in a game, it gets me down
+20211|The cup is ours!
+20212|I'm bringing my bat
+20213|Haha, I knew it!
+20214|Whose is the last slice of pizza on game night?
+20215|Fine, I won't go then.
+20216|Haha, arrest me.
+20217|Distance
+20218|The video will have your best moments.
+20219|Artistic choice, mate.
+20220|Everyone wants to play with you.
+20221|Let's not fight over it, haha.
+20222|Of course, even with sausage.
+20223|Is there a footballer's toastie?
+20224|I've got training, but I'll watch the video
+20225|Always, mate.
+20226|Don't, mate, I'm not interested
+20227|Okay, I'll come up with an excuse.
+20228|Make it a horror film!
+20229|I'll come, and bring a ball
+20230|I'm coming, the bill's on me
+20231|I finished the police academy. Will you come to my graduation?
+20232|Find me one, but no commission
+20233|I've been declared a hero.
+20234|Are you an angel?
+20235|May he be like you.
+20236|I've got an away game that week
+20237|I'll come, your first present's from me
+20238|The coffee machine is legendary!
+20239|I'll visit when the season ends
+20240|Haha, you want her to be a footballer.
+20241|The cake's on its way.
+20242|Being a guarantor is risky, sorry
+20243|I blocked him straight away.
+20244|I'm going on holiday with my family, after that?
+20245|Best travel buddy.
+20246|The season's still on, I can't take the risk
+20247|I'll bring the flask.
+20248|The season's over, I'll come
+20249|I'm coming for the mulberries.
+20250|Fine, but don't forget.
+20251|You've got no sense of adventure!
+20252|Skiing is banned during the season
+20253|Haha, I gave him a fake autograph.
+20254|We're like twins anyway.
+20255|Fine, second place will do.
+20256|You're a gentleman, mate.
+20257|The café owner is waiting for you.
+20258|That's good to hear
+20259|The pizzas are on their way.
+20260|Turn your phone off, ignore him
+20261|The fans were great, we weren't good enough
+20262|Who is it? I'm curious
+20264|A seventy-year-old lady!
+20265|Haha, we're both hopeless.
+20266|Okay, you're in control.
+20267|Your voice helped.
+20268|You don't deserve this, something better will come
+20269|Great idea!
+20270|Mate, do you think I'm too old for professional football?
+20271|Dreams have no age limit, give it a go
+20272|Fine, but I'd have liked you to come.
+20273|I don't know much about art, but I'll come
+20274|Everyone was moved.
+20275|Let's go, the VIP table is ours
+20276|I respect that.
+20277|It clashes with training time
+20278|One line, but legendary.
+20279|Okay, just stand in the background.
+20280|I'm coming, it's been years
+20281|Everyone's asking about you.
+20282|Come over on Saturday
+20283|Okay, I'm curious.
+20284|I adopted a dog, his name is Goal.
+20285|He loved you right away.
+20286|They love you, mate.
+20287|Give it a go, but be careful
+20288|Goals are universal, mate.
+20289|Haha, a little.
+20290|He'll hang it on the wall.
+20291|Be my guide.
+20292|Haha, look at you, all fancy.
+20293|I'll ride if you wear a helmet
+20294|There are two helmets.
+20295|I'm coming to ride it
+20296|I'll be your partner
+20297|Mate, I'm not jealous, but sometimes I wish I could live your life.
+20298|Absolutely.
+20299|What's the show?
+20300|From now on, let's dress like twins
+20301|The record is ours!
+20302|At mine, everyone's welcome
+20303|The turkey's on you!
+20304|I'm spending it quietly with my family this year
+20305|It doesn't fit with my training times
+20306|Haha, it's already gone.
+20307|I've gone pro!
+20308|Training works too.
+20309|Completely organic, made with love.
+20310|Next year.
+20311|Call one Keeper and one Striker
+20312|I'll beat you at draughts too.
+20313|The helmet's my gift.
+20314|Haha, go in secret.
+20315|Veggie mate.
+20316|No way, mate, I don't eat at night
+20317|A monument to discipline.
+20318|Let's go and say goodbye
+20319|Let's ask for the recipe so it lives on
+20320|Easy on the caffeine
+20321|There's a decaf version too.
+20322|Classy move!
+20323|You've earned it, mate.
+20324|You're a pro.
+20325|Along the coast road together!
+20326|Haha, that's an excuse.
+20327|You stopped my heart
+20328|My dream of going pro!
+20329|That's the spirit of fair play!
+20330|I'm definitely coming
+20331|Mate, I found a video from our old street matches, you're twelve in it.
+20332|Can I keep up with your pace?
+20333|I'm shaking with fear
+20334|This weekend, bring the gloves.
+20335|Mate, I'm learning to swim, at thirty!
+20336|Haha, in the first week, yes.
+20337|Then wait.
+20338|Wait, there's more.
+20339|Don't forget your lines
+20340|I've memorised them, don't worry.
+20341|Haha, so arrogant.
+20342|Haha, loyalty.
+20343|They're waiting for you.
+20344|Exactly that moment!
+20345|Which question?
+20346|How old you were when you scored your first goal.
+20347|Haha, I know, forgive me.
+20348|Your mum should be my agent
+20349|Let's talk after.
+20350|I always find mistakes in football films
+20351|Let's congratulate him, that's great
+20352|The profits go to the neighbourhood
+20353|Congratulations, I'm proud of you
+20354|We'll video call every week.
+20355|There's a video, watch it!
+20356|Sounds like a nightmare
+20357|Maybe when I retire
+20358|The pizza's on me.
+20359|Everyone's entitled to their opinion
+20360|Haha, sleep deprivation.
+20361|What was the question?
+20362|At what age you turned professional.
+20363|Okay, another day.
+20364|Everyone's waiting for you.
+20365|Maybe she'll listen to you.
+20366|Don't be shy, everyone's proud of you.
+20367|Haha, be the keeper in the game then.
+20368|Let's bring him some food
+20369|Haha, no way, it's mine!
+20370|Haha, two clueless guys.
+20371|Even a video would be great promotion.
+20372|Thanks, mate.
+20373|Even the coach danced
+20374|Today I met a fan of yours. She's seventy and watches all your matches.
+20375|You don't call me sometimes, but you're a good one
+20376|Haha, you're the trend.
+20377|Haha, bicycles then.
+20378|Let's go and pay our respects to his family
+20379|Today a baby started laughing when it saw you on TV!
+20380|Why, mate? Why?
+20383|Professional!
+20384|Haha, I'll eat it anyway
+20385|What name?
+20386|The kits are legendary.
+20387|I let the hotel know.
+20388|Funny, but scary.
+20389|Today an old lady told me what you were like in the street matches.
+20390|Which lady?
+20391|Forgive me, mate.
+20392|Mate, listen to me!
+20393|My knee wouldn't let me.
+20394|Be the referee then.
+20395|It might get a bit emotional.
+20396|I recorded it, have a listen.
+20397|Barbecue, just simple barbecue
+20398|You'll find me, mate.
+20399|Today a tea house named after you opened in the neighbourhood!
+20400|Mate, next time you go to training camp, leave me a voice message.
+20401|I said the best.
+20402|Yes, but my friends helped me find my way
+20403|Football has always kept me on track
+20404|I'll come, be my guide
+20405|Haha, he wants to be a goalkeeper.
 19306|Villa with garden
