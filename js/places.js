@@ -1062,6 +1062,8 @@ const Places = (() => {
   // Hafif modda (zayıf telefon) kimse yürümez, yalnız poz değişir.
   const LIFE_NOSEAT = { barber: 1, tattoo: 1, physio: 1, spa: 1, psych: 1, gym: 1, yoga: 1, charity: 1, arena: 1, concert: 1, photo: 1 };
   const LIFE_DESK = /^(desk|ctrl|counter|pod|piano|floor|tea)$/;
+  // gezinmenin doğal olduğu mekânlar (sahada, podyumda, kuyrukta ya da tezgâhta duranlar yerinden ayrılmaz)
+  const LIFE_STROLL = { mall: 1, cars: 1, tailor: 1, airport: 1, beach: 1, golf: 1, marina: 1, c_coast: 1, c_snow: 1, c_desert: 1, c_event: 1 };
   const LIFE_SEAT = { cinema: ['sit', 'sit', 'sitsnack'], school: ['sit', 'sitsign', 'sit'], airport: ['sit', 'sittalk', 'sitread', 'sit'], c_runway: ['sit', 'sitclap', 'sittalk', 'sit'] };
   const lrand = (a, b) => a + Math.random() * (b - a);
   const lpick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -1084,11 +1086,11 @@ const Places = (() => {
       if ((outfit === 'waiter' || outfit === 'apron') && /^(bt|bart|bartender|bar|barista)$/.test(n.id)) { n.life = { k: 'bar', set: ['barista', 'barista', 'idle', 'tray'], t: lrand(2, 6) }; return; }
       if (outfit === 'waiter') { n.life = { k: 'waiter', t: lrand(2, 6), walk: !P.lite }; return; }
       if (base === 'idle' || base === 'talk') {
-        const staff = outfit === 'shirt' || outfit === 'apron';
-        const set = base === 'talk' ? ['talk', 'talk', 'idle', 'look'] : staff ? ['idle', 'look', 'idle', 'think'] : ['idle', 'look', 'phone', 'idle'];
+        const staff = outfit === 'shirt' || outfit === 'apron', sporty = outfit === 'kit' || outfit === 'swim';
+        const set = base === 'talk' ? ['talk', 'talk', 'idle', 'look'] : staff ? ['idle', 'look', 'idle', 'think'] : sporty ? ['idle', 'look', 'idle'] : ['idle', 'look', 'phone', 'idle'];
         n.life = { k: 'stand', set, t: lrand(3, 10) };
         // gezinen müşteri: mekân başına bir kişi, personel değil, kalabalık mekânların dışında da olur
-        if (walker && !staff && base === 'idle') { n.life.k = 'stroll'; n.life.walk = true; walker = false; }
+        if (walker && LIFE_STROLL[d.k] && !staff && outfit !== 'kit' && base === 'idle' && !/^(seller|vend|guide|host|lg|cad|cap|agent|q\d)$/.test(n.id)) { n.life.k = 'stroll'; n.life.walk = true; walker = false; }
       }
     });
   }
@@ -1141,7 +1143,7 @@ const Places = (() => {
     }
     // yürüyenler: dışarıdayken eve dön, evdeyken bir hedef seç
     const atHome = Math.hypot(n.x - n.home.x, n.z - n.home.z) < 0.05;
-    if (!L.walk) { n.pose = L.k === 'waiter' ? lpick(['idle', 'tray', 'idle']) : lpick(['idle', 'look', 'phone']); L.t = lrand(5, 10); return; }
+    if (!L.walk) { n.pose = L.k === 'waiter' ? lpick(['idle', 'tray', 'idle']) : lpick(L.set || ['idle', 'look']); L.t = lrand(5, 10); return; }
     if (!atHome) {
       if (lifeGo(n, Math.floor(n.home.x), Math.floor(n.home.z))) { L.home = true; L.stopPose = n.home.pose; L.face = null; } else L.t = lrand(2, 4);
       return;
@@ -1156,7 +1158,7 @@ const Places = (() => {
     for (let i = 0; i < 8; i++) {
       const tx = Math.floor(n.home.x) + Math.round(lrand(-4, 4)), ty = Math.floor(n.home.z) + Math.round(lrand(-4, 4));
       if (Math.abs(tx - n.home.x) + Math.abs(ty - n.home.z) < 2.5 || !free(tx, ty)) continue;
-      if (lifeGo(n, tx, ty)) { L.stopPose = lpick(['look', 'phone', 'idle']); L.face = n.face + lrand(-1.2, 1.2); return; }
+      if (lifeGo(n, tx, ty)) { L.stopPose = lpick(L.set.filter((p) => p !== 'idle').concat('idle')); L.face = n.face + lrand(-1.2, 1.2); return; }
     }
     L.t = lrand(4, 8);
   }
