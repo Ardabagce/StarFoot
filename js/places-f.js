@@ -156,10 +156,10 @@
       ],
       npcs: [
         { id: 'bt', seed: 3401, look: { skin: '#c68b5e', hair: '#1d140e', style: 'short', beard: 'short' }, opts: { outfit: 'apron', shirt: '#1d1f24', pants: '#1d1f24', acc: { cap: '#c8322b' } }, x: 2, y: 2, face: 0, pose: 'cook' },
+        { id: 'c1', seed: 3405, female: true, opts: { wear: { o: 'denimjk', c: '#3f6496' } }, on: 't1', seat: 0, pose: 'eat' },
         { id: 'bar', seed: 3402, female: true, look: { skin: '#e0ac7e', hair: '#3a2414', style: 'bun' }, opts: { outfit: 'apron', shirt: '#2f8f5a', pants: '#1d1f24' }, x: 6, y: 2, face: 0, pose: 'idle' },
         { id: 'bart', seed: 3403, look: { skin: '#f1c8a4', hair: '#5b3a1e', style: 'side' }, opts: { outfit: 'apron', shirt: '#f2a93a', pants: '#1d1f24' }, x: 10, y: 2, face: 0, pose: 'cook' },
         { id: 'barista', seed: 3404, female: true, look: { skin: '#9a6440', hair: '#1d140e', style: 'pony' }, opts: { outfit: 'apron', shirt: '#e86aa8', pants: '#1d1f24' }, x: 14, y: 2, face: 0, pose: 'idle' },
-        { id: 'c1', seed: 3405, female: true, opts: { wear: { o: 'denimjk', c: '#3f6496' } }, on: 't1', seat: 0, pose: 'eat' },
         { id: 'c2', seed: 3406, opts: { wear: { o: 'hoodie', c: '#5a5f6b' } }, on: 't1', seat: 3, pose: 'eat' },
         { id: 'c3', seed: 3407, opts: { wear: { o: 'street', c: '#e9e8e2' } }, on: 't3', seat: 1, pose: 'sittalk' },
         { id: 'c4', seed: 3408, female: true, opts: { outfit: 'dress', shirt: '#2f8f8a' }, on: 't6', seat: 2, pose: 'eat' },
