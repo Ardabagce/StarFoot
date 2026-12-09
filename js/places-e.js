@@ -96,7 +96,7 @@
         { id: 'sign', t: 'Biyografin için imza günü', ic: '✍️', at: 'sd', seat: 0, pose: 'sign', ok: () => pro() && fame() >= 15, d: () => 'Taraftar +2 · Ün +0.3 · Moral +2',
           run: (r) => { fans(r, 2); addFame(r, 0.3); r.mo(2); post('daily', pickOne(['İmza gününe gelen herkese teşekkürler!', 'Kitabımı okuyan herkese sevgiler.', 'Uzun bir kuyruk, kocaman gülümsemeler.']), 1.3); } },
         { id: 'date', t: 'Sevgilinle kitap kahvesi', ic: '💞', at: 't4', seat: 0, pose: 'drink', with: [['gf', 1]], ok: () => !!gf(), usd: 15, wk: 0.002, d: () => 'İlişki +3 · Moral +2',
-          run: (r) => { love(r, 3); r.mo(2); const g = gf(); if (g && Math.random() < 0.3) post('couple', `${g.name} ${T2('ile kitaplar arasında bir kahve.')}`, 1.1); } },
+          run: (r) => { love(r, 3); r.mo(2); const g = gf(); if (g && Math.random() < 0.3) post('couple', T2(`${g.name} ile kitaplar arasında bir kahve.`), 1.1); } },
       ],
     },
     e_gallery: {

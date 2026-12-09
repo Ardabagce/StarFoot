@@ -79,7 +79,7 @@
           run: (r) => {
             const pt = pickOne(PETS), g = gx(); g.pet = pt[1]; g.petKind = pt[0];
             r.push(`${T2('Yeni dostun')}: ${pt[1]} (${T2(pt[0])})`); r.mo(10); r.fam(3); fans(r, 4);
-            news(`🏡 ${me()} ${T2('barınaktan bir can dostu sahiplendi:')} ${pt[1]}`, 'good');
+            news(`🏡 ${T2(`${me()} barınaktan bir can dostu sahiplendi: ${pt[1]}`)}`, 'good');
             post('life', `${T2('Ailemizin yeni üyesiyle tanışın:')} ${pt[1]}! ${T2('Satın alma, sahiplen.')} 🐾`, 1.8);
           } },
         { id: 'share', t: 'Sosyal medyada paylaş', ic: '📸', at: 'pen', pose: 'selfie', d: () => 'Taraftar +2 · Ün +0.2 · Paylaşım',
@@ -132,7 +132,7 @@
         { id: 'grad', t: 'Mezuniyet ve kupa töreni', ic: '🏆', at: [4, 15], face: PI, pose: 'clap', tok: 2, once: 'season', d: () => 'Sezonda bir kez · Ün +0.5 · Taraftar +5 · Moral +6',
           run: (r) => {
             addFame(r, 0.5); fans(r, 5); r.mo(6);
-            news(`🏆 ${me()} ${T2('çocuk futbol okulunun mezuniyet töreninde kupaları dağıttı.')}`, 'good');
+            news(`🏆 ${T2(`${me()} çocuk futbol okulunun mezuniyet töreninde kupaları dağıttı.`)}`, 'good');
             post('life', pickOne(['Bugün futbol okulunun mezuniyet törenindeydim. Madalyaları takarken çok duygulandım!', 'Minik şampiyonlarla kupa töreni. Hayallerinizin peşinden koşun!']), 1.7);
           } },
       ],

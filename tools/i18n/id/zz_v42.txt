@@ -778,3 +778,216 @@
 20403|Sepak bola selalu menjagaku di jalur
 20404|Aku datang, jadi pemanduku ya
 20405|Haha, dia ingin jadi kiper.
+20406|Sirkuit gokart
+20407|Kecepatan, tikungan, dan pit
+20408|Turun ke lintasan, putari satu lap
+20409|Balapan dengan teman
+20410|Ban dan setelan di pit
+20411|Rayakan di podium
+20412|Hari ini juara satu di lintasan!
+20413|Hari gokart: puncak podium milik kita.
+20414|Gairah kecepatan, di lapangan dan di lintasan.
+20415|Minuman dingin di kafe sirkuit
+20416|Sasana tinju
+20417|Ring, samsak, dan kebugaran
+20418|Latihan samsak
+20419|Lompat tali
+20420|Latihan mitt dengan pelatih di ring
+20421|Latihan kecepatan dan refleks · Moral +2
+20422|Peregangan dan pendinginan
+20423|Protein shake dan bar
+20424|Klub tenis
+20425|Lapangan tanah liat dan teras
+20426|Les tenis dengan pelatih
+20427|Latihan dengan mesin bola
+20428|Latihan kecepatan ringan · Moral +2 · Energi -3
+20429|Main pertandingan dengan teman
+20430|Minuman dingin di teras
+20431|Bertemu pacar di teras
+20432|Arena bowling
+20433|Strike dan camilan
+20434|Main bowling
+20435|Bowling bersama pacar
+20436|Sewa sepatu
+20437|Menuju sirkuit gokart…
+20438|Menuju sasana tinju…
+20439|Menuju klub tenis…
+20440|Menuju arena bowling…
+20441|Karya di koleksimu
+20442|Museum kota
+20443|Seni, sejarah, dan kenangan sepak bola
+20444|Jelajahi pameran
+20445|Tur berpemandu
+20446|Toko suvenir
+20447|Pojok sejarah sepak bola
+20448|Hormat untuk sejarah sepak bola kota ini.
+20449|Jersey lama, kisah lama. Menginspirasi.
+20452|Hari ini menjelajah masa lalu sepak bola di museum.
+20453|Mencatat
+20454|Kafe toko buku
+20455|Buku, kopi, dan obrolan
+20456|Pilih buku
+20457|Membaca buku di kursi empuk
+20458|Hari tanda tangan biografimu
+20459|Terima kasih untuk semua yang datang ke acara tanda tangan!
+20460|Salam sayang untuk semua yang membaca bukuku.
+20461|Antrean panjang dan senyum lebar.
+20462|Kopi dan buku bersama pacar
+20638|Secangkir kopi di antara buku bersama {0}.
+20463|Galeri seni
+20464|Pembukaan pameran baru
+20465|Amati karya-karyanya
+20466|Koktail pembukaan
+20467|Beli sebuah karya
+20468|Aku menambah karya baru ke koleksiku.
+20469|Senang bisa mendukung seni.
+20470|Aku langsung jatuh cinta pada lukisan ini.
+20471|Bertemu sang seniman
+20472|Foto dengan patung
+20473|Malam yang penuh seni.
+20474|Di pembukaan galeri.
+20475|Sedikit seni juga.
+20476|Teater
+20477|Tirai terbuka
+20478|Tonton pertunjukan
+20479|Tur belakang panggung
+20480|Minum di lobi
+20481|Peran kecil di panggung
+20482|Malam ini aku di atas panggung! Teater itu sensasi yang berbeda.
+20485|Peran kecil, tepuk tangan meriah.
+20486|Aku jatuh cinta pada panggung.
+20487|Menuju museum…
+20488|Menuju kafe toko buku…
+20489|Menuju galeri seni…
+20490|Menuju teater…
+20491|Lapak, warna, tawar-menawar
+20492|Jelajahi lapak
+20493|Beli buah segar
+20494|Tawar-menawar dengan penjual rempah
+20495|Beli hadiah untuk keluarga
+20496|Rehat minum teh
+20497|Pertemuan seru dengan fans di pasar.
+20498|Santai hari Minggu di pasar.
+20499|Warna, aroma, dan orang-orang baik.
+20500|Taman hiburan
+20501|Bianglala, komidi putar, keseruan
+20502|Bianglala bersama pacar
+20636|Di bianglala bersama {0}, kota di bawah kaki kami.
+20503|Permainan menembak sasaran
+20504|Kamu memenangkan boneka beruang
+20505|Beli gulali
+20506|Bom-bom car
+20507|Beri mainan untuk anak-anak
+20508|Kami membagikan mainan ke anak-anak di taman hiburan. Senyum mereka tak ternilai.
+20510|Hari ini di taman hiburan bersama fans cilik.
+20511|Taman lari
+20512|Kebugaran di tepi danau
+20513|Lari di lintasan
+20514|Alat olahraga luar ruang
+20515|Peregangan di rumput
+20516|Istirahat di tepi danau
+20517|Lari bersama rekan setim
+20518|Lari bersama teman
+20519|Lambaikan tangan ke fans
+20520|Truk makanan
+20521|Jajanan kaki lima dan musik live
+20522|Beli jajanan kaki lima
+20523|Makan di meja
+20524|Makan bersama teman
+20525|Hidangan penutup dan kopi
+20526|Dengarkan musisi jalanan
+20527|Menuju pasar…
+20528|Menuju taman hiburan…
+20529|Menuju taman lari…
+20530|Menuju truk makanan…
+20531|anjing
+20532|Penampungan hewan
+20533|Relawan untuk sahabat berbulu
+20534|Ajak anjing jalan-jalan
+20535|Bagikan makanan
+20536|Elus kucing-kucing
+20537|Berdonasi ke penampungan
+20538|Sedikit dukungan untuk teman-teman kita di penampungan. Jangan lupakan mereka!
+20541|Makanan, obat, dan rumah hangat: setiap bantuan berarti.
+20542|Adopsi sahabat berbulu
+20543|Sahabat barumu
+20637|{0} mengadopsi sahabat berbulu dari penampungan: {1}
+20544|Kenalkan anggota baru keluarga kami:
+20545|Adopsi, jangan beli.
+20546|Bagikan di media sosial
+20547|Hari ini aku di penampungan. Si kecil yang manis ini mencari rumah!
+20550|Adopsi menyelamatkan nyawa. Kunjungi penampungan.
+20553|Menjadi relawan rasanya luar biasa.
+20554|Sekolah sepak bola anak
+20555|Sehari bersama bintang masa depan
+20556|Melatih anak-anak
+20557|Latihan bersama bintang cilik di sekolah sepak bola. Masa depan cerah!
+20560|Energi anak-anak luar biasa. Semuanya berbakat!
+20563|Bagikan tanda tangan
+20564|Lomba adu penalti
+20565|Kiper cilik menepis penaltimu!
+20566|Penalti masuk: anak-anak senang sekali!
+20567|Mengobrol dengan orang tua
+20568|Sumbangkan perlengkapan ke sekolah
+20569|Kami mengirim bola, jersey, dan sepatu baru ke sekolah sepak bola. Selamat berlatih, anak-anak!
+20572|Setiap anak harus punya bola. Sedikit dukungan untuk sekolah sepak bola.
+20575|Wisuda dan upacara piala
+20635|{0} menyerahkan piala di wisuda sekolah sepak bola anak.
+20576|Hari ini aku di wisuda sekolah sepak bola. Terharu sekali saat mengalungkan medali!
+20579|Upacara piala bersama juara cilik. Kejar mimpimu!
+20581|Menuju penampungan hewan…
+20582|Menuju sekolah sepak bola anak…
+20583|SIRKUIT GOKART · TRIBUN
+20584|WAKTU LAP
+20585|PIT · SERVIS
+20586|BAR KLUB · MINUMAN
+20587|KAFE SIRKUIT · MINUMAN
+20588|MENU
+20589|Limun
+20590|Es teh
+20591|Roti bakar
+20592|Buah
+20593|WASIT
+20594|KLUB TENIS
+20595|TINJU
+20596|RONDE 3
+20597|ATURAN
+20598|Pakai sarung tinju
+20599|Balut tanganmu
+20600|Tunjukkan rasa hormat
+20601|Minum air
+20602|LAGA
+20603|AKBAR
+20604|ULANGAN
+20605|BAR PROTEIN
+20606|Shake · Bar · Smoothie · Air
+20607|SKOR
+20608|KANTIN
+20609|Hot dog
+20610|Popcorn
+20611|Nachos
+20612|Soda · Ayran
+20613|JALAN KULINER
+20614|KAKI LIMA
+20615|BUAH
+20616|REMPAH
+20617|KACANG
+20618|KERAJINAN
+20619|ZAITUN · KEJU
+20620|BIANGLALA
+20621|BOM-BOM CAR
+20622|BIDIK · MENANG
+20623|DUNIA MAINAN
+20624|GRUP LARI
+20625|ANDA DI SINI
+20626|TAMAN LARI
+20627|PANGGANG
+20628|bakso · roti lapis
+20629|WRAP
+20630|roti pipih · ayam · daging
+20631|WOK
+20632|mi · sayuran
+20633|PENCUCI MULUT & KOPI
+20634|MENU
+20639|JAJANAN KAKI LIMA
+20640|MENU HARI INI

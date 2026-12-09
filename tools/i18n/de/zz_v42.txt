@@ -778,3 +778,216 @@
 20403|Fußball hat mich immer auf Kurs gehalten
 20404|Ich komme, sei mein Guide
 20405|Haha, er will Torwart werden.
+20406|Kartbahn
+20407|Tempo, Kurven und Boxen
+20408|Ab auf die Strecke, dreh eine Runde
+20409|Rennen mit Freunden
+20410|Reifen und Abstimmung in der Box
+20411|Feiere auf dem Podium
+20412|Heute Erster auf der Strecke!
+20413|Kart-Tag: Der oberste Podestplatz gehört uns.
+20414|Leidenschaft für Tempo, auf dem Platz und auf der Strecke.
+20415|Kaltes Getränk im Streckencafé
+20416|Boxstudio
+20417|Ring, Sandsäcke und Kondition
+20418|Sandsacktraining
+20419|Seilspringen
+20420|Pratzenarbeit mit dem Trainer im Ring
+20421|Tempo- und Reflextraining · Moral +2
+20422|Dehnen und Abwärmen
+20423|Proteinshake und Riegel
+20424|Tennisclub
+20425|Sandplatz und Terrasse
+20426|Tennisstunde mit dem Trainer
+20427|Mit der Ballmaschine üben
+20428|Leichtes Tempotraining · Moral +2 · Energie -3
+20429|Spiel ein Match mit einem Freund
+20430|Kaltes Getränk auf der Terrasse
+20431|Triff deine Freundin auf der Terrasse
+20432|Bowlingbahn
+20433|Strikes und Snacks
+20434|Bowling spielen
+20435|Bowling mit deiner Freundin
+20436|Schuhe leihen
+20437|Du fährst zur Kartbahn…
+20438|Du gehst ins Boxstudio…
+20439|Du gehst in den Tennisclub…
+20440|Du gehst zur Bowlingbahn…
+20441|Werke in deiner Sammlung
+20442|Stadtmuseum
+20443|Kunst, Geschichte und Fußballgedächtnis
+20444|Die Ausstellung besuchen
+20445|Führung
+20446|Souvenirladen
+20447|Ecke der Fußballgeschichte
+20448|Respekt vor der Fußballgeschichte der Stadt.
+20449|Alte Trikots, alte Geschichten. Inspirierend.
+20452|Heute im Museum eine Reise in die Fußballvergangenheit.
+20453|Notizen machen
+20454|Buchcafé
+20455|Bücher, Kaffee und Gespräche
+20456|Such dir ein Buch aus
+20457|Im Sessel ein Buch lesen
+20458|Signierstunde für deine Biografie
+20459|Danke an alle, die zur Signierstunde gekommen sind!
+20460|Liebe Grüße an alle, die mein Buch lesen.
+20461|Eine lange Schlange und riesiges Lächeln.
+20462|Buchcafé mit deiner Freundin
+20638|Ein Kaffee zwischen Büchern mit {0}.
+20463|Kunstgalerie
+20464|Eröffnung einer neuen Ausstellung
+20465|Die Werke betrachten
+20466|Eröffnungsempfang
+20467|Ein Kunstwerk kaufen
+20468|Ich habe meiner Sammlung ein neues Werk hinzugefügt.
+20469|Es ist schön, Kunst zu unterstützen.
+20470|Ich habe dieses Bild auf den ersten Blick geliebt.
+20471|Den Künstler treffen
+20472|Foto mit der Skulptur
+20473|Ein Abend voller Kunst.
+20474|Bei der Galerieeröffnung.
+20475|Auch mal ein bisschen Kunst.
+20476|Theater
+20477|Der Vorhang hebt sich
+20478|Das Stück ansehen
+20479|Blick hinter die Kulissen
+20480|Ein Getränk im Foyer
+20481|Eine kleine Rolle auf der Bühne
+20482|Heute Abend stand ich auf der Bühne! Theater ist ein ganz anderer Nervenkitzel.
+20485|Eine kleine Rolle, großer Applaus.
+20486|Mich hat das Theaterfieber gepackt.
+20487|Du gehst ins Museum…
+20488|Du gehst ins Buchcafé…
+20489|Du gehst in die Kunstgalerie…
+20490|Du gehst ins Theater…
+20491|Stände, Farben, Feilschen
+20492|Die Stände durchstöbern
+20493|Frisches Obst kaufen
+20494|Mit dem Gewürzhändler feilschen
+20495|Ein Geschenk für die Familie kaufen
+20496|Teepause
+20497|Ein schönes Treffen mit Fans auf dem Basar.
+20498|Sonntagsvergnügen auf dem Basar.
+20499|Farben, Düfte und nette Menschen.
+20500|Jahrmarkt
+20501|Riesenrad, Karussell, Spaß
+20502|Riesenrad mit deiner Freundin
+20636|Mit {0} im Riesenrad, die Stadt zu unseren Füßen.
+20503|Schießbude
+20504|Du hast einen Teddybären gewonnen
+20505|Zuckerwatte kaufen
+20506|Autoscooter
+20507|Den Kindern Spielzeug schenken
+20508|Wir haben auf dem Jahrmarkt Spielzeug an Kinder verteilt. Ihr Lächeln ist alles wert.
+20510|Heute mit unseren kleinen Fans auf dem Jahrmarkt.
+20511|Laufpark
+20512|Fitness am See
+20513|Auf der Strecke laufen
+20514|Outdoor-Fitnessgeräte
+20515|Dehnen im Gras
+20516|Am See ausruhen
+20517|Laufen mit deinen Mitspielern
+20518|Laufen mit deinen Freunden
+20519|Den Fans zuwinken
+20520|Foodtrucks
+20521|Streetfood und Livemusik
+20522|Streetfood holen
+20523|Am Tisch essen
+20524|Mit Freunden essen
+20525|Dessert und Kaffee
+20526|Dem Straßenmusiker zuhören
+20527|Du gehst zum Basar…
+20528|Du gehst auf den Jahrmarkt…
+20529|Du gehst in den Laufpark…
+20530|Du gehst zu den Foodtrucks…
+20531|Hund
+20532|Tierheim
+20533|Ehrenamtliche Hilfe für Fellfreunde
+20534|Mit den Hunden Gassi gehen
+20535|Futter verteilen
+20536|Die Katzen streicheln
+20537|Dem Tierheim spenden
+20538|Eine kleine Unterstützung für unsere Freunde im Tierheim. Vergesst sie nicht!
+20541|Futter, Medizin und ein warmes Zuhause: Jeder Beitrag zählt.
+20542|Einen Fellfreund adoptieren
+20543|Dein neuer Freund
+20637|{0} hat einen Fellfreund aus dem Tierheim adoptiert: {1}
+20544|Darf ich vorstellen, unser neues Familienmitglied:
+20545|Adoptieren statt kaufen.
+20546|In den sozialen Medien teilen
+20547|Ich war heute im Tierheim. Diese Süßen suchen ein Zuhause!
+20550|Adoptieren rettet Leben. Besucht die Tierheime.
+20553|Ehrenamt fühlt sich großartig an.
+20554|Kinderfußballschule
+20555|Ein Tag mit den Stars von morgen
+20556|Die Kinder trainieren
+20557|Training mit den kleinen Stars der Fußballschule. Die Zukunft ist rosig!
+20560|Kinder haben eine ganz besondere Energie. Jedes ist ein Talent!
+20563|Autogramme geben
+20564|Elfmeterwettbewerb
+20565|Der kleine Torwart hat deinen Elfmeter gehalten!
+20566|Elfmeter verwandelt: Die Kinder hatten riesigen Spaß!
+20567|Mit den Eltern plaudern
+20568|Der Schule Ausrüstung spenden
+20569|Wir haben der Fußballschule neue Bälle, Trikots und Schuhe geschickt. Viel Spaß beim Training, Kinder!
+20572|Jedes Kind sollte einen Ball haben. Eine kleine Unterstützung für die Fußballschule.
+20575|Abschluss- und Pokalfeier
+20635|{0} hat bei der Abschlussfeier der Kinderfußballschule die Pokale überreicht.
+20576|Heute war ich bei der Abschlussfeier der Fußballschule. Beim Umhängen der Medaillen war ich sehr gerührt!
+20579|Pokalfeier mit den kleinen Champions. Folgt euren Träumen!
+20581|Du gehst ins Tierheim…
+20582|Du gehst zur Kinderfußballschule…
+20583|KARTBAHN · TRIBÜNE
+20584|RUNDENZEITEN
+20585|BOX · SERVICE
+20586|CLUBBAR · GETRÄNKE
+20587|STRECKENCAFÉ · GETRÄNKE
+20588|MENÜ
+20589|Limonade
+20590|Eistee
+20591|Toast
+20592|Obst
+20593|SCHIEDSRICHTER
+20594|TENNISCLUB
+20595|BOXEN
+20596|RUNDE 3
+20597|REGELN
+20598|Handschuhe an
+20599|Hände bandagieren
+20600|Respekt zeigen
+20601|Wasser trinken
+20602|GROSSES
+20603|DUELL
+20604|REVANCHE
+20605|PROTEINBAR
+20606|Shake · Riegel · Smoothie · Wasser
+20607|PUNKTE
+20608|IMBISS
+20609|Hotdog
+20610|Popcorn
+20611|Nachos
+20612|Limo · Ayran
+20613|STRASSE DER GENÜSSE
+20614|FOOD
+20615|OBST
+20616|GEWÜRZE
+20617|NÜSSE
+20618|KUNSTHANDWERK
+20619|OLIVEN · KÄSE
+20620|RIESENRAD
+20621|AUTOSCOOTER
+20622|ZIELEN · GEWINNEN
+20623|SPIELZEUGWELT
+20624|LAUFGRUPPE
+20625|SIE SIND HIER
+20626|LAUFPARK
+20627|GRILL
+20628|Frikadellen · Sandwich
+20629|WRAPS
+20630|Fladenbrot · Huhn · Fleisch
+20631|WOK
+20632|Nudeln · Gemüse
+20633|DESSERT & KAFFEE
+20634|TAGES
+20639|STREETFOOD
+20640|TAGESMENÜ

@@ -778,3 +778,216 @@
 20403|Il calcio mi ha sempre tenuto sulla retta via
 20404|Vengo, fammi da guida
 20405|Ahah, vuole fare il portiere.
+20406|Pista di go-kart
+20407|Velocità, curve e box
+20408|Scendi in pista, fai un giro
+20409|Gareggia con gli amici
+20410|Gomme e assetto ai box
+20411|Festeggia sul podio
+20412|Oggi primo in pista!
+20413|Giornata di kart: il gradino più alto è nostro.
+20414|Passione per la velocità, in campo e in pista.
+20415|Bibita fresca al bar della pista
+20416|Palestra di boxe
+20417|Ring, sacchi e preparazione
+20418|Allenamento al sacco
+20419|Salto della corda
+20420|Colpitori con l'allenatore sul ring
+20421|Allenamento velocità e riflessi · Morale +2
+20422|Stretching e defaticamento
+20423|Frullato proteico e barretta
+20424|Circolo del tennis
+20425|Campo in terra rossa e terrazza
+20426|Lezione di tennis con il maestro
+20427|Allenati con la sparapalline
+20428|Lavoro leggero di velocità · Morale +2 · Energia -3
+20429|Gioca una partita con un amico
+20430|Bibita fresca in terrazza
+20431|Incontra la tua ragazza in terrazza
+20432|Bowling
+20433|Strike e stuzzichini
+20434|Gioca a bowling
+20435|Bowling con la tua ragazza
+20436|Noleggia le scarpe
+20437|Stai andando alla pista di go-kart…
+20438|Stai andando in palestra di boxe…
+20439|Stai andando al circolo del tennis…
+20440|Stai andando al bowling…
+20441|Opere nella tua collezione
+20442|Museo civico
+20443|Arte, storia e memoria del calcio
+20444|Visita la mostra
+20445|Visita guidata
+20446|Negozio di souvenir
+20447|Angolo della storia del calcio
+20448|Rispetto per la storia calcistica della città.
+20449|Vecchie maglie, vecchie storie. Che ispirazione.
+20452|Oggi al museo, un viaggio nel passato del calcio.
+20453|Prendi appunti
+20454|Libreria-caffè
+20455|Libri, caffè e chiacchiere
+20456|Scegli un libro
+20457|Leggi un libro in poltrona
+20458|Firmacopie della tua biografia
+20459|Grazie a tutti quelli che sono venuti al firmacopie!
+20460|Un abbraccio a chi legge il mio libro.
+20461|Una lunga fila e sorrisi enormi.
+20462|Caffè e libri con la tua ragazza
+20638|Un caffè tra i libri con {0}.
+20463|Galleria d'arte
+20464|Inaugurazione di una nuova mostra
+20465|Osserva le opere
+20466|Cocktail dell'inaugurazione
+20467|Compra un'opera
+20468|Ho aggiunto un'opera nuova alla mia collezione.
+20469|È bello sostenere l'arte.
+20470|Ho amato questo quadro appena l'ho visto.
+20471|Incontra l'artista
+20472|Foto con la scultura
+20473|Una serata piena d'arte.
+20474|All'inaugurazione della galleria.
+20475|Anche un po' d'arte.
+20476|Teatro
+20477|Si alza il sipario
+20478|Guarda lo spettacolo
+20479|Tour dietro le quinte
+20480|Un drink nel foyer
+20481|Una piccola parte sul palco
+20482|Stasera ero sul palco! Il teatro è tutta un'altra emozione.
+20485|Una piccola parte, un grande applauso.
+20486|Mi ha preso il mal del teatro.
+20487|Stai andando al museo…
+20488|Stai andando alla libreria-caffè…
+20489|Stai andando alla galleria d'arte…
+20490|Stai andando a teatro…
+20491|Bancarelle, colori, contrattazioni
+20492|Gira tra le bancarelle
+20493|Compra frutta fresca
+20494|Contratta con il venditore di spezie
+20495|Compra un regalo per la famiglia
+20496|Pausa tè
+20497|Un bell'incontro con i tifosi al mercato.
+20498|Domenica al mercato.
+20499|Colori, profumi e belle persone.
+20500|Luna park
+20501|Ruota panoramica, giostra e divertimento
+20502|Ruota panoramica con la tua ragazza
+20636|Sulla ruota panoramica con {0}, la città ai nostri piedi.
+20503|Tiro a segno
+20504|Hai vinto un orsacchiotto
+20505|Compra lo zucchero filato
+20506|Autoscontro
+20507|Regala giocattoli ai bambini
+20508|Abbiamo regalato giocattoli ai bambini al luna park. I loro sorrisi valgono tutto.
+20510|Oggi al luna park con i nostri piccoli tifosi.
+20511|Parco per la corsa
+20512|Forma fisica in riva al lago
+20513|Corri sul percorso
+20514|Attrezzi all'aperto
+20515|Stretching sul prato
+20516|Riposati in riva al lago
+20517|Corri con i compagni di squadra
+20518|Corri con gli amici
+20519|Saluta i tifosi
+20520|Food truck
+20521|Cibo di strada e musica dal vivo
+20522|Prendi del cibo di strada
+20523|Mangia a un tavolo
+20524|Mangia con gli amici
+20525|Dolce e caffè
+20526|Ascolta il musicista di strada
+20527|Stai andando al mercato…
+20528|Stai andando al luna park…
+20529|Stai andando al parco…
+20530|Stai andando ai food truck…
+20531|cane
+20532|Rifugio per animali
+20533|Volontariato per gli amici a quattro zampe
+20534|Porta a spasso i cani
+20535|Distribuisci il cibo
+20536|Coccola i gatti
+20537|Fai una donazione al rifugio
+20538|Un piccolo aiuto per i nostri amici del rifugio. Non dimenticateli!
+20541|Cibo, medicine e una casa calda: ogni aiuto conta.
+20542|Adotta un amico a quattro zampe
+20543|Il tuo nuovo amico
+20637|{0} ha adottato un amico a quattro zampe dal rifugio: {1}
+20544|Vi presento il nuovo membro della famiglia:
+20545|Adotta, non comprare.
+20546|Condividi sui social
+20547|Oggi ero al rifugio. Questi piccoli cercano casa!
+20550|Adottare salva una vita. Visitate i rifugi.
+20553|Fare volontariato è bellissimo.
+20554|Scuola calcio per bambini
+20555|Una giornata con le stelle di domani
+20556|Allena i bambini
+20557|Allenamento con le piccole stelle della scuola calcio. Il futuro è luminoso!
+20560|I bambini hanno un'energia speciale. Ognuno è un talento!
+20563|Firma autografi
+20564|Gara di rigori
+20565|Il piccolo portiere ti ha parato il rigore!
+20566|Rigore segnato: i bambini si sono divertiti un mondo!
+20567|Chiacchiera con i genitori
+20568|Dona attrezzatura alla scuola
+20569|Abbiamo mandato palloni, maglie e scarpini nuovi alla scuola calcio. Buoni allenamenti, ragazzi!
+20572|Ogni bambino dovrebbe avere un pallone. Un piccolo aiuto alla scuola calcio.
+20575|Cerimonia di diploma e premiazione
+20635|{0} ha consegnato i trofei al diploma della scuola calcio per bambini.
+20576|Oggi ero al diploma della scuola calcio. Mi sono emozionato mettendo le medaglie!
+20579|Premiazione con i piccoli campioni. Inseguite i vostri sogni!
+20581|Stai andando al rifugio per animali…
+20582|Stai andando alla scuola calcio per bambini…
+20583|PISTA GO-KART · TRIBUNA
+20584|TEMPI SUL GIRO
+20585|BOX · ASSISTENZA
+20586|BAR DEL CLUB · BEVANDE
+20587|BAR DELLA PISTA · BEVANDE
+20588|MENU
+20589|Limonata
+20590|Tè freddo
+20591|Toast
+20592|Frutta
+20593|ARBITRO
+20594|CIRCOLO TENNIS
+20595|BOXE
+20596|ROUND 3
+20597|REGOLE
+20598|Indossa i guantoni
+20599|Fasciati le mani
+20600|Mostra rispetto
+20601|Bevi acqua
+20602|GRANDE
+20603|SFIDA
+20604|RIVINCITA
+20605|BAR PROTEICO
+20606|Frullato · Barretta · Smoothie · Acqua
+20607|PUNTEGGIO
+20608|BAR
+20609|Hot dog
+20610|Popcorn
+20611|Nachos
+20612|Bibita · Ayran
+20613|VIA DEI SAPORI
+20614|DI STRADA
+20615|FRUTTA
+20616|SPEZIE
+20617|FRUTTA SECCA
+20618|ARTIGIANATO
+20619|OLIVE · FORMAGGIO
+20620|RUOTA PANORAMICA
+20621|AUTOSCONTRO
+20622|MIRA · VINCI
+20623|MONDO DEI GIOCATTOLI
+20624|GRUPPO DI CORSA
+20625|SEI QUI
+20626|PARCO DELLA CORSA
+20627|GRIGLIA
+20628|polpette · panino
+20629|PIADINE
+20630|piadina · pollo · carne
+20631|WOK
+20632|noodles · verdure
+20633|DOLCI & CAFFÈ
+20634|MENU
+20639|CIBO DI STRADA
+20640|MENU DEL GIORNO

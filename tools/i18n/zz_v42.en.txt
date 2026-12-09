@@ -778,4 +778,217 @@
 20403|Football has always kept me on track
 20404|I'll come, be my guide
 20405|Haha, he wants to be a goalkeeper.
+20406|Go-kart track
+20407|Speed, corners and pit stops
+20408|Hit the track, do a lap
+20409|Race your friends
+20410|Tyres and tuning in the pit
+20411|Celebrate on the podium
+20412|First place on the track today!
+20413|Karting day: the top of the podium is ours.
+20414|A passion for speed, on the pitch and on the track.
+20415|A cold drink at the track café
+20416|Boxing gym
+20417|Ring, bags and conditioning
+20418|Heavy bag training
+20419|Skip rope
+20420|Pad work with the coach in the ring
+20421|Speed and reflex training · Morale +2
+20422|Stretch and cool down
+20423|Protein shake and bar
+20424|Tennis club
+20425|Clay court and terrace
+20426|Tennis lesson with the coach
+20427|Practise with the ball machine
+20428|Light speed work · Morale +2 · Energy -3
+20429|Play a match with a friend
+20430|A cold drink on the terrace
+20431|Meet your partner on the terrace
+20432|Bowling alley
+20433|Strikes and snacks
+20434|Go bowling
+20435|Bowling with your partner
+20436|Rent shoes
+20437|Heading to the go-kart track…
+20438|Heading to the boxing gym…
+20439|Heading to the tennis club…
+20440|Heading to the bowling alley…
+20441|Artworks in your collection
+20442|City museum
+20443|Art, history and football memories
+20444|Tour the exhibition
+20445|Guided tour
+20446|Souvenir shop
+20447|Football history corner
+20448|Respect for the city's football history.
+20449|Old shirts, old stories. Inspiring.
+20452|A trip into football's past at the museum today.
+20453|Take notes
+20454|Bookshop café
+20455|Books, coffee and conversation
+20456|Pick a book
+20457|Read a book in an armchair
+20458|Signing day for your biography
+20459|Thanks to everyone who came to the signing!
+20460|Love to everyone reading my book.
+20461|A long queue and huge smiles.
+20462|Book café with your partner
+20638|A coffee among the books with {0}.
+20463|Art gallery
+20464|New exhibition opening
+20465|Study the works
+20466|Opening cocktail
+20467|Buy an artwork
+20468|I added a new piece to my collection.
+20469|It's good to support art.
+20470|I loved this painting the moment I saw it.
+20471|Meet the artist
+20472|Photo with the sculpture
+20473|An evening full of art.
+20474|At the gallery opening.
+20475|A bit of art, too.
+20476|Theatre
+20477|The curtain rises
+20478|Watch the play
+20479|Backstage tour
+20480|A drink in the foyer
+20481|A small role on stage
+20482|I was on stage tonight! Theatre is a whole different thrill.
+20485|A small role, a big round of applause.
+20486|I've caught the theatre bug.
+20487|Heading to the museum…
+20488|Heading to the bookshop café…
+20489|Heading to the art gallery…
+20490|Heading to the theatre…
+20491|Stalls, colours, bargaining
+20492|Browse the stalls
+20493|Buy fresh fruit
+20494|Haggle with the spice seller
+20495|Buy a gift for your family
+20496|Tea break
+20497|A lovely meet-up with fans at the bazaar.
+20498|Sunday fun at the bazaar.
+20499|Colours, scents and lovely people.
+20500|Funfair
+20501|Ferris wheel, carousel, fun
+20502|Ferris wheel with your partner
+20636|On the Ferris wheel with {0}, the city beneath our feet.
+20503|Target shooting game
+20504|You won a teddy bear
+20505|Buy candy floss
+20506|Bumper cars
+20507|Give toys to the kids
+20508|We handed out toys to kids at the funfair. Their smiles are worth everything.
+20510|At the funfair today with our little fans.
+20511|Running park
+20512|Fitness by the lake
+20513|Run the trail
+20514|Outdoor gym
+20515|Stretch on the grass
+20516|Rest by the lake
+20517|Run with your teammates
+20518|Run with your friends
+20519|Wave to the fans
+20520|Food trucks
+20521|Street food and live music
+20522|Grab some street food
+20523|Eat at a table
+20524|Eat with your friends
+20525|Dessert and coffee
+20526|Listen to the street musician
+20527|Heading to the bazaar…
+20528|Heading to the funfair…
+20529|Heading to the running park…
+20530|Heading to the food trucks…
+20531|dog
+20532|Animal shelter
+20533|Volunteer support for furry friends
+20534|Walk the dogs
+20535|Hand out food
+20536|Cuddle the cats
+20537|Donate to the shelter
+20538|A little support for our friends at the shelter. Don't forget them!
+20541|Food, medicine and a warm home: every bit helps.
+20542|Adopt a furry friend
+20543|Your new friend
+20637|{0} adopted a furry friend from the shelter: {1}
+20544|Meet the newest member of our family:
+20545|Adopt, don't shop.
+20546|Share on social media
+20547|I was at the shelter today. These sweet little ones are looking for a home!
+20550|Adopting saves a life. Visit your local shelter.
+20553|Volunteering feels amazing.
+20554|Kids' football school
+20555|A day with the stars of tomorrow
+20556|Coach the kids
+20557|We trained with the little stars at the football school. The future is bright!
+20560|Kids have a special kind of energy. Every one of them is talented!
+20563|Sign autographs
+20564|Penalty contest
+20565|The little keeper saved your penalty!
+20566|Penalty scored: the kids loved it!
+20567|Chat with the parents
+20568|Donate equipment to the school
+20569|We sent new balls, shirts and boots to the football school. Have great training sessions, kids!
+20572|Every child should have a ball. A little support for the football school.
+20575|Graduation and trophy ceremony
+20635|{0} handed out the trophies at the kids' football school graduation.
+20576|I was at the football school graduation today. I got so emotional putting the medals on!
+20579|Trophy ceremony with the little champions. Chase your dreams!
+20581|Heading to the animal shelter…
+20582|Heading to the kids' football school…
+20583|KART TRACK · GRANDSTAND
+20584|LAP TIMES
+20585|PIT · SERVICE
+20586|CLUB BAR · DRINKS
+20587|TRACK CAFÉ · DRINKS
+20588|MENU
+20589|Lemonade
+20590|Iced tea
+20591|Toastie
+20592|Fruit
+20593|UMPIRE
+20594|TENNIS CLUB
+20595|BOXING
+20596|ROUND 3
+20597|RULES
+20598|Gloves on
+20599|Wrap your hands
+20600|Show respect
+20601|Drink water
+20602|BIG
+20603|SHOWDOWN
+20604|REMATCH
+20605|PROTEIN BAR
+20606|Shake · Bar · Smoothie · Water
+20607|SCORE
+20608|SNACK BAR
+20609|Hot dog
+20610|Popcorn
+20611|Nachos
+20612|Soda · Ayran
+20613|FOOD STREET
+20614|FOOD
+20615|FRUIT
+20616|SPICES
+20617|NUTS
+20618|HANDICRAFTS
+20619|OLIVES · CHEESE
+20620|FERRIS WHEEL
+20621|BUMPER CARS
+20622|AIM · WIN
+20623|TOY WORLD
+20624|RUNNING GROUP
+20625|YOU ARE HERE
+20626|RUNNING PARK
+20627|GRILL
+20628|meatballs · sandwich
+20629|WRAPS
+20630|flatbread · chicken · meat
+20631|WOK
+20632|noodles · veggies
+20633|DESSERT & COFFEE
+20634|TODAY'S
+20639|STREET FOOD
+20640|TODAY'S MENU
 19306|Villa with garden

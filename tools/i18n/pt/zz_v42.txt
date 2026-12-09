@@ -778,4 +778,217 @@
 20403|O futebol sempre me manteve no caminho
 20404|Eu vou, seja meu guia
 20405|Haha, ele quer ser goleiro.
+20406|Pista de kart
+20407|Velocidade, curvas e box
+20408|Entre na pista, dê uma volta
+20409|Corrida com os amigos
+20410|Pneus e ajustes no box
+20411|Comemore no pódio
+20412|Hoje sou o primeiro na pista!
+20413|Dia de kart: o topo do pódio é nosso.
+20414|Paixão por velocidade, no campo e na pista.
+20415|Bebida gelada no café da pista
+20416|Academia de boxe
+20417|Ringue, sacos e condicionamento
+20418|Treino no saco
+20419|Pular corda
+20420|Treino de manopla com o treinador no ringue
+20421|Treino de velocidade e reflexos · Moral +2
+20422|Alongamento e desaquecimento
+20423|Shake de proteína e barra
+20424|Clube de tênis
+20425|Quadra de saibro e terraço
+20426|Aula de tênis com o treinador
+20427|Treine com a máquina de bolas
+20428|Treino leve de velocidade · Moral +2 · Energia -3
+20429|Jogue uma partida com um amigo
+20430|Bebida gelada no terraço
+20431|Encontre sua namorada no terraço
+20432|Boliche
+20433|Strikes e petiscos
+20434|Jogue boliche
+20435|Boliche com a namorada
+20436|Alugue sapatos
+20437|Indo para a pista de kart…
+20438|Indo para a academia de boxe…
+20439|Indo para o clube de tênis…
+20440|Indo para o boliche…
+20441|Obras na sua coleção
+20442|Museu da cidade
+20443|Arte, história e memória do futebol
+20444|Percorra a exposição
+20445|Visita guiada
+20446|Loja de lembranças
+20447|Cantinho da história do futebol
+20448|Respeito pela história do futebol da cidade.
+20449|Camisas antigas, histórias antigas. Inspirador.
+20452|Hoje, uma viagem ao passado do futebol no museu.
+20453|Faça anotações
+20454|Livraria-café
+20455|Livros, café e conversa
+20456|Escolha um livro
+20457|Leia um livro na poltrona
+20458|Sessão de autógrafos da sua biografia
+20459|Obrigado a todos que vieram à sessão de autógrafos!
+20460|Carinho a todos que estão lendo meu livro.
+20461|Uma fila longa e sorrisos enormes.
+20462|Café e livros com a namorada
+20638|Um café entre livros com {0}.
+20463|Galeria de arte
+20464|Abertura de nova exposição
+20465|Observe as obras
+20466|Coquetel de abertura
+20467|Compre uma obra
+20468|Adicionei uma obra nova à minha coleção.
+20469|É bom apoiar a arte.
+20470|Amei este quadro assim que o vi.
+20471|Conheça o artista
+20472|Foto com a escultura
+20473|Uma noite cheia de arte.
+20474|Na abertura da galeria.
+20475|Um pouco de arte também.
+20476|Teatro
+20477|A cortina se abre
+20478|Assista à peça
+20479|Tour pelos bastidores
+20480|Bebida no saguão
+20481|Uma pequena participação no palco
+20482|Hoje à noite estive no palco! Teatro é outra emoção.
+20485|Um papel pequeno, um grande aplauso.
+20486|Peguei o gosto pelo teatro.
+20487|Indo para o museu…
+20488|Indo para a livraria-café…
+20489|Indo para a galeria de arte…
+20490|Indo para o teatro…
+20491|Barracas, cores e pechincha
+20492|Passeie pelas barracas
+20493|Compre frutas frescas
+20494|Pechinche com o vendedor de especiarias
+20495|Compre um presente para a família
+20496|Pausa para o chá
+20497|Um ótimo encontro com torcedores no mercado.
+20498|Domingo de mercado.
+20499|Cores, aromas e gente bonita.
+20500|Parque de diversões
+20501|Roda-gigante, carrossel e diversão
+20502|Roda-gigante com a namorada
+20636|Na roda-gigante com {0}, a cidade aos nossos pés.
+20503|Jogo de tiro ao alvo
+20504|Você ganhou um ursinho de pelúcia
+20505|Compre algodão-doce
+20506|Carrinho de bate-bate
+20507|Dê brinquedos às crianças
+20508|Distribuímos brinquedos para crianças no parque. Os sorrisos valem tudo.
+20510|Hoje no parque de diversões com os pequenos torcedores.
+20511|Parque de corrida
+20512|Condicionamento à beira do lago
+20513|Corra na trilha
+20514|Aparelhos ao ar livre
+20515|Alongamento na grama
+20516|Descanse à beira do lago
+20517|Corra com os companheiros de time
+20518|Corra com os amigos
+20519|Acene para os torcedores
+20520|Food trucks
+20521|Comida de rua e música ao vivo
+20522|Pegue uma comida de rua
+20523|Coma em uma mesa
+20524|Coma com os amigos
+20525|Sobremesa e café
+20526|Ouça o músico de rua
+20527|Indo para o mercado…
+20528|Indo para o parque de diversões…
+20529|Indo para o parque de corrida…
+20530|Indo para os food trucks…
+20531|cachorro
+20532|Abrigo de animais
+20533|Apoio voluntário aos amigos peludos
+20534|Passeie com os cachorros
+20535|Distribua ração
+20536|Faça carinho nos gatos
+20537|Faça uma doação ao abrigo
+20538|Uma pequena ajuda para nossos amigos do abrigo. Não se esqueçam deles!
+20541|Comida, remédios e um lar quentinho: toda ajuda conta.
+20542|Adote um amigo peludo
+20543|Seu novo amigo
+20637|{0} adotou um amigo peludo do abrigo: {1}
+20544|Conheçam o novo membro da família:
+20545|Adote, não compre.
+20546|Compartilhe nas redes sociais
+20547|Hoje estive no abrigo. Esses fofinhos estão procurando um lar!
+20550|Adotar salva uma vida. Visite os abrigos.
+20553|Ser voluntário é uma sensação incrível.
+20554|Escolinha de futebol
+20555|Um dia com as estrelas do futuro
+20556|Treine as crianças
+20557|Treinamos com as pequenas estrelas da escolinha. O futuro é brilhante!
+20560|As crianças têm uma energia especial. Todas são talentosas!
+20563|Distribua autógrafos
+20564|Disputa de pênaltis
+20565|O goleirinho defendeu seu pênalti!
+20566|Gol de pênalti: as crianças adoraram!
+20567|Converse com os pais
+20568|Doe material para a escola
+20569|Mandamos bolas, camisas e chuteiras novas para a escolinha. Bons treinos, crianças!
+20572|Toda criança deveria ter uma bola. Uma pequena ajuda para a escolinha.
+20575|Formatura e entrega de troféus
+20635|{0} entregou os troféus na formatura da escolinha de futebol.
+20576|Hoje estive na formatura da escolinha. Me emocionei muito colocando as medalhas!
+20579|Entrega de troféus com os pequenos campeões. Corram atrás dos seus sonhos!
+20581|Indo para o abrigo de animais…
+20582|Indo para a escolinha de futebol…
+20583|PISTA DE KART · ARQUIBANCADA
+20584|TEMPOS DE VOLTA
+20585|BOX · SERVIÇO
+20586|BAR DO CLUBE · BEBIDAS
+20587|CAFÉ DA PISTA · BEBIDAS
+20588|CARDÁPIO
+20589|Limonada
+20590|Chá gelado
+20591|Misto-quente
+20592|Fruta
+20593|JUIZ
+20594|CLUBE DE TÊNIS
+20595|BOXE
+20596|ROUND 3
+20597|REGRAS
+20598|Coloque as luvas
+20599|Enfaixe as mãos
+20600|Mostre respeito
+20601|Beba água
+20602|GRANDE
+20603|DUELO
+20604|REVANCHE
+20605|BAR DE PROTEÍNA
+20606|Shake · Barra · Smoothie · Água
+20607|PLACAR
+20608|LANCHONETE
+20609|Cachorro-quente
+20610|Pipoca
+20611|Nachos
+20612|Refrigerante · Ayran
+20613|RUA DOS SABORES
+20614|DE RUA
+20615|FRUTAS
+20616|ESPECIARIAS
+20617|CASTANHAS
+20618|ARTESANATO
+20619|AZEITONAS · QUEIJO
+20620|RODA-GIGANTE
+20621|BATE-BATE
+20622|MIRE · GANHE
+20623|MUNDO DOS BRINQUEDOS
+20624|GRUPO DE CORRIDA
+20625|VOCÊ ESTÁ AQUI
+20626|PARQUE DE CORRIDA
+20627|GRELHADOS
+20628|almôndegas · sanduíche
+20629|WRAPS
+20630|pão sírio · frango · carne
+20631|WOK
+20632|macarrão · legumes
+20633|DOCES E CAFÉ
+20634|MENU
+20639|COMIDA DE RUA
+20640|MENU DO DIA
 19306|Vila com jardim

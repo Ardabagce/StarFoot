@@ -23,8 +23,12 @@
     var m = panel(k, g, key, tex, w, h, d, x, y, z, { emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: ei || .85, roughness: .35 });
     m.castShadow = false; return m;
   }
+  // tabela yazısı: oyuncunun diline çevrilir; çeviri sığmazsa yazı küçülür
+  function tr(s) { try { return typeof I18N !== 'undefined' && I18N.t ? I18N.t(String(s)) : s; } catch (e) { return s; } }
   function txt(c, s, x, y, size, col, weight, align) {
-    c.fillStyle = col; c.font = (weight || '800') + ' ' + size + 'px Barlow, Arial, sans-serif';
+    s = tr(s); var f = function (z) { c.font = (weight || '800') + ' ' + z + 'px Barlow, Arial, sans-serif'; };
+    c.fillStyle = col; f(size);
+    var mw = c.canvas.width * .94, w = c.measureText(s).width; if (w > mw && (align || 'center') === 'center') f(Math.max(8, Math.floor(size * mw / w)));
     c.textAlign = align || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y);
   }
   function noise(c, w, h, n, a, b, op, sz) {
