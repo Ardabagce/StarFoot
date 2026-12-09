@@ -54,6 +54,20 @@
     { k: 'launch', n: 'Lansman salonu', c: '#e0663a', go: 'c_launch', d: 'down' },
     { k: 'gala', n: 'Gala salonu', c: '#c9a24a', go: 'c_gala', d: 'down' },
     { k: 'wedding', n: 'Düğün bahçesi', c: '#f2b6c8', go: 'c_wedding', d: 'coast' },
+    { k: 'kart', n: 'Karting pisti', c: '#c8322b', go: 'd_kart', d: 'sport' },
+    { k: 'box', n: 'Boks salonu', c: '#8a1f24', go: 'd_box', d: 'sport' },
+    { k: 'tennis', n: 'Tenis kulübü', c: '#2f7a4a', go: 'd_tennis', d: 'sport' },
+    { k: 'bowl', n: 'Bowling salonu', c: '#9b5bff', go: 'd_bowl', d: 'sport' },
+    { k: 'museum', n: 'Şehir müzesi', c: '#b08a4a', go: 'e_museum', d: 'down' },
+    { k: 'bookcafe', n: 'Kitapçı-kafe', c: '#8a5a3a', go: 'e_bookcafe', d: 'res' },
+    { k: 'gallery', n: 'Sanat galerisi', c: '#7a6ad0', go: 'e_gallery', d: 'well' },
+    { k: 'theatre', n: 'Tiyatro', c: '#b02a38', go: 'e_theatre', d: 'down' },
+    { k: 'bazaar', n: 'Çarşı', c: '#c86410', go: 'f_bazaar', d: 'down' },
+    { k: 'funfair', n: 'Lunapark', c: '#d42a24', go: 'f_funfair', d: 'coast' },
+    { k: 'runpark', n: 'Koşu parkı', c: '#2f8a4a', go: 'f_runpark', d: 'sport' },
+    { k: 'trucks', n: 'Yemek kamyonları', c: '#e8920f', go: 'f_foodtrucks', d: 'res' },
+    { k: 'shelter', n: 'Hayvan barınağı', c: '#e0a24a', go: 'g_shelter', d: 'res' },
+    { k: 'fschool', n: 'Çocuk futbol okulu', c: '#f2b632', go: 'g_fschool', d: 'sport' },
   ];
   const isOpen = (p) => !!(p && p.go && typeof Places !== 'undefined' && Places.DEFS && Places.DEFS[p.go]);
   // girilemeyen mekân (yaş, okul, kulüp...): Places.DEFS[go].deny() mesajı, yoksa null
@@ -100,6 +114,20 @@
     pitch: '<rect x="-5" y="-3.5" width="10" height="7" rx=".6"/><path d="M0-3.5v7"/><circle r="1.5"/>',
     psych: '<path d="M-.8 4.6V2.8c-2.2-.4-3.8-2.2-3.8-4.4a4.4 4.4 0 0 1 8.6-1.4l.8 2.2-1 .5v1.4c0 .8-.6 1.4-1.4 1.4H1.4v2.1"/><path d="M-1.2-2.4h1.6v1.6"/>',
     lock: '<rect x="-3" y="-1" width="6" height="4.6" rx="1"/><path d="M-1.8-1v-1.3a1.8 1.8 0 0 1 3.6 0V-1"/>',
+    kart: '<circle cx="-2.8" cy="2.4" r="1.6"/><circle cx="2.8" cy="2.4" r="1.6"/><path d="M-4.6 .6h9.2M-1.2.6l.8-3h2.2l.8 3"/>',
+    box: '<path d="M-3.2 1.4v-3.2a3.2 3.2 0 0 1 3.2-3.2h.6a3 3 0 0 1 3 3v3.4z"/><path d="M-3.2-.6c-1.6 0-1.8 2.4 0 2.4M-2.6 1.4h5.6v3h-5.6z"/>',
+    tennis: '<ellipse cx="-1" cy="-1.6" rx="2.4" ry="3.2" transform="rotate(-40 -1 -1.6)"/><path d="M1 1.1l2.8 3.2M-2.6-1.4l3-1.4M-1.6.2l1.4-3.4"/><circle cx="3.4" cy="-3.6" r=".8"/>',
+    bowl: '<path d="M-2.6-4.6c-1 0-1.4 1.2-1 2.2l.4 1.2c-.8 1.2-1 2.8-.5 4.6h2.2c.5-1.8.3-3.4-.5-4.6l.4-1.2c.4-1-0-2.2-1-2.2z"/><circle cx="2.6" cy="2" r="2.4"/>',
+    museum: '<path d="M-4.6-1.6L0-4.4l4.6 2.8zM-3.6-1v4M-1.2-1v4M1.2-1v4M3.6-1v4M-4.8 3.6h9.6"/>',
+    bookcafe: '<path d="M-4.6-3.2c1.6-.6 3.2-.6 4.6.4 1.4-1 3-1 4.6-.4v6c-1.6-.6-3.2-.6-4.6.4-1.4-1-3-1-4.6-.4z"/><path d="M0-2.8v6"/>',
+    gallery: '<rect x="-4.4" y="-3.6" width="8.8" height="7.2" rx=".5"/><path d="M-4.4 2l2.6-2.6 2 2 1.6-1.4 2.6 2.4"/><circle cx="1.8" cy="-1.4" r=".8"/>',
+    theatre: '<path d="M-4.6-4h9.2M-4.6-4c0 3 .6 6 1.6 8.4M4.6-4c0 3-.6 6-1.6 8.4M-4.6-4c1.4 2 3 3 4.6 3s3.2-1 4.6-3"/>',
+    bazaar: '<path d="M-4.6-1.2l1-3h7.2l1 3zM-4.6-1.2c0 1 .8 1.6 1.6 1.6s1.5-.6 1.5-1.6c0 1 .7 1.6 1.5 1.6s1.5-.6 1.5-1.6c0 1 .7 1.6 1.5 1.6s1.6-.6 1.6-1.6M-3.8.4v4h7.6v-4"/>',
+    funfair: '<circle cx="0" cy="-1.4" r="3.6"/><path d="M-2.5-3.9l5 5M2.5-3.9l-5 5M-1.6 4.4L0-1.4l1.6 5.8M-3.4 4.4h6.8"/>',
+    runpark: '<circle cx="1.4" cy="-3.8" r="1"/><path d="M-2.6-.6l2-1.6 2.2 1 1.6 1.4M-.6-2.2l-.6 3.4-2.4 2.8M-1.2 1.2l2.4 1.2-.4 2.4"/>',
+    trucks: '<path d="M-4.8 2.6v-5.4h6.4v5.4zM1.6-1h2.2l1.2 1.8v1.8H1.6"/><circle cx="-2.6" cy="3" r="1.1"/><circle cx="2.8" cy="3" r="1.1"/><path d="M-3.6-.8h3.8"/>',
+    shelter: '<ellipse cx="0" cy="2" rx="1.9" ry="1.4"/><circle cx="-3.2" cy="-.8" r=".5"/><circle cx="-1.2" cy="-3" r=".5"/><circle cx="1.2" cy="-3" r=".5"/><circle cx="3.2" cy="-.8" r=".5"/>',
+    fschool: '<circle cx="-1.6" cy="-3.6" r="1.1"/><path d="M-1.6-2.3l.3 3M-1.3.7l-1.6 3.8M-1.3.7l2.4 1.6M-3.6-1.4l2.2-.4 2.2-.8"/><circle cx="3" cy="3.4" r="1.3"/>',
   };
 
   // sahip olunan araçlar: Alışveriş (mall), Arabalar uygulaması (items), lüks araçlar (lux) — hepsi garajda görünenlerle aynı
@@ -127,9 +155,9 @@
   // i: simge (ICO). Listede olmayan (yeni eklenen) yer "Diğer"e düşer.
   const CATS = [
     { k: 'home', n: 'Ev & Aile', c: '#ff8a3d', i: 'home', ks: ['home', 'family'] },
-    { k: 'foot', n: 'Futbol & Antrenman', c: '#2fae6b', i: 'pitch', ks: ['stadium', 'train', 'pitch', 'arena'] },
-    { k: 'care', n: 'Sağlık & Bakım', c: '#3fb6c9', i: 'physio', ks: ['physio', 'spa', 'psych', 'diet', 'yoga', 'gym', 'barber', 'tailor', 'tattoo'] },
-    { k: 'fun', n: 'Eğlence', c: '#e04f8a', i: 'concert', ks: ['food', 'club', 'cinema', 'concert', 'gaming', 'marina', 'golf', 'beach', 'event', 'wedding'] },
+    { k: 'foot', n: 'Futbol & Antrenman', c: '#2fae6b', i: 'pitch', ks: ['stadium', 'train', 'pitch', 'arena', 'box', 'tennis', 'runpark', 'fschool'] },
+    { k: 'care', n: 'Sağlık & Bakım', c: '#3fb6c9', i: 'physio', ks: ['physio', 'spa', 'psych', 'diet', 'yoga', 'gym', 'barber', 'tailor', 'tattoo', 'shelter'] },
+    { k: 'fun', n: 'Eğlence', c: '#e04f8a', i: 'concert', ks: ['food', 'club', 'cinema', 'concert', 'gaming', 'marina', 'golf', 'beach', 'event', 'wedding', 'kart', 'bowl', 'museum', 'bookcafe', 'gallery', 'theatre', 'bazaar', 'funfair', 'trucks'] },
     { k: 'biz', n: 'İş & Şöhret', c: '#c9a227', i: 'agent', ks: ['agent', 'studio', 'photo', 'charity', 'cars', 'mall', 'runway', 'launch', 'gala'] },
     { k: 'trav', n: 'Ulaşım', c: '#7d8fa8', i: 'airport', ks: ['airport'] },
     { k: 'school', n: 'Okul', c: '#5b7fe0', i: 'school', ks: ['school'] },
