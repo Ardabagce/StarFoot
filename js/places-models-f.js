@@ -920,7 +920,7 @@
   /* f_truck 3x2: yemek kamyonu; servis penceresi +z'de; içi boş (görevli içeride, orta karede ayakta durur) */
   M.f_truck = function (k, g, W, D, o) {
     var P = k.P, T = k.T, kd = TRUCK[o.kind] ? o.kind : 'grill', S = TRUCK[kd], col = o.col || S.c;
-    var xa = -1.45, xb = .72, zf = .8, zb = -.8, y0 = .1, wy0 = 1.0, wy1 = 1.85, yr = 2.5;
+    var xa = -1.45, xb = .72, zf = .8, zb = -.8, y0 = .1, wy0 = .98, wy1 = 2.15, yr = 2.68;
     k.mm(g, 'f_tkBody' + col, k.mat(col, .45, .15), function () {
       return [P.box(xb - xa, yr - y0, .06, (xa + xb) / 2, y0, zb + .03), P.box(.06, yr - y0, zf - zb, xa + .03, y0, 0), P.box(.06, yr - y0, zf - zb, xb - .03, y0, 0),
         P.box(xb - xa, wy0 - y0, .06, (xa + xb) / 2, y0, zf - .03), P.box(xb - xa, yr - wy1, .06, (xa + xb) / 2, wy1, zf - .03), P.box(.18, wy1 - wy0, .06, xa + .09, wy0, zf - .03), P.box(.18, wy1 - wy0, .06, xb - .09, wy0, zf - .03),
@@ -935,7 +935,7 @@
     // kepenk / tente (yukarı açık)
     var aw = stripes(k, 'f_tkAwn' + col, col, '#f4f1ea', 10, true);
     var am = k.tmat('f_tkAwnM' + col, function () { return new T.MeshStandardMaterial({ map: aw, transparent: true, alphaTest: .5, side: T.DoubleSide, roughness: .85 }); });
-    var a1 = k.add(g, new T.PlaneGeometry(xb - xa + .2, .62), '#fff', { mat: am }, (xa + xb) / 2, wy1 + .1, zf + .3); a1.rotation.x = -PI / 2 + .3; a1.castShadow = false;
+    var a1 = k.add(g, new T.PlaneGeometry(xb - xa + .2, .62), '#fff', { mat: am }, (xa + xb) / 2, wy1 + .2, zf + .3); a1.rotation.x = -PI / 2 + .22; a1.castShadow = false;
     // iç: arka raf, ocak, ekipman
     k.mm(g, 'f_tkIn' + kd, k.vc(.4, .4), function () {
       var a = [P.box(xb - xa - .2, .9, .4, (xa + xb) / 2, .1, zb + .26, '#c9ced4'), P.box(xb - xa - .2, .04, .3, (xa + xb) / 2, 1.5, zb + .2, '#c9ced4'), P.box(.5, .4, .3, xa + .5, 1.55, zb + .2, '#8a9098')];
@@ -955,7 +955,7 @@
     var st = k.ctex('f_tkSign' + kd, 512, 128, function (c, w, h) { c.fillStyle = '#1d1d20'; c.fillRect(0, 0, w, h); c.strokeStyle = col; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); txt(c, S.n, w / 2, h * .42, S.n.length > 8 ? 52 : 70, '#ffffff', '900'); txt(c, S.s, w / 2, h * .8, 24, col, '700'); });
     glowPanel(k, g, 'tkSignP' + kd, st, 2.0, .5, .06, (xa + xb) / 2, yr + .1, .1, .55);
     var mt = k.ctex('f_tkMenu' + kd, 256, 128, function (c, w, h) { c.fillStyle = '#26302b'; c.fillRect(0, 0, w, h); txt(c, 'MENÜ', w / 2, 18, 20, '#f4f1ea', '900'); c.font = '600 14px Barlow, Arial'; c.textAlign = 'left'; c.fillStyle = '#f4f1ea'; for (var i = 0; i < 4; i++) { c.fillRect(16, 40 + i * 22, 140, 3); c.fillRect(200, 40 + i * 22, 36, 3); } });
-    panel(k, g, 'tkMenuP' + kd, mt, .8, .4, .02, xb - .45 + .1, wy1 + .08, zf + .01, { roughness: .7 });
+    panel(k, g, 'tkMenuP' + kd, mt, .7, .35, .02, xb - .45 + .1, wy1 + .1, zf + .01, { roughness: .7 });
     var lt = k.ctex('f_tkLogo' + kd, 128, 128, function (c, w, h) { c.fillStyle = '#f4f1ea'; c.beginPath(); c.arc(w / 2, h / 2, 60, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(w / 2, h / 2, 50, 0, 7); c.fill(); txt(c, S.n.charAt(0), w / 2, h / 2 + 4, 64, '#fff', '900'); });
     panel(k, g, 'tkLogoP' + kd, lt, .55, .55, .02, xa + .5, .38, zf + .01);
   };
