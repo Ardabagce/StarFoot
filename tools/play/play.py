@@ -181,7 +181,7 @@ def listing(a):
     def up(lang, kind, path):
         with open(path, 'rb') as f:
             ok(s.post(f'{UP}/{PKG}/edits/{e}/listings/{lang}/{kind}?uploadType=media', data=f,
-                      headers={'Content-Type': 'image/png'}, timeout=300), f'{lang} {kind}')
+                      headers={'Content-Type': 'image/jpeg' if path.endswith('.jpg') else 'image/png'}, timeout=300), f'{lang} {kind}')
 
     for lang in langs:
         c = cfg['listings'].get(lang)
@@ -194,9 +194,13 @@ def listing(a):
         for kind in ('icon', 'featureGraphic', 'phoneScreenshots'):
             ok(s.delete(f'{API}/{PKG}/edits/{e}/listings/{lang}/{kind}'), f'{lang} {kind} sil')
         up(lang, 'icon', os.path.join(D, 'icon-512.png'))
-        up(lang, 'featureGraphic', os.path.join(D, f'feature-{img}.png'))
-        for i in range(1, 7):
-            up(lang, 'phoneScreenshots', os.path.join(D, 'shots', f'{img}-{i}.png'))
+        fg = os.path.join(D, f'feature-{img}.png')
+        up(lang, 'featureGraphic', fg if os.path.exists(fg) else os.path.join(D, 'feature-en.png'))
+        # telefon ekran görüntüleri: shots/<dil>-1..8 (.jpg ya da .png), en çok 8
+        for i in range(1, 9):
+            f = next((os.path.join(D, 'shots', f'{img}-{i}{x}') for x in ('.jpg', '.png') if os.path.exists(os.path.join(D, 'shots', f'{img}-{i}{x}'))), None)
+            if f:
+                up(lang, 'phoneScreenshots', f)
         print(f'{lang}: {"metin + " if c else ""}görseller ({img})')
     r = s.post(f'{API}/{PKG}/edits/{e}:commit')
     if r.status_code >= 300 and 'changesNotSentForReview' in r.text:
