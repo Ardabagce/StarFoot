@@ -111,4 +111,5 @@
 19720|{} ⭐ tokens necessários
 19722|PE
 19723|Recompensas das missões semanais +20% PE
+19724|32 avos de final
 19306|Vila com jardim

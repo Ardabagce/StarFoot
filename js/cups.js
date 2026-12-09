@@ -19,7 +19,7 @@ const CONFEDS = {
 };
 // kıta şampiyonası türü (Avrupa = 'euro', mevcut kayıtlarla uyumlu)
 const CONTI_TYPE = { UEFA: 'euro', CONMEBOL: 'sacup', AFC: 'asiacup', CAF: 'afcup', CONCACAF: 'nacup', OFC: 'occup' };
-const STAGE_NAMES = { 32: 'Son 32', 16: 'Son 16', 8: 'Çeyrek Final', 4: 'Yarı Final', 2: 'Final' };
+const STAGE_NAMES = { 64: 'Son 64', 32: 'Son 32', 16: 'Son 16', 8: 'Çeyrek Final', 4: 'Yarı Final', 2: 'Final' };
 // Ülke kupaları: Avrupa kupası haftalarıyla çakışmayan takvim
 const DOM_CUPS = [
   { id: 'cupTR', country: 'TR', leagues: ['TR1', 'TR2'], name: 'Türkiye Kupası', size: 32, fame: 1.2 },
@@ -167,12 +167,16 @@ const Cups = {
     const me = s.clubId;
     if (cup.fmt === 'swiss' && cup.phase === 'league') {
       const f = (cup.fx[cup.md] || []).find(([h, a]) => h === me || a === me);
-      return f ? { h: f[0], a: f[1], opp: f[0] === me ? f[1] : f[0], stage: `Lig Aşaması · ${cup.md + 1}. Maç` } : null;
+      const o = f ? (f[0] === me ? f[1] : f[0]) : null;
+      return f && s.world && s.world.clubs[o] ? { h: f[0], a: f[1], opp: o, stage: `Lig Aşaması · ${cup.md + 1}. Maç` } : null;
     }
     const i = cup.alive.indexOf(me);
     if (i < 0) return null;
     const j = i % 2 === 0 ? i + 1 : i - 1;
-    const base = cup.phase === 'po' ? 'Play-off' : STAGE_NAMES[cup.alive.length];
+    // biten (yalnız şampiyon kalan) ya da bozuk kupa: rakip yoksa maç da yok (ana ekran ve maç başlatma çökmesin)
+    const oppId = cup.alive[j];
+    if (cup.winner || oppId == null || oppId === me || !(s.world && s.world.clubs[oppId])) return null;
+    const base = cup.phase === 'po' ? 'Play-off' : (STAGE_NAMES[cup.alive.length] || (cup.alive.length > 2 ? `Son ${cup.alive.length}` : 'Final'));
     if (Cups.twoLeg(cup)) {
       const B = cup.alive[Math.min(i, j)], W = cup.alive[Math.max(i, j)], leg = cup.leg || 1;
       const first = leg === 2 && cup.first ? cup.first[Math.min(i, j)] : null;
@@ -385,6 +389,7 @@ const Cups = {
   // Oyuncunun kupa maçı
   async playMine(s) {
     const cup = s.cups[s.pendingCup];
+    if (cup && !cup.name) cup.name = cup.dom ? 'Ulusal Kupa' : 'Kupa';
     const op = Cups.opponent(s, cup);
     if (!op) { s.pendingCup = null; if (Cups.nextQueued(s)) { Game.save(); return Game.render(); } return Game.advanceWeek(true); }
     const { h, a } = op;

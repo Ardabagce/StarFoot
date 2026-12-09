@@ -111,3 +111,4 @@
 19720|{} ⭐ token necessari
 19722|PS
 19723|Ricompense delle missioni settimanali +20% PS
+19724|Trentaduesimi di finale

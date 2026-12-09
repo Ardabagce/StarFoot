@@ -111,3 +111,4 @@
 19720|{} ⭐ Tokens nötig
 19722|SP
 19723|Wöchentliche Aufgabenbelohnungen +20 % SP
+19724|1/32-Finale

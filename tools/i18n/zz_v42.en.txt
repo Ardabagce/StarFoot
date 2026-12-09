@@ -111,4 +111,5 @@
 19720|{} ⭐ tokens needed
 19722|SP
 19723|Weekly mission rewards +20% SP
+19724|Round of 64
 19306|Villa with garden

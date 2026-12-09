@@ -111,3 +111,4 @@
 19720|{} ⭐ tokens necesarios
 19722|PE
 19723|Recompensas de misiones semanales +20 % PE
+19724|Treintaidosavos de final

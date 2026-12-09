@@ -1671,7 +1671,7 @@ const UI = {
       const opp = op.opp;
       const lp = cup.fmt === 'swiss' && cup.phase === 'league';
       next = `<div class="nm-vs"><div class="nm-team">${UI.shirt(Game.club(), 'big')}<b>${U.esc(Game.club().name)}${cup.youth ? ' U19' : ''}</b></div><span class="vs">VS</span><div class="nm-team">${UI.shirt(Game.club(opp), 'big')}<b>${U.esc(Game.club(opp).name)}${cup.youth ? ' U19' : ''}</b></div></div>
-        <div class="nm-meta">${U.esc(cup.name.toLocaleUpperCase('tr'))} · ${U.esc(op.stage.toLocaleUpperCase('tr'))} · ${lp ? 'Puan tablosu için oynanır' : 'Tek maç, kaybeden elenir'}</div>`;
+        <div class="nm-meta">${U.esc(String(cup.name || '').toLocaleUpperCase('tr'))} · ${U.esc(String(op.stage || '').toLocaleUpperCase('tr'))} · ${lp ? 'Puan tablosu için oynanır' : 'Tek maç, kaybeden elenir'}</div>`;
     } else if (Game.inStreet() && s.street.trials) {
       next = `<div class="nm-vs"><div class="nm-team">${UI.shirt(Game.club(), 'big')}<b>Seçme Günü</b></div></div>
         <div class="nm-meta">ALTYAPI SEÇMELERİ · 3 istasyon: ${({ FW: 'bitiricilik, sürat, slalom', MF: 'pas, top sektirme, slalom', DF: 'ikili mücadele, omuz omuza, kafa', GK: 'refleks, uçuş, hava topu' })[p.position] || ''}. Tribünde kulüplerin scoutları var!</div>`;

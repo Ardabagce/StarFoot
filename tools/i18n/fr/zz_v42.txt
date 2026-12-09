@@ -111,3 +111,4 @@
 19720|{} ⭐ jetons nécessaires
 19722|PE
 19723|Récompenses des missions hebdo +20 % PE
+19724|Trente-deuxièmes de finale

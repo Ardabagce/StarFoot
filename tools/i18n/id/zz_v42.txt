@@ -111,3 +111,4 @@
 19720|{} ⭐ token diperlukan
 19722|PB
 19723|Hadiah misi mingguan +20% PB
+19724|64 Besar
