@@ -4610,3 +4610,5 @@ body > .fx-flash { position: fixed; }
 @keyframes fxZm { from { transform: scale(1.07); } to { transform: none; } }
 .fx-conf { position: fixed; pointer-events: none; z-index: 9999; }
 @media (prefers-reduced-motion: reduce) { .fx-shake, .fx-zoom { animation: none !important; } }
+.ffx-row.locked { opacity: .5; cursor: default; }
+.ffx-lk { background: rgba(245, 200, 75, .16); color: #ffd65a; border-color: rgba(255, 214, 90, .5); }

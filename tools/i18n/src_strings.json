@@ -124310,8 +124310,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "Ücretsiz hızlı ilerleme hakların bitti.": [
 "lang-ar.js",
@@ -124384,8 +124383,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "10 ücretsiz hızlı ilerleme hakkını kullandın.": [
 "lang-ar.js",
@@ -124433,8 +124431,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "Premium+ · sınırsız": [
 "lang-ar.js",
@@ -124458,8 +124455,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "Reklamla kazandığın hak:": [
 "lang-ar.js",
@@ -124471,8 +124467,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "· Premium+ ile sınırsız": [
 "lang-ar.js",
@@ -139679,6 +139674,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-f.js"
 ],
 "Butik Sokak": [
@@ -253648,6 +253644,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-d.js"
 ],
 "Hız, viraj ve pit": [
@@ -253778,6 +253775,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-d.js"
 ],
 "Ring, torba ve kondisyon": [
@@ -253882,6 +253880,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-d.js"
 ],
 "Toprak kort ve teras": [
@@ -253986,6 +253985,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-d.js"
 ],
 "Strike ve atıştırmalık": [
@@ -254116,6 +254116,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-e.js"
 ],
 "Sanat, tarih ve futbol hafızası": [
@@ -254294,6 +254295,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-e.js"
 ],
 "Kitap, kahve ve sohbet": [
@@ -254411,6 +254413,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-e.js"
 ],
 "Yeni sergi açılışı": [
@@ -254580,6 +254583,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-e.js"
 ],
 "Perde açılıyor": [
@@ -254914,6 +254918,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-f.js"
 ],
 "Dönme dolap, atlıkarınca, eğlence": [
@@ -255068,6 +255073,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-f.js"
 ],
 "Göl kenarında kondisyon": [
@@ -255185,6 +255191,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-f.js"
 ],
 "Sokak lezzetleri ve canlı müzik": [
@@ -255341,6 +255348,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-g.js"
 ],
 "Can dostlarına gönüllü destek": [
@@ -255693,6 +255701,7 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js",
+"phonemap.js",
 "places-g.js"
 ],
 "Geleceğin yıldızlarıyla bir gün": [
@@ -256890,6 +256899,32 @@
 "lang-ja.js",
 "lang-pt.js",
 "lang-zh.js"
+],
+"SOKAK LEZZETLERİ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places-models-f.js"
+],
+"GÜNÜN MENÜSÜ": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js",
+"places-models-f.js"
 ],
 "(Asist)": [
 "lang-ar.js",
@@ -473789,8 +473824,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "Turnuva bileti alındı: {}!": [
 "lang-ar.js",
@@ -475609,8 +475643,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "{} Premium+ · sınırsız": [
 "lang-ar.js",
@@ -479859,8 +479892,7 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js",
-"plusx.js"
+"lang-zh.js"
 ],
 "{} elemeleri": [
 "lang-ar.js",
@@ -524660,6 +524692,12 @@
 "lang-de.js"
 ],
 "TAGES": [
+"lang-de.js"
+],
+"STREETFOOD": [
+"lang-de.js"
+],
+"TAGESMENÜ": [
 "lang-de.js"
 ],
 "– wir haben uns qualifiziert!": [
@@ -614026,6 +614064,12 @@
 "TODAY'S": [
 "lang-en.js"
 ],
+"STREET FOOD": [
+"lang-en.js"
+],
+"TODAY'S MENU": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -702760,6 +702804,12 @@
 "POSTRES Y CAFÉ": [
 "lang-es.js"
 ],
+"COMIDA CALLEJERA": [
+"lang-es.js"
+],
+"MENÚ DEL DÍA": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -791043,6 +791093,12 @@
 "DESSERT & CAFÉ": [
 "lang-fr.js"
 ],
+"CUISINE DE RUE": [
+"lang-fr.js"
+],
+"MENU DU JOUR": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -878208,6 +878264,12 @@
 "PENCUCI MULUT & KOPI": [
 "lang-id.js"
 ],
+"JAJANAN KAKI LIMA": [
+"lang-id.js"
+],
+"MENU HARI INI": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -965038,6 +965100,12 @@
 "lang-it.js"
 ],
 "DOLCI & CAFFÈ": [
+"lang-it.js"
+],
+"CIBO DI STRADA": [
+"lang-it.js"
+],
+"MENU DEL GIORNO": [
 "lang-it.js"
 ],
 "— ci siamo qualificati!": [
@@ -1052929,6 +1052997,12 @@
 "DOCES E CAFÉ": [
 "lang-pt.js"
 ],
+"COMIDA DE RUA": [
+"lang-pt.js"
+],
+"MENU DO DIA": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -1121538,9 +1121612,6 @@
 "f_ydSideMural": [
 "places-models-f.js"
 ],
-"SOKAK LEZZETLERİ": [
-"places-models-f.js"
-],
 "ydSideP": [
 "places-models-f.js"
 ],
@@ -1121989,9 +1122060,6 @@
 "places-models-f.js"
 ],
 "f_afTex": [
-"places-models-f.js"
-],
-"GÜNÜN MENÜSÜ": [
 "places-models-f.js"
 ],
 "afP": [
@@ -1124580,7 +1124648,28 @@
 "{}maçtan sonra olan her şey silinir; maç öncesine dönersin. Bu sezon için tek hakkın.": [
 "plusx.js"
 ],
+"Ücretsiz hızlı ilerleme haftaların bitti. Premium+ ile sınırsız hızlı ilerle, kötü giden maçı geri al ve çok daha fazlası. Yarın reklam izleyerek 1 hafta daha kazanabilirsin.": [
+"plusx.js"
+],
+"10 haftalık ücretsiz hızlı ilerlemeni kullandın. Günde bir kez reklam izleyerek 1 hafta daha kazanabilir ya da Premium+ ile sınırsız ilerleyebilirsin.": [
+"plusx.js"
+],
+"{} Reklam izle · 1 hafta": [
+"plusx.js"
+],
+"+1 hafta hızlı ilerleme": [
+"plusx.js"
+],
 "⏩ Hızlı ilerle": [
+"plusx.js"
+],
+"Ücretsiz {}/{} hf": [
+"plusx.js"
+],
+"Ücretsiz hızlı ilerleme:": [
+"plusx.js"
+],
+"hafta kaldı · Premium+ ile sınırsız": [
 "plusx.js"
 ],
 "Odak: {}": [
@@ -1124593,6 +1124682,9 @@
 "plusx.js"
 ],
 "[data-offer], [data-street], .ceremony": [
+"plusx.js"
+],
+"Ücretsiz hızlı ilerleme haftaların bitti.": [
 "plusx.js"
 ],
 "⏩ {} · {}. hafta simüle ediliyor": [

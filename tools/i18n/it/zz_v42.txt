@@ -991,3 +991,11 @@
 20634|MENU
 20639|CIBO DI STRADA
 20640|MENU DEL GIORNO
+20641|Le tue settimane gratuite di avanzamento rapido sono finite. Con Premium+ avanzi senza limiti, annulli una partita andata male e molto altro. Domani puoi guardare una pubblicità per ottenere 1 settimana in più.
+20644|Hai usato le tue 10 settimane gratuite di avanzamento rapido. Guarda una pubblicità una volta al giorno per ottenere 1 settimana in più, oppure avanza senza limiti con Premium+.
+20651|{} Guarda pubblicità · 1 settimana
+20648|+1 settimana di avanzamento rapido
+20652|Gratis {}/{} sett
+20649|Avanzamento rapido gratuito:
+20650|settimane rimaste · illimitato con Premium+
+20642|Le tue settimane gratuite di avanzamento rapido sono finite.

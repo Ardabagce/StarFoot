@@ -991,3 +991,11 @@
 20634|MENU
 20639|CUISINE DE RUE
 20640|MENU DU JOUR
+20641|Tes semaines gratuites d'avance rapide sont épuisées. Avec Premium+, avance sans limite, annule un match raté et bien plus. Demain, regarde une pub pour gagner 1 semaine de plus.
+20644|Tu as utilisé tes 10 semaines gratuites d'avance rapide. Regarde une pub une fois par jour pour gagner 1 semaine de plus, ou avance sans limite avec Premium+.
+20651|{} Regarder une pub · 1 semaine
+20648|+1 semaine d'avance rapide
+20652|Gratuit {}/{} sem
+20649|Avance rapide gratuite :
+20650|semaines restantes · illimité avec Premium+
+20642|Tes semaines gratuites d'avance rapide sont épuisées.

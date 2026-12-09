@@ -991,3 +991,11 @@
 20634|MENU
 20639|JAJANAN KAKI LIMA
 20640|MENU HARI INI
+20641|Minggu maju cepat gratismu sudah habis. Dengan Premium+ kamu bisa maju cepat tanpa batas, membatalkan pertandingan yang buruk, dan banyak lagi. Besok tonton iklan untuk mendapat 1 minggu lagi.
+20644|Kamu sudah memakai 10 minggu maju cepat gratis. Tonton iklan sekali sehari untuk mendapat 1 minggu lagi, atau maju tanpa batas dengan Premium+.
+20651|{} Tonton iklan · 1 minggu
+20648|+1 minggu maju cepat
+20652|Gratis {}/{} mg
+20649|Maju cepat gratis:
+20650|minggu tersisa · tanpa batas dengan Premium+
+20642|Minggu maju cepat gratismu sudah habis.

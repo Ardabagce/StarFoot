@@ -991,3 +991,11 @@
 20634|MENÚ
 20639|COMIDA CALLEJERA
 20640|MENÚ DEL DÍA
+20641|Se acabaron tus semanas gratis de avance rápido. Con Premium+ avanzas sin límite, deshaces un partido que salió mal y mucho más. Mañana puedes ver un anuncio para ganar 1 semana más.
+20644|Ya usaste tus 10 semanas gratis de avance rápido. Mira un anuncio una vez al día para ganar 1 semana más o avanza sin límite con Premium+.
+20651|{} Ver anuncio · 1 semana
+20648|+1 semana de avance rápido
+20652|Gratis {}/{} sem
+20649|Avance rápido gratis:
+20650|semanas restantes · sin límite con Premium+
+20642|Se acabaron tus semanas gratis de avance rápido.

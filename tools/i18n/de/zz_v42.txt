@@ -991,3 +991,11 @@
 20634|TAGES
 20639|STREETFOOD
 20640|TAGESMENÜ
+20641|Deine kostenlosen Schnellvorlauf-Wochen sind aufgebraucht. Mit Premium+ spulst du unbegrenzt vor, machst ein schlechtes Spiel rückgängig und vieles mehr. Morgen kannst du eine Werbung ansehen und 1 weitere Woche erhalten.
+20644|Du hast deine 10 kostenlosen Schnellvorlauf-Wochen genutzt. Sieh dir einmal am Tag eine Werbung an, um 1 weitere Woche zu erhalten, oder spule mit Premium+ unbegrenzt vor.
+20651|{} Werbung ansehen · 1 Woche
+20648|+1 Woche Schnellvorlauf
+20652|Gratis {}/{} Wo
+20649|Kostenloser Schnellvorlauf:
+20650|Wochen übrig · unbegrenzt mit Premium+
+20642|Deine kostenlosen Schnellvorlauf-Wochen sind aufgebraucht.

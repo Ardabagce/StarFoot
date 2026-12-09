@@ -991,4 +991,12 @@
 20634|MENU
 20639|COMIDA DE RUA
 20640|MENU DO DIA
+20641|Suas semanas grátis de avanço rápido acabaram. Com o Premium+ você avança sem limite, desfaz uma partida ruim e muito mais. Amanhã você pode assistir a um anúncio para ganhar mais 1 semana.
+20644|Você usou suas 10 semanas grátis de avanço rápido. Assista a um anúncio uma vez por dia para ganhar mais 1 semana ou avance sem limite com o Premium+.
+20651|{} Ver anúncio · 1 semana
+20648|+1 semana de avanço rápido
+20652|Grátis {}/{} sem
+20649|Avanço rápido grátis:
+20650|semanas restantes · sem limite com Premium+
+20642|Suas semanas grátis de avanço rápido acabaram.
 19306|Vila com jardim

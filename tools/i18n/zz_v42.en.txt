@@ -991,4 +991,12 @@
 20634|TODAY'S
 20639|STREET FOOD
 20640|TODAY'S MENU
+20641|Your free fast-forward weeks are used up. With Premium+ you get unlimited fast-forward, can undo a bad match and much more. Watch an ad tomorrow to earn 1 more week.
+20644|You've used your 10 free fast-forward weeks. Watch an ad once a day to earn 1 more week, or go unlimited with Premium+.
+20651|{} Watch an ad · 1 week
+20648|+1 week of fast-forward
+20652|Free {}/{} wk
+20649|Free fast-forward:
+20650|weeks left · unlimited with Premium+
+20642|Your free fast-forward weeks are used up.
 19306|Villa with garden
