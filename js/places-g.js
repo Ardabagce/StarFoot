@@ -112,6 +112,8 @@
         { id: 's3', seed: 3208, opts: KIT(5), x: 8, y: 8, face: PI, pose: 'run' },
         { id: 'm1', seed: 3212, opts: KIT(8, '#ff7a1a', '#1d1f24'), x: 9, y: 11, face: PI / 2, pose: 'kick' },
         { id: 'm2', seed: 3213, female: true, look: { skin: '#e0ac7e', hair: '#1d140e', style: 'pony' }, opts: KIT(3), x: 11, y: 12, face: -PI / 2, pose: 'run' },
+        { id: 'c1', seed: 3214, opts: KIT(10), x: 6, y: 14, face: -2.2, pose: 'cheer' },
+        { id: 'c2', seed: 3215, female: true, look: { skin: '#c68b5e', hair: '#3a2414', style: 'bun' }, opts: KIT(6), x: 1, y: 14, face: 2.4, pose: 'wave' },
         { id: 'p1', seed: 3209, female: true, opts: { wear: { o: 'cardigan', c: '#b06a4a' } }, on: 'bleach', seat: 0, pose: 'sit' },
         { id: 'p2', seed: 3210, opts: { wear: { o: 'puffer', c: '#2b3a55' } }, on: 'bleach', seat: 4, pose: 'sittalk' },
         { id: 'par', seed: 3211, look: { skin: '#e0ac7e', hair: '#1d140e', style: 'short', beard: 'full' }, opts: { wear: { o: 'sweater', c: '#6a7a52' } }, x: 18, y: 9, face: -PI / 2, pose: 'talk' },

@@ -630,7 +630,7 @@
       return a;
     });
     k.mm(g, 'd_brBags', k.vc(.55), function () {
-      var a = [], cols = ['#a8262b', '#1d1d20', '#2a3f66'];
+      var a = [], cols = ['#6e1015', '#141416', '#1a2747'];
       [-1.3, 0, 1.3].forEach(function (x, i) {
         a.push(P.cy(.18, .18, 1.05, x, .7, -.1, cols[i], 16)); a.push(P.sp(.18, x, .7, -.1, cols[i], 14, [1, .35, 1])); a.push(P.sp(.18, x, 1.75, -.1, cols[i], 14, [1, .2, 1]));
         a.push(P.cy(.185, .185, .06, x, 1.0, -.1, '#f4f4f2', 16)); a.push(P.cy(.185, .185, .06, x, 1.45, -.1, '#141518', 16));
