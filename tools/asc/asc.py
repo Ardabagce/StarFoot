@@ -1062,7 +1062,7 @@ def events_setup(asc, app_id, cfg):
             asc.req('PATCH', f"/v1/reviewSubmissions/{sub['id']}", write=True, body={'data': {'type': 'reviewSubmissions', 'id': sub['id'], 'attributes': {'submitted': True}}})
             print(f"• etkinlik incelemeye gönderildi: {ev['ref']}")
         except RuntimeError as err:
-            print(f"   ! etkinlik gönderilemedi ({ev['ref']}): {str(err)[:240]}")
+            print(f"   ! etkinlik gönderilemedi ({ev['ref']}): {str(err)[:1200]}")
     return ids
 
 
