@@ -98,6 +98,10 @@ def upload(a):
     if r.status_code >= 300 and 'changesNotSentForReview' in r.text:
         # Play bazen değişikliklerin ayrıca incelemeye gönderilmesini ister
         r = s.post(f'{API}/{PKG}/edits/{e}:commit?changesNotSentForReview=true')
+        ok(r, 'commit')
+        print(f'KAYDEDİLDİ AMA İNCELEMEYE GÖNDERİLMEDİ: {vc} -> {a.track}. Play Console > Yayın özeti > "Değişiklikleri incelemeye gönder" ile elle gönder.')
+        print(f'::warning::{vc} incelemeye gönderilmedi; Play Console Yayın özeti sayfasından elle gönderilmeli')
+        return
     ok(r, 'commit')
     print(f'TAMAM: {vc} -> {a.track} ({a.status})')
 
