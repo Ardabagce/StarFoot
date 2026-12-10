@@ -337,12 +337,13 @@ ScreenGuard.init();
 // starfoot://wc    -> Dünya Şampiyonası Rüyası menüsü
 // starfoot://coach -> Teknik Direktör menüsü (paketi yoksa satın alma penceresi)
 // starfoot://comeback -> Teknik Direktör 'Büyük Dönüş' meydan okuması (herkese ücretsiz; App Store etkinliği)
+// starfoot://places -> şehir haritası (yeni mekânlar)
 const DeepLink = {
   pending: null,
   key(url) {
     const m = String(url || '').match(/^starfoot:\/\/([a-z]+)|\/go\/([a-z]+)/i);
     const k = m && (m[1] || m[2] || '').toLowerCase();
-    return k === 'star' || k === 'wc' || k === 'coach' || k === 'comeback' ? k : null;
+    return k === 'star' || k === 'wc' || k === 'coach' || k === 'comeback' || k === 'places' ? k : null;
   },
   handle(url) {
     const k = DeepLink.key(url);
@@ -382,6 +383,14 @@ const DeepLink = {
       Game.show('title');
       const x = TDCh.def('comeback');
       if (x) TDCh.brief(x);
+      return true;
+    }
+    // starfoot://places -> şehir haritası (App Store etkinliği 'Şehirde 14 Yeni Mekân'); kariyere girince açılır
+    if (k === 'places') {
+      if (typeof Phone === 'undefined' || !Phone.show) return false;
+      if (!Game.state || !vis('hub')) return false;
+      DeepLink.pending = null;
+      Phone.show('map');
       return true;
     }
     if (k === 'star') {
