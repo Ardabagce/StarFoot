@@ -101,7 +101,8 @@
      "球场之外也精彩：卡丁车赛、拳击、剧院、博物馆、集市和动物收容所，尽在你的城市！"
     ]
    },
-   "submit": true
+   "submit": true,
+   "deepLink": "starfoot://places"
   }
  ]
 }
