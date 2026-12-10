@@ -971,6 +971,28 @@ def _upload_asset(asc, kind, rel, rel_type, rel_id, path, extra):
         'type': kind, 'id': d['id'], 'attributes': {'uploaded': True}}})
 
 
+def promo_live(asc, app_id, meta):
+    """Yayındaki (READY_FOR_SALE) sürümün tanıtım metnini (promotionalText) metadata.json'dakiyle günceller.
+    Tanıtım metni incelemesiz değişir; başka hiçbir alana dokunulmaz."""
+    vs = asc.get(f'/v1/apps/{app_id}/appStoreVersions', **{'filter[platform]': 'IOS', 'limit': 20})['data']
+    ver = next((v for v in vs if v['attributes']['appStoreState'] in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')), None)
+    if not ver:
+        sys.exit('Yayında sürüm bulunamadı')
+    print(f"Yayındaki sürüm: {ver['attributes']['versionString']}")
+    n = 0
+    for l in asc.get(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations", limit=50)['data']:
+        loc = l['attributes']['locale']
+        want = (meta['locales'].get(loc) or {}).get('promotionalText')
+        if not want:
+            print(f'   {loc}: dosyada metin yok, atlandı'); continue
+        if l['attributes'].get('promotionalText') == want:
+            print(f'   {loc}: zaten aynı'); continue
+        asc.req('PATCH', f"/v1/appStoreVersionLocalizations/{l['id']}", write=True, body={'data': {
+            'type': 'appStoreVersionLocalizations', 'id': l['id'], 'attributes': {'promotionalText': want}}})
+        print(f'   {loc}: tanıtım metni güncellendi'); n += 1
+    print(f'{n} dilde güncellendi')
+
+
 def events_setup(asc, app_id, cfg):
     """events.json'daki etkinlikleri oluşturur/günceller (taslak). İncelemeye gönderme App Store Connect'te."""
     terr = [t['id'] for t in asc.get('/v1/territories', limit=200)['data']]
@@ -1019,7 +1041,8 @@ def events_setup(asc, app_id, cfg):
                         er = (x['attributes'].get('assetDeliveryState') or {}).get('errors') or []
                         print(f"   {loc}: {x['attributes'].get('appEventAssetType')} durumu {st} {[e.get('description') or e.get('code') for e in er]}, yeniden yükleniyor")
                         asc.req('DELETE', f"/v1/appEventScreenshots/{x['id']}", write=True)
-            for t, f in (('EVENT_CARD', ev['card']), ('EVENT_DETAILS_PAGE', ev['details'])):
+            # dil başına görsel (cards/details sözlüğü) yoksa ortak görsel
+            for t, f in (('EVENT_CARD', (ev.get('cards') or {}).get(loc, ev['card'])), ('EVENT_DETAILS_PAGE', (ev.get('detailsByLoc') or {}).get(loc, ev['details']))):
                 if t not in have:
                     _upload_asset(asc, 'appEventScreenshots', 'appEventLocalization', 'appEventLocalizations', lid, ROOT / f, {'appEventAssetType': t})
             print(f'   {loc}: metin ve görseller tamam')
@@ -1374,6 +1397,7 @@ def main():
     ap.add_argument('--events', action='store_true')
     ap.add_argument('--events-file', default=str(ROOT / 'store/asc/events.json'))
     ap.add_argument('--gamecenter', action='store_true')
+    ap.add_argument('--promo', action='store_true')
     ap.add_argument('--release', default='')
     ap.add_argument('--prepare-only', action='store_true')
     ap.add_argument('--previews', action='store_true')
@@ -1397,6 +1421,8 @@ def main():
         return creative(asc, app['id'], a.creative, a.version)
     if a.ppo:
         return ppo(asc, app['id'], a.ppo)
+    if a.promo:
+        return promo_live(asc, app['id'], meta)
     if a.diagnose:
         return diagnose(asc, app['id'])
     if a.audit:
