@@ -1,0 +1,107 @@
+{
+ "events": [
+  {
+   "ref": "New Places 2026-12",
+   "badge": "MAJOR_UPDATE",
+   "purpose": "ATTRACT_NEW_USERS",
+   "priority": "HIGH",
+   "purchase": "NO_COST_ASSOCIATED",
+   "publishStart": "2026-12-11T09:00:00Z",
+   "eventStart": "2026-12-11T09:00:00Z",
+   "eventEnd": "2027-01-10T09:00:00Z",
+   "card": "store/asc/events/places-card-tr.jpg",
+   "details": "store/asc/events/places-details-tr.jpg",
+   "cards": {
+    "tr": "store/asc/events/places-card-tr.jpg",
+    "en-US": "store/asc/events/places-card-en.jpg",
+    "en-GB": "store/asc/events/places-card-en.jpg",
+    "es-ES": "store/asc/events/places-card-es.jpg",
+    "es-MX": "store/asc/events/places-card-es.jpg",
+    "pt-BR": "store/asc/events/places-card-pt.jpg",
+    "pt-PT": "store/asc/events/places-card-pt.jpg",
+    "de-DE": "store/asc/events/places-card-de.jpg",
+    "fr-FR": "store/asc/events/places-card-fr.jpg",
+    "nl-NL": "store/asc/events/places-card-en.jpg",
+    "ja": "store/asc/events/places-card-ja.jpg",
+    "zh-Hans": "store/asc/events/places-card-zh.jpg"
+   },
+   "detailsByLoc": {
+    "tr": "store/asc/events/places-details-tr.jpg",
+    "en-US": "store/asc/events/places-details-en.jpg",
+    "en-GB": "store/asc/events/places-details-en.jpg",
+    "es-ES": "store/asc/events/places-details-es.jpg",
+    "es-MX": "store/asc/events/places-details-es.jpg",
+    "pt-BR": "store/asc/events/places-details-pt.jpg",
+    "pt-PT": "store/asc/events/places-details-pt.jpg",
+    "de-DE": "store/asc/events/places-details-de.jpg",
+    "fr-FR": "store/asc/events/places-details-fr.jpg",
+    "nl-NL": "store/asc/events/places-details-en.jpg",
+    "ja": "store/asc/events/places-details-ja.jpg",
+    "zh-Hans": "store/asc/events/places-details-zh.jpg"
+   },
+   "locales": {
+    "tr": [
+     "Şehirde 14 Yeni Mekân",
+     "Karting, tenis, lunapark ve dahası seni bekliyor",
+     "Futbolcu kariyerinin dışında da yaşa: karting yarışı, boks, tiyatro, müze, çarşı ve hayvan barınağı. Hepsi şehrinde!"
+    ],
+    "en-US": [
+     "14 New Places in Your City",
+     "Karting, tennis, a funfair and more await",
+     "Live beyond the pitch: kart races, boxing, theater, a museum, a bazaar and an animal shelter. All in your city!"
+    ],
+    "en-GB": [
+     "14 New Places in Your City",
+     "Karting, tennis, a funfair and more await",
+     "Live beyond the pitch: kart races, boxing, theatre, a museum, a bazaar and an animal shelter. All in your city!"
+    ],
+    "es-ES": [
+     "14 lugares nuevos en tu ciudad",
+     "Karts, tenis, una feria y mucho más te esperan",
+     "Vive más allá del campo: carreras de karts, boxeo, teatro, museo, bazar y un refugio de animales. ¡Todo en tu ciudad!"
+    ],
+    "es-MX": [
+     "14 lugares nuevos en tu ciudad",
+     "Karts, tenis, una feria y mucho más te esperan",
+     "Vive más allá de la cancha: carreras de karts, box, teatro, museo, bazar y un refugio de animales. ¡Todo en tu ciudad!"
+    ],
+    "pt-BR": [
+     "14 novos lugares na sua cidade",
+     "Kart, tênis, parque de diversões e muito mais",
+     "Viva além do campo: corridas de kart, boxe, teatro, museu, bazar e um abrigo de animais. Tudo na sua cidade!"
+    ],
+    "pt-PT": [
+     "14 novos locais na tua cidade",
+     "Karting, ténis, uma feira e muito mais esperam-te",
+     "Vive para além do relvado: corridas de karting, boxe, teatro, museu, bazar e um abrigo de animais. Tudo na tua cidade!"
+    ],
+    "de-DE": [
+     "14 neue Orte in deiner Stadt",
+     "Kartbahn, Tennis, Rummel und mehr warten auf dich",
+     "Leb auch neben dem Platz: Kartrennen, Boxen, Theater, Museum, Basar und ein Tierheim. Alles in deiner Stadt!"
+    ],
+    "fr-FR": [
+     "14 nouveaux lieux en ville",
+     "Karting, tennis, fête foraine et bien plus",
+     "Vis au-delà du terrain : courses de karting, boxe, théâtre, musée, bazar et refuge pour animaux. Tout dans ta ville !"
+    ],
+    "nl-NL": [
+     "14 nieuwe plekken in je stad",
+     "Karting, tennis, een kermis en meer wachten op je",
+     "Leef ook naast het veld: kartraces, boksen, theater, museum, bazaar en een dierenasiel. Allemaal in je stad!"
+    ],
+    "ja": [
+     "街に新しい場所が14か所",
+     "カート、テニス、遊園地などが君を待っている",
+     "ピッチの外でも生きよう：カートレース、ボクシング、劇場、博物館、バザール、動物保護施設。すべて君の街に！"
+    ],
+    "zh-Hans": [
+     "城市新增14个地点",
+     "卡丁车、网球、游乐园等你来玩",
+     "球场之外也精彩：卡丁车赛、拳击、剧院、博物馆、集市和动物收容所，尽在你的城市！"
+    ]
+   },
+   "submit": true
+  }
+ ]
+}
