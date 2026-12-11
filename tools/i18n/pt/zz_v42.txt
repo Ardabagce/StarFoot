@@ -999,4 +999,6 @@
 20649|Avanço rápido grátis:
 20650|semanas restantes · sem limite com Premium+
 20642|Suas semanas grátis de avanço rápido acabaram.
+20653|Seu ano de nascimento
+20654|Selecione seu ano de nascimento para continuar.
 19306|Vila com jardim

@@ -163,6 +163,8 @@
     native: true,
     // Ödüllü reklam: izlenip ödül kazanılırsa true döner
     async show() {
+      // 13 yaş ve altı (AgeGate): reklam yok, AdMob hiç başlatılmaz
+      if (!ios && typeof AgeGate !== 'undefined' && AgeGate.kid()) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
       start();
       if (st.rw && Date.now() - st.rwAt > MAX_AGE) st.rw = false; // süresi dolmuş reklam gösterilmez
       const done = !st.ready || !st.rw ? loadingOv() : () => {};
@@ -225,7 +227,13 @@
   // Android ANR: reklam SDK'sı ve arabuluculuk adaptörleri açılışta ana iş parçacığını meşgul etmesin.
   // Oyun açıldıktan ~8 sn sonra başlatılır; daha önce reklam istenirse hemen başlar.
   let started = false;
-  function start() { if (started) return; started = true; init(); }
+  // Android'de yaş ekranı (AgeGate) cevaplanmadan reklam SDK'sı başlatılmaz; 13 yaş ve altında hiç başlatılmaz
+  // (yalnız Android; iOS'ta eskisi gibi hemen başlatılır)
+  function start() {
+    if (started) return; started = true;
+    if (ios || typeof AgeGate === 'undefined' || !AgeGate.android) { init(); return; }
+    AgeGate.ready.then((isKid) => { if (!isKid) init(); }).catch(() => {});
+  }
   const go = () => (ios ? start() : setTimeout(start, 8000));
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

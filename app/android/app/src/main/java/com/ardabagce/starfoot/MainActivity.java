@@ -18,6 +18,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // yerel eklentiler super.onCreate'ten önce kaydedilmeli
         registerPlugin(StarfootReviewPlugin.class);
+        registerPlugin(StarfootPrivacyPlugin.class);
         super.onCreate(savedInstanceState);
         // Kenardan kenara (edge-to-edge) görünüm: Android 15+ (targetSdk 35+) zaten zorunlu kılıyor;
         // eski sürümlerde de aynı düzen olsun diye AndroidX ile açılır (uygulama kodu eski

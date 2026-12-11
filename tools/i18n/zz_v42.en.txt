@@ -999,4 +999,6 @@
 20649|Free fast-forward:
 20650|weeks left · unlimited with Premium+
 20642|Your free fast-forward weeks are used up.
+20653|Your year of birth
+20654|Select your year of birth to continue.
 19306|Villa with garden

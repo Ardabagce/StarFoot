@@ -999,3 +999,5 @@
 20649|Maju cepat gratis:
 20650|minggu tersisa · tanpa batas dengan Premium+
 20642|Minggu maju cepat gratismu sudah habis.
+20653|Tahun lahirmu
+20654|Pilih tahun lahirmu untuk melanjutkan.

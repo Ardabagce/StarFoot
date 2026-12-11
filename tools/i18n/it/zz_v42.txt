@@ -999,3 +999,5 @@
 20649|Avanzamento rapido gratuito:
 20650|settimane rimaste · illimitato con Premium+
 20642|Le tue settimane gratuite di avanzamento rapido sono finite.
+20653|Il tuo anno di nascita
+20654|Seleziona il tuo anno di nascita per continuare.

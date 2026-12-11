@@ -999,3 +999,5 @@
 20649|Kostenloser Schnellvorlauf:
 20650|Wochen übrig · unbegrenzt mit Premium+
 20642|Deine kostenlosen Schnellvorlauf-Wochen sind aufgebraucht.
+20653|Dein Geburtsjahr
+20654|Wähle dein Geburtsjahr, um fortzufahren.

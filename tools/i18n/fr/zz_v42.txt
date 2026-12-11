@@ -999,3 +999,5 @@
 20649|Avance rapide gratuite :
 20650|semaines restantes · illimité avec Premium+
 20642|Tes semaines gratuites d'avance rapide sont épuisées.
+20653|Ton année de naissance
+20654|Sélectionne ton année de naissance pour continuer.
