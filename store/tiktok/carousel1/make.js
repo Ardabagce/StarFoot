@@ -1,6 +1,7 @@
 // TikTok fotoğraf carousel'i (1080x1920): oyunun gerçek ekran görüntüleriyle "mahalleden Altın Yıldız'a" hikâyesi.
 // Çalıştır: node store/tiktok/carousel1/make.js  → store/tiktok/carousel1/out/01.jpg … 09.jpg
-// Güvenli alan: alttaki ~360 px (açıklama, müzik) ve sağdaki ~140 px (beğen/yorum düğmeleri) boş bırakılır.
+// Güvenli alan (TikTok'ta denendi): üstte ~380 px (saat + arama çubuğu), altta ~320 px (başlık/açıklama),
+// sağda ~150 px (beğen/yorum düğmeleri) boş bırakılır.
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -34,7 +35,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;fon
 body:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 90px,transparent 90px 180px)}
 .logo{position:absolute;top:70px;left:0;right:0;text-align:center;font-family:'Saira Condensed';font-weight:900;font-size:40px;letter-spacing:.04em;opacity:.9}
 .logo span{color:#ffcf3f}
-.hd{position:absolute;top:210px;left:70px;right:70px;text-align:center}
+.hd{position:absolute;top:400px;left:70px;right:70px;text-align:center}
 h1{font-family:'Saira Condensed';font-weight:900;text-transform:uppercase;line-height:.92;transform:skewX(-7deg);text-shadow:0 6px 0 rgba(0,0,0,.35)}
 h1 .a{display:block;font-size:104px;color:#fff}
 h1 .b{display:block;font-size:128px;color:#ffcf3f}
@@ -48,16 +49,16 @@ function html(s, i) {
   const n = ''; // üstte TikTok'un kendi çubuğu var: logo ve sayı yok
   if (s.kind === 'hook') {
     return `<style>${base}
-.h1{position:absolute;top:200px;left:50px;right:50px;text-align:center}
+.h1{position:absolute;top:390px;left:50px;right:50px;text-align:center}
 .h1 h1 .a{font-size:100px}.h1 h1 .b{font-size:120px}
-.pair{position:absolute;top:560px;left:0;right:0;height:900px}
-.card{position:absolute;top:0;width:440px;height:860px;border-radius:40px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pair{position:absolute;top:690px;left:0;right:0;height:800px}
+.card{position:absolute;top:0;width:420px;height:760px;border-radius:40px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .card img{width:100%;height:100%;object-fit:cover}
-.c1{left:70px;transform:rotate(-5deg)}.c2{right:70px;transform:rotate(5deg);border-color:#ffcf3f}
+.c1{left:40px;transform:rotate(-5deg)}.c2{left:490px;transform:rotate(5deg);border-color:#ffcf3f}
 .lab{position:absolute;bottom:-4px;left:0;right:0;padding:18px 0 22px;text-align:center;font-family:'Saira Condensed';font-weight:900;font-size:54px;background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
 .c2 .lab{color:#ffcf3f}
-.arrow{position:absolute;top:360px;left:50%;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#ffcf3f;color:#0c1a3d;font-family:'Saira Condensed';font-weight:900;font-size:110px;line-height:146px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:3}
-.swipe{position:absolute;top:1450px;left:0;right:0;text-align:center;font-family:'Saira Condensed';font-weight:900;font-size:62px;color:#ffcf3f;transform:skewX(-7deg)}
+.arrow{position:absolute;top:305px;left:470px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#ffcf3f;color:#0c1a3d;font-family:'Saira Condensed';font-weight:900;font-size:110px;line-height:146px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:3}
+.swipe{position:absolute;top:1505px;left:0;right:0;text-align:center;font-family:'Saira Condensed';font-weight:900;font-size:62px;color:#ffcf3f;transform:skewX(-7deg)}
 </style>${n}
 <div class="h1"><h1><span class="a">8 YAŞINDA MAHALLEDE</span><span class="b">TOP OYNUYORDU…</span></h1></div>
 <div class="pair"><div class="card c1"><img src="${img('street')}" style="object-position:50% 30%"><div class="lab">8 YAŞ</div></div>
@@ -67,10 +68,10 @@ function html(s, i) {
   }
   if (s.kind === 'cta') {
     return `<style>${base}
-.ic{position:absolute;top:360px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:66px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.big{position:absolute;top:720px;left:60px;right:60px;text-align:center}
+.ic{position:absolute;top:440px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:66px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.big{position:absolute;top:800px;left:60px;right:60px;text-align:center}
 .big h1 .a{font-size:96px}.big h1 .b{font-size:112px}
-.free{position:absolute;top:1170px;left:120px;right:120px;text-align:center;font-size:44px;font-weight:700;line-height:1.3}
+.free{position:absolute;top:1230px;left:120px;right:120px;text-align:center;font-size:44px;font-weight:700;line-height:1.3}
 .pill{display:inline-block;margin-top:26px;padding:16px 40px;border-radius:99px;background:#ffcf3f;color:#0c1a3d;font-family:'Saira Condensed';font-weight:900;font-size:50px;transform:skewX(-7deg)}
 </style>${n}
 <img class="ic" src="${ICON}">
@@ -79,10 +80,10 @@ function html(s, i) {
   }
   const top = `<div class="hd"><h1><span class="a">${s.a}</span><span class="b">${s.b}</span></h1><div class="sub">${s.sub}</div></div>`;
   if (s.kind === 'trio') {
-    const cards = s.shots.map((k, j) => `<div class="frame" style="top:${680 + j * 20}px;width:290px;height:860px;left:${230 + j * 310}px;transform:translateX(-50%) rotate(${(j - 1) * 4}deg)"><img src="${img(k)}" style="object-position:50% 22%"></div>`).join('');
+    const cards = s.shots.map((k, j) => `<div class="frame" style="top:${820 + j * 15}px;width:265px;height:740px;left:${200 + j * 295}px;transform:translateX(-50%) rotate(${(j - 1) * 4}deg)"><img src="${img(k)}" style="object-position:50% 22%"></div>`).join('');
     return `<style>${base}</style>${n}${top}${cards}`;
   }
-  return `<style>${base}</style>${n}${top}<div class="frame" style="top:680px;width:640px;height:880px"><img src="${img(s.shot)}" style="object-position:50% ${s.pos}%"></div>`;
+  return `<style>${base}</style>${n}${top}<div class="frame" style="top:820px;width:600px;height:770px"><img src="${img(s.shot)}" style="object-position:50% ${s.pos}%"></div>`;
 }
 
 (async () => {
