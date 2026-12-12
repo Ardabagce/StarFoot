@@ -276,7 +276,14 @@ def products_read(a):
         sys.exit(r.text[:500])
     for p in r.json().get('oneTimeProducts', []):
         opts = [(o.get('purchaseOptionId'), o.get('state'), (o.get('buyOption') or {}).get('legacyCompatible'), len(o.get('regionalPricingAndAvailabilityConfigs') or [])) for o in p.get('purchaseOptions', [])]
-        print(p['productId'], opts)
+        # birkaç ülkenin güncel fiyatı (TR, US, DE)
+        pr = {}
+        for o in p.get('purchaseOptions', []):
+            for c in o.get('regionalPricingAndAvailabilityConfigs') or []:
+                if c.get('regionCode') in ('TR', 'US', 'DE'):
+                    m = c.get('price') or {}
+                    pr[c['regionCode']] = f"{m.get('units', '0')}.{str(int(m.get('nanos', 0)) // 10000000).zfill(2)} {m.get('currencyCode', '')}"
+        print(p['productId'], opts, pr)
 
 
 def datasafety(a):
