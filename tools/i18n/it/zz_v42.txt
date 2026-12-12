@@ -1001,3 +1001,10 @@
 20642|Le tue settimane gratuite di avanzamento rapido sono finite.
 20653|Il tuo anno di nascita
 20654|Seleziona il tuo anno di nascita per continuare.
+20655|Saldi di Capodanno
+20656|30% di sconto
+20657|Fino al 1° gennaio
+20658|Mancano {n} giorni
+20659|Ultimo giorno!
+20660|Premium, Premium+ e Diamond scontati del 30% fino a Capodanno.
+20661|Speciale Capodanno: 30% di sconto! L’offerta termina il 1° gennaio, poi i prezzi tornano normali.

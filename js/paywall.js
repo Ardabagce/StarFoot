@@ -44,8 +44,11 @@ const Paywall = {
   },
   // Pencereyi açar. o: { kind, tag, title, titleLang, sub, hero, body, foot, btns, wide, heroCls, emblem, mini }
   open(o) {
+    // Yılbaşı indirimi rozeti (js/sale.js): yalnız indirimdeki ürünlerin satın alma penceresinde, kampanya süresince
+    let sale = '';
+    try { if (typeof Sale !== 'undefined' && Sale.wants(o)) sale = Sale.badge(); } catch (e) { sale = ''; }
     const html = `<button type="button" class="pw-x" aria-label="Kapat">${Icon('close')}</button>
-      <div class="pw-scroll"><header class="pw-hero${o.heroCls ? ' ' + o.heroCls : ''}">${Paywall.emblem(o.kind, o.emblem)}${o.tag ? `<div class="pw-tag">${o.tag}</div>` : ''}<h2 class="pw-title"${o.titleLang ? ` lang="${o.titleLang}"` : ''}>${o.title}</h2>${o.sub ? `<p class="pw-sub">${o.sub}</p>` : ''}${o.hero || ''}</header>
+      <div class="pw-scroll"><header class="pw-hero${o.heroCls ? ' ' + o.heroCls : ''}">${sale}${Paywall.emblem(o.kind, o.emblem)}${o.tag ? `<div class="pw-tag">${o.tag}</div>` : ''}<h2 class="pw-title"${o.titleLang ? ` lang="${o.titleLang}"` : ''}>${o.title}</h2>${o.sub ? `<p class="pw-sub">${o.sub}</p>` : ''}${o.hero || ''}</header>
       <div class="pw-body">${o.body || ''}</div>${o.foot || ''}</div>`;
     const m = Game.modal(html, o.btns, { wide: !!o.wide, cls: `pw pw-k-${o.kind}${o.mini ? ' pw-mini' : ''}`, pw: true });
     const x = m && m.querySelector && m.querySelector('.pw-x');

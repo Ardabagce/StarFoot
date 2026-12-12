@@ -94,10 +94,30 @@
 "agegate.js"
 ],
 "Doğum yılın": [
-"agegate.js"
+"agegate.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Devam etmek için doğum yılını seç.": [
-"agegate.js"
+"agegate.js",
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
 ],
 "Devam": [
 "agegate.js",
@@ -4540,6 +4560,7 @@
 "nego2.js",
 "plusx.js",
 "premium.js",
+"sale.js",
 "star.js",
 "starlife-lv.js",
 "tokens.js",
@@ -36815,7 +36836,8 @@
 "lang-it.js",
 "lang-ja.js",
 "lang-pt.js",
-"lang-zh.js"
+"lang-zh.js",
+"premium.js"
 ],
 "Diamond çok yakında!": [
 "diamond.js",
@@ -432837,6 +432859,30 @@
 "أسابيع متبقية · بلا حدود مع PREMIUM+": [
 "lang-ar.js"
 ],
+"DOĞUM YILIN": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
+"DEVAM ETMEK İÇİN DOĞUM YILINI SEÇ.": [
+"lang-ar.js",
+"lang-de.js",
+"lang-en.js",
+"lang-es.js",
+"lang-fr.js",
+"lang-id.js",
+"lang-it.js",
+"lang-ja.js",
+"lang-pt.js",
+"lang-zh.js"
+],
 "'NA KATILMA HAKKI KAZANDIK!": [
 "lang-ar.js",
 "lang-de.js",
@@ -525013,6 +525059,12 @@
 "Wochen übrig · unbegrenzt mit Premium+": [
 "lang-de.js"
 ],
+"Dein Geburtsjahr": [
+"lang-de.js"
+],
+"Wähle dein Geburtsjahr, um fortzufahren.": [
+"lang-de.js"
+],
 "– wir haben uns qualifiziert!": [
 "lang-de.js"
 ],
@@ -563592,6 +563644,12 @@
 "lang-de.js"
 ],
 "WOCHEN ÜBRIG · UNBEGRENZT MIT PREMIUM+": [
+"lang-de.js"
+],
+"DEIN GEBURTSJAHR": [
+"lang-de.js"
+],
+"WÄHLE DEIN GEBURTSJAHR, UM FORTZUFAHREN.": [
 "lang-de.js"
 ],
 "– WIR HABEN UNS QUALIFIZIERT!": [
@@ -614416,6 +614474,12 @@
 "weeks left · unlimited with Premium+": [
 "lang-en.js"
 ],
+"Your year of birth": [
+"lang-en.js"
+],
+"Select your year of birth to continue.": [
+"lang-en.js"
+],
 "— we qualified!": [
 "lang-en.js"
 ],
@@ -652258,6 +652322,12 @@
 "lang-en.js"
 ],
 "WEEKS LEFT · UNLIMITED WITH PREMIUM+": [
+"lang-en.js"
+],
+"YOUR YEAR OF BIRTH": [
+"lang-en.js"
+],
+"SELECT YOUR YEAR OF BIRTH TO CONTINUE.": [
 "lang-en.js"
 ],
 "— WE QUALIFIED!": [
@@ -703189,6 +703259,12 @@
 "semanas restantes · sin límite con Premium+": [
 "lang-es.js"
 ],
+"Tu año de nacimiento": [
+"lang-es.js"
+],
+"Selecciona tu año de nacimiento para continuar.": [
+"lang-es.js"
+],
 "— ¡nos hemos clasificado!": [
 "lang-es.js"
 ],
@@ -741105,6 +741181,12 @@
 "lang-es.js"
 ],
 "SEMANAS RESTANTES · SIN LÍMITE CON PREMIUM+": [
+"lang-es.js"
+],
+"TU AÑO DE NACIMIENTO": [
+"lang-es.js"
+],
+"SELECCIONA TU AÑO DE NACIMIENTO PARA CONTINUAR.": [
 "lang-es.js"
 ],
 "— ¡NOS HEMOS CLASIFICADO!": [
@@ -791511,6 +791593,12 @@
 "semaines restantes · illimité avec Premium+": [
 "lang-fr.js"
 ],
+"Ton année de naissance": [
+"lang-fr.js"
+],
+"Sélectionne ton année de naissance pour continuer.": [
+"lang-fr.js"
+],
 "— on est qualifiés !": [
 "lang-fr.js"
 ],
@@ -828820,6 +828908,12 @@
 "lang-fr.js"
 ],
 "SEMAINES RESTANTES · ILLIMITÉ AVEC PREMIUM+": [
+"lang-fr.js"
+],
+"TON ANNÉE DE NAISSANCE": [
+"lang-fr.js"
+],
+"SÉLECTIONNE TON ANNÉE DE NAISSANCE POUR CONTINUER.": [
 "lang-fr.js"
 ],
 "— ON EST QUALIFIÉS !": [
@@ -878715,6 +878809,12 @@
 "minggu tersisa · tanpa batas dengan Premium+": [
 "lang-id.js"
 ],
+"Tahun lahirmu": [
+"lang-id.js"
+],
+"Pilih tahun lahirmu untuk melanjutkan.": [
+"lang-id.js"
+],
 "— kita lolos!": [
 "lang-id.js"
 ],
@@ -915729,6 +915829,12 @@
 "lang-id.js"
 ],
 "MINGGU TERSISA · TANPA BATAS DENGAN PREMIUM+": [
+"lang-id.js"
+],
+"TAHUN LAHIRMU": [
+"lang-id.js"
+],
+"PILIH TAHUN LAHIRMU UNTUK MELANJUTKAN.": [
 "lang-id.js"
 ],
 "— KITA LOLOS!": [
@@ -965586,6 +965692,12 @@
 "settimane rimaste · illimitato con Premium+": [
 "lang-it.js"
 ],
+"Il tuo anno di nascita": [
+"lang-it.js"
+],
+"Seleziona il tuo anno di nascita per continuare.": [
+"lang-it.js"
+],
 "— ci siamo qualificati!": [
 "lang-it.js"
 ],
@@ -1002570,6 +1002682,12 @@
 "lang-it.js"
 ],
 "SETTIMANE RIMASTE · ILLIMITATO CON PREMIUM+": [
+"lang-it.js"
+],
+"IL TUO ANNO DI NASCITA": [
+"lang-it.js"
+],
+"SELEZIONA IL TUO ANNO DI NASCITA PER CONTINUARE.": [
 "lang-it.js"
 ],
 "— CI SIAMO QUALIFICATI!": [
@@ -1053526,6 +1053644,12 @@
 "semanas restantes · sem limite com Premium+": [
 "lang-pt.js"
 ],
+"Seu ano de nascimento": [
+"lang-pt.js"
+],
+"Selecione seu ano de nascimento para continuar.": [
+"lang-pt.js"
+],
 "— nos classificamos!": [
 "lang-pt.js"
 ],
@@ -1090133,6 +1090257,12 @@
 "SEMANAS RESTANTES · SEM LIMITE COM PREMIUM+": [
 "lang-pt.js"
 ],
+"SEU ANO DE NASCIMENTO": [
+"lang-pt.js"
+],
+"SELECIONE SEU ANO DE NASCIMENTO PARA CONTINUAR.": [
+"lang-pt.js"
+],
 "— NOS CLASSIFICAMOS!": [
 "lang-pt.js"
 ],
@@ -1125266,6 +1125396,27 @@
 ],
 "700 9px \"Barlow Semi Condensed\", sans-serif": [
 "radar.js"
+],
+"Son gün!": [
+"sale.js"
+],
+"{n} gün kaldı": [
+"sale.js"
+],
+"Yılbaşı indirimi": [
+"sale.js"
+],
+"%30 indirim": [
+"sale.js"
+],
+"1 Ocak’a kadar": [
+"sale.js"
+],
+"Yılbaşına özel %30 indirim! İndirim 1 Ocak’ta bitiyor, fiyatlar sonra normale dönüyor.": [
+"sale.js"
+],
+"Premium, Premium+ ve Diamond yılbaşına kadar %30 indirimli.": [
+"sale.js"
 ],
 "{} +{} · Dersi kaçırdın, sınavda o konu sana yeni gelecek.": [
 "school.js"

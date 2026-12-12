@@ -1001,4 +1001,11 @@
 20642|Your free fast-forward weeks are used up.
 20653|Your year of birth
 20654|Select your year of birth to continue.
+20655|New Year sale
+20656|30% off
+20657|Until January 1
+20658|{n} days left
+20659|Last day!
+20660|Premium, Premium+ and Diamond are 30% off until New Year.
+20661|New Year special: 30% off! The sale ends on January 1, then prices go back to normal.
 19306|Villa with garden

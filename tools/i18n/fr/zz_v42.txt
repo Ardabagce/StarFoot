@@ -1001,3 +1001,10 @@
 20642|Tes semaines gratuites d'avance rapide sont épuisées.
 20653|Ton année de naissance
 20654|Sélectionne ton année de naissance pour continuer.
+20655|Soldes du Nouvel An
+20656|-30 %
+20657|Jusqu’au 1er janvier
+20658|Plus que {n} jours
+20659|Dernier jour !
+20660|Premium, Premium+ et Diamond à -30 % jusqu’au Nouvel An.
+20661|Spécial Nouvel An : -30 % ! L’offre se termine le 1er janvier, ensuite les prix reviennent à la normale.

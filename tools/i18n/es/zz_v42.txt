@@ -1001,3 +1001,10 @@
 20642|Se acabaron tus semanas gratis de avance rápido.
 20653|Tu año de nacimiento
 20654|Selecciona tu año de nacimiento para continuar.
+20655|Rebajas de Año Nuevo
+20656|30 % de descuento
+20657|Hasta el 1 de enero
+20658|Quedan {n} días
+20659|¡Último día!
+20660|Premium, Premium+ y Diamond con un 30 % de descuento hasta Año Nuevo.
+20661|¡Especial de Año Nuevo: 30 % de descuento! La oferta termina el 1 de enero y luego los precios vuelven a la normalidad.

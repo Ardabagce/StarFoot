@@ -1001,3 +1001,10 @@
 20642|Minggu maju cepat gratismu sudah habis.
 20653|Tahun lahirmu
 20654|Pilih tahun lahirmu untuk melanjutkan.
+20655|Diskon Tahun Baru
+20656|Diskon 30%
+20657|Hingga 1 Januari
+20658|Tinggal {n} hari
+20659|Hari terakhir!
+20660|Premium, Premium+, dan Diamond diskon 30% hingga Tahun Baru.
+20661|Spesial Tahun Baru: diskon 30%! Promo berakhir 1 Januari, setelah itu harga kembali normal.

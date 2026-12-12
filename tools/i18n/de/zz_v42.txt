@@ -1001,3 +1001,10 @@
 20642|Deine kostenlosen Schnellvorlauf-Wochen sind aufgebraucht.
 20653|Dein Geburtsjahr
 20654|Wähle dein Geburtsjahr, um fortzufahren.
+20655|Neujahrs-Sale
+20656|30 % Rabatt
+20657|Bis 1. Januar
+20658|Noch {n} Tage
+20659|Letzter Tag!
+20660|Premium, Premium+ und Diamond bis Neujahr 30 % günstiger.
+20661|Neujahrs-Special: 30 % Rabatt! Das Angebot endet am 1. Januar, danach gelten wieder die normalen Preise.

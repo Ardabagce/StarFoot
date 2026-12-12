@@ -1001,4 +1001,11 @@
 20642|Suas semanas grátis de avanço rápido acabaram.
 20653|Seu ano de nascimento
 20654|Selecione seu ano de nascimento para continuar.
+20655|Promoção de Ano Novo
+20656|30% de desconto
+20657|Até 1º de janeiro
+20658|Faltam {n} dias
+20659|Último dia!
+20660|Premium, Premium+ e Diamond com 30% de desconto até o Ano Novo.
+20661|Especial de Ano Novo: 30% de desconto! A promoção termina em 1º de janeiro e depois os preços voltam ao normal.
 19306|Vila com jardim

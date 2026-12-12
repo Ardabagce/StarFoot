@@ -1344,6 +1344,7 @@ const Game = {
       <span class="hi-week"><em>${s.season.year}</em><em>HAFTA</em><b>${Math.min(s.season.round + 1, Game.rounds())}<small>/${Game.rounds()}</small></b></span>
       <span class="hi-money"><i class="hm-coin">${Icon('coin')}</i><span class="hm-t"><small>Bakiye</small><b>${U.money(p.money)}</b></span>${Game.weeklyIncome() > 0 ? `<em class="hm-inc">+${U.money(Game.weeklyIncome())}<small>/hf</small></em>` : ''}</span>`;
     if (typeof Star !== 'undefined') { Star.topBtn(); Nudge.tick(); }
+    if (typeof Sale !== 'undefined') Sale.hub(); // yılbaşı indirimi bandı ve hatırlatması (31 Aralık'tan sonra hiçbir şey yapmaz)
     // eski sekme adları yeni yapıya taşınır
     // 1.0.24: Yaşam sekmesi kalktı; içindekiler telefonda (Hayatım, Spor Mağazası, alışveriş, Okul)
     const alias = { player: 'profile', career: 'profile', world: 'league', shop: 'home', life: 'home' };
