@@ -56,6 +56,11 @@ const Diamond = {
     if (!Diamond.prices[k]) { Premium.busy = false; Game.toast('Diamond çok yakında!', 'info'); return false; }
     let ok = false;
     const id = Diamond.prices[k].id;
+    // RevenueCat'e göre Diamond zaten alınmışsa: açılır, bir daha satılmaz
+    const own = typeof Premium.ownedLive === 'function' ? await Premium.ownedLive(id) : null;
+    if (own && own.dia) { Premium.busy = false; Game.toast('💎 Diamond zaten sende.', 'good'); if (Game.state) Game.render(); return true; }
+    // Premium/Premium+ bu sırada ortaya çıktıysa doğru (indirimli yükseltme) ürünü satılır
+    if (own && Diamond.key() !== k) { Premium.busy = false; return Diamond.buy(src); }
     try {
       Premium.track('diamond_tap', { item_id: id, source: src || 'card' });
       const t = await P.purchaseProduct({ productIdentifier: id, productType: 'inapp', quantity: 1 });

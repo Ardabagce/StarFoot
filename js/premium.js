@@ -125,6 +125,24 @@ const RCStore = {
     });
     return { products };
   },
+  // Satın alma düğmesinde, ödeme penceresi açılmadan hemen önce: RevenueCat'e canlı sorulur, oyuncunun gerçekte
+  // sahip olduğu sahiplik ürünleri döner (yerel hafıza eskimiş olabilir: ödeme geçti ama cevap hata döndü, bekleyen
+  // ödeme sonradan tamamlandı, yeniden kurulum, aynı hesapla başka cihaz). Ulaşılamazsa null: satın alma eskisi gibi sürer.
+  async ownedNow() {
+    try {
+      const run = (async () => {
+        await RCStore.ready();
+        const R = RCStore.rc();
+        if (R.invalidateCustomerInfoCache) { try { await R.invalidateCustomerInfoCache(); } catch (e) { /* önbellek kalsın */ } }
+        const ci = await R.getCustomerInfo();
+        const info = ci && ci.customerInfo;
+        if (!info) return null;
+        RCStore.info = info;
+        return RCStore.list(info);
+      })();
+      return await Promise.race([run, new Promise((r) => setTimeout(() => r(null), 5000))]);
+    } catch (e) { return null; }
+  },
   async getPurchases() {
     await RCStore.ready();
     const r = await RCStore.rc().getCustomerInfo();
@@ -300,6 +318,18 @@ const Premium = {
     Plus.load();
     if (typeof Game !== 'undefined' && Game.state && !document.getElementById('hub').classList.contains('hidden')) Game.render();
   },
+  // satın almadan önce canlı sahiplik (RCStore.ownedNow): sahip olunanı hemen açar ve { prem, plus, dia } döner; ulaşılamazsa null.
+  // Olay kaydı: owned_guard (hangi ürün satılmadı, hangi kapsam zaten vardı)
+  async ownedLive(want) {
+    const P = Premium.plugin();
+    if (!P || typeof P.ownedNow !== 'function') return null;
+    const list = await P.ownedNow();
+    if (!list) return null;
+    const g = Premium.grant(list);
+    const o = { prem: Premium.owned(list), plus: Plus.owned(list), dia: !!g.dia };
+    if (o.prem || o.plus || o.dia) Premium.track('owned_guard', { item_id: want || '', has: o.dia ? 'diamond' : o.plus ? 'plus' : 'premium' });
+    return o;
+  },
   // mağaza listesine göre sahiplik verir (yalnız açar; kapatma audit'te)
   grant(list) {
     if (Premium.owned(list)) Premium.set(true);
@@ -361,6 +391,9 @@ const Premium = {
         Premium.busy = false;
         return;
       }
+      // RevenueCat'e göre Premium (ya da onu içeren Premium+/Diamond) zaten alınmışsa: açılır, bir daha satılmaz
+      const own = await Premium.ownedLive();
+      if (own && (own.prem || own.plus || own.dia)) { Premium.busy = false; Game.toast(own.dia ? '💎 Diamond zaten sende.' : own.plus ? '⭐ Premium+ zaten sende.' : '⭐ Premium zaten sende.', 'good'); if (Game.state) Game.render(); return; }
       Premium.track('premium_tap', Premium.money());
       const t = await P.purchaseProduct({ productIdentifier: PREMIUM_ID, productType: 'inapp', quantity: 1 });
       if (t) {
@@ -485,6 +518,16 @@ const Plus = {
       return false;
     }
     const id = Plus.prices[k].id;
+    // RevenueCat'e göre Premium+ ya da Diamond zaten alınmışsa: açılır, bir daha satılmaz
+    const own = await Premium.ownedLive(id);
+    if (own && (own.plus || own.dia)) {
+      Premium.busy = false;
+      Game.toast(own.dia ? '💎 Diamond zaten sende.' : '⭐ Premium+ zaten sende.', 'good');
+      if (typeof Game !== 'undefined' && Game.render) { if (Game.state) Game.render(); else if (Game.init) Game.init(); }
+      return true;
+    }
+    // Premium bu sırada ortaya çıktıysa (ör. başka cihazda alınmış) normal ürün yerine yükseltme ürünü satılır
+    if (own && own.prem && Plus.key() !== k) { Premium.busy = false; return Plus.buy(src); }
     try {
       Premium.track('plus_tap', { item_id: id, source: src || Plus.src || 'card' });
       const t = await P.purchaseProduct({ productIdentifier: id, productType: 'inapp', quantity: 1 });
