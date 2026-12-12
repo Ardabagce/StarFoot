@@ -1306,6 +1306,31 @@ def sales(asc, vendor, days=30):
     if miss: print('\nEksik günler:', ', '.join(miss[-5:]))
 
 
+def iap_price(asc, app_id, spec):
+    """Yalnız okur: "TUR:urun1,urun2" -> bugün geçerli fiyatın o ülkedeki müşteri fiyatı (Apple'ın eşdeğer fiyatı)."""
+    terr, ids = spec.split(':', 1)
+    ids = [x.strip() for x in ids.split(',') if x.strip()]
+    today = time.strftime('%Y-%m-%d')
+    for it in [x for x in _all(asc, f'/v1/apps/{app_id}/inAppPurchasesV2') if x['attributes'].get('productId') in ids]:
+        iid, pid = it['id'], it['attributes']['productId']
+        sch = asc.get(f'/v2/inAppPurchases/{iid}/iapPriceSchedule').get('data')
+        if not sch:
+            print(f'{pid}: fiyat çizelgesi yok'); continue
+        r = asc.get(f"/v1/inAppPurchasePriceSchedules/{sch['id']}/manualPrices", limit=200, include='inAppPurchasePricePoint,territory')
+        inc = {x['id']: x for x in r.get('included', []) if x['type'] == 'inAppPurchasePricePoints'}
+        now = None
+        for row in r.get('data', []):
+            at, rel = row.get('attributes', {}), row.get('relationships', {})
+            if (at.get('startDate') or '') <= today and (not at.get('endDate') or at['endDate'] > today):
+                now = ((rel.get('inAppPurchasePricePoint') or {}).get('data') or {}).get('id')
+        if not now:
+            print(f'{pid}: bugün geçerli fiyat bulunamadı'); continue
+        base = inc.get(now, {}).get('attributes', {}).get('customerPrice')
+        eq = asc.get(f'/v1/inAppPurchasePricePoints/{now}/equalizations', **{'filter[territory]': terr, 'limit': 5}).get('data', [])
+        loc = eq[0]['attributes'].get('customerPrice') if eq else base
+        print(f'{pid}: ana fiyat {base} -> {terr} {loc}')
+
+
 def iap_sale(asc, app_id, spec):
     # Süreli indirim: "30:2027-01-01:urun1,urun2" -> indirimli fiyat hemen başlar, verilen tarihte eski fiyat geri gelir.
     # Fiyat çizelgesinde elle fiyatı olan her ülkeye ayrı uygulanır; diğer ülkeler ana ülkeden eşdeğer hesaplanır.
@@ -1404,6 +1429,7 @@ def main():
     ap.add_argument('--sales', default='')
     ap.add_argument('--creative', default='', choices=['', 'list', 'upload'])
     ap.add_argument('--iap-sale', default='')
+    ap.add_argument('--iap-price', default='')
     ap.add_argument('--days', type=int, default=30)
     ap.add_argument('--ppo', default='', choices=['', 'list', 'shots', 'icons'])
     a = ap.parse_args()
@@ -1429,6 +1455,8 @@ def main():
         return audit(asc, app['id'], meta)
     if a.iap_sale:
         return iap_sale(asc, app['id'], a.iap_sale)
+    if a.iap_price:
+        return iap_price(asc, app['id'], a.iap_price)
     if a.iap_setup:
         iap_setup(asc, app['id'], meta.get('premium') or {})
         return iap_report(asc, app['id'])

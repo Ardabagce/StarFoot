@@ -104,6 +104,7 @@ jobs:
           [ "${{ inputs.promo }}" = "true" ] && ARGS="$ARGS --promo"
           [ "${{ inputs.iap }}" = "read" ] && ARGS="$ARGS --iap"
           case "${{ inputs.iap }}" in sale:*) V2="${{ inputs.iap }}"; ARGS="$ARGS --iap-sale ${V2#sale:}";; esac
+          case "${{ inputs.iap }}" in price:*) V4="${{ inputs.iap }}"; ARGS="$ARGS --iap-price ${V4#price:}";; esac
           [ "${{ inputs.iap }}" = "setup" ] && ARGS="$ARGS --iap-setup"
           [ "${{ inputs.iap }}" = "packs" ] && ARGS="$ARGS --packs"
           case "${{ inputs.iap }}" in packs:*) V3="${{ inputs.iap }}"; ARGS="$ARGS --packs --packs-prefix ${V3#packs:}";; esac
