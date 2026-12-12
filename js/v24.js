@@ -200,7 +200,7 @@
           while (t && t !== document.body) { const ps = getComputedStyle(t).position; if (ps === 'fixed' || ps === 'sticky') { bot0 = Math.max(0, Math.min(window.innerHeight - t.getBoundingClientRect().top, window.innerHeight / 3)); break; } t = t.parentElement; }
         } catch (x) { bot0 = 0; }
         armed = !hold;
-        const timer = hold ? setTimeout(() => { if (dead) return; armed = true; el.classList.add('cm-armed'); try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) { /* yok */ } }, 200) : 0;
+        const timer = hold ? setTimeout(() => { if (dead) return; armed = true; el.classList.add('cm-armed'); try { if (typeof Sfx !== 'undefined' && Sfx.hap && navigator.vibrate) navigator.vibrate(12); } catch (x) { /* yok */ } }, 200) : 0;
         const pick = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('.cm-dnd') : null; };
         const hover = () => {
           if (!ghost) return;

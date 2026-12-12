@@ -568,7 +568,7 @@ const MiniGame = {
           for (let i = 0; i < 90; i++) {
             particles.push({ x: tx(ball.x), y: ty(-1, 1.5), vx: U.rand(-320, 320) * dpr, vy: U.rand(-460, -80) * dpr, c: U.pick(cols), r: U.rand(3, 6) * dpr, life: U.rand(1.1, 2), rot: U.rand(0, 6) });
           }
-          try { if (navigator.vibrate) navigator.vibrate([60, 40, 120]); } catch (e) { /* yok */ }
+          try { if (typeof Sfx !== 'undefined' && Sfx.hap && navigator.vibrate) navigator.vibrate([60, 40, 120]); } catch (e) { /* yok */ } // Ayarlar › Titreşim kapalıysa titremez
         }
       }
 
