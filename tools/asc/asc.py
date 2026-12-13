@@ -1260,7 +1260,7 @@ def sales(asc, vendor, days=30):
     except Exception as e:
         print('kur alınamadı, yalnız USD toplanır:', e)
     today = datetime.date.today()
-    rows_out, prod, ctry, miss = [], {}, {}, []
+    rows_out, prod, ctry, miss, natv = [], {}, {}, [], {}
     for i in range(days, 0, -1):
         d = today - datetime.timedelta(days=i)
         try:
@@ -1287,6 +1287,8 @@ def sales(asc, vendor, days=30):
                 iap += u; usd += v
                 k = x.get('SKU') or x.get('Title'); a = prod.setdefault(k, [0, 0.0]); a[0] += u; a[1] += v
                 c = ctry.setdefault(x.get('Country Code', '?'), [0, 0.0]); c[0] += u; c[1] += v
+                if d >= today.replace(day=1):
+                    g = 'StarFoot' if (x.get('SKU') or '').startswith('starfoot_') else 'Diğer'; n = natv.setdefault((g, cur), [0, 0.0]); n[0] += u; n[1] += pr
             else:
                 usd += v
         rows_out.append((d, dl, upd, iap, usd))
@@ -1303,6 +1305,8 @@ def sales(asc, vendor, days=30):
     for k, (u, v) in sorted(prod.items(), key=lambda z: -z[1][1]): print(f'  {k:28s} {u:5d}  {v:9.2f}')
     print('\nÜlkeler (satın alma, USD):')
     for k, (u, v) in sorted(ctry.items(), key=lambda z: -z[1][1])[:15]: print(f'  {k:4s} {u:5d}  {v:9.2f}')
+    print('\nBu ay, oyun ve para birimine göre (adet, Apple payı düşülmüş tutar, kendi para biriminde):')
+    for (g, cur), (u, v) in sorted(natv.items()): print(f'  {g:9s} {cur:4s} {u:5d}  {v:12.2f}')
     if miss: print('\nEksik günler:', ', '.join(miss[-5:]))
 
 
