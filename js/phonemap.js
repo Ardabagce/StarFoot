@@ -205,11 +205,126 @@
     const p = Game.p;
     return (p.name || '') + (p.surname || '') + '|' + (p.shirt || 0) + '|' + club;
   }
+  // ---------- gerçek şehir (OpenStreetMap) ----------
+  // Lig başına bir gerçek şehir; veri citymaps/<şehir>.json (tools/citymap/build.py üretir). Veri yoksa ya da
+  // yüklenemezse eski üretilmiş şehir kullanılır. Harita verisi © OpenStreetMap katkıcıları (ODbL).
+  const REAL_LG = { TR1: 'istanbul', TR2: 'istanbul' };
+  const REAL = {};
+  function realId() {
+    try { if (Game.inStreet && Game.inStreet()) return null; const c = Game.club(); return (c && REAL_LG[c.league]) || null; } catch (e) { return null; }
+  }
+  function realData() { const id = realId(); const d = id && REAL[id]; return d && typeof d === 'object' ? d : null; }
+  function realLoad(id) {
+    if (!id || REAL[id] || typeof fetch !== 'function') return;
+    REAL[id] = 'loading';
+    fetch('js/citymaps/' + id + '.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))).then((d) => {
+      if (!d || !d.layers || !d.pts) throw new Error('veri');
+      REAL[id] = d; CITY = null; BASE = null;
+      try { if (Phone.open && Phone.app === 'map') Phone.render(); } catch (e) { /* yok */ }
+    }).catch(() => { REAL[id] = 'fail'; });
+  }
+  function effKey() { const d = realData(); return cityKey() + (d ? '|real:' + realId() : ''); }
   function city() {
-    const key = cityKey();
+    const id = realId();
+    if (id && !REAL[id]) realLoad(id);
+    const key = effKey(), d = realData();
     if (CITY && CITY.key === key) return CITY;
-    CITY = build(key);
+    try { CITY = d ? buildReal(key, d) : build(key); } catch (e) { console.error(e); CITY = build(cityKey()); CITY.key = key; }
     return CITY;
+  }
+  function parsePaths(str) {
+    const out = [];
+    String(str || '').split('M').forEach((seg) => {
+      if (!seg) return;
+      const pts = seg.replace(/Z$/, '').split('L').map((q) => q.trim().split(/\s+/).map(Number)).filter((q) => q.length === 2 && isFinite(q[0]) && isFinite(q[1]));
+      if (pts.length > 1) out.push(pts);
+    });
+    return out;
+  }
+  function buildReal(key, d) {
+    const N = [], E = [], idx = new Map();
+    const nodeAt = (x, y) => { const k = x + ',' + y; let n = idx.get(k); if (n == null) { n = N.length; N.push({ x, y, e: [], t: 1 }); idx.set(k, n); } return n; };
+    const CL = { motorway: { f: 0.42, hw: 1, c: 6 }, trunk: { f: 0.62, hw: 1, c: 5 }, primary: { f: 1, hw: 0, c: 3 }, secondary: { f: 1.15, hw: 0, c: 2 } };
+    Object.keys(CL).forEach((k) => {
+      parsePaths(d.layers[k]).forEach((pl) => {
+        for (let q = 1; q < pl.length; q++) {
+          const a = nodeAt(pl[q - 1][0], pl[q - 1][1]), b = nodeAt(pl[q][0], pl[q][1]);
+          if (a === b) continue;
+          const len = Math.hypot(N[a].x - N[b].x, N[a].y - N[b].y);
+          const e = { a, b, len, w: len * CL[k].f, hw: !!CL[k].hw, pts: null, c: CL[k].c };
+          N[a].e.push(e); N[b].e.push(e); E.push(e);
+          if (!CL[k].hw) { N[a].loc = 1; N[b].loc = 1; }
+        }
+      });
+    });
+    const P0 = d.pts, center = P0.center || [W / 2, H / 2];
+    const nearAny = (x, y, f) => { let bk = -1, bd = 1e18; for (let k = 0; k < N.length; k++) { const n = N[k]; if (f && !f(n, k)) continue; const q = (n.x - x) ** 2 + (n.y - y) ** 2; if (q < bd) { bd = q; bk = k; } } return bk; };
+    // ana bileşen: merkeze en yakın yerel yoldan ulaşılabilenler
+    const inMain = new Uint8Array(N.length), dn0 = nearAny(center[0], center[1], (n) => n.loc);
+    if (dn0 >= 0) { const q = [dn0]; inMain[dn0] = 1; while (q.length) { const k = q.pop(); N[k].e.forEach((e) => { const o = e.a === k ? e.b : e.a; if (!inMain[o]) { inMain[o] = 1; q.push(o); } }); } }
+    const mainNear = (x, y) => nearAny(x, y, (n, k) => inMain[k] && n.loc && n.x > 60 && n.y > 60 && n.x < W - 60 && n.y < H - 60);
+    let clubId = '';
+    try { clubId = String(Game.state.clubId || ''); } catch (e) { clubId = ''; }
+    const hc = hash(clubId + '|' + (d.id || '')), R = rng(hash(key));
+    const st0 = (P0.stadiums && P0.stadiums.length ? P0.stadiums : [P0.stadium || center]);
+    const stadium = st0[hc % st0.length];
+    let train = null, td = 1e9;
+    st0.forEach((q) => { const dd = Math.hypot(q[0] - stadium[0], q[1] - stadium[1]); if (q !== stadium && dd > 120 && dd < 900 && dd < td) { td = dd; train = q; } });
+    const subs = (d.names || []).filter((n) => !n.c && n.n);
+    const pickSub = (f, salt) => { const l = subs.filter(f); return l.length ? l[hash(clubId + '|' + salt) % l.length] : null; };
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const resS = pickSub((n) => dist([n.x, n.y], stadium) > 220 && dist([n.x, n.y], stadium) < 750, 'res') || pickSub((n) => dist([n.x, n.y], stadium) < 1200, 'res') || pickSub(() => true, 'res');
+    const wellS = pickSub((n) => dist([n.x, n.y], center) > 200 && dist([n.x, n.y], center) < 800 && n !== resS, 'well') || resS;
+    const nearSub = (pt) => { let b = null, bd = 1e9; subs.forEach((n) => { const q = dist([n.x, n.y], pt); if (q < bd) { bd = q; b = n; } }); return b; };
+    const beach = P0.beach || [W / 2, H - 200], air = P0.air || [120, 120];
+    // merkez: oyuncunun evine en yakın gerçek ilçe merkezi (karşı yakaya gitmesin); butik sokak ikinci en yakın
+    const resC = resS ? [resS.x, resS.y] : center;
+    const hubs = (P0.hubs || []).slice().sort((a, b) => dist([a.x, a.y], resC) - dist([b.x, b.y], resC));
+    const downH = hubs[0] || null, wellH = hubs[1] || null;
+    const D = { res: { c: resC }, down: { c: downH ? [downH.x, downH.y] : center }, well: { c: wellH ? [wellH.x, wellH.y] : wellS ? [wellS.x, wellS.y] : center }, sport: { c: stadium }, coast: { c: beach }, air: { c: air } };
+    const SEP = { res: [150, 120, 90, 0], down: [185, 150, 110, 0], well: [150, 120, 90, 0], sport: [220, 160, 0], coast: [200, 140, 0], air: [200, 0] };
+    const at = {}, spots = [], used = [];
+    const inside = (n) => n.x > 60 && n.y > 60 && n.x < W - 60 && n.y < H - 60;
+    const mainList = []; for (let k = 0; k < N.length; k++) if (inMain[k] && N[k].loc && inside(N[k])) mainList.push(k);
+    function spotNear(k, dk) {
+      const c0 = (D[dk] || D.down).c, R2 = rng(hash(key + '|' + k));
+      const cand = mainList.map((n) => ({ n, s: Math.hypot(N[n].x - c0[0], N[n].y - c0[1]) * (0.9 + R2() * 0.3) })).sort((u, v) => u.s - v.s).slice(0, 400);
+      for (const sep of SEP[dk] || SEP.down) {
+        for (const { n } of cand) {
+          if (used.some((u) => Math.hypot(u[0] - N[n].x, u[1] - N[n].y) < sep)) continue;
+          return { x: N[n].x, y: N[n].y, node: n };
+        }
+      }
+      for (const { n } of cand) if (!used.some((u) => Math.hypot(u[0] - N[n].x, u[1] - N[n].y) < 24)) return { x: N[n].x, y: N[n].y, node: n };
+      const n = mainNear(c0[0], c0[1]);
+      return { x: n >= 0 ? N[n].x : c0[0], y: n >= 0 ? N[n].y : c0[1], node: n };
+    }
+    const exact = (pt) => (used.some((u) => Math.hypot(u[0] - pt[0], u[1] - pt[1]) < 24) ? null : { x: Math.max(70, Math.min(W - 70, pt[0])), y: Math.max(70, Math.min(H - 70, pt[1])), node: mainNear(pt[0], pt[1]) });
+    const place = (k, pos) => { at[k] = pos; used.push([pos.x, pos.y]); };
+    place('home', spotNear('home', 'res'));
+    SOON.forEach((s) => {
+      let pos = null;
+      if (s.lm === 'stadium') pos = exact(stadium);
+      else if (s.lm === 'train') pos = train ? exact(train) : null;
+      else if (s.lm === 'beach') pos = exact(beach);
+      else if (s.lm === 'airport') pos = exact(air);
+      if (!pos || pos.node < 0) pos = spotNear(s.k, s.d);
+      place(s.k, pos);
+      spots.push(Object.assign({}, s, { x: pos.x, y: pos.y }));
+    });
+    // semt adları: çakışmayan, iğnelerden uzak gerçek semtler
+    const labels = [];
+    (P0.hubs || []).forEach((h) => { if (!labels.some((l) => Math.hypot((l.x - h.x) / 1.6, l.y - h.y) < 200)) labels.push({ t: h.n, x: h.x, y: h.y - 40 }); });
+    const order = subs.slice().sort((a, b) => hash(a.n) - hash(b.n));
+    for (const n of order) {
+      if (labels.length >= 26) break;
+      if (labels.some((l) => Math.hypot((l.x - n.x) / 1.6, l.y - n.y) < 230)) continue;
+      if (used.some((u) => Math.hypot(u[0] - n.x, u[1] - n.y) < 80)) continue;
+      labels.push({ t: n.n, x: n.x, y: n.y });
+    }
+    const nm = (o, f) => (o && o.n) || f;
+    const dn = { res: nm(resS, 'Mahalle'), down: nm(downH, nm(nearSub(center), 'Merkez')), well: nm(wellH, nm(wellS, 'Merkez')), sport: nm(nearSub(stadium), 'Spor'), coast: nm(nearSub(beach), 'Sahil'), air: P0.airName || 'Havalimanı' };
+    return { key, real: true, d, N, E, at, spots, labels, D, sp: {}, rc: {}, dn };
   }
   // nokta-doğru parçası uzaklığı
   function segD(px, py, x0, y0, x1, y1) {
@@ -536,6 +651,20 @@
     if (c.sp[src]) return c.sp[src];
     const n = c.N.length, dist = new Float64Array(n).fill(Infinity), pe = new Array(n), done = new Uint8Array(n);
     dist[src] = 0;
+    if (n > 1500) {
+      // büyük (gerçek şehir) yol ağı: ikili yığınla
+      const hk = [], hv = [];
+      const push = (k, v) => { let i = hk.length; hk.push(k); hv.push(v); while (i > 0) { const p = (i - 1) >> 1; if (hv[p] <= hv[i]) break; [hk[p], hk[i]] = [hk[i], hk[p]]; [hv[p], hv[i]] = [hv[i], hv[p]]; i = p; } };
+      const pop = () => { const k = hk[0], v = hv[0], lk = hk.pop(), lv = hv.pop(); if (hk.length) { hk[0] = lk; hv[0] = lv; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < hk.length && hv[l] < hv[m]) m = l; if (r < hk.length && hv[r] < hv[m]) m = r; if (m === i) break; [hk[m], hk[i]] = [hk[i], hk[m]]; [hv[m], hv[i]] = [hv[i], hv[m]]; i = m; } } return [k, v]; };
+      push(src, 0);
+      while (hk.length) {
+        const [u, bd] = pop();
+        if (done[u] || bd > dist[u]) continue;
+        done[u] = 1;
+        c.N[u].e.forEach((e) => { const o = e.a === u ? e.b : e.a; const nd = bd + e.w; if (nd < dist[o]) { dist[o] = nd; pe[o] = e; push(o, nd); } });
+      }
+      return (c.sp[src] = { dist, pe });
+    }
     for (;;) {
       let u = -1, bd = Infinity;
       for (let k = 0; k < n; k++) if (!done[k] && dist[k] < bd) { bd = dist[k]; u = k; }
@@ -619,6 +748,7 @@
   const rrect = (x0, y0, x1, y1, r) => `M${r1(x0 + r)} ${r1(y0)}H${r1(x1 - r)}Q${r1(x1)} ${r1(y0)} ${r1(x1)} ${r1(y0 + r)}V${r1(y1 - r)}Q${r1(x1)} ${r1(y1)} ${r1(x1 - r)} ${r1(y1)}H${r1(x0 + r)}Q${r1(x0)} ${r1(y1)} ${r1(x0)} ${r1(y1 - r)}V${r1(y0 + r)}Q${r1(x0)} ${r1(y0)} ${r1(x0 + r)} ${r1(y0)}Z`;
 
   function baseSvg(c, low) {
+    if (c.real) return realBase(c, low);
     const R = rng(hash(c.key + '|draw'));
     const M = 1600; // dünya dışına taşan arka plan payı
     let s = `<defs><linearGradient id="pmSea" gradientUnits="userSpaceOnUse" x1="0" y1="1400" x2="0" y2="2700"><stop offset="0" stop-color="#0d2742"/><stop offset="1" stop-color="#07131f"/></linearGradient>
@@ -786,6 +916,25 @@
     s += `<path class="pm-lod" d="${hd}" stroke="#7a5a22" stroke-width="1.2" stroke-dasharray="10 9" fill="none"/>`;
     return s;
   }
+  function realBase(c, low) {
+    const L = c.d.layers, M = 1600;
+    let s = `<defs><linearGradient id="pmSeaR" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#0d2742"/><stop offset="1" stop-color="#091a2c"/></linearGradient></defs>`;
+    s += `<rect x="${-M}" y="${-M}" width="${W + 2 * M}" height="${H + 2 * M}" fill="${P.land}"/>`;
+    s += `<rect x="0" y="0" width="${W}" height="${H}" fill="${P.city0}"/>`;
+    if (L.green) s += `<path d="${L.green}" fill="${P.park}"/>`;
+    if (L.beach) s += `<path d="${L.beach}" fill="${P.sand}"/>`;
+    if (L.stadium) s += `<path d="${L.stadium}" fill="#3a2a22" stroke="#e0663a" stroke-opacity=".55" stroke-width="2"/>`;
+    if (L.sea) s += `<path d="${L.sea}" fill="${low ? '#0b2036' : 'url(#pmSeaR)'}" fill-rule="evenodd"/>${low ? '' : `<path d="${L.sea}" fill="none" stroke="${P.shore}" stroke-opacity=".5" stroke-width="3"/>`}`;
+    if (L.river) s += `<path d="${L.river}" fill="none" stroke="#0b2036" stroke-width="9" stroke-linecap="round"/>`;
+    if (L.secondary) s += `<path d="${L.secondary}" stroke="${P.cas}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    if (L.primary) s += `<path d="${L.primary}" stroke="${P.cas}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    if (L.secondary) s += `<path d="${L.secondary}" stroke="${P.ave}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    if (L.primary) s += `<path d="${L.primary}" stroke="${P.main}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    if (L.trunk) s += `<path d="${L.trunk}" stroke="${P.hwC}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${L.trunk}" stroke="${P.ramp}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    if (L.motorway) s += `<path d="${L.motorway}" stroke="${P.hwC}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${L.motorway}" stroke="${P.hw}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    s += `<text x="${W - 14}" y="${H - 14}" text-anchor="end" fill="#6f7f9f" font-size="22" font-family="sans-serif">© OpenStreetMap</text>`;
+    return s;
+  }
   let BASE = null;
   function baseNode(c) {
     const low = LOW(), k = c.key + '|' + low;
@@ -797,7 +946,7 @@
   }
 
   // ---------- hazırlık: şehir ve taban katmanı ayrı görevlerde üretilir (zayıf cihazda tek uzun donma olmasın) ----------
-  const ready = () => { try { return !!(CITY && CITY.key === cityKey() && BASE && BASE.k === CITY.key + '|' + LOW()); } catch (e) { return false; } };
+  const ready = () => { try { return !!(CITY && CITY.key === effKey() && BASE && BASE.k === CITY.key + '|' + LOW()); } catch (e) { return false; } };
   let warmT = 0; const warmCb = [];
   function warm(cb, delay) {
     if (cb) warmCb.push(cb);
