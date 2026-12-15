@@ -491,7 +491,28 @@ const Home3D = (() => {
   // ---------- sahne ----------
   // hafif mod: oyunun hafif efekt ayarı ya da zayıf Android cihaz (≤4 çekirdek veya ≤4 GB bellek)
   let LITE = null;
+  // ---------- Android 3D koruması ----------
+  // Zayıf Android ekran kartları (Adreno/Mali) ağır 3D sahnede sürücü içinde çökebiliyor ya da ekranı kilitliyor (ANR).
+  // Android'de: saniyede 30 kare, daha küçük gölge haritası. Oyun 3D sahnedeyken kapanırsa (uygulama arka plana
+  // alınmadan) bir sonraki açılışta cihaz kalıcı olarak hafif moda geçer. iOS ve web'de hiçbir şey değişmez.
+  const ANDROID = (() => { try { return /Android/i.test(navigator.userAgent || ''); } catch (e) { return false; } })();
+  const GK = 'sf_gl_guard';
+  const gget = () => { try { const v = JSON.parse(localStorage.getItem(GK) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
+  const gput = (v) => { try { localStorage.setItem(GK, JSON.stringify(v)); } catch (e) { /* yok */ } };
+  if (ANDROID) {
+    const g0 = gget();
+    if (g0.open) { g0.crash = (g0.crash | 0) + 1; g0.open = 0; g0.at = Date.now(); gput(g0); try { if (typeof Premium !== 'undefined' && Premium.track) setTimeout(() => Premium.track('gl_guard', { n: g0.crash }), 4000); } catch (e) { /* yok */ } }
+    const leave = () => { const g = gget(); if (g.open) { g.open = 0; gput(g); } };
+    try { document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else if (glOn) { const g = gget(); g.open = Date.now(); gput(g); } }); window.addEventListener('pagehide', leave); } catch (e) { /* yok */ }
+  }
+  let glOn = 0;
+  function glEnter() { glOn++; if (!ANDROID) return; const g = gget(); g.open = Date.now(); gput(g); }
+  function glLeave() { glOn = Math.max(0, glOn - 1); if (!ANDROID || glOn) return; const g = gget(); if (g.open) { g.open = 0; gput(g); } }
+  const glSafe = () => ANDROID && (gget().crash | 0) >= 1;
+  const fpsCap = (lt) => (lt || ANDROID ? 30 : 60);
+  const shadowSize = () => (ANDROID ? 512 : 1024);
   function lite() {
+    if (glSafe()) return true;
     try { if (typeof FX !== 'undefined' && FX.lite && FX.lite()) return true; } catch (e) { /* yok */ }
     if (LITE == null) {
       try {
@@ -1175,6 +1196,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     R.info = info;
     syncLayout(info);
     const lt = lite();
+    glEnter(); R.gl = 1;
     const ren = new T.WebGLRenderer({ canvas: R.cv, antialias: !lt, powerPreference: 'low-power' });
     ren.setPixelRatio(pixelRatio(lt));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
@@ -1184,7 +1206,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     scene.add(new T.HemisphereLight('#e4ecff', '#6b5846', 0.62));
     const N = info.n, sun = new T.DirectionalLight('#fff1dc', 1.35);
     sun.position.set(N / 2 + 6.5, 12, N / 2 + 3); sun.target.position.set(N / 2, 0, N / 2); scene.add(sun, sun.target);
-    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 50 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
+    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(shadowSize(), shadowSize()); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 50 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
     Object.assign(R, { ren, scene, cam, ray: new T.Raycaster(), camAt: new T.Vector3(N / 2 - 0.4, 0.55, N / 2 - 0.4) });
     buildRoom();
     const sp = spawn(); R.pl.x = sp[0]; R.pl.y = sp[1]; R.pl.face = Math.PI;
@@ -1198,7 +1220,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     prog(100);
     const l = R.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
     renderBar();
-    R.cap = lt ? 30 : 60;
+    R.cap = fpsCap(lt);
     try { if (ren.compile) ren.compile(scene, cam); } catch (e) { /* yok */ }
     R.raf = requestAnimationFrame(loop);
     const newOnes = R.lay.filter((o) => !o.placed).length;
@@ -1208,6 +1230,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
   function close() {
     if (!R) return;
     R.alive = false;
+    if (R.gl) { R.gl = 0; glLeave(); }
     clearTimeout(R.pvT);
     if (R.raf) cancelAnimationFrame(R.raf);
     try { if (R.ro) R.ro.disconnect(); else window.removeEventListener('resize', resize); } catch (e) { /* yok */ }
@@ -1234,9 +1257,9 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, glEnter, glLeave, fpsCap, shadowSize, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
-  return { open, close, isOpen: () => !!R, spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, SHOP, ACTS, priceOf, homeInfo, sources, kit };
+  return { open, close, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
 
 // alttaki sekmelere (Merkez, Lig, Kadro, Profil, Telefon) dokununca açık 3D görünüm kapanır

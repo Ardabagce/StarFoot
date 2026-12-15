@@ -1210,6 +1210,7 @@ const Places = (() => {
   }
   function start() {
     const d = P.def, lt = P.lite;
+    if (K.glEnter) { K.glEnter(); P.gl = 1; }
     const ren = new T.WebGLRenderer({ canvas: P.cv, antialias: !lt, powerPreference: 'low-power' });
     ren.setPixelRatio(K.pixelRatio ? K.pixelRatio(lt) : lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = d.outdoor ? 1.0 : 1.05;
@@ -1236,7 +1237,7 @@ const Places = (() => {
       sun = new T.DirectionalLight('#fff1dc', 1.25); sun.position.set(d.W / 2 + 6.5, 12, d.D / 2 + 3);
     }
     sun.target.position.set(d.W / 2, 0, d.D / 2); scene.add(sun, sun.target);
-    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
+    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(K.shadowSize ? K.shadowSize() : 1024, K.shadowSize ? K.shadowSize() : 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
     Object.assign(P, { ren, scene, cam, ray: new T.Raycaster(), camAt: new T.Vector3(d.W / 2 - 0.3, 0.55, d.D / 2 - 0.3) });
     const room = new T.Group(); P.room = room; scene.add(room);
     // sahne parça parça kurulur: her karede ~12 ms iş, arada ekran ve dokunmalar yanıt verir (ANR/donma olmasın)
@@ -1270,7 +1271,7 @@ const Places = (() => {
       const l = P.el.querySelector('.h3-load'); if (l) { setTimeout(() => l.classList.add('out'), 150); setTimeout(() => l.remove(), 600); }
       renderBar();
       const h = S(); h.visits = (h.visits || 0) + 1;
-      P.cap = lt ? 30 : 60; P.last = performance.now();
+      P.cap = K.fpsCap ? K.fpsCap(lt) : lt ? 30 : 60; P.last = performance.now();
       P.raf = requestAnimationFrame(loop);
     });
     let i = 0;
@@ -1947,6 +1948,7 @@ const Places = (() => {
   function close() {
     if (!P) return;
     P.alive = false;
+    if (P.gl && K && K.glLeave) { P.gl = 0; K.glLeave(); }
     clearTimeout(P.pvT);
     if (P.raf) cancelAnimationFrame(P.raf);
     try { if (P.ro) P.ro.disconnect(); else window.removeEventListener('resize', resize); } catch (e) { /* yok */ }
