@@ -346,12 +346,13 @@ def vitals(a):
             print('HATA', t, r.status_code, r.text[:800]); continue
         for i in r.json().get('errorIssues', []):
             print('==', t, i.get('errorReportCount'), i.get('distinctUsers'), i.get('cause'), '|', i.get('location'), i.get('lastAppVersion', {}))
-    r = s.get(f'{R}/errorReports:search', params={'filter': 'errorIssueType = ANR', 'pageSize': 6, **iv})
-    if not r.ok:
-        print('HATA raporlar', r.status_code, r.text[:800]); return
-    for x in r.json().get('errorReports', []):
-        print('#### rapor', x.get('appVersion'), x.get('deviceModel', {}).get('marketingName'), x.get('osVersion'))
-        print('\n'.join(x.get('reportText', '').splitlines()[:70]))
+    for t, n in (('CRASH', 12), ('ANR', 4)):
+        r = s.get(f'{R}/errorReports:search', params={'filter': f'errorIssueType = {t}', 'pageSize': n, **iv})
+        if not r.ok:
+            print('HATA raporlar', t, r.status_code, r.text[:800]); continue
+        for x in r.json().get('errorReports', []):
+            print('####', t, 'rapor', x.get('appVersion'), x.get('deviceModel', {}).get('marketingName'), x.get('osVersion'), x.get('eventTime'))
+            print('\n'.join(x.get('reportText', '').splitlines()[:45]))
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
