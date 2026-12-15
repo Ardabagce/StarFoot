@@ -87,7 +87,11 @@ const SLArt = (() => {
   S.book = () => { const k = sky('#efe6d6', '#e6dac4', '#dccdb2'), v = vign(), g = id('bk'); return [k, v].map((x) => x.d).join('') + `${lin(g, [[0, '#2a3a63'], [1, '#141d36']], 1, 0)}|` + k.b + `<ellipse cx="160" cy="184" rx="90" ry="8" fill="#000" opacity=".2"/><path d="M104 36 L216 36 L216 180 L104 180 Z" fill="url(#${g})"/><rect x="104" y="36" width="10" height="144" fill="#0d1428"/><rect x="124" y="60" width="78" height="3" fill="#e8c35a"/><rect x="132" y="150" width="62" height="2" fill="#e8c35a"/><circle cx="163" cy="104" r="22" fill="none" stroke="#e8c35a" stroke-width="2"/><path d="M153 104 l6 6 l12 -14" stroke="#e8c35a" stroke-width="2.5" fill="none"/>` + v.b; };
   S.pundit = () => stage('#0b1430', '#173070', [[70, 30, '#7fd0ff'], [250, -30, '#7fd0ff']], `<rect x="20" y="30" width="280" height="80" rx="6" fill="#132557"/><rect x="30" y="38" width="128" height="64" rx="3" fill="#2a8a3a" opacity=".8"/><rect x="166" y="38" width="124" height="64" rx="3" fill="#1d3d8a"/><rect x="60" y="140" width="200" height="14" rx="6" fill="#e8e4dc"/>${person(130, 140, 0.8, '#1d2433')}${person(190, 140, 0.8, '#3a3f55')}<rect x="20" y="170" width="140" height="18" fill="#c8102e"/><rect x="160" y="170" width="140" height="18" fill="#fff"/>`);
 
+  // Gemini ile üretilmiş görseller (img/sl/<anahtar>.webp); renk seçeneği (o) isteyen çağrılar çizimde kalır
+  const PHOTO = new Set(['home', 'cappa', 'bodrum', 'paris', 'camp', 'alps', 'dubai', 'party', 'yacht', 'carib', 'maldiv', 'citybreak', 'spa', 'vine',
+    'gala', 'fashion', 'charity', 'club', 'tv', 'award', 'podcast', 'adshoot', 'cafe', 'resto', 'flats', 'brand', 'boots', 'resid', 'academy', 'stadium']);
   function url(k, o) {
+    if (!o && PHOTO.has(k)) return 'img/sl/' + k + '.webp';
     const key = k + (o ? JSON.stringify(o) : '');
     if (cache.has(key)) return cache.get(key);
     uid++;
@@ -99,5 +103,5 @@ const SLArt = (() => {
     cache.set(key, u);
     return u;
   }
-  return { url, has: (k) => !!S[k], keys: () => Object.keys(S) };
+  return { url, has: (k) => !!S[k] || PHOTO.has(k), keys: () => Object.keys(S), PHOTO };
 })();
