@@ -2,6 +2,8 @@
 // Her ürün türü bir çizim fonksiyonu; renk, malzeme, model varyantı ve marka monogramıyla yüzlerce farklı görsel üretir.
 // Görseller data URL olarak önbelleğe alınır (aynı ürün bir kez çizilir).
 const MallArt = (() => {
+  const HOUSE_PH = { 0: 'home_daire', 1: 'home_cati', 2: 'home_villa', 3: 'home_malikane', 4: 'home_dag', 5: 'home_sahil', 6: 'home_ada', 7: 'home_loft' };
+  const VEH_PH = { moto: 'car_moto', scooter: 'car_scooter', bike: 'car_ebike', yacht: 'car_yacht', jet: 'car_jet' };
   const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((x) => x + x).join(''); return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); };
   const toHex = (a) => '#' + a.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
   // a > 0 açar, a < 0 koyulaştırır (-1..1)
@@ -502,6 +504,9 @@ const MallArt = (() => {
     has: (t) => !!D[t],
     // o: { t: tür, c: ana renk, c2: ikinci renk, metal, v: model varyantı, m: monogram, lux: lüks fon }
     url(o) {
+      // Gemini görselleri: evler (tür numarasına göre) ve tek renkli araçlar; renk seçenekli galeri arabaları çizimde kalır
+      const ph = o && (o.t === 'house' ? HOUSE_PH[o.v | 0] : VEH_PH[o.t]);
+      if (ph) return 'img/sl/' + ph + '.webp';
       const k = JSON.stringify(o);
       if (cache.has(k)) return cache.get(k);
       const f = D[o.t] || D.bag;

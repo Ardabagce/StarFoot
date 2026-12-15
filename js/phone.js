@@ -642,6 +642,8 @@
   const CAR_SPEC = { hatch: [185, '9,8', 110, 'bg'], suv: [250, '5,4', 420, 'bg'], life4: [330, '2,9', 720, 'bg'], classic: [240, '6,2', 350, 'bg'], moto: [245, '3,1', 160, 'bg'], scooter: [25, '', 1, 'kW'], ebike: [25, '', 250, 'W'], life6: [0, '', 3600, 'bg', 38], jet: [950, '', 12, 'kişi'] };
   const specTxt = (id) => { const x = CAR_SPEC[id]; if (!x) return ['—', '—', '—']; const pw = x[3] === 'bg' ? `${x[2]} bg` : x[3] === 'kişi' ? `${x[2]} kişi` : `${x[2]} ${x[3]}`; return [x[4] ? `${x[4]} knot` : `${x[0]} km/sa`, x[1] ? `${x[1]} sn` : '—', pw]; };
   function carSvg(kind, col) {
+    const ph = { hatch: 'car_hatch', suv: 'car_suv', sport: 'car_super', classic: 'car_classic' }[kind];
+    if (ph) return `<img class="vt-car k-car ph" alt="" loading="lazy" src="img/sl/${ph}.webp">`;
     if (typeof MallArt !== 'undefined') return ARTI({ t: 'car', v: CV[kind] != null ? CV[kind] : 0, c: col, metal: kind === 'sport' || kind === 'classic' ? 'gold' : 'silver' });
     const wheel = (x) => `<circle cx="${x}" cy="128" r="20" fill="#111"/><circle cx="${x}" cy="128" r="11" fill="#9aa0ab"/><circle cx="${x}" cy="128" r="3" fill="#333"/>`;
     const glass = '#9fc8e8';
