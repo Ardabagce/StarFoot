@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bagce.dev · Yapım aşamasında</title>
+  <meta name="description" content="bagce.dev yenileniyor. Bu sırada StarFoot'u oynayabilirsin.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a1530">
+  <link rel="icon" href="/icons/icon-192.png">
+  <style>
+    :root { --bg: #0a1530; --ink: #eef2ff; --mut: #9fb0d8; --acc: #ffcf3f; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { background: radial-gradient(120% 80% at 50% 0%, #17295a 0%, var(--bg) 60%); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex; align-items: center; justify-content: center; padding: max(24px, env(safe-area-inset-top)) max(5vw, 16px) max(24px, env(safe-area-inset-bottom)); }
+    main { width: 100%; max-width: 560px; text-align: center; }
+    svg.scene { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto 20px; }
+    h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 10px; }
+    p { font-size: 17px; line-height: 1.5; color: var(--mut); margin: 0 0 26px; }
+    .en { font-size: 14px; margin-top: -14px; }
+    a.cta { display: inline-flex; align-items: center; gap: 10px; background: var(--acc); color: #1a1400; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 999px; }
+    a.cta:hover { filter: brightness(1.05); }
+    footer { margin-top: 34px; font-size: 13px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 16px; }
+    footer a { color: var(--mut); }
+    .crane { transform-origin: 150px 40px; animation: sway 6s ease-in-out infinite; }
+    .hook { animation: bob 3s ease-in-out infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @media (prefers-reduced-motion: reduce) { .crane, .hook { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="scene" viewBox="0 0 320 220" role="img" aria-label="Yapım aşamasında: vinç ve yarım kalmış bina">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a8f"/><stop offset="1" stop-color="#1a2d5e"/></linearGradient>
+        <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="#ffcf3f"/><rect x="7" width="7" height="14" fill="#1a1400"/></pattern>
+      </defs>
+      <ellipse cx="160" cy="206" rx="150" ry="10" fill="#000" opacity=".25"/>
+      <!-- bina -->
+      <rect x="170" y="90" width="90" height="112" rx="4" fill="url(#g1)"/>
+      <g fill="#ffcf3f" opacity=".85">
+        <rect x="182" y="104" width="16" height="14" rx="2"/><rect x="206" y="104" width="16" height="14" rx="2" opacity=".35"/><rect x="230" y="104" width="16" height="14" rx="2"/>
+        <rect x="182" y="130" width="16" height="14" rx="2" opacity=".35"/><rect x="206" y="130" width="16" height="14" rx="2"/><rect x="230" y="130" width="16" height="14" rx="2" opacity=".35"/>
+        <rect x="182" y="156" width="16" height="14" rx="2"/><rect x="206" y="156" width="16" height="14" rx="2"/><rect x="230" y="156" width="16" height="14" rx="2" opacity=".35"/>
+      </g>
+      <g stroke="#5d77b8" stroke-width="3"><path d="M170 90 V60 M200 90 V60 M230 90 V60 M260 90 V60 M170 60 H260 M170 75 H260"/></g>
+      <!-- vinç -->
+      <rect x="140" y="40" width="10" height="162" fill="#ffcf3f"/>
+      <g stroke="#1a1400" stroke-width="1.5" opacity=".5"><path d="M140 60 L150 75 M150 60 L140 75 M140 90 L150 105 M150 90 L140 105 M140 120 L150 135 M150 120 L140 135 M140 150 L150 165 M150 150 L140 165"/></g>
+      <g class="crane">
+        <rect x="60" y="34" width="190" height="8" fill="#ffcf3f"/>
+        <rect x="60" y="30" width="26" height="16" fill="#5d77b8"/>
+        <path d="M145 34 L145 14 L150 14 L150 34" fill="#ffcf3f"/>
+        <path d="M70 34 L147 16 L240 34" stroke="#ffcf3f" stroke-width="2" fill="none"/>
+        <g class="hook">
+          <line x1="222" y1="42" x2="222" y2="78" stroke="#c9d3ee" stroke-width="1.5"/>
+          <rect x="204" y="78" width="36" height="10" rx="2" fill="#7f97d4"/>
+        </g>
+      </g>
+      <!-- top ve şerit -->
+      <rect x="20" y="186" width="120" height="14" rx="3" fill="url(#stripe)"/>
+      <circle cx="292" cy="190" r="12" fill="#fff"/>
+      <path d="M292 178 l4 6 -4 4 -4 -4z M280 190 l6 2 0 6 -5 1z M304 190 l-6 2 0 6 5 1z" fill="#0a1530"/>
+    </svg>
+    <h1>Yapım aşamasında</h1>
+    <p>bagce.dev yenileniyor. Çok yakında burada olacak.</p>
+    <p class="en">This site is under construction. Back soon.</p>
+    <a class="cta" href="https://starfoot.bagce.dev">⚽ StarFoot'u keşfet</a>
+    <footer>© bagce.dev · <a href="https://starfoot.bagce.dev/privacy.html">Gizlilik</a></footer>
+  </main>
+</body>
+</html>

@@ -34,6 +34,28 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bagce.dev"
+        }
+      ],
+      "destination": "https://bagce.dev/yakinda",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "bagce.dev"
+        }
+      ],
+      "destination": "https://bagce.dev/yakinda",
+      "permanent": false
+    },
+    {
       "source": "/indir",
       "destination": "https://apps.apple.com/app/id6819292902",
       "permanent": false
@@ -57,6 +79,28 @@
       "source": "/appstore",
       "destination": "https://apps.apple.com/app/id6819292902",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/yakinda",
+      "has": [
+        {
+          "type": "host",
+          "value": "bagce.dev"
+        }
+      ],
+      "destination": "/bagce/index.html"
+    },
+    {
+      "source": "/yakinda",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bagce.dev"
+        }
+      ],
+      "destination": "/bagce/index.html"
     }
   ]
 }
