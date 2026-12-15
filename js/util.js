@@ -85,6 +85,11 @@ const U = {
     try { c = localStorage.getItem('starfoot_cur'); } catch (e) { /* yok */ }
     return U.CUR[c] ? c : U.curAuto();
   },
+  // Piyasa değeri ve bonservisler (harcanamayan değerleme rakamları) gerçekçi ölçekte gösterilir; cüzdana giren paralar U.money ile aynen kalır
+  VK: 40,
+  // Mağaza/ev/iş fiyatları dolar cinsinden tanımlı; iç birime bu sabitle çevrilir (ekran kurundan bağımsız)
+  USD_IN: 1 / 42,
+  val(n) { return U.money(n * U.VK); },
   money(n) {
     const code = U.cur(), C = U.CUR[code];
     const en = typeof I18N !== 'undefined' && I18N.lang !== 'tr';

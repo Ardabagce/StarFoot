@@ -88,7 +88,7 @@ const Mall = (() => {
     return Math.round(v / 50000) * 50000;
   };
   // dolar fiyatı → oyunun iç birimi; oyuncunun gördüğü para biriminde yuvarlanır (1.299 $, 49.900 ₺)
-  const priceIn = (usd) => { const C = U.CUR[U.cur()] || U.CUR.TRY, intl = usd / U.CUR.USD.rate; return Math.max(1, nice(intl * C.rate)) / C.rate; };
+  const priceIn = (usd) => { const C = U.CUR[U.cur()] || U.CUR.TRY, intl = usd / U.USD_IN; return Math.max(1, nice(intl * C.rate)) / C.rate; };
   const metalOf = (b, h) => (b.seg === 'lux' ? ['gold', 'gold', 'rose', 'silver'][h % 4] : b.seg === 'prem' ? ['silver', 'gold', 'black'][h % 3] : ['silver', 'black'][h % 2]);
   const year = () => (Game.state && Game.state.season ? Game.state.season.year : 2026);
 
@@ -190,7 +190,7 @@ const Mall = (() => {
       const it = all[hs(`${w}|deal|${i}`) % all.length];
       if (out.some((x) => x.id === it.id) || it.tag === 'old' || it.cat === 'auto' || it.cat === 'estate') continue;
       if (it.price > Math.max(2000, p.money * 3) && i < 40) continue;
-      const np = priceIn(it.price * U.CUR.USD.rate * (0.6 + (hs(`${w}|d${i}`) % 26) / 100));
+      const np = priceIn(it.price * U.USD_IN * (0.6 + (hs(`${w}|d${i}`) % 26) / 100));
       // yuvarlama sonrası gerçek indirim kalmadıysa fırsat sayılmaz (ör. 9,00 € yerine 9,00 €)
       if (!(np <= it.price * 0.92) || U.money(np) === U.money(it.price)) continue;
       out.push(Object.assign({}, it, { was: it.price, price: np, deal: true }));
@@ -204,7 +204,7 @@ const Mall = (() => {
     const m = D(), w = wnum();
     const wk = m.log.filter((x) => x.w === w).length, recent = m.log.filter((x) => w - x.w <= 8).length;
     const S = SEG[it.seg];
-    const usd = it.price * U.CUR.USD.rate;
+    const usd = it.price * U.USD_IN;
     const mor = Math.max(1, Math.round((S.m + Math.log10(Math.max(10, usd)) * 0.5) / (1 + wk * 0.5)));
     let fame = S.f ? (S.f * (0.6 + Math.log10(Math.max(1, usd / 200)) * 0.25)) / (1 + recent * 0.3) : 0;
     const famW = m.log.filter((x) => x.w === w).reduce((t, x) => t + (x.fame || 0), 0);

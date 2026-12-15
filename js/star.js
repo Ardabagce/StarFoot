@@ -337,7 +337,7 @@ const Star = {
       const tr = (p.transfers || []).find((x) => x.to === g.club);
       const ts = d.tro.filter((x) => x.y >= g.from && x.y <= g.to).map((x) => x.t.replace(/\s*\(\d+\)$/, ''));
       return `<h3>${U.esc(g.club)} (${g.from === g.to ? g.from : `${g.from}–${g.to}`})</h3><p>
-        ${tr ? `<span>${tr.fee ? `${U.esc(tr.from)} kulübünden ${U.money(tr.fee)} bonservisle transfer oldu.` : `${U.esc(tr.from)} kulübünden bonservissiz olarak katıldı.`}</span> ` : ''}
+        ${tr ? `<span>${tr.fee ? `${U.esc(tr.from)} kulübünden ${U.val(tr.fee)} bonservisle transfer oldu.` : `${U.esc(tr.from)} kulübünden bonservissiz olarak katıldı.`}</span> ` : ''}
         <span>${g.n} sezonda ${g.apps} maça çıktı, ${g.goals} gol ve ${g.assists} asist üretti.</span>
         ${ts.length ? ` <span>Bu dönemde kazandığı başarılar:</span> ${ts.map((x) => `<span>${U.esc(x)}</span>`).join(', ')}.` : ''}</p>`;
     }).join('') : '<p><span>Henüz profesyonel kariyerine başlamamıştır.</span></p>';
@@ -349,7 +349,7 @@ const Star = {
       d.bestG && d.bestG.goals ? `<li><span>Bir sezonda en çok gol: <b>${d.bestG.goals}</b> (${d.bestG.year}, ${U.esc(d.bestG.club)})</span></li>` : '',
       d.bestA && d.bestA.assists ? `<li><span>Bir sezonda en çok asist: <b>${d.bestA.assists}</b> (${d.bestA.year})</span></li>` : '',
       d.bestR ? `<li><span>En yüksek sezon reytingi: <b>${Number(d.bestR.avg).toFixed(2)}</b> (${d.bestR.year})</span></li>` : '',
-      d.bigT ? `<li><span>Rekor bonservis: <b>${U.money(d.bigT.fee)}</b> (${U.esc(d.bigT.to)}, ${d.bigT.y})</span></li>` : '',
+      d.bigT ? `<li><span>Rekor bonservis: <b>${U.val(d.bigT.fee)}</b> (${U.esc(d.bigT.to)}, ${d.bigT.y})</span></li>` : '',
       t.motm ? `<li><span>Maçın adamı ödülü: <b>${t.motm}</b></span></li>` : '',
     ].join('');
     const mm = (p.motmAwards || []).slice().sort((a, b) => b.r - a.r).slice(0, 6);
@@ -467,7 +467,7 @@ const Star = {
     add('street', `${d.birth}`, 'Bir yıldız doğuyor', `${d.nat.name}. Bir çocuk, bir top ve bitmeyen mahalle maçları.`);
     if (d.youth.length) { const y = d.youth[0]; add('training', `${y.from}`, 'Akademi yılları', `${y.club.replace(/\s+U\d{2}$/, '')} altyapısında her gün biraz daha büyüdü.`, col(y.club)); }
     if (d.firstPro) add('number', `${d.firstPro.year}`, 'İlk profesyonel imza', `${d.firstPro.age} yaşında ${d.firstPro.club} ile ilk profesyonel sözleşmesi.`, col(d.firstPro.club));
-    if (d.bigT) add('transfer', `${d.bigT.y}`, 'Dev transfer', `${d.bigT.to} ${U.money(d.bigT.fee)} ödedi. Bütün gözler artık onun üzerindeydi.`, col(d.bigT.to));
+    if (d.bigT) add('transfer', `${d.bigT.y}`, 'Dev transfer', `${d.bigT.to} ${U.val(d.bigT.fee)} ödedi. Bütün gözler artık onun üzerindeydi.`, col(d.bigT.to));
     if (d.bestG && d.bestG.goals >= 5) add('goal', `${d.bestG.year}`, 'Zirve sezonu', `${d.bestG.club} formasıyla ${d.bestG.goals} gol, ${d.bestG.assists} asist.`, col(d.bestG.club));
     if (d.tro.length) add('trophy', `${d.tro.length} kupa ve ödül`, 'Şampiyonluk anları', d.tro.slice(-3).map((x) => x.t.replace(/\s*\(\d+\)$/, '')).join(' · '), col(Game.inStreet() ? null : Game.club().name));
     if (p.intl.caps) add('europe', `${p.intl.caps} maç · ${p.intl.goals} gol`, 'Millî formayla', `${d.nat.name} formasını giymek her şeyin üstündeydi.`, { c1: nc[0], c2: nc[1], short: p.nation });

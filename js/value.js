@@ -161,7 +161,7 @@ const Market = {
     if (mv.length < 2) return 0;
     return (mv[mv.length - 1][2] - mv[mv.length - 2][2]) * 1000;
   },
-  arrow(d) { return d > 0 ? `<b class="mv-up">▲ ${U.money(d)}</b>` : d < 0 ? `<b class="mv-dn">▼ ${U.money(-d)}</b>` : '<b class="muted">=</b>'; },
+  arrow(d) { return d > 0 ? `<b class="mv-up">▲ ${U.val(d)}</b>` : d < 0 ? `<b class="mv-dn">▼ ${U.val(-d)}</b>` : '<b class="muted">=</b>'; },
   // Tüm dünyadaki oyuncular (kendisi dahil)
   everyone() {
     const s = Game.state, p = s.player, out = [];
@@ -192,7 +192,7 @@ const Market = {
       <polyline points="${pts}" fill="none" stroke="#ffcf3f" stroke-width="2.2" stroke-linejoin="round"/>
       ${ev.map((e) => `<circle cx="${X(e.i).toFixed(1)}" cy="${Y(mv[e.i][2]).toFixed(1)}" r="3.6" fill="#3d8bff" stroke="#fff" stroke-width="1.2"><title>${U.esc(e.t)}</title></circle>`).join('')}
       ${years.filter((_, i) => i % step === 0).map((y) => `<text x="${X(idx(y, 0)).toFixed(1)}" y="${H - 4}" fill="#9fb0d8" font-size="10">${y}</text>`).join('')}
-      <text x="${W - 6}" y="12" text-anchor="end" fill="#eef2ff" font-size="11">${U.esc(U.money(max * 1000))}</text>
+      <text x="${W - 6}" y="12" text-anchor="end" fill="#eef2ff" font-size="11">${U.esc(U.val(max * 1000))}</text>
     </svg>`;
   },
   // En yüksek üç değer ve o sezonun olayı
@@ -204,10 +204,10 @@ const Market = {
       const e = ev.filter((q) => q[0] === x[0]).map((q) => q[2]);
       const tro = (p.trophies || []).filter((t) => +U.plain(t).split(':')[0] === x[0]).map((t) => U.plain(t).split(':').slice(1).join(':').trim());
       const why = [...new Set(tro.concat(e))].slice(0, 2).join(' · ');
-      return `<li><b>${x[0]} · ${U.money(x[2] * 1000)}</b>${why ? `<small>${U.esc(why)}</small>` : ''}</li>`;
+      return `<li><b>${x[0]} · ${U.val(x[2] * 1000)}</b>${why ? `<small>${U.esc(why)}</small>` : ''}</li>`;
     }).join('');
   },
-  row(x, i) { return `<div class="mv-row ${x.me ? 'me' : ''}"><i>${i + 1}</i><span><b>${U.esc(x.n)}</b><small>${U.esc(x.club)} · ${x.pos} · ${x.age}</small></span><b>${U.money(x.v)}</b></div>`; },
+  row(x, i) { return `<div class="mv-row ${x.me ? 'me' : ''}"><i>${i + 1}</i><span><b>${U.esc(x.n)}</b><small>${U.esc(x.club)} · ${x.pos} · ${x.age}</small></span><b>${U.val(x.v)}</b></div>`; },
 
   open(tab) {
     const s = Game.state, p = s.player;
@@ -220,7 +220,7 @@ const Market = {
       taste = g === 'taste';
     }
     const d = Market.delta();
-    const head = `<div class="mv-head"><span><small>Piyasa değerin</small><b>${U.money(Market.now())}</b></span><span><small>Son maçtan beri</small>${Market.arrow(d)}</span></div>`;
+    const head = `<div class="mv-head"><span><small>Piyasa değerin</small><b>${U.val(Market.now())}</b></span><span><small>Son maçtan beri</small>${Market.arrow(d)}</span></div>`;
     if (!full && !taste) {
       return Game.modal(`<div class="mv">${Market.brand()}${head}
         <ul class="prem-l star-perks"><li><b>Kariyer grafiği</b><small>Değerinin zirveleri ve sebepleri</small></li><li><b>Dünya listeleri</b><small>En değerli 100, rekor transferler</small></li><li><b>Kadro değeri, söylentiler, karşılaştırmalar</b><small>Aynı yaştaki en iyiler ve efsaneler</small></li></ul></div>`,
@@ -236,12 +236,12 @@ const Market = {
       body = `${Market.chart(p)}
         <div class="lbl">Zirveler</div><ul class="mv-peaks">${Market.peaks(p) || '<li class="muted">Henüz yok</li>'}</ul>
         <div class="lbl">Transfer geçmişi</div>
-        ${tr.length ? tr.map((x) => `<div class="mv-row"><i>${x.y}</i><span><b>${U.esc(x.to)}</b><small>${U.esc(x.from || '')}</small></span><b>${x.type === 'free' ? 'Serbest' : x.type === 'loan' ? 'Kiralık' : x.type === 'youth' ? 'Altyapı' : U.money(x.fee || 0)}</b></div>`).join('') : '<p class="muted">Henüz transfer yok.</p>'}
+        ${tr.length ? tr.map((x) => `<div class="mv-row"><i>${x.y}</i><span><b>${U.esc(x.to)}</b><small>${U.esc(x.from || '')}</small></span><b>${x.type === 'free' ? 'Serbest' : x.type === 'loan' ? 'Kiralık' : x.type === 'youth' ? 'Altyapı' : U.val(x.fee || 0)}</b></div>`).join('') : '<p class="muted">Henüz transfer yok.</p>'}
         <button class="btn btn-ghost" data-mv="share">${Icon('share')} StarFeed'de paylaş</button>`;
     } else if (tab === 'top') {
       const myRank = all.findIndex((x) => x.me);
       body = `${myRank >= 0 ? `<p>Dünya sıralamandaki yerin: <b>${myRank + 1}.</b></p>` : ''}<div class="lbl">En değerli 100</div>${all.slice(0, 100).map(Market.row).join('')}
-        ${(p.transfers || []).some((x) => x.fee) ? `<div class="lbl">Kariyer rekorun</div>${(p.transfers || []).filter((x) => x.fee).sort((a, b) => b.fee - a.fee).slice(0, 3).map((x, i) => `<div class="mv-row me"><i>${i + 1}</i><span><b>${U.esc(Player.fullName(p))}</b><small>${U.esc(x.from || '')} → ${U.esc(x.to)} · ${x.y}</small></span><b>${U.money(x.fee)}</b></div>`).join('')}` : ''}`;
+        ${(p.transfers || []).some((x) => x.fee) ? `<div class="lbl">Kariyer rekorun</div>${(p.transfers || []).filter((x) => x.fee).sort((a, b) => b.fee - a.fee).slice(0, 3).map((x, i) => `<div class="mv-row me"><i>${i + 1}</i><span><b>${U.esc(Player.fullName(p))}</b><small>${U.esc(x.from || '')} → ${U.esc(x.to)} · ${x.y}</small></span><b>${U.val(x.fee)}</b></div>`).join('')}` : ''}`;
     } else if (tab === 'club') {
       if (!c) body = '<p class="muted">Profesyonel sözleşmeyle açılır.</p>';
       else {
@@ -251,9 +251,9 @@ const Market = {
         const pos = ord.findIndex(([id]) => id === s.clubId) + 1;
         const mine = all.filter((x) => x.cid === s.clubId).slice(0, 11);
         const exp = all.filter((x) => x.lg === c.league && !x.me && Market.yearsLeft(x.n) === 0 && x.v >= 2e6).slice(0, 8);
-        body = `<div class="mv-head"><span><small>Kadro değeri</small><b>${U.money(sq[s.clubId] || 0)}</b></span><span><small>Ligdeki sıra</small><b>${pos}.</b></span></div>
+        body = `<div class="mv-head"><span><small>Kadro değeri</small><b>${U.val(sq[s.clubId] || 0)}</b></span><span><small>Ligdeki sıra</small><b>${pos}.</b></span></div>
           <div class="lbl">${U.esc(c.name)} en değerliler</div>${mine.map(Market.row).join('')}
-          <div class="lbl">Ligde en değerli kadrolar</div>${ord.slice(0, 5).map(([id, v], i) => `<div class="mv-row ${id === s.clubId ? 'me' : ''}"><i>${i + 1}</i><span><b>${U.esc(s.world.clubs[id].name)}</b></span><b>${U.money(v)}</b></div>`).join('')}
+          <div class="lbl">Ligde en değerli kadrolar</div>${ord.slice(0, 5).map(([id, v], i) => `<div class="mv-row ${id === s.clubId ? 'me' : ''}"><i>${i + 1}</i><span><b>${U.esc(s.world.clubs[id].name)}</b></span><b>${U.val(v)}</b></div>`).join('')}
           <div class="lbl">Sözleşmesi bu sezon bitenler</div>${exp.length ? exp.map(Market.row).join('') : '<p class="muted">Yok</p>'}
           <p class="muted">Kendi sözleşmen: ${s.contract.years} yıl kaldı.</p><button class="btn btn-ghost" data-mv="pay">${Icon('wallet')} Maaş artışı iste</button>`;
       }
@@ -262,20 +262,20 @@ const Market = {
       const big = Object.values(s.world.clubs).filter((x) => x.rating >= (c ? c.rating : 70) && x.id !== s.clubId);
       const seed = s.season.year * 100 + s.season.round;
       const pick = (arr, k) => arr.length ? arr[(seed * 7 + k * 13) % arr.length] : null;
-      const lines = offs.map((o) => `${s.world.clubs[o.clubId].name} senin için ${o.fee ? U.money(o.fee) : 'bonservissiz'} teklifini masaya koydu. Menajerin "acelemiz yok" diyor.`);
-      if (Market.delta() > 0) lines.push(`Son haftalardaki formun değerini ${U.money(Market.delta())} artırdı. Gözlemciler tribünde not alıyor.`);
+      const lines = offs.map((o) => `${s.world.clubs[o.clubId].name} senin için ${o.fee ? U.val(o.fee) : 'bonservissiz'} teklifini masaya koydu. Menajerin "acelemiz yok" diyor.`);
+      if (Market.delta() > 0) lines.push(`Son haftalardaki formun değerini ${U.val(Market.delta())} artırdı. Gözlemciler tribünde not alıyor.`);
       const b1 = pick(big, 1), b2 = pick(big, 2);
       if (b1) lines.push(`Kulis: ${b1.name} gelecek dönem için seni listesine yazdı.`);
       if (b2 && b2 !== b1 && p.fame >= 30) lines.push(`${b2.name} başkanının seni sorduğu konuşuluyor. Kulüpten yalanlama gelmedi.`);
       const top = all.find((x) => !x.me);
-      if (top) lines.push(`${top.n} dünyanın en değerli oyuncusu: ${U.money(top.v)}. ${top.club} satmaya niyetli değil.`);
+      if (top) lines.push(`${top.n} dünyanın en değerli oyuncusu: ${U.val(top.v)}. ${top.club} satmaya niyetli değil.`);
       body = `<div class="mv-buzz">${lines.map((t) => `<p>🗞️ ${U.esc(t)}</p>`).join('')}</div><p class="muted">Söylentiler oyun içi kurgudur.</p>`;
     } else if (tab === 'cmp') {
       const same = all.filter((x) => x.age === p.age && !x.me).slice(0, 5);
       const L = (s.world.legends || []).filter((x) => x.peak).map((x) => ({ n: x.n, v: Market.npc(legendRating(x.peak, p.age), p.age, true) })).sort((a, b) => b.v - a.v).slice(0, 5);
       body = `<div class="lbl">${p.age} yaşındaki en değerliler</div>${same.map(Market.row).join('') || '<p class="muted">Yok</p>'}
-        <div class="lbl">Efsaneler ${p.age} yaşındayken</div>${L.map((x, i) => `<div class="mv-row"><i>${i + 1}</i><span><b>${U.esc(x.n)}</b><small>Efsane</small></span><b>${U.money(x.v)}</b></div>`).join('') || '<p class="muted">Yok</p>'}
-        <p>Sen: <b>${U.money(Market.now())}</b></p>`;
+        <div class="lbl">Efsaneler ${p.age} yaşındayken</div>${L.map((x, i) => `<div class="mv-row"><i>${i + 1}</i><span><b>${U.esc(x.n)}</b><small>Efsane</small></span><b>${U.val(x.v)}</b></div>`).join('') || '<p class="muted">Yok</p>'}
+        <p>Sen: <b>${U.val(Market.now())}</b></p>`;
     }
     const m = Game.modal(`<div class="mv">${Market.brand()}${head}
       <div class="seg mv-tabs">${tabs.map(([k, l]) => `<button data-mvtab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -288,7 +288,7 @@ const Market = {
     const s = Game.state, p = s.player;
     if (s.mvShare === `${s.season.year}-${s.season.round}`) return Game.toast('Bu hafta zaten paylaştın.', 'info');
     s.mvShare = `${s.season.year}-${s.season.round}`;
-    Social.post('motm', `Piyasa değerim ${U.money(Market.now())} oldu. Daha yolun başındayız!`, 1.2);
+    Social.post('motm', `Piyasa değerim ${U.val(Market.now())} oldu. Daha yolun başındayız!`, 1.2);
     Game.save(); Game.render();
     Game.toast("StarFeed'de paylaştın.", 'good');
   },

@@ -3,7 +3,7 @@
 (() => {
   if (typeof Phone === 'undefined' || typeof Market === 'undefined' || typeof Game === 'undefined') return;
   const esc = (x) => U.esc(x);
-  const money = (n) => U.money(n);
+  const money = (n) => U.val(n);
   const TABS = [['val', 'Değerim'], ['top', 'Dünya'], ['club', 'Kulüp'], ['buzz', 'Söylenti'], ['cmp', 'Kıyasla']];
   const full = () => typeof Star === 'undefined' || Star.has();
   const on = () => { try { return !!(Game.state && Game.state.player && !Game.inStreet() && (!Game.isYouth() || Market.now())); } catch (e) { return false; } };

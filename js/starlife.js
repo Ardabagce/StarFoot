@@ -10,11 +10,11 @@ const StarLife = (() => {
   const P = () => Game.p;
   // dolar cinsinden fiyat → oyun parası (görünen para biriminde yuvarlanmış)
   const price = (usd) => {
-    const C = U.CUR[U.cur()] || U.CUR.TRY, v = (usd / U.CUR.USD.rate) * C.rate;
+    const C = U.CUR[U.cur()] || U.CUR.TRY, v = (usd / U.USD_IN) * C.rate;
     const mag = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, v))) - 1));
     return (Math.round(v / mag) * mag) / C.rate;
   };
-  const usdOf = (tl) => tl * U.CUR.USD.rate;
+  const usdOf = (tl) => tl * U.USD_IN;
   const on = () => { try { const s = Game.state; return !!(s && s.player && s.contract && !Game.inStreet() && !Game.isYouth() && s.player.age >= 17); } catch (e) { return false; } };
   const D = () => { const p = P(); p.sl = p.sl || {}; const d = p.sl; d.tr = d.tr || { hist: [] }; d.mg = d.mg || { news: [] }; d.bz = d.bz || { own: {}, log: [] }; d.lg = d.lg || {}; return d; };
   const has = (k) => !!(P().sl && P().sl[k]);
@@ -323,7 +323,7 @@ const StarLife = (() => {
     { k: 'academy', sc: 'academy', n: 'Memleket futbol akademisi', d: 'Memleketinde çocuklar için ücretsiz akademi. Para kazandırmaz, gönül kazandırır.', usd: 380000, y: -0.0008, vol: 0.1, fans: 0.25, fam: 0.2, legacy: 1 },
     { k: 'stake', sc: 'stadium', n: 'Çocukluk kulübünde hisse', d: 'Futbola başladığın kulübün hissedarı ol. Kulüp büyüdükçe hissen değerlenir.', usd: 1900000, y: 0.0008, vol: 0.4, fans: 0.15, legacy: 1, min: 30 },
   ];
-  const bizV = (o) => o.v / U.CUR.USD.rate;
+  const bizV = (o) => o.v / U.USD_IN;
   function bizBuy(k) {
     const x = BIZ.find((b) => b.k === k), p = P(), d = D().bz, s = Game.state;
     if (!x || d.own[k]) return;

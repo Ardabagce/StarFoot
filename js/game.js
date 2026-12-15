@@ -1045,12 +1045,12 @@ const Game = {
   // Tören ekranı için kısa bonservis metni
   feeShort(o) {
     if (!o || o.feeType === 'free' || !o.fee) return 'Bonservissiz';
-    return `${o.feeType === 'youth' ? 'Yetiştirme bedeli' : 'Bonservis'} ${U.money(o.fee)}`;
+    return `${o.feeType === 'youth' ? 'Yetiştirme bedeli' : 'Bonservis'} ${U.val(o.fee)}`;
   },
 
   feeText(o) {
     if (!o || o.feeType === 'free' || !o.fee) return 'bonservissiz olarak';
-    return `${U.money(o.fee)} ${o.feeType === 'youth' ? 'yetiştirme bedeliyle' : 'bonservis bedeliyle'}`;
+    return `${U.val(o.fee)} ${o.feeType === 'youth' ? 'yetiştirme bedeliyle' : 'bonservis bedeliyle'}`;
   },
 
   recordTransfer(from, o) {
@@ -1061,7 +1061,7 @@ const Game = {
     if (o.fee) {
       p.best = p.best || {};
       p.best.fee = Math.max(p.best.fee || 0, o.fee);
-      if (o.fee >= 20000000) { Social.post('transfer', `${U.money(o.fee)}! Bu güvenin karşılığını sahada vereceğim.`, 2.2); if (typeof Review !== 'undefined') Review.maybe(4000); }
+      if (o.fee >= 20000000) { Social.post('transfer', `${U.val(o.fee)}! Bu güvenin karşılığını sahada vereceğim.`, 2.2); if (typeof Review !== 'undefined') Review.maybe(4000); }
     }
   },
 
@@ -1800,7 +1800,7 @@ ${UI.paper()}`;
       </div>
       <div class="ofc-terms">
         ${o.youth ? '<div><span>Teklif</span><b>Altyapı transferi</b></div><div><span>Tesisler</span><b>Daha iyi</b></div>' : `<div><span>Haftalık maaş</span><b>${U.money(o.wage)}</b>${diff != null ? `<small class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '+' : ''}${diff}%</small>` : ''}</div><div><span>Süre</span><b>${o.years} yıl</b></div>`}
-        ${!o.own && !o.youth && o.feeType ? `<div class="ofc-fee ${o.feeType}"><span>${o.feeType === 'free' ? 'Bonservis' : o.feeType === 'youth' ? 'Yetiştirme bedeli' : 'Bonservis bedeli'}</span><b>${o.feeType === 'free' ? 'Serbest' : U.money(o.fee)}</b></div>` : ''}
+        ${!o.own && !o.youth && o.feeType ? `<div class="ofc-fee ${o.feeType}"><span>${o.feeType === 'free' ? 'Bonservis' : o.feeType === 'youth' ? 'Yetiştirme bedeli' : 'Bonservis bedeli'}</span><b>${o.feeType === 'free' ? 'Serbest' : U.val(o.fee)}</b></div>` : ''}
         <div><span>Rolün</span><b class="role-${role}">${roleL}</b></div>
       </div>
       <button class="btn btn-big ofc-btn" data-offer="${i}" data-ctx="${ctx}">${o.own ? 'Sözleşmeyi İmzala' : 'Teklifi Kabul Et'}</button>
@@ -2192,8 +2192,8 @@ ${UI.paper()}`;
           <div><span>Maçın Adamı</span><b>${t0.motm}</b></div>
           ${p.position === 'GK' && typeof CStats !== 'undefined' ? (() => { const c = CStats.ensure(p); return `<div><span>Gol Yemeden Biten Maç</span><b>${c.cs || 0}</b></div><div><span>Kurtarış</span><b>${c.sv || 0}</b></div><div><span>Penaltı Kurtarışı</span><b>${c.ps || 0}</b></div>`; })() : ''}
           <div><span>Milli Maç</span><b>${p.intl.caps} (${p.intl.goals} gol)</b></div>${['U21', 'U19'].filter((c) => p.intlY && p.intlY[c]).map((c) => `<div><span>${c} Milli Maç</span><b>${p.intlY[c].caps} (${p.intlY[c].goals} gol)</b></div>`).join('')}
-          ${Game.inStreet() ? '' : `<div${typeof Market !== 'undefined' ? ' class="mv-tap" data-mvopen role="button"' : ''}><span>Piyasa Değeri</span><b>${U.money(Game.marketValue(p))}</b></div>`}
-          ${p.best && p.best.fee ? `<div><span>Rekor Bonservis</span><b>${U.money(p.best.fee)}</b></div>` : ''}
+          ${Game.inStreet() ? '' : `<div${typeof Market !== 'undefined' ? ' class="mv-tap" data-mvopen role="button"' : ''}><span>Piyasa Değeri</span><b>${U.val(Game.marketValue(p))}</b></div>`}
+          ${p.best && p.best.fee ? `<div><span>Rekor Bonservis</span><b>${U.val(p.best.fee)}</b></div>` : ''}
         </div>
         ${sp ? CStats.splitHtml(p) : ''}
       </div>
@@ -2206,7 +2206,7 @@ ${UI.paper()}`;
             <div class="sn-y"><b>${h.year}</b><small>${h.age} yaş</small>${h.live ? '<small class="live-dot">canlı</small>' : ''}</div>
             <div class="sn-c"><b>${U.esc(h.club)}</b><small>${U.esc(h.league)}${h.pos ? ` · <em>${h.pos}.</em>` : ''}</small></div>
             <div class="sn-st"><span><b>${h.apps}</b><small>Maç</small></span>${h.cs != null ? `<span><b>${h.cs}</b><small>GY</small></span><span><b>${h.sv}</b><small>Kurt.</small></span>` : `<span><b>${h.goals}</b><small>Gol</small></span><span><b>${h.assists}</b><small>Asist</small></span>`}<span><b>${h.avg ? h.avg.toFixed(1) : '-'}</b><small>Ort.</small></span><span class="ovr"><b>${h.ovr}</b><small>Güç</small></span></div>
-            ${tro.length || h.europe || tr.length ? `<div class="hist-tro">${tro.map((t) => `<span>${U.esc(t)}</span>`).join('')}${h.europe ? `<span class="eu">${U.esc(h.europe)} bileti</span>` : ''}${tr.map((x) => `<span class="tf">${U.esc(x.to)} · ${x.fee ? U.money(x.fee) : 'bonservissiz'}</span>`).join('')}</div>` : ''}
+            ${tro.length || h.europe || tr.length ? `<div class="hist-tro">${tro.map((t) => `<span>${U.esc(t)}</span>`).join('')}${h.europe ? `<span class="eu">${U.esc(h.europe)} bileti</span>` : ''}${tr.map((x) => `<span class="tf">${U.esc(x.to)} · ${x.fee ? U.val(x.fee) : 'bonservissiz'}</span>`).join('')}</div>` : ''}
           </div>`;
         }).join('')}</div>
       </div>

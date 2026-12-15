@@ -100,7 +100,7 @@ const TReq = {
     const taken = new Set([s.clubId].concat((s.treqs || []).map((x) => x.id)).concat((s.offers || []).map((o) => o.clubId)));
     const list = Object.values(s.world.clubs).filter((c) => c.league === lgId && !taken.has(c.id)).sort((a, b) => (FrTeam.at(b.id).length - FrTeam.at(a.id).length) || b.rating - a.rating);
     const l = LEAGUES.find((x) => x.id === lgId) || {};
-    const m = Game.modal(`<h3>${U.esc(l.name || '')}</h3><p class="muted">Gücün ${C2.ovr()} · Kulübünün istediği bonservis: ${U.money(TReq.fee())}</p>
+    const m = Game.modal(`<h3>${U.esc(l.name || '')}</h3><p class="muted">Gücün ${C2.ovr()} · Kulübünün istediği bonservis: ${U.val(TReq.fee())}</p>
       <div class="tq-clubs">${list.map((c) => { const [k, t] = TReq.hint(c); const fr = FrTeam.at(c.id)[0]; return `<button class="tq-club" data-tc="${c.id}">${UI.shirt(c)}<span><b>${U.esc(c.name)}</b><small>Güç ${c.rating}</small>${fr ? `<small class="tq-fr">🤝 Arkadaşın ${U.esc(fr.n)} burada</small>` : ''}</span><em class="tq-h ${k}">${t}</em></button>`; }).join('')}</div>`,
     [{ t: 'Geri', cls: 'btn-ghost', fn: () => setTimeout(() => TReq.open(), 30) }], { wide: true });
     U.$$('[data-tc]', m).forEach((b) => (b.onclick = () => { m.classList.add('hidden'); m.innerHTML = ''; TReq.send(b.dataset.tc); }));
@@ -227,7 +227,7 @@ const Contract = {
       row('İlk 11 sözü', pr ? 'Bu sezon geçerli' : 'Yok'),
       row('Serbest kalma maddesi', k.rc ? 'Var' : 'Yok'),
       L ? row('Asıl kulübün', U.esc(Game.club(L.parent).name)) : '',
-      L ? row('Satın alma opsiyonu', U.money(L.buy || 0)) : '',
+      L ? row('Satın alma opsiyonu', U.val(L.buy || 0)) : '',
     ].join('');
     Game.modal(`<div class="ev-tag">${L ? 'Kiralık sözleşme' : 'Profesyonel sözleşme'}</div>
       <div class="ofc" style="--c1:${c.c1};--c2:${c.c2}"><div class="ofc-band"></div>
@@ -395,7 +395,7 @@ const Loan = {
     s.contract.loan = true;
     s.offers = []; s.treqs = [];
     s.moved = { y: s.season.year, w: 'yaz' };
-    Game.news(`🔁 ${from} seni sezon sonuna kadar ${c.name} kulübüne kiraladı. Satın alma opsiyonu: ${U.money(s.loan.buy)}.`, 'good');
+    Game.news(`🔁 ${from} seni sezon sonuna kadar ${c.name} kulübüne kiraladı. Satın alma opsiyonu: ${U.val(s.loan.buy)}.`, 'good');
     Social.post('transfer', `Bir sezonluk yeni macera: ${c.name}! Forma şansını değerlendireceğim.`, 1.5);
     Game.save(); Game.render();
   },
@@ -484,7 +484,7 @@ const Loan = {
       if (se.avg >= 7.0 && ss.apps >= 15) {
         const lc = Game.club();
         se.offers.unshift(Deal.decorate({ clubId: lc.id, wage: Math.round(Game.wageFor(lc.rating, ovr) * 1.1 / 100) * 100, years: 4, fee: L.buy, feeType: 'fee', pro: true, loanBuy: true }));
-        se.msg.unshift(`🔁 ${lc.name} kiralık sözleşmendeki satın alma opsiyonunu kullanmak istiyor (${U.money(L.buy)}).`);
+        se.msg.unshift(`🔁 ${lc.name} kiralık sözleşmendeki satın alma opsiyonunu kullanmak istiyor (${U.val(L.buy)}).`);
       }
       se.msg.unshift(`🔁 Kiralık dönemin bitti. Bir teklif seçmezsen ${Game.club(L.parent).name} kulübüne dönersin.`);
     }

@@ -119,7 +119,7 @@ const Home3D = (() => {
 
   function priceOf(usd) {
     try {
-      const C = U.CUR[U.cur()] || U.CUR.TRY, intl = usd / U.CUR.USD.rate, loc = intl * C.rate;
+      const C = U.CUR[U.cur()] || U.CUR.TRY, intl = usd / U.USD_IN, loc = intl * C.rate;
       const mag = Math.pow(10, Math.max(0, Math.floor(Math.log10(loc)) - 1));
       return Math.max(1, Math.round(loc / mag) * mag) / C.rate;
     } catch (e) { return usd; }
