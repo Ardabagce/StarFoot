@@ -1008,3 +1008,43 @@
 20659|Dernier jour !
 20660|Premium, Premium+ et Diamond à -30 % jusqu’au Nouvel An.
 20661|Spécial Nouvel An : -30 % ! L’offre se termine le 1er janvier, ensuite les prix reviennent à la normale.
+20664|Dépôt à terme
+20690|Dépôt de {} semaines
+20691|Échéance dans {} semaines
+20692|{} semaines
+20666|Rendement
+20667|Casser
+20668|En dépôts
+20669|Place ton argent à terme et récupère-le avec les intérêts à l'échéance.
+20670|Tu peux avoir au maximum 3 dépôts à terme.
+20671|Tu n'as pas assez d'argent pour un dépôt à terme.
+20688|Dépôt à terme de {} semaines
+20672|Combien veux-tu placer ?
+20673|À l'échéance, ton argent revient sur ton compte avec les intérêts. Si tu le casses avant, tu perds les intérêts.
+20676|Le dépôt à terme n'a pas pu être ouvert.
+20689|Dépôt à terme ouvert : {}
+20677|Casser le dépôt à terme ?
+20686|Ton argent ({}) revient sur ton compte.
+20687|Tu perds les intérêts : pas de +{}.
+20678|Casser le dépôt
+20679|Dépôt cassé, ton argent est de retour sur ton compte.
+20684|🏦 Ton dépôt à terme est arrivé à échéance : {} versés sur ton compte (intérêts +{}).
+20680|Versé sur un dépôt à terme
+20681|Dépôt à terme cassé
+20682|Intérêts du dépôt
+20683|Capital du dépôt
+20693|Câlin
+20694|Déjà fait un câlin cette semaine
+20695|Je prépare ton plat préféré pour ce soir.
+20696|Mieux vaut manger léger le jour du match, je prépare une salade.
+20697|Tu goûtes ? Je crois qu'il manque un peu de sel.
+20700|Ce livre est génial, je te raconte quand je l'ai fini.
+20701|Je me détends un peu, viens t'asseoir avec moi.
+20702|Ils ont écrit sur le match d'hier, ils t'ont couvert d'éloges.
+20703|Je parle avec ma mère, elle te passe le bonjour.
+20704|Mes amis veulent venir dîner ce week-end.
+20705|Je regardais nos photos de vacances, quels beaux jours.
+20706|Étire-toi avec moi, ça évite les blessures.
+20707|Les promenades du matin me font beaucoup de bien.
+20708|Je me sens pleine d'énergie aujourd'hui.
+20709|On ne se parle plus beaucoup ces temps-ci. Tu pourrais nous accorder un peu plus de temps ?

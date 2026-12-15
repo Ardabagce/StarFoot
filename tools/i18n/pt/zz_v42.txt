@@ -1008,4 +1008,44 @@
 20659|Último dia!
 20660|Premium, Premium+ e Diamond com 30% de desconto até o Ano Novo.
 20661|Especial de Ano Novo: 30% de desconto! A promoção termina em 1º de janeiro e depois os preços voltam ao normal.
+20664|Depósito a prazo
+20690|Depósito de {} semanas
+20691|Vence em {} semanas
+20692|{} semanas
+20666|Rendimento
+20667|Resgatar
+20668|Em depósitos
+20669|Aplique seu dinheiro a prazo e receba de volta com juros no vencimento.
+20670|Você pode ter no máximo 3 depósitos a prazo.
+20671|Você não tem dinheiro suficiente para um depósito a prazo.
+20688|Depósito a prazo de {} semanas
+20672|Quanto você quer depositar?
+20673|No vencimento, seu dinheiro volta para a conta com juros. Se resgatar antes, você perde os juros.
+20676|Não foi possível abrir o depósito a prazo.
+20689|Depósito a prazo aberto: {}
+20677|Quer resgatar o depósito antes do prazo?
+20686|Seu dinheiro ({}) volta para a sua conta.
+20687|Você perde os juros: não receberá +{}.
+20678|Resgatar depósito
+20679|Depósito resgatado, seu dinheiro voltou para a conta.
+20684|🏦 Seu depósito a prazo venceu: {} creditados na sua conta (juros +{}).
+20680|Aplicado em depósito a prazo
+20681|Depósito a prazo resgatado
+20682|Juros do depósito
+20683|Principal do depósito
+20693|Abraçar
+20694|Vocês já se abraçaram esta semana
+20695|Estou fazendo seu prato favorito para o jantar.
+20696|Melhor comer algo leve no dia do jogo, estou preparando uma salada.
+20697|Prova aqui? Acho que falta um pouco de sal.
+20700|Este livro é ótimo, te conto quando terminar.
+20701|Estou relaxando um pouco, vem sentar comigo.
+20702|Escreveram sobre o jogo de ontem, te elogiaram muito.
+20703|Estou falando com minha mãe, ela mandou um oi.
+20704|Meus amigos querem vir jantar no fim de semana.
+20705|Estava olhando nossas fotos de férias, que dias lindos.
+20706|Alonga comigo, ajuda a evitar lesões.
+20707|As caminhadas de manhã me fazem muito bem.
+20708|Hoje estou me sentindo muito disposta.
+20709|A gente não tem conversado muito ultimamente. Pode tirar um pouco mais de tempo pra nós?
 19306|Vila com jardim

@@ -1008,3 +1008,43 @@
 20659|Letzter Tag!
 20660|Premium, Premium+ und Diamond bis Neujahr 30 % günstiger.
 20661|Neujahrs-Special: 30 % Rabatt! Das Angebot endet am 1. Januar, danach gelten wieder die normalen Preise.
+20664|Festgeld
+20690|{}-Wochen-Festgeld
+20691|Fällig in {} Wochen
+20692|{} Wochen
+20666|Rendite
+20667|Auflösen
+20668|Im Festgeld
+20669|Lege dein Geld fest an und erhalte es bei Fälligkeit mit Zinsen zurück.
+20670|Du kannst höchstens 3 Festgeldkonten haben.
+20671|Du hast nicht genug Geld für ein Festgeld.
+20688|Festgeld für {} Wochen
+20672|Wie viel möchtest du anlegen?
+20673|Bei Fälligkeit kommt dein Geld mit Zinsen zurück aufs Konto. Löst du es vorher auf, verfallen die Zinsen.
+20676|Das Festgeld konnte nicht eröffnet werden.
+20689|Festgeld eröffnet: {}
+20677|Festgeld vorzeitig auflösen?
+20686|Dein Geld ({}) geht zurück auf dein Konto.
+20687|Die Zinsen verfallen: Du bekommst keine +{}.
+20678|Festgeld auflösen
+20679|Festgeld aufgelöst, dein Geld ist wieder auf dem Konto.
+20684|🏦 Dein Festgeld ist fällig: {} auf dein Konto gebucht (Zinsen +{}).
+20680|Ins Festgeld eingezahlt
+20681|Festgeld aufgelöst
+20682|Festgeldzinsen
+20683|Festgeld-Rückzahlung
+20693|Umarmen
+20694|Diese Woche schon umarmt
+20695|Ich koche heute Abend dein Lieblingsessen.
+20696|Am Spieltag lieber leicht essen, ich mache einen Salat.
+20697|Probierst du mal? Ich glaube, es fehlt etwas Salz.
+20700|Das Buch ist toll, ich erzähl's dir, wenn ich fertig bin.
+20701|Ich entspanne gerade, setz dich doch zu mir.
+20702|Sie haben über das gestrige Spiel geschrieben und dich sehr gelobt.
+20703|Ich telefoniere mit meiner Mutter, sie lässt dich grüßen.
+20704|Meine Freunde wollen am Wochenende zum Essen kommen.
+20705|Ich hab unsere Urlaubsfotos angeschaut, das waren schöne Tage.
+20706|Dehn dich mit mir, das beugt Verletzungen vor.
+20707|Morgenspaziergänge tun mir richtig gut.
+20708|Ich fühle mich heute richtig energiegeladen.
+20709|Wir reden in letzter Zeit kaum. Nimmst du dir etwas mehr Zeit für uns?

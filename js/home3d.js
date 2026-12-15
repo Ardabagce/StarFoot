@@ -705,6 +705,7 @@ const Home3D = (() => {
     } else animChar(ch, pl.phase, moving, pl.pose);
     if (pl.anchor && pl.anchor.t != null && !moving) { pl.anchor.t -= dt; if (pl.anchor.t <= 0) pl.anchor = null; }
     if (pl.anchor && !moving) { ch.g.position.x = pl.anchor.x; ch.g.position.z = pl.anchor.z; ch.g.position.y = pl.anchor.y || 0; ch.g.rotation.y = pl.anchor.face; }
+    if (R.sp) { try { spTick(dt); } catch (e) { console.error(e); spDispose(); } }
     placeCam(Math.min(1, dt * 3));
     R.ren.render(R.scene, R.cam);
     R.raf = requestAnimationFrame(loop);
@@ -959,6 +960,9 @@ const Home3D = (() => {
     const k = t.dataset.h3;
     const sel = R.lay.find((x) => x.id === R.deco.sel);
     if (k === 'close') { const fr = R.from; close(); backToPhone(fr); return; }
+    if (k === 'spouse') return spTalk();
+    if (k === 'hug') return spHug();
+    if (k === 'spx') { const c = R.el.querySelector('.h3-spc'); if (c) c.hidden = true; return; }
     if (k === 'zin' || k === 'zout') { R.zoom = U.clamp((R.zoom || 1) + (k === 'zin' ? -0.15 : 0.15), ZMIN, ZMAX); return; }
     if (k === 'deco') { R.deco.on = true; R.deco.sel = null; R.pl.path = []; renderBar(); return; }
     if (k === 'done') { R.deco.on = false; R.deco.sel = null; decoMark(); renderBar(); return; }
@@ -974,6 +978,11 @@ const Home3D = (() => {
 .h3-apb{font-size:12px;background:rgba(255,207,63,.15);color:#ffcf3f;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .h3-view{position:relative;flex:1;min-height:0}.h3 canvas{display:block;width:100%;height:100%;touch-action:none}
 .h3-zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}.h3-zm button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,14,30,.75);color:#fff;font-size:20px;font-weight:700}
+.h3-spb{position:absolute;left:10px;top:58px;z-index:2;display:flex;align-items:center;gap:6px;max-width:60%;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid rgba(255,111,138,.45);background:rgba(10,14,30,.78);color:#fff;font-weight:700;font-size:13px;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h3-spb span{overflow:hidden;text-overflow:ellipsis}
+.h3-spc{position:absolute;left:10px;right:58px;bottom:10px;z-index:3;padding:12px 14px;border-radius:16px;background:rgba(14,19,40,.94);border:1px solid rgba(255,111,138,.35);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.h3-spc b{display:block;color:#ff9db0;font-size:13px;margin-bottom:4px}.h3-spc p{margin:0 0 10px;font-size:14px;line-height:1.4;color:#eef1fa}
+.h3-spr{display:flex;gap:8px}.h3-spr button{flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:0;font-weight:700;font-size:13px;font-family:inherit;color:#fff}.h3-sph{background:linear-gradient(135deg,#ff6f8a,#d8436a)}.h3-sph:disabled{opacity:.5}.h3-spx{background:rgba(255,255,255,.1)}
 .h3-load{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c2550,#0d1020 70%);z-index:3;transition:opacity .35s}
 .h3-load.out{opacity:0;pointer-events:none}.h3-ld{display:flex;flex-direction:column;align-items:center;gap:12px}
 .sf-ldlogo{font-family:var(--display,inherit);font-weight:800;font-style:italic;font-size:34px;letter-spacing:-.01em;line-height:1;color:#fff}.sf-ldlogo span{color:var(--flood,#ffcf3f)}
@@ -1011,6 +1020,123 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
 
   // ---------- aç / kapat ----------
   // from: 'map' | 'phone' → geri tuşu telefona döner; yoksa oyunun ana ekranına
+  // ---------- eş (evliyken evde) ----------
+  // Evliysen eşin evde bir şeyle uğraşır: mutfakta yemek, oturma odasında kitap ya da telefon, yatak odasında esneme.
+  // Ara sıra başka bir işe geçer. Üstteki baloncuğa dokununca kısa bir sohbet; haftada bir sarılmak ilişkiye ve morale iyi gelir.
+  const SP_ACT = { kitchen: 'cook', kitchenIsland: 'cook', fridge: 'cook', coffeetable: 'read', sofa: 'read', tv: 'phone', bed: 'stretch', desk: 'phone', bathtub: 'phone', vanity: 'phone' };
+  const SP_SKIN = ['#f1c9a5', '#e0ac7e', '#c98e62', '#a8714a', '#7a4e33'], SP_HAIR = ['#2b1d14', '#4a2f1f', '#7a4b2a', '#b98a4e', '#1a1a1a', '#8a3b1f'], SP_STY = ['long', 'pony', 'bun', 'wavy', 'curly', 'braids'], SP_TOP = ['#e86f8f', '#6fa8e8', '#f2c14e', '#8fd18a', '#b58be0', '#f08a5d'];
+  function spGf() { try { const g = Game.p && Game.p.life && Game.p.life.gf; return g && g.married && R && R.info && !R.info.kid ? g : null; } catch (e) { return null; } }
+  function spHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function spSpots() {
+    const out = [], N = R.N, px = Math.round(R.pl.x), py = Math.round(R.pl.y);
+    objsOf().forEach((o) => {
+      const s = R.src[o.id], pose = s && SP_ACT[s.m];
+      if (!pose) return;
+      const f = fp(o), cx = f.x + f.w / 2, cy = f.y + f.d / 2;
+      const ring = [];
+      for (let x = f.x - 1; x <= f.x + f.w; x++) { ring.push([x, f.y - 1]); ring.push([x, f.y + f.d]); }
+      for (let y = f.y; y < f.y + f.d; y++) { ring.push([f.x - 1, y]); ring.push([f.x + f.w, y]); }
+      const ok = ring.filter(([x, y]) => x >= 0 && y >= 0 && x < N && y < N && !occAt(x, y) && !(x === px && y === py) && !(x < f.x && y < f.y) && !(x >= f.x + f.w && y >= f.y + f.d) && !(x < f.x && y >= f.y + f.d) && !(x >= f.x + f.w && y < f.y));
+      if (ok.length) { const [x, y] = ok[0]; out.push({ x, y, pose, face: Math.atan2(cx - (x + 0.5), cy - (y + 0.5)), m: s.m }); }
+    });
+    return out;
+  }
+  function spInit() {
+    const g = spGf();
+    if (!g || typeof HomeChar === 'undefined' || !HomeChar.make) return;
+    const h = spHash(String(g.name || 'es') + '|' + (g.since || 0));
+    const look = { skin: SP_SKIN[h % SP_SKIN.length], hair: SP_HAIR[(h >>> 3) % SP_HAIR.length], style: SP_STY[(h >>> 6) % SP_STY.length] };
+    let ch = null;
+    try { ch = HomeChar.make(look, { female: true, outfit: 'casual', shirt: SP_TOP[(h >>> 9) % SP_TOP.length], shirt2: '#ffffff', number: null }, T); } catch (e) { ch = null; }
+    if (!ch || !ch.g) return;
+    R.sp = { ch, g, path: [], x: 0, y: 0, face: 0, spot: null, t: 0, i: h % 7 };
+    R.scene.add(ch.g);
+    spPick(true);
+    const v = R.el.querySelector('.h3-view');
+    if (v && !v.querySelector('.h3-spb')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'h3-spb'; b.dataset.h3 = 'spouse';
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ff6f8a"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg><span></span>';
+      b.querySelector('span').textContent = g.name || T2('Eşin');
+      v.appendChild(b);
+    }
+  }
+  // yeni bir uğraş seç; ilkinde doğrudan yerine konur, sonra yürüyerek gider
+  function spPick(first) {
+    const S0 = R.sp; if (!S0) return;
+    const spots = spSpots();
+    if (!spots.length) {
+      const free = []; for (let y = 0; y < R.N; y++) for (let x = 0; x < R.N; x++) if (!occAt(x, y) && !(x === Math.round(R.pl.x) && y === Math.round(R.pl.y))) free.push([x, y]);
+      if (!free.length) { S0.ch.g.visible = false; return; }
+      const [x, y] = free[S0.i % free.length]; spots.push({ x, y, pose: 'phone', face: 0, m: '' });
+    }
+    S0.ch.g.visible = true;
+    S0.i = (S0.i + 1) % 1000;
+    const cur = S0.spot, cand = spots.filter((p) => !cur || p.m !== cur.m || spots.length === 1);
+    const sp = cand[S0.i % cand.length];
+    S0.spot = sp; S0.t = 22 + (S0.i % 3) * 6;
+    if (first) { S0.x = sp.x; S0.y = sp.y; S0.face = sp.face; S0.path = []; return; }
+    const path = findPath(Math.round(S0.x), Math.round(S0.y), sp.x, sp.y);
+    if (path === null) { S0.x = sp.x; S0.y = sp.y; S0.face = sp.face; S0.path = []; } else S0.path = path;
+  }
+  function spTick(dt) {
+    const S0 = R.sp; if (!S0 || !S0.ch.g.visible && !S0.spot) return;
+    const ch = S0.ch, moving = S0.path.length > 0;
+    if (moving) {
+      const [tx, ty] = S0.path[0], dx = tx - S0.x, dy = ty - S0.y, d = Math.hypot(dx, dy), v = 1.7 * dt;
+      if (d > 0.001) S0.face = Math.atan2(dx, dy);
+      if (d <= v) { S0.x = tx; S0.y = ty; S0.path.shift(); if (!S0.path.length && S0.spot) S0.face = S0.spot.face; } else { S0.x += dx / d * v; S0.y += dy / d * v; }
+    } else {
+      S0.t -= dt;
+      // eşya taşındıysa ya da oyuncu tam üstüne geldiyse yer değiştirir
+      const blocked = occAt(Math.round(S0.x), Math.round(S0.y));
+      if (S0.t <= 0 || blocked) { if (blocked) { S0.spot = null; spPick(true); } else spPick(false); }
+    }
+    ch.g.position.set(S0.x + 0.5, 0, S0.y + 0.5);
+    ch.g.rotation.y = lerpAng(ch.g.rotation.y, S0.face, Math.min(1, dt * 8));
+    const want = S0.path.length ? 'walk' : (S0.spot && S0.spot.pose) || 'idle';
+    if (ch.cur !== want) { ch.cur = want; if (ch.setPose) ch.setPose(want); }
+    if (ch.update) ch.update(dt);
+  }
+  const SP_LINES = {
+    cook: ['Akşama senin sevdiğin yemeği yapıyorum.', 'Maç günü hafif bir şeyler yesen iyi olur, salata hazırlıyorum.', 'Tadına bakar mısın? Biraz tuz eksik gibi.'],
+    read: ['Bu kitap çok güzel, bitirince sana anlatırım.', 'Biraz kafa dinliyorum, sen de otursana yanıma.', 'Dünkü maçı yazmışlar, seni çok övmüşler.'],
+    phone: ['Annemle konuşuyorum, sana selamı var.', 'Arkadaşlarım hafta sonu yemeğe gelmek istiyor.', 'Tatil fotoğraflarımıza bakıyordum, ne güzel günlerdi.'],
+    stretch: ['Benimle esneme yapsana, sakatlıklardan korur.', 'Sabah yürüyüşü bana çok iyi geliyor.', 'Bugün kendimi çok enerjik hissediyorum.'],
+  };
+  function spTalk() {
+    const S0 = R.sp, g = spGf(); if (!S0 || !g) return;
+    const v = R.el.querySelector('.h3-view'); if (!v) return;
+    let card = v.querySelector('.h3-spc');
+    if (!card) { card = document.createElement('div'); card.className = 'h3-spc'; v.appendChild(card); }
+    const pose = (S0.spot && S0.spot.pose) || 'phone', arr = SP_LINES[pose] || SP_LINES.phone;
+    const low = (g.rel || 0) < 40;
+    const line = low ? 'Son zamanlarda pek konuşmuyoruz. Biraz daha vakit ayırsan?' : arr[(S0.i + Math.floor(Date.now() / 60000)) % arr.length];
+    const used = usedNow(), done = !!used.hug;
+    card.innerHTML = '<b></b><p></p><div class="h3-spr"><button type="button" class="h3-sph" data-h3="hug"></button><button type="button" class="h3-spx" data-h3="spx"></button></div>';
+    card.querySelector('b').textContent = g.name || T2('Eşin');
+    card.querySelector('p').textContent = T2(line);
+    const hb = card.querySelector('.h3-sph'); hb.textContent = T2(done ? 'Bu hafta sarıldınız' : 'Sarıl'); hb.disabled = done;
+    card.querySelector('.h3-spx').textContent = T2('Kapat');
+    card.hidden = false;
+  }
+  function spHug() {
+    const g = spGf(), p = Game.p; if (!g || !p) return;
+    const used = usedNow(); if (used.hug) return;
+    used.hug = 1;
+    g.rel = U.clamp((g.rel || 0) + 3, 0, 100);
+    try { Player.addMorale(p, 1); } catch (e) { /* yok */ }
+    try { Game.save(); } catch (e) { /* yok */ }
+    if (R.sp) { R.sp.face = Math.atan2(R.pl.x - R.sp.x, R.pl.y - R.sp.y); }
+    toast(`${T2('İlişki')} +3 · ${T2('Moral')} +1`, 'good');
+    const c = R.el.querySelector('.h3-spc'); if (c) c.hidden = true;
+  }
+  function spDispose() {
+    if (!R || !R.sp) return;
+    try { R.scene.remove(R.sp.ch.g); if (R.sp.ch.dispose) R.sp.ch.dispose(); else disposeTree(R.sp.ch.g); } catch (e) { /* yok */ }
+    R.sp = null;
+  }
+
   function open(o) {
     if (R || !Game.state || !Game.state.player) return;
     try { const ps = Game.state.places || (Game.state.places = { used: { w: '', k: {} }, visits: 0 }); ps.loc = 'home'; } catch (x) { /* yok */ }
@@ -1063,6 +1189,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     buildRoom();
     const sp = spawn(); R.pl.x = sp[0]; R.pl.y = sp[1]; R.pl.face = Math.PI;
     R.char = makeChar(); scene.add(R.char.g);
+    try { spInit(); } catch (e) { console.error(e); R.sp = null; }
     R.ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (R.ro) R.ro.observe(R.cv); else window.addEventListener('resize', resize);
     resize(); placeCam(1);
@@ -1087,6 +1214,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     try {
       if (R.room) disposeTree(R.room);
       if (R.char) { if (R.char.dispose) R.char.dispose(); else disposeTree(R.char.g); }
+      if (R.sp && R.sp.ch) { if (R.sp.ch.dispose) R.sp.ch.dispose(); else disposeTree(R.sp.ch.g); }
       if (R.ren) { R.ren.dispose(); if (R.ren.forceContextLoss) R.ren.forceContextLoss(); }
       releaseShared(R.scene);
     } catch (e) { /* yok */ }
@@ -1108,7 +1236,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
-  return { open, close, isOpen: () => !!R, SHOP, ACTS, priceOf, homeInfo, sources, kit };
+  return { open, close, isOpen: () => !!R, spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
 
 // alttaki sekmelere (Merkez, Lig, Kadro, Profil, Telefon) dokununca açık 3D görünüm kapanır

@@ -1008,3 +1008,43 @@
 20659|Hari terakhir!
 20660|Premium, Premium+, dan Diamond diskon 30% hingga Tahun Baru.
 20661|Spesial Tahun Baru: diskon 30%! Promo berakhir 1 Januari, setelah itu harga kembali normal.
+20664|Deposito berjangka
+20690|Deposito {} minggu
+20691|Jatuh tempo {} minggu lagi
+20692|{} minggu
+20666|Imbal hasil
+20667|Cairkan
+20668|Dalam deposito
+20669|Simpan uangmu di deposito dan ambil kembali beserta bunganya saat jatuh tempo.
+20670|Kamu bisa punya paling banyak 3 deposito berjangka.
+20671|Uangmu tidak cukup untuk deposito berjangka.
+20688|Deposito berjangka {} minggu
+20672|Berapa yang ingin kamu simpan?
+20673|Saat jatuh tempo, uangmu kembali ke rekening beserta bunga. Jika dicairkan lebih awal, bunganya hangus.
+20676|Deposito berjangka tidak bisa dibuka.
+20689|Deposito berjangka dibuka: {}
+20677|Cairkan deposito lebih awal?
+20686|Uangmu ({}) kembali ke rekeningmu.
+20687|Bunga hangus: kamu tidak dapat +{}.
+20678|Cairkan deposito
+20679|Deposito dicairkan, uangmu kembali ke rekening.
+20684|🏦 Deposito berjangkamu jatuh tempo: {} masuk ke rekeningmu (bunga +{}).
+20680|Disetor ke deposito berjangka
+20681|Deposito berjangka dicairkan
+20682|Bunga deposito
+20683|Pokok deposito
+20693|Peluk
+20694|Sudah berpelukan minggu ini
+20695|Aku sedang memasak makanan favoritmu untuk makan malam.
+20696|Sebaiknya makan yang ringan di hari pertandingan, aku sedang membuat salad.
+20697|Mau coba? Sepertinya kurang garam sedikit.
+20700|Buku ini bagus sekali, nanti kuceritakan setelah selesai.
+20701|Aku lagi santai, sini duduk di sebelahku.
+20702|Mereka menulis soal pertandingan kemarin, kamu dipuji habis-habisan.
+20703|Aku lagi bicara dengan ibuku, dia titip salam.
+20704|Teman-temanku ingin datang makan malam akhir pekan ini.
+20705|Aku lagi lihat foto liburan kita, hari-hari yang indah.
+20706|Ayo peregangan bersamaku, bisa mencegah cedera.
+20707|Jalan pagi sangat baik untukku.
+20708|Hari ini aku merasa sangat bersemangat.
+20709|Akhir-akhir ini kita jarang bicara. Bisa luangkan waktu sedikit lebih banyak?

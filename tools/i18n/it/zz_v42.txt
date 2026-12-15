@@ -1008,3 +1008,43 @@
 20659|Ultimo giorno!
 20660|Premium, Premium+ e Diamond scontati del 30% fino a Capodanno.
 20661|Speciale Capodanno: 30% di sconto! L’offerta termina il 1° gennaio, poi i prezzi tornano normali.
+20664|Deposito vincolato
+20690|Deposito a {} settimane
+20691|Scade tra {} settimane
+20692|{} settimane
+20666|Rendimento
+20667|Svincola
+20668|Nei depositi
+20669|Vincola i tuoi soldi e riprendili con gli interessi alla scadenza.
+20670|Puoi avere al massimo 3 depositi vincolati.
+20671|Non hai abbastanza soldi per un deposito vincolato.
+20688|Deposito vincolato a {} settimane
+20672|Quanto vuoi depositare?
+20673|Alla scadenza i soldi tornano sul tuo conto con gli interessi. Se lo svincoli prima, perdi gli interessi.
+20676|Impossibile aprire il deposito vincolato.
+20689|Deposito vincolato aperto: {}
+20677|Vuoi svincolare il deposito?
+20686|I tuoi soldi ({}) tornano sul tuo conto.
+20687|Perdi gli interessi: niente +{}.
+20678|Svincola
+20679|Deposito svincolato, i soldi sono tornati sul conto.
+20684|🏦 Il tuo deposito vincolato è scaduto: {} accreditati sul conto (interessi +{}).
+20680|Versato nel deposito vincolato
+20681|Deposito vincolato svincolato
+20682|Interessi del deposito
+20683|Capitale del deposito
+20693|Abbraccia
+20694|Vi siete già abbracciati questa settimana
+20695|Sto preparando il tuo piatto preferito per cena.
+20696|Meglio mangiare leggero il giorno della partita, preparo un'insalata.
+20697|Assaggi? Mi sa che manca un po' di sale.
+20700|Questo libro è bellissimo, te lo racconto quando lo finisco.
+20701|Mi sto rilassando un po', vieni a sederti con me.
+20702|Hanno scritto della partita di ieri, ti hanno lodato tantissimo.
+20703|Sto parlando con mia madre, ti saluta.
+20704|I miei amici vogliono venire a cena nel weekend.
+20705|Guardavo le nostre foto delle vacanze, che bei giorni.
+20706|Fai stretching con me, aiuta a prevenire gli infortuni.
+20707|Le passeggiate al mattino mi fanno benissimo.
+20708|Oggi mi sento piena di energia.
+20709|Ultimamente non parliamo molto. Potresti dedicarci un po' più di tempo?

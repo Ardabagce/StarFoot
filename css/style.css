@@ -4624,3 +4624,18 @@ body > .fx-flash { position: fixed; }
 .sale-band .sb-go em{font-style:normal;font-weight:700;color:#ffe38a;white-space:nowrap}
 .sale-band .sb-x{flex:none;width:40px;background:rgba(0,0,0,.15);border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sale-band .sb-x svg{width:16px;height:16px}
+
+/* Banka: vadeli hesap (js/deposit.js) */
+.dep-box { margin-bottom: 6px; }
+.ph-tx.dep-row { grid-template-columns: 40px 1fr auto auto; }
+.ph-tx.dep-row .ph-ti { font-size: 20px; text-align: center; }
+.dep-brk { border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); color: #dfe6ff; border-radius: 10px; padding: 5px 10px; font: 700 12px var(--display); }
+.dep-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.dep-term { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; border: 1px solid rgba(98, 160, 255, .35); background: linear-gradient(160deg, rgba(47, 110, 232, .22), rgba(14, 42, 107, .25)); color: #eef2ff; border-radius: 14px; padding: 9px 10px; text-align: left; }
+.dep-term b { font: 800 15px var(--display); }
+.dep-term span { font-size: 11px; color: #8fa0cc; }
+.dep-term em { font-style: normal; font: 800 16px var(--display); color: #5ee0a0; }
+.dep-term:disabled { opacity: .45; }
+.dep-note { font-size: 12px; color: #8fa0cc; margin: 6px 0 0; }
+.dep-row small i { font-style: normal; }
+.ph-tx.dep-row .dep-ic { display: grid; place-items: center; }

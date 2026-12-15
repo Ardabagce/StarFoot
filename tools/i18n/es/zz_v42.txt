@@ -1008,3 +1008,43 @@
 20659|¡Último día!
 20660|Premium, Premium+ y Diamond con un 30 % de descuento hasta Año Nuevo.
 20661|¡Especial de Año Nuevo: 30 % de descuento! La oferta termina el 1 de enero y luego los precios vuelven a la normalidad.
+20664|Depósito a plazo
+20690|Depósito a {} semanas
+20691|Vence en {} semanas
+20692|{} semanas
+20666|Rendimiento
+20667|Romper
+20668|En depósitos
+20669|Pon tu dinero a plazo y recupéralo con intereses al vencimiento.
+20670|Puedes tener como máximo 3 depósitos a plazo.
+20671|No tienes suficiente dinero para un depósito a plazo.
+20688|Depósito a plazo de {} semanas
+20672|¿Cuánto quieres depositar?
+20673|Al vencimiento, tu dinero vuelve a tu cuenta con intereses. Si lo rompes antes, pierdes los intereses.
+20676|No se pudo abrir el depósito a plazo.
+20689|Depósito a plazo abierto: {}
+20677|¿Quieres romper el depósito?
+20686|Tu dinero ({}) vuelve a tu cuenta.
+20687|Pierdes los intereses: no recibirás +{}.
+20678|Romper depósito
+20679|Depósito roto, tu dinero está de vuelta en tu cuenta.
+20684|🏦 Tu depósito a plazo venció: {} ingresados en tu cuenta (intereses +{}).
+20680|Ingreso en depósito a plazo
+20681|Depósito a plazo roto
+20682|Intereses del depósito
+20683|Capital del depósito
+20693|Abrazar
+20694|Ya os abrazasteis esta semana
+20695|Estoy preparando tu plato favorito para la cena.
+20696|Mejor come algo ligero el día del partido, estoy preparando una ensalada.
+20697|¿Lo pruebas? Creo que le falta un poco de sal.
+20700|Este libro es genial, te lo cuento cuando lo termine.
+20701|Estoy descansando un poco, ven a sentarte conmigo.
+20702|Escribieron sobre el partido de ayer, te elogiaron mucho.
+20703|Estoy hablando con mi madre, te manda saludos.
+20704|Mis amigos quieren venir a cenar el fin de semana.
+20705|Estaba mirando nuestras fotos de vacaciones, qué días tan bonitos.
+20706|Estira conmigo, ayuda a evitar lesiones.
+20707|Los paseos por la mañana me sientan genial.
+20708|Hoy me siento con mucha energía.
+20709|Últimamente no hablamos mucho. ¿Podrías dedicarnos un poco más de tiempo?

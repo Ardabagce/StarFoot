@@ -1008,4 +1008,44 @@
 20659|Last day!
 20660|Premium, Premium+ and Diamond are 30% off until New Year.
 20661|New Year special: 30% off! The sale ends on January 1, then prices go back to normal.
+20664|Term deposit
+20690|{}-week deposit
+20691|{} weeks to maturity
+20692|{} weeks
+20666|Return
+20667|Break
+20668|In deposits
+20669|Put your money in a term deposit and get it back with interest at maturity.
+20670|You can have at most 3 term deposits.
+20671|You don't have enough money for a term deposit.
+20688|{}-week term deposit
+20672|How much do you want to deposit?
+20673|At maturity your money comes back to your account with interest. If you break it early, you lose the interest.
+20676|The term deposit could not be opened.
+20689|Term deposit opened: {}
+20677|Break the term deposit?
+20686|Your money ({}) goes back to your account.
+20687|You lose the interest: no +{} for you.
+20678|Break deposit
+20679|Deposit broken, your money is back in your account.
+20684|🏦 Your term deposit matured: {} paid into your account (interest +{}).
+20680|Deposited to term account
+20681|Term deposit broken
+20682|Term deposit interest
+20683|Term deposit principal
+20693|Hug
+20694|You already hugged this week
+20695|I'm making your favorite dish for dinner.
+20696|Better eat something light on match day, I'm making a salad.
+20697|Can you taste this? It needs a bit more salt, I think.
+20700|This book is great, I'll tell you about it when I finish.
+20701|I'm just relaxing a bit, come sit with me.
+20702|They wrote about yesterday's match, they really praised you.
+20703|I'm talking to my mom, she says hi.
+20704|My friends want to come over for dinner this weekend.
+20705|I was looking at our vacation photos, those were great days.
+20706|Stretch with me, it helps prevent injuries.
+20707|Morning walks do me a lot of good.
+20708|I feel really energetic today.
+20709|We haven't talked much lately. Could you make a bit more time for us?
 19306|Villa with garden
