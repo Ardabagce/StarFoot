@@ -674,7 +674,7 @@ const PlacesC = (() => {
     s.textContent = '.cx-dests{display:flex;flex-direction:column;gap:8px;margin:8px 0}'
       + '.cx-dest{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 11px;text-align:left}'
       + '.cx-dest b{font-size:14px}.cx-dest small{font-size:12px;opacity:.8}.cx-dest span{font-size:12px;color:#ffcf3f;font-weight:700}.cx-dest.poor span{color:#ff7a7f}'
-      + '.cx-ban{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 70px);z-index:2;display:flex;flex-direction:column;gap:1px;background:linear-gradient(135deg,rgba(255,138,61,.92),rgba(224,79,138,.92));color:#fff;border-radius:12px;padding:7px 11px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}'
+      + '.cx-ban{position:absolute;left:10px;bottom:50px;max-width:calc(100% - 70px);z-index:2;display:flex;flex-direction:column;gap:1px;background:linear-gradient(135deg,rgba(255,138,61,.92),rgba(224,79,138,.92));color:#fff;border-radius:12px;padding:7px 11px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}'
       + '.cx-ban b{font-size:13px}.cx-ban small{font-size:11px;opacity:.95;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';
     document.head.appendChild(s);
   }

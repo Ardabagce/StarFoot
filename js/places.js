@@ -1259,6 +1259,8 @@ const Places = (() => {
     const list = lt ? d.npcs.filter((n, i) => n.kind || i < 3) : d.npcs;
     P.npcs = list.map((n) => Object.assign({}, n));
     P.npcs.forEach((n) => tasks.push(() => { try { placeNpc(n); } catch (e) { n.ch = null; } }));
+    // kış etkinliği (15 Aralık – 7 Ocak): açık hava mekânlarında hafif 3D kar (tek çizim çağrısı; hafif modda az tanecik)
+    tasks.push(() => { try { if (d.outdoor && typeof Winter !== 'undefined' && Winter.on() && !/^(beach|c_desert|c_coast)$/.test(d.k)) snowFx(room, d, lt); } catch (e) { /* yok */ } });
     tasks.push(() => { buildGrid(); P.char = playerChar(forcedOutfit()); scene.add(P.char.g); });
     tasks.push(() => { try { if (ren.compile) ren.compile(scene, cam); } catch (e) { /* yok */ } }); // gölgelendiriciler önceden derlensin, ilk karede takılmasın
     tasks.push(() => {
@@ -1406,6 +1408,30 @@ const Places = (() => {
   }
   function pop(g) { g.userData.pop = 0; g.scale.setScalar(0.01); if (P && P.pops.indexOf(g) < 0) P.pops.push(g); }
   const lerpAng = (a, b, t) => { const d = ((b - a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; return a + d * t; };
+  function snowFx(room, d, lt) {
+    const n = lt ? 140 : 380, H = 7, pos = new Float32Array(n * 3), sp = new Float32Array(n);
+    for (let i = 0; i < n; i++) { pos[i * 3] = Math.random() * (d.W + 4) - 2; pos[i * 3 + 1] = Math.random() * H; pos[i * 3 + 2] = Math.random() * (d.D + 4) - 2; sp[i] = 0.5 + Math.random() * 0.6; }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+    const g = cv.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+    const tex = new T.CanvasTexture(cv);
+    const mat = new T.PointsMaterial({ size: 0.75, map: tex, transparent: true, depthWrite: false, opacity: 0.95, sizeAttenuation: true, fog: false });
+    const pts = new T.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 5; pts.name = 'snowfx';
+    room.add(pts);
+    P.snow = { geo, sp, n, H, W: d.W, D: d.D, tex };
+  }
+  function snowStep(dt, now) {
+    const s = P.snow, a = s.geo.attributes.position, p = a.array, t = now / 1000;
+    for (let i = 0; i < s.n; i++) {
+      const j = i * 3;
+      p[j + 1] -= s.sp[i] * dt;
+      p[j] += Math.sin(t * 0.8 + i) * 0.12 * dt;
+      if (p[j + 1] < 0) { p[j + 1] = s.H; p[j] = Math.random() * (s.W + 4) - 2; p[j + 2] = Math.random() * (s.D + 4) - 2; }
+    }
+    a.needsUpdate = true;
+  }
   function loop(now) {
     if (!P || !P.alive) return;
     // kare hızı sınırı (hafif modda 30): pil ve ısınma, düşük cihazda takılma olmasın
@@ -1445,6 +1471,7 @@ const Places = (() => {
       P.neon.forEach((L, i) => { L.intensity = 0.7 + 0.6 * Math.max(0, Math.sin(t * 2.2 + i * 2.1)); });
       P.floorMats.forEach((m, i) => { if (m && m.emissiveIntensity != null) m.emissiveIntensity = 0.4 + 0.8 * Math.max(0, Math.sin(t * 3 + i * 1.3)); });
     }
+    if (P.snow) { try { snowStep(dt, now); } catch (e) { P.snow = null; } }
     placeCam(Math.min(1, dt * 3));
     P.ren.render(P.scene, P.cam);
     P.raf = requestAnimationFrame(loop);
@@ -1956,6 +1983,7 @@ const Places = (() => {
       P.comp.forEach((c) => { if (c.ch && c.ch.dispose) c.ch.dispose(); });
       P.npcs.forEach((n) => { if (n.ch && n.ch.dispose) n.ch.dispose(); });
       if (P.char) { if (P.char.dispose) P.char.dispose(); else K.disposeTree(P.char.g); }
+      if (P.snow && P.snow.tex) P.snow.tex.dispose();
       if (P.room) K.disposeTree(P.room);
       if (P.ren) { P.ren.dispose(); if (P.ren.forceContextLoss) P.ren.forceContextLoss(); }
       if (K.releaseShared) K.releaseShared(P.scene);
@@ -2049,7 +2077,7 @@ const Places = (() => {
   function addPack(src) { if (PACKS.indexOf(src) < 0) { PACKS.push(src); loadingP = null; } }
   const API = {
     addDefs, addPack, util, tok,
-    open, close, isOpen: () => !!P, DEFS,
+    open, close, isOpen: () => !!P, snowOn: () => !!(P && P.snow), DEFS,
     // test/teşhis: NPC'lerin anlık yeri, pozu ve yaşam türü (yalnız okur)
     npcState: () => (P ? P.npcs.map((n) => ({ id: n.id, x: +(n.x || 0).toFixed(2), z: +(n.z || 0).toFixed(2), pose: n.pose, life: n.life ? n.life.k : '' })) : []), keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)

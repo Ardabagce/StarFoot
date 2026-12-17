@@ -596,13 +596,19 @@ const Home3D = (() => {
   }
   // yılbaşı ağacı (15 Aralık – 7 Ocak): oturma odasında boş bir köşeye; düşük poligonlu, ekran kartını yormaz
   function nyTree(room) {
-    const rr = R.rooms.filter((r) => r.k === 'living' || r.k === 'room');
-    const list = (rr.length ? rr : R.rooms);
+    // önce salon/oda, sonra diğer odalar (banyo ve mutfak hariç); arka duvara yakın, kapı önü olmayan boş bir kare
+    const pref = ['living', 'room', 'bed', 'office', 'gym'];
+    const list = R.rooms.filter((r) => pref.includes(r.k)).sort((a, b) => pref.indexOf(a.k) - pref.indexOf(b.k));
     let spot = null;
-    for (const r of list) {
-      const cand = [[r.x, r.y], [r.x + r.w - 1, r.y], [r.x, r.y + 1], [r.x + 1, r.y]];
-      spot = cand.find(([x, y]) => x >= 0 && y >= 0 && x < R.N && y < R.N && !occAt(x, y));
-      if (spot) break;
+    for (const r of (list.length ? list : R.rooms)) {
+      const cells = [];
+      for (let y = r.y; y < r.y + r.d; y++) for (let x = r.x; x < r.x + r.w; x++) {
+        if (x < 0 || y < 0 || x >= R.N || y >= R.N || occAt(x, y) || (R.doorTiles && R.doorTiles.has(y * 64 + x))) continue;
+        const edge = (x === r.x ? 1 : 0) + (y === r.y ? 1 : 0) + (x === r.x + r.w - 1 ? 0.5 : 0);
+        cells.push([x, y, edge]);
+      }
+      cells.sort((a, b) => b[2] - a[2] || (a[0] + a[1]) - (b[0] + b[1]));
+      if (cells.length) { spot = cells[0]; break; }
     }
     if (!spot) return;
     const g = new T.Group(), seg = { seg: 10 };
@@ -610,7 +616,7 @@ const Home3D = (() => {
     [[0.55, 0.62, 0.55], [0.44, 0.52, 0.95], [0.3, 0.42, 1.3]].forEach(([rb, h, y]) => Cy(g, 0.001, rb, h, 0, y, 0, '#1f6b3a', Object.assign({ r: 0.85 }, seg)));
     Sp(g, 0.07, 0, 1.56, 0, '#ffd84a', { seg: 8, em: '#ffd84a', ei: 0.9 });
     [['#e53935', 0.38, 0.5], ['#ffd84a', -0.36, 0.6], ['#42a5f5', 0.1, 0.85], ['#e53935', -0.24, 1.0], ['#ffd84a', 0.26, 1.08], ['#42a5f5', -0.08, 1.25]].forEach(([c, x, y], i) => Sp(g, 0.045, x, y, (i % 2 ? 1 : -1) * 0.18, c, { seg: 6, em: c, ei: 0.35 }));
-    g.position.set(spot[0] + 0.5, 0, spot[1] + 0.5);
+    g.position.set(spot[0] + 0.5, 0, spot[1] + 0.5); g.name = 'nytree';
     room.add(g);
   }
   function buildRoom() {
@@ -1279,7 +1285,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, glEnter, glLeave, fpsCap, shadowSize, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
-  return { open, close, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, SHOP, ACTS, priceOf, homeInfo, sources, kit };
+  return { open, close, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, hasTree: () => !!(R && R.room && R.room.getObjectByName('nytree')), SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
 
 // alttaki sekmelere (Merkez, Lig, Kadro, Profil, Telefon) dokununca açık 3D görünüm kapanır
