@@ -594,6 +594,25 @@ const Home3D = (() => {
     const m = new T.Mesh(new T.PlaneGeometry(1.9, 0.36), new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; m.rotation.z = Math.PI / 4; m.renderOrder = 2; return m;
   }
+  // yılbaşı ağacı (15 Aralık – 7 Ocak): oturma odasında boş bir köşeye; düşük poligonlu, ekran kartını yormaz
+  function nyTree(room) {
+    const rr = R.rooms.filter((r) => r.k === 'living' || r.k === 'room');
+    const list = (rr.length ? rr : R.rooms);
+    let spot = null;
+    for (const r of list) {
+      const cand = [[r.x, r.y], [r.x + r.w - 1, r.y], [r.x, r.y + 1], [r.x + 1, r.y]];
+      spot = cand.find(([x, y]) => x >= 0 && y >= 0 && x < R.N && y < R.N && !occAt(x, y));
+      if (spot) break;
+    }
+    if (!spot) return;
+    const g = new T.Group(), seg = { seg: 10 };
+    Cy(g, 0.07, 0.09, 0.28, 0, 0.14, 0, '#6b4a2b', seg);
+    [[0.55, 0.62, 0.55], [0.44, 0.52, 0.95], [0.3, 0.42, 1.3]].forEach(([rb, h, y]) => Cy(g, 0.001, rb, h, 0, y, 0, '#1f6b3a', Object.assign({ r: 0.85 }, seg)));
+    Sp(g, 0.07, 0, 1.56, 0, '#ffd84a', { seg: 8, em: '#ffd84a', ei: 0.9 });
+    [['#e53935', 0.38, 0.5], ['#ffd84a', -0.36, 0.6], ['#42a5f5', 0.1, 0.85], ['#e53935', -0.24, 1.0], ['#ffd84a', 0.26, 1.08], ['#42a5f5', -0.08, 1.25]].forEach(([c, x, y], i) => Sp(g, 0.045, x, y, (i % 2 ? 1 : -1) * 0.18, c, { seg: 6, em: c, ei: 0.35 }));
+    g.position.set(spot[0] + 0.5, 0, spot[1] + 0.5);
+    room.add(g);
+  }
   function buildRoom() {
     const N = R.N, th = THEMES[R.info.v] || THEMES[0], WALLH = 2.8, IW = 1.05, CURB = 0.32;
     if (R.room) { R.scene.remove(R.room); disposeTree(R.room); }
@@ -641,6 +660,7 @@ const Home3D = (() => {
     objsOf().forEach((o) => room.add(buildModel(o)));
     // oda ışıkları
     R.rooms.forEach((r) => { const L = new T.PointLight(r.k === 'gym' ? '#eef4ff' : '#ffe2b8', lite() ? 0.35 : 0.3, Math.max(r.w, r.d) * 1.6 + 2, 1.6); L.position.set(r.x + r.w / 2, 2.5, r.y + r.d / 2); room.add(L); });
+    try { if (typeof Winter !== 'undefined' && Winter.on() && !R.info.kid) nyTree(room); } catch (e) { /* yok */ }
     R.scene.add(room); R.room = room;
     decoMark();
   }

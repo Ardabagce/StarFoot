@@ -4684,3 +4684,14 @@ body > .fx-flash { position: fixed; }
 .qs-row.ok span:first-child{opacity:.85}.qs-pr{font-variant-numeric:tabular-nums;opacity:.75}.qs-ok{color:#46e08f;font-weight:800}
 .qs-row .qs-claim{padding:6px 12px;min-height:0;font-size:13px}
 .qs-note{font-size:12.5px;margin:8px 0 0}
+/* Kış ve Yılbaşı (js/winter.js): hafif kar ve hediye kartı */
+#sf-snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#sf-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.55;will-change:transform;animation:sfsnow linear infinite}
+#sf-snow.still i{animation:none;opacity:.22}
+@keyframes sfsnow{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(18px,105vh,0)}}
+@media (prefers-reduced-motion:reduce){#sf-snow i{animation:none;opacity:.22}}
+#ny-gift{margin:0 0 12px}
+.ny-card{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:0;background:linear-gradient(90deg,#1f6b3a,#2e8b57);color:#fff;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(31,107,58,.35)}
+.ny-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.15)}
+.ny-tx{flex:1;min-width:0}.ny-tx b{display:block;font:800 14px var(--display);letter-spacing:.02em}.ny-tx small{display:block;font-size:12px;opacity:.85}
+.ny-go{flex:none;background:#ffd84a;color:#2a1f05;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px}

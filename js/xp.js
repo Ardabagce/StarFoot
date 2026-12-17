@@ -10,6 +10,7 @@ const StarXP = (() => {
     { k: 'spa', n: 'Özel iyileşme günü', d: 'Fizyoterapist, kriyoterapi ve uzun bir uyku. Sakatsan iyileşmen hızlanır.', cost: 4, img: 'spa', fx: { e: 25 }, heal: 1 },
     { k: 'video', n: 'Analiz uzmanıyla birebir seans', d: 'Maçlarını kare kare izleyip hocanın planını birlikte çözüyorsunuz.', cost: 5, img: 'tv', fx: { coach: 6, team: 3, m: 2 } },
     { k: 'legend', n: 'Efsane bir hocayla özel antrenman', d: 'Bir efsaneden birebir ders. Antrenman odağındaki özelliğin kalıcı olarak +1.', cost: 6, img: 'camp', fx: { coach: 2 }, stat: 1, season: 1 },
+    { k: 'nyparty', n: 'Yılbaşı gecesi partisi', d: 'Şehrin en güzel terasında havai fişekler ve sevdiklerinle yeni yıl.', cost: 4, img: 'party', fx: { m: 10, gf: 6 }, alt: { m: 10, fam: 5 }, when: () => typeof Winter !== 'undefined' && Winter.on() },
     { k: 'gala', n: 'Yıldızlar gecesi, VIP masa', d: 'Kırmızı halı, ünlü konuklar ve bütün kameralar sende.', cost: 7, img: 'gala', fx: { m: 6, fame: 1 }, season: 1, min: 30 },
   ];
   const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
@@ -54,7 +55,7 @@ const StarXP = (() => {
     const top = Phone.ui && Phone.ui.top ? Phone.ui.top(T2('Deneyim')) : '';
     return `<div class="ph-appv sl xp">${top}<div class="ph-body">
       <div class="xp-head"><div><b>${esc(T2('Yıldız Deneyimleri'))}</b><small>${esc(T2('Tokenle yaşanan, başka yoldan ulaşılamayan anlar.'))}</small></div><div class="xp-bal">${tok(left)}<button class="xp-buy" data-xp="buy" type="button">${esc(T2('Token al'))}</button></div></div>
-      ${LIST.map(card).join('')}
+      ${LIST.filter((x) => !x.when || x.when()).map(card).join('')}
       <p class="ph-note">${esc(T2('Haftalık tokenlerin her oyun haftası yenilenir. Satın aldığın tokenler kalıcıdır.'))}</p>
     </div></div>`;
   }
@@ -79,7 +80,7 @@ const StarXP = (() => {
   }
   function run(k) {
     const x = LIST.find((q) => q.k === k), p = P();
-    if (!x || !p || !on() || state(x) !== 'ok' || typeof Tokens === 'undefined') return;
+    if (!x || !p || !on() || state(x) !== 'ok' || typeof Tokens === 'undefined' || (x.when && !x.when())) return;
     if (Tokens.left() < x.cost) {
       const need = x.cost - Tokens.left();
       try { Premium.track('xp_need', { k, cost: x.cost, need }); } catch (e) { /* yok */ }
@@ -105,7 +106,7 @@ const StarXP = (() => {
     if (typeof Phone === 'undefined' || typeof Game === 'undefined') return;
     Phone.ext = Phone.ext || []; Phone.views = Phone.views || {};
     const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.5 9.2l5.9-.9z"/><path d="M19 3v4M17 5h4"/></svg>';
-    Phone.ext.push({ k: 'xp', n: 'Deneyim', bg: 'linear-gradient(135deg,#ffb347,#c2185b)', ic, on, badge: () => { try { return on() && LIST.some((x) => state(x) === 'ok') && D().seen !== wk() ? 1 : 0; } catch (e) { return 0; } } });
+    Phone.ext.push({ k: 'xp', n: 'Deneyim', bg: 'linear-gradient(135deg,#ffb347,#c2185b)', ic, on, badge: () => { try { return on() && LIST.some((x) => (!x.when || x.when()) && state(x) === 'ok') && D().seen !== wk() ? 1 : 0; } catch (e) { return 0; } } });
     Phone.views.xp = () => { try { D().seen = wk(); } catch (e) { /* yok */ } return view(); };
     document.addEventListener('click', (e) => {
       const b = e.target && e.target.closest && e.target.closest('[data-xp]');

@@ -1346,6 +1346,7 @@ const Game = {
     if (typeof Star !== 'undefined') { Star.topBtn(); Nudge.tick(); }
     if (typeof Sale !== 'undefined') Sale.hub(); // yılbaşı indirimi bandı ve hatırlatması (31 Aralık'tan sonra hiçbir şey yapmaz)
     if (typeof Quest !== 'undefined') Quest.hub(); // günlük görevler kartı (sessiz, pencere açmaz)
+    if (typeof Winter !== 'undefined') Winter.hub(); // kış ve yılbaşı şenliği (15 Aralık – 7 Ocak; kar, yılbaşı hediyesi)
     // eski sekme adları yeni yapıya taşınır
     // 1.0.24: Yaşam sekmesi kalktı; içindekiler telefonda (Hayatım, Spor Mağazası, alışveriş, Okul)
     const alias = { player: 'profile', career: 'profile', world: 'league', shop: 'home', life: 'home' };
