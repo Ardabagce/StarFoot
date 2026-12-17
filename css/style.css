@@ -4666,3 +4666,21 @@ body > .fx-flash { position: fixed; }
 .xp-card.done{opacity:.7}
 .xp-go .xp-tok{margin-left:4px}
 .xp-done .sl-img{border-radius:12px;margin-bottom:10px;width:100%;aspect-ratio:16/10;object-fit:cover}
+/* Günlük görevler kartı ve penceresi (js/quests.js) */
+#quest-card{margin:0 0 12px}
+.qs-card{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,216,74,.22);background:linear-gradient(90deg,rgba(255,216,74,.08),rgba(255,255,255,.03));color:#eef2ff;text-align:left;cursor:pointer}
+.qs-card.due{border-color:rgba(255,216,74,.55)}
+.qs-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,216,74,.12)}
+.qs-tx{flex:1;min-width:0}.qs-tx b{display:block;font:800 14px var(--display);letter-spacing:.02em}.qs-tx small{display:block;font-size:12px;opacity:.75}
+.qs-badge{flex:none;background:#ffd84a;color:#2a1f05;font-weight:800;font-size:11.5px;padding:4px 9px;border-radius:999px}
+.qs-go{flex:none;font-size:22px;opacity:.5}
+.qs-tok{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-variant-numeric:tabular-nums}
+.qs-modal .qs-sec{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.qs-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.qs-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px}
+.qs-day i{font-style:normal;opacity:.7}.qs-day.got{background:rgba(70,224,143,.18)}.qs-day.now{outline:2px solid #ffd84a}
+.qs-streak{margin-top:10px;width:100%}
+.qs-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.qs-row.ok span:first-child{opacity:.85}.qs-pr{font-variant-numeric:tabular-nums;opacity:.75}.qs-ok{color:#46e08f;font-weight:800}
+.qs-row .qs-claim{padding:6px 12px;min-height:0;font-size:13px}
+.qs-note{font-size:12.5px;margin:8px 0 0}

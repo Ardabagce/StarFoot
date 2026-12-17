@@ -53,20 +53,26 @@ const Tokens = {
 
   weekLeft() { return Math.max(0, Tokens.weekly() - Tokens.wk().used); },
   adLeft() { const w = Tokens.wk(); return Math.max(0, w.ads - w.adUsed); },
-  left() { return Tokens.weekLeft() + Tokens.adLeft() + Tokens.bought(); },
+  // hediye tokenler (günlük görev ve seri ödülleri): satın alınanlardan ayrı tutulur, mağaza eşitlemesine/geri yüklemeye girmez,
+  // tüm kariyerlerde geçerlidir; satın alınanlardan önce harcanır
+  GIFT_KEY: 'sf_tokens_gift',
+  gift() { try { return Math.max(0, parseInt(localStorage.getItem(Tokens.GIFT_KEY) || '0', 10) || 0); } catch (e) { return 0; } },
+  addGift(n) { const v = Math.min(999, Tokens.gift() + Math.max(0, Math.floor(n || 0))); try { localStorage.setItem(Tokens.GIFT_KEY, String(v)); } catch (e) { /* yok */ } },
+  left() { return Tokens.weekLeft() + Tokens.adLeft() + Tokens.gift() + Tokens.bought(); },
   has() { return Tokens.left() > 0; },
 
   // reklamla token: yalnız bedava oyuncu, haftada en fazla 2
   adsLeft() { return Tokens.paid() ? 0 : Math.max(0, Tokens.AD_MAX - Tokens.wk().ads); },
   canAd() { return Tokens.adsLeft() > 0 && typeof Ads !== 'undefined' && !!Ads.show; },
 
-  // 1 token harcar: önce haftalık, sonra reklamla kazanılan, en son satın alınan. Harcanamazsa false.
+  // 1 token harcar: önce haftalık, sonra reklamla kazanılan, sonra hediye, en son satın alınan. Harcanamazsa false.
   // ctx: { k: mekân anahtarı ('home' = ev), a: aktivite } → 'sf:token' olayıyla diğer sistemlere (Yıldız Hayatı, görevler) bildirilir
   spend(ctx) {
     const w = Tokens.wk();
     let src = false;
     if (Tokens.weekLeft() > 0) { w.used += 1; src = 'week'; }
     else if (Tokens.adLeft() > 0) { w.adUsed += 1; src = 'ad'; }
+    else if (Tokens.gift() > 0) { try { localStorage.setItem(Tokens.GIFT_KEY, String(Tokens.gift() - 1)); } catch (e) { /* yok */ } src = 'gift'; }
     else if (Tokens.bought() > 0) { const v = Tokens.rec(); v.used += 1; Tokens.putRec(v); src = 'buy'; }
     if (src) { try { document.dispatchEvent(new CustomEvent('sf:token', { detail: Object.assign({ src }, ctx || {}) })); } catch (e) { /* yok */ } }
     return src;
