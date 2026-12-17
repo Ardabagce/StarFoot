@@ -33,7 +33,7 @@ const Fans = (() => {
         const b = e.target && e.target.closest && e.target.closest('[data-fan]'); if (!b) return;
         e.stopPropagation();
         const p = Game.state && Game.state.player; if (!p) { d.remove(); return; }
-        if (b.dataset.fan === 'y') { Player.addRel(p, 'fans', 2); Player.addFame(p, 0.1); Player.addMorale(p, 2); toastIn(`${T2('Taraftar')} +2 · ${T2('Ün')} +0.1 · ${T2('Moral')} +2`, 'good'); }
+        if (b.dataset.fan === 'y') { Player.addRel(p, 'fans', 2); Player.addFame(p, 0.1); Player.addMorale(p, 2); toastIn(`${T2('Taraftar')} +2 · ${T2('Ün')} +0.1 · ${T2('Moral')} +2`, 'good'); try { if (typeof Album !== 'undefined') Album.mark('selfie'); } catch (err) { /* yok */ } }
         else { Player.addRel(p, 'fans', -1); toastIn(`${T2('Taraftar')} -1`, ''); }
         try { Premium.track('fan_ask', { k: a.k, ok: b.dataset.fan === 'y' ? 1 : 0 }); } catch (err) { /* yok */ }
         try { Game.save(); } catch (err) { /* yok */ }

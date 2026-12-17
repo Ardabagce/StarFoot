@@ -4695,3 +4695,17 @@ body > .fx-flash { position: fixed; }
 .ny-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.15)}
 .ny-tx{flex:1;min-width:0}.ny-tx b{display:block;font:800 14px var(--display);letter-spacing:.02em}.ny-tx small{display:block;font-size:12px;opacity:.85}
 .ny-go{flex:none;background:#ffd84a;color:#2a1f05;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:999px}
+/* Anı Albümü */
+.al-n{font:800 18px var(--display);padding:6px 12px;border-radius:12px;background:rgba(126,87,194,.18)}
+.al-set{margin:0 0 16px}
+.al-sh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.al-sh b{font:800 15px var(--display)}
+.al-sh span{font-size:12.5px;opacity:.7}
+.al-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.al-c{min-width:0;border-radius:12px;padding:10px;min-height:92px;display:flex;flex-direction:column;gap:3px;background:rgba(127,127,127,.12);border:1px dashed rgba(127,127,127,.35)}
+.al-c.got{color:#fff;border:0;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.al-c b{font-size:13.5px;line-height:1.2}
+.al-c small{font-size:12px;opacity:.75;line-height:1.3}
+.al-q{font:800 22px var(--display);opacity:.45}
+.al-f{margin-top:8px;display:flex;justify-content:flex-end}
+.al-pr{font-size:12px;opacity:.7}
