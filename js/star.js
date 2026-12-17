@@ -31,8 +31,9 @@ const Star = {
       return;
     }
     const btns = [];
+    // Premium+ (her şey dahil) öne çıkar: en çok değer veren seçenek üstte ve belirgin; Premium hemen altında
+    if (can && typeof Plus !== 'undefined') btns.push({ t: `Premium+ · her şey dahil${Plus.priceOf('full') ? ` · ${U.esc(Plus.priceOf('full'))}` : ''}<small class="pw-best">${U.esc(typeof I18N !== 'undefined' && I18N.t ? I18N.t('En iyi değer') : 'En iyi değer')}</small>`, cls: 'btn-big pw-plusalt', fn: () => Plus.pitch(null, src + '_plus') });
     if (can) btns.push({ t: Paywall.cta(Icon('star'), 'Premium al', Premium.price), cls: 'btn-big pw-cta', fn: () => { Premium.src = src; const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
-    if (can && typeof Plus !== 'undefined') btns.push({ t: `Premium+ · her şey dahil${Plus.priceOf('full') ? ` · ${U.esc(Plus.priceOf('full'))}` : ''}`, cls: 'btn-ghost', fn: () => Plus.pitch(null, src + '_plus') });
     if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() });
     btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
     const pm = Paywall.open({
