@@ -89,7 +89,9 @@ const StarXP = (() => {
       ]);
       return;
     }
-    for (let i = 0; i < x.cost; i++) if (!Tokens.spend({ k: 'xp', a: k })) return;
+    // hepsi ya da hiçbiri, tek 'sf:token' olayı (Yıldız Hayatı seviyesi deneyimi bir aktivite sayar)
+    const ok = typeof Places !== 'undefined' && Places.tok && Places.tok.spend ? Places.tok.spend(x.cost, { k: 'xp', a: k }) : (() => { for (let i = 0; i < x.cost; i++) if (!Tokens.spend({ k: 'xp', a: k })) return false; return true; })();
+    if (!ok) return;
     const d = D(); d.done[k] = 1; if (x.season) d.sy[k] = Game.state.season.year;
     const res = apply(x);
     try { Premium.track('xp_do', { k, cost: x.cost }); } catch (e) { /* yok */ }
