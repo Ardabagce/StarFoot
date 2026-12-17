@@ -1147,4 +1147,7 @@
 20823|Álbum
 20824|Álbum de memórias
 20825|Os momentos inesquecíveis da sua carreira ficam guardados aqui.
+20828|Seus tokens acabaram
+20829|Seus tokens semanais renovam na próxima semana de jogo.
+20830|Pacotes de tokens
 19306|Vila com jardim

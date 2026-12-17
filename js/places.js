@@ -1523,29 +1523,46 @@ const Places = (() => {
     });
   }
   // aktivitenin bedeli ve etkileri; poz ve yanındakiler
-  function finish(a, face) {
-    const d = P.def, p = Game.p, st = Game.state, res = [];
-    const c = actCost(a);
-    // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz); çok tokenli deneyimde ya hepsi ya hiçbiri harcanır
-    const n = tokN(a);
-    if (n > 0 && !canDo(n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
-    if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
-    P.curAct = a.id;
-    if (n > 0 && !spend(res, n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
-    if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
-    res.en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} +${v}`); };
-    res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
-    res.fam = (v) => { if (p.rel.family == null) p.rel.family = 72; p.rel.family = Math.min(100, p.rel.family + v); res.push(`${T2('Aile')} +${v}`); };
-    res.train = (stat) => {
-      Player.addEnergy(p, -10); res.push(`${T2('Enerji')} -10`);
-      let g = 0; try { g = Player.train(p, stat, 0.9, Game.facility()) || 0; } catch (e) { g = 0; }
-      const lbl = (typeof STATS !== 'undefined' && STATS.find((x) => x.k === stat)) || { l: '' };
-      res.push(`${T2(lbl.l)} +${g.toFixed(2)}`);
+  // Deneyim sahnesi (js/xp.js): mekânı açar, karakter aktivitenin yerine yürür ve pozunu alır, ~2,5 sn sonra cb.
+  // Ödül vermez, token ya da para harcamaz, haftalık kullanım sayacına yazmaz (bunları çağıran zaten yaptı).
+  // Mekân açılamazsa / yol yoksa da cb mutlaka bir kez çağrılır.
+  function stage(k, id, cb) {
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(guard); try { if (cb) cb(); } catch (e) { console.error(e); } };
+    const guard = setTimeout(fin, 15000);
+    try { if (P) close(); open(k); } catch (e) { console.error(e); return fin(); }
+    if (!P || !P.def || P.def.k !== k) return fin();
+    const def = P.def, t0 = Date.now();
+    const after = () => setTimeout(fin, 2600);
+    const cheer = () => { P.pl.anchor = { x: P.pl.x + 0.5, z: P.pl.y + 0.5, y: 0, face: P.pl.face || 0, pose: 'cheer', t: 3 }; after(); };
+    const run = () => {
+      if (!P || P.def !== def) return fin();
+      if (!P.raf || !P.char || !P.pl) { if (Date.now() - t0 > 12000) return fin(); setTimeout(run, 250); return; }
+      let a = null; try { a = actsNow().find((x) => x.id === id) || null; } catch (e) { a = null; }
+      if (!a || a.ui || a.open || a.at === 'shore' || P.ui) return cheer();
+      let tiles = null, target = null;
+      if (Array.isArray(a.at)) { tiles = [a.at]; target = [a.at[0] + 0.5, a.at[1] + 0.5]; }
+      else if (String(a.at).indexOf('npc:') === 0) { const n = P.npcs.find((x) => x.id === a.at.slice(4)); if (!n || !n.ch) return cheer(); tiles = [[Math.floor(n.x), Math.floor(n.z)]]; target = [n.x, n.z]; }
+      else {
+        const it = def.items.find((x) => x.id === a.at); if (!it) return cheer();
+        const f = fpOf(it); tiles = []; for (let x = f.x; x < f.x + f.w; x++) for (let y = f.y; y < f.y + f.d; y++) tiles.push([x, y]);
+        const sw = a.seat != null ? seatWorld(it, a.seat) : null; target = sw ? [sw.x, sw.z] : centerOf(it);
+      }
+      let t = null;
+      if (Array.isArray(a.at)) { t = free(a.at[0], a.at[1]) ? a.at : null; if (t && !findPath(Math.round(P.pl.x), Math.round(P.pl.y), t[0], t[1])) t = null; } else t = approach(tiles, target[0], target[1]);
+      if (!t) return cheer();
+      // yürümeden doğrudan aktivitenin yanına (kart 2–3 sn içinde gelsin)
+      P.pl.path = []; P.pl.cb = null; P.pl.x = t[0]; P.pl.y = t[1];
+      const face = a.face != null ? a.face : Math.atan2(target[0] - (P.pl.x + 0.5), target[1] - (P.pl.y + 0.5));
+      P.pl.face = face; P.zoom = Math.min(P.zoom || 1, 0.42); // karaktere yakınlaş (kamera oyuncuyu izler)
+      try { poseAct(a, face); } catch (e) { console.error(e); }
+      after();
     };
-    try { a.run(res); } catch (e) { console.error(e); }
-    used()[d.k + '.' + a.id] = 1;
-    if (a.once) { const h = S(); if (!h.once || typeof h.once !== 'object') h.once = {}; h.once[d.k + '.' + a.id] = a.once === 'season' ? Game.state.season.year : 1; }
-    // poz
+    setTimeout(run, 300);
+  }
+  // aktivitenin pozu (oturak, uzanma, eşlik edenler); finish() ve deneyim sahnesi kullanır
+  function poseAct(a, face) {
+    const d = P.def;
     if (a.seat != null && typeof a.at === 'string' && a.at.indexOf('npc:') !== 0) {
       const it = d.items.find((x) => x.id === a.at), sw = seatWorld(it, a.seat);
       if (a.lie && P.char.setLieHeight) P.char.setLieHeight(lieH(it));
@@ -1575,6 +1592,30 @@ const Places = (() => {
       P.pl.anchor = { x: P.pl.x + 0.5, z: P.pl.y + 0.5, y: 0, face, pose: a.pose || 'idle', t: 6 };
       if (String(a.at).indexOf('npc:') === 0) { const n = P.npcs.find((x) => x.id === a.at.slice(4)); if (n && n.ch) { const f0 = n.face, p0 = n.pose; n.face = Math.atan2(P.pl.x + 0.5 - n.x, P.pl.y + 0.5 - n.z); if (!n.on) n.pose = 'talk'; setTimeout(() => { if (P && n) { n.face = f0; n.pose = p0; } }, 6000); } }
     }
+  }
+  function finish(a, face) {
+    const d = P.def, p = Game.p, st = Game.state, res = [];
+    const c = actCost(a);
+    // önce hak ve para kontrolü (biri yoksa hiçbir şey harcanmaz); çok tokenli deneyimde ya hepsi ya hiçbiri harcanır
+    const n = tokN(a);
+    if (n > 0 && !canDo(n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (c && p.money < c) return toast('Yeterli paran yok', 'bad');
+    P.curAct = a.id;
+    if (n > 0 && !spend(res, n)) return toast(TK() ? 'Yıldız Tokenin kalmadı' : 'Bu hafta aksiyon hakkın kalmadı', 'bad');
+    if (c) { if (p.money < c) return toast('Yeterli paran yok', 'bad'); p.money -= c; res.push(`-${money(c)}`); try { if (typeof StarLife !== 'undefined' && StarLife.ledger) StarLife.ledger(T2(d.n), -c, T2(a.t)); } catch (e) { /* yok */ } }
+    res.en = (v) => { Player.addEnergy(p, v); res.push(`${T2('Enerji')} +${v}`); };
+    res.mo = (v) => { Player.addMorale(p, v); res.push(`${T2('Moral')} +${v}`); };
+    res.fam = (v) => { if (p.rel.family == null) p.rel.family = 72; p.rel.family = Math.min(100, p.rel.family + v); res.push(`${T2('Aile')} +${v}`); };
+    res.train = (stat) => {
+      Player.addEnergy(p, -10); res.push(`${T2('Enerji')} -10`);
+      let g = 0; try { g = Player.train(p, stat, 0.9, Game.facility()) || 0; } catch (e) { g = 0; }
+      const lbl = (typeof STATS !== 'undefined' && STATS.find((x) => x.k === stat)) || { l: '' };
+      res.push(`${T2(lbl.l)} +${g.toFixed(2)}`);
+    };
+    try { a.run(res); } catch (e) { console.error(e); }
+    used()[d.k + '.' + a.id] = 1;
+    if (a.once) { const h = S(); if (!h.once || typeof h.once !== 'object') h.once = {}; h.once[d.k + '.' + a.id] = a.once === 'season' ? Game.state.season.year : 1; }
+    poseAct(a, face);
     toast(`${T2(a.t)}: ${res.join(' · ')}`, 'good');
     Game.save();
     renderBar();
@@ -2077,7 +2118,7 @@ const Places = (() => {
   function addPack(src) { if (PACKS.indexOf(src) < 0) { PACKS.push(src); loadingP = null; } }
   const API = {
     addDefs, addPack, util, tok,
-    open, close, isOpen: () => !!P, snowOn: () => !!(P && P.snow), DEFS,
+    open, close, stage, refresh: () => { try { if (P && P.ren) renderBar(); } catch (e) { /* yok */ } }, isOpen: () => !!P, snowOn: () => !!(P && P.snow), DEFS,
     // test/teşhis: NPC'lerin anlık yeri, pozu ve yaşam türü (yalnız okur)
     npcState: () => (P ? P.npcs.map((n) => ({ id: n.id, x: +(n.x || 0).toFixed(2), z: +(n.z || 0).toFixed(2), pose: n.pose, life: n.life ? n.life.k : '' })) : []), keys: Object.keys(DEFS), check, view: () => (P ? { zoom: P.zoom, pan: P.pan && { x: P.pan.x, z: P.pan.z }, dist: P.dist } : null),
     // görünüm sistemi (3D ev ve diğer 3D görünümler de kullanır)

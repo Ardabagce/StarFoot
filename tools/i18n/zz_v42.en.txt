@@ -1147,4 +1147,7 @@
 20823|Album
 20824|Memory Album
 20825|The unforgettable moments of your career collect here.
+20828|You're out of tokens
+20829|Your weekly tokens refresh in the next game week.
+20830|Token packs
 19306|Villa with garden

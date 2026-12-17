@@ -1147,3 +1147,6 @@
 20823|Album
 20824|Erinnerungsalbum
 20825|Hier sammeln sich die unvergesslichen Momente deiner Karriere.
+20828|Deine Tokens sind aufgebraucht
+20829|Deine Wochen-Tokens erneuern sich in der nächsten Spielwoche.
+20830|Token-Pakete

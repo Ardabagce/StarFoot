@@ -1147,3 +1147,6 @@
 20823|Album
 20824|Album Kenangan
 20825|Momen tak terlupakan dalam kariermu terkumpul di sini.
+20828|Token kamu habis
+20829|Token mingguanmu diperbarui di minggu permainan berikutnya.
+20830|Paket token

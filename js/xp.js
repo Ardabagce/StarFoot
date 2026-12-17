@@ -4,14 +4,14 @@
 // Kayıt: player.xp = { w: 'yıl-hafta', done: { k: 1 }, sy: { k: yıl } }
 const StarXP = (() => {
   const LIST = [
-    { k: 'school', n: 'Çocuk futbol okulunu ziyaret', d: 'Minik futbolcularla antrenman, imza ve bol fotoğraf.', cost: 3, img: 'academy', fx: { fans: 6, fam: 3, fame: 0.3 } },
-    { k: 'backstage', n: 'Konserde sahne arkası', d: 'Sevdiğin sanatçıyla kulis sohbeti ve sahne önünde bir gece.', cost: 3, img: 'club', fx: { m: 8, fame: 0.3 } },
-    { k: 'chef', n: 'Ünlü bir şefle akşam yemeği', d: 'Şehrin en iyi restoranında, sana özel menü.', cost: 4, img: 'resto', fx: { m: 5, gf: 8 }, alt: { m: 5, fam: 6 } },
-    { k: 'spa', n: 'Özel iyileşme günü', d: 'Fizyoterapist, kriyoterapi ve uzun bir uyku. Sakatsan iyileşmen hızlanır.', cost: 4, img: 'spa', fx: { e: 25 }, heal: 1 },
-    { k: 'video', n: 'Analiz uzmanıyla birebir seans', d: 'Maçlarını kare kare izleyip hocanın planını birlikte çözüyorsunuz.', cost: 5, img: 'tv', fx: { coach: 6, team: 3, m: 2 } },
-    { k: 'legend', n: 'Efsane bir hocayla özel antrenman', d: 'Bir efsaneden birebir ders. Antrenman odağındaki özelliğin kalıcı olarak +1.', cost: 6, img: 'camp', fx: { coach: 2 }, stat: 1, season: 1 },
-    { k: 'nyparty', n: 'Yılbaşı gecesi partisi', d: 'Şehrin en güzel terasında havai fişekler ve sevdiklerinle yeni yıl.', cost: 4, img: 'party', fx: { m: 10, gf: 6 }, alt: { m: 10, fam: 5 }, when: () => typeof Winter !== 'undefined' && Winter.on() },
-    { k: 'gala', n: 'Yıldızlar gecesi, VIP masa', d: 'Kırmızı halı, ünlü konuklar ve bütün kameralar sende.', cost: 7, img: 'gala', fx: { m: 6, fame: 1 }, season: 1, min: 30 },
+    { k: 'school', sc: ['g_fschool', 'pen'], n: 'Çocuk futbol okulunu ziyaret', d: 'Minik futbolcularla antrenman, imza ve bol fotoğraf.', cost: 3, img: 'academy', fx: { fans: 6, fam: 3, fame: 0.3 } },
+    { k: 'backstage', sc: ['concert', 'backstage'], n: 'Konserde sahne arkası', d: 'Sevdiğin sanatçıyla kulis sohbeti ve sahne önünde bir gece.', cost: 3, img: 'club', fx: { m: 8, fame: 0.3 } },
+    { k: 'chef', sc: ['rest', 'chef'], n: 'Ünlü bir şefle akşam yemeği', d: 'Şehrin en iyi restoranında, sana özel menü.', cost: 4, img: 'resto', fx: { m: 5, gf: 8 }, alt: { m: 5, fam: 6 } },
+    { k: 'spa', sc: ['spa', 'massage'], n: 'Özel iyileşme günü', d: 'Fizyoterapist, kriyoterapi ve uzun bir uyku. Sakatsan iyileşmen hızlanır.', cost: 4, img: 'spa', fx: { e: 25 }, heal: 1 },
+    { k: 'video', sc: ['stadium', 'tact'], n: 'Analiz uzmanıyla birebir seans', d: 'Maçlarını kare kare izleyip hocanın planını birlikte çözüyorsunuz.', cost: 5, img: 'tv', fx: { coach: 6, team: 3, m: 2 } },
+    { k: 'legend', sc: ['train', 'shoot'], n: 'Efsane bir hocayla özel antrenman', d: 'Bir efsaneden birebir ders. Antrenman odağındaki özelliğin kalıcı olarak +1.', cost: 6, img: 'camp', fx: { coach: 2 }, stat: 1, season: 1 },
+    { k: 'nyparty', sc: ['club', 'dance'], n: 'Yılbaşı gecesi partisi', d: 'Şehrin en güzel terasında havai fişekler ve sevdiklerinle yeni yıl.', cost: 4, img: 'party', fx: { m: 10, gf: 6 }, alt: { m: 10, fam: 5 }, when: () => typeof Winter !== 'undefined' && Winter.on() },
+    { k: 'gala', sc: ['c_gala', 'dine'], n: 'Yıldızlar gecesi, VIP masa', d: 'Kırmızı halı, ünlü konuklar ve bütün kameralar sende.', cost: 7, img: 'gala', fx: { m: 6, fame: 1 }, season: 1, min: 30 },
   ];
   const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
   const esc = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
@@ -98,8 +98,14 @@ const StarXP = (() => {
     try { Premium.track('xp_do', { k, cost: x.cost }); } catch (e) { /* yok */ }
     try { Game.news(`${T2(x.n)}: ${res.join(' · ')}`, 'good'); } catch (e) { /* yok */ }
     try { Game.save(); } catch (e) { /* yok */ }
-    Game.modal(`${img(x.img)}<h3>${esc(T2(x.n))}</h3><p>${res.map(esc).join(' · ')}</p>`, [{ t: esc(T2('Harika!')), cls: 'btn-big' }], { cls: 'xp-done' });
     if (typeof Tokens !== 'undefined' && Tokens.refreshUI) try { Tokens.refreshUI(); } catch (e) { /* yok */ }
+    const card = () => Game.modal(`${img(x.img)}<h3>${esc(T2(x.n))}</h3><p>${res.map(esc).join(' · ')}</p>`, [{ t: esc(T2('Harika!')), cls: 'btn-big' }], { cls: 'xp-done' });
+    // ödül ve token yukarıda kesinleşti; 3D sahnesi yalnız gösterim (açılamazsa kart hemen gelir)
+    if (x.sc && typeof Places !== 'undefined' && Places.stage) {
+      try { if (Phone.open && Phone.close) Phone.close(); } catch (e) { /* yok */ }
+      try { Places.stage(x.sc[0], x.sc[1], card); return; } catch (e) { console.error(e); }
+    }
+    card();
     if (Phone.open) Phone.render();
   }
   function install() {

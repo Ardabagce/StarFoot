@@ -1147,3 +1147,6 @@
 20823|Album
 20824|Album souvenirs
 20825|Les moments inoubliables de ta carrière s'accumulent ici.
+20828|Tu n'as plus de jetons
+20829|Tes jetons hebdomadaires se renouvellent la semaine de jeu suivante.
+20830|Packs de jetons

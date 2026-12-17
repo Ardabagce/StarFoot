@@ -1147,3 +1147,6 @@
 20823|Álbum
 20824|Álbum de recuerdos
 20825|Aquí se reúnen los momentos inolvidables de tu carrera.
+20828|Te has quedado sin tokens
+20829|Tus tokens semanales se renuevan la próxima semana de juego.
+20830|Paquetes de tokens
