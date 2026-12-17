@@ -1150,4 +1150,11 @@
 20828|You're out of tokens
 20829|Your weekly tokens refresh in the next game week.
 20830|Token packs
+20831|Ads left today
+20832|You've used today's Star Tokens. They refresh tomorrow.
+20835|You've used today's Star Tokens and ad rewards. They refresh tomorrow.
+20837|Every activity at places on the map and at home costs 1 token. Daily tokens refresh every day; tokens you buy never expire and work in all your careers.
+20839|Your daily tokens refresh tomorrow.
+20840|Your daily tokens refresh every day. Tokens you buy are yours to keep.
+20842|Explore places on the city map, grow your home and pick your style. Use your daily Star Tokens for experiences and level up your Star Life.
 19306|Villa with garden

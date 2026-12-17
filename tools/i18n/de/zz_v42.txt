@@ -1150,3 +1150,10 @@
 20828|Deine Tokens sind aufgebraucht
 20829|Deine Wochen-Tokens erneuern sich in der nächsten Spielwoche.
 20830|Token-Pakete
+20831|Heute verbleibende Werbungen
+20832|Deine heutigen Star Tokens sind aufgebraucht. Morgen gibt es neue.
+20835|Deine heutigen Star Tokens und Werbe-Belohnungen sind aufgebraucht. Morgen gibt es neue.
+20837|Jede Aktivität an Orten auf der Karte und zu Hause kostet 1 Token. Tägliche Tokens erneuern sich jeden Tag; gekaufte Tokens verfallen nie und gelten in allen Karrieren.
+20839|Deine Tages-Tokens erneuern sich morgen.
+20840|Deine Tages-Tokens erneuern sich täglich. Gekaufte Tokens bleiben dauerhaft.
+20842|Erkunde Orte auf der Stadtkarte, vergrößere dein Zuhause und wähle deinen Stil. Nutze deine täglichen Star Tokens für Erlebnisse und steigere dein Star-Life-Level.

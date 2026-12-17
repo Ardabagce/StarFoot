@@ -1910,7 +1910,7 @@ const Places = (() => {
   // çok tokenli deneyim için token yetmiyor: kaç token gerektiği, reklam (varsa) ve token mağazası
   function tokAskHTML(n) {
     const have = TK() ? Tokens.left() : Game.state.ap, ad = TK() && Tokens.canAd();
-    return `<b>⭐ ${esc(T2('Bu deneyim için {n} Yıldız Token gerekiyor').replace('{n}', n))}</b><p>${esc(T2('Sende {h} token var. {m} token daha gerekiyor.').replace('{h}', have).replace('{m}', Math.max(0, n - have)))}</p>${ad ? `<small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small>` : ''}`;
+    return `<b>⭐ ${esc(T2('Bu deneyim için {n} Yıldız Token gerekiyor').replace('{n}', n))}</b><p>${esc(T2('Sende {h} token var. {m} token daha gerekiyor.').replace('{h}', have).replace('{m}', Math.max(0, n - have)))}</p>${ad ? `<small>${esc(T2(Tokens.per('Bu hafta kalan reklam hakkı', 'Bugün kalan reklam hakkı')))}: ${Tokens.adsLeft()}/${Tokens.adMax()}</small>` : ''}`;
   }
   function askTok(a, n) {
     const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
@@ -1927,7 +1927,7 @@ const Places = (() => {
     if (ad) btns.push({ t: Paywall.cta(Icon('play'), `${esc(T2('Reklam izle'))} (+1)`), cls: 'btn-big pw-cta', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } });
     if (typeof Tokens.shop === 'function') btns.push({ t: ad ? esc(T2('Token satın al')) : Paywall.cta(Icon('shop'), esc(T2('Token satın al'))), cls: ad ? 'btn-ghost' : 'btn-big pw-cta', fn: () => setTimeout(() => Tokens.shop({ need: n, after }), 60) });
     btns.push({ t: T2('Vazgeç'), cls: 'btn-ghost pw-link' });
-    Paywall.open({ kind: 'tok', mini: true, title: esc(T2('Yıldız Token yetmiyor')), hero: ad ? `<span class="pw-pill">${esc(T2('Bu hafta kalan reklam hakkı'))}:<b>${Tokens.adsLeft()}/${Tokens.AD_MAX}</b></span>` : '', body: Paywall.need(n, Tokens.left()), btns });
+    Paywall.open({ kind: 'tok', mini: true, title: esc(T2('Yıldız Token yetmiyor')), hero: ad ? `<span class="pw-pill">${esc(T2(Tokens.per('Bu hafta kalan reklam hakkı', 'Bugün kalan reklam hakkı')))}:<b>${Tokens.adsLeft()}/${Tokens.adMax()}</b></span>` : '', body: Paywall.need(n, Tokens.left()), btns });
   }
   // token alındıktan sonra aynı mekândaki aktiviteye kaldığı yerden devam (mekân hâlâ açıksa)
   function resumeAct(id, def) {
@@ -1937,7 +1937,7 @@ const Places = (() => {
     if (!TK() || !Tokens.canAd()) { if (TK()) Tokens.ask(resumeAct(a.id, P.def)); else toast('Bu hafta aksiyon hakkın kalmadı', 'bad'); return; }
     const v = P.el.querySelector('.h3-view'); const old = v.querySelector('.p3-ask'); if (old) old.remove();
     const d = document.createElement('div'); d.className = 'p3-ask';
-    d.innerHTML = `<div class="p3-card"><b>⭐ ${esc(T2('Yıldız Tokenin bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.'))}</p><small>${esc(T2('Bu hafta kalan reklam hakkı'))}: ${Tokens.adsLeft()}/${Tokens.AD_MAX}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button>${typeof Tokens.shop === 'function' ? `<button type="button" class="h3-btn ghost" data-p3="shop">🛒 ${esc(T2('Token satın al'))}</button>` : ''}<button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
+    d.innerHTML = `<div class="p3-card"><b>⭐ ${esc(T2('Yıldız Tokenin bitti'))}</b><p>${esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.'))}</p><small>${esc(T2(Tokens.per('Bu hafta kalan reklam hakkı', 'Bugün kalan reklam hakkı')))}: ${Tokens.adsLeft()}/${Tokens.adMax()}</small><button type="button" class="h3-btn" data-p3="ad">📺 ${esc(T2('Reklam izle'))}</button>${typeof Tokens.shop === 'function' ? `<button type="button" class="h3-btn ghost" data-p3="shop">🛒 ${esc(T2('Token satın al'))}</button>` : ''}<button type="button" class="h3-btn ghost" data-p3="noad">${esc(T2('Vazgeç'))}</button></div>`;
     v.appendChild(d); P.askAct = a.id;
   }
   function watchAd() {

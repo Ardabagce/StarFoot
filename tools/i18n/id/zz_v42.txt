@@ -1150,3 +1150,10 @@
 20828|Token kamu habis
 20829|Token mingguanmu diperbarui di minggu permainan berikutnya.
 20830|Paket token
+20831|Sisa iklan hari ini
+20832|Star Token hari ini sudah habis. Diperbarui besok.
+20835|Star Token dan iklan hari ini sudah habis. Diperbarui besok.
+20837|Setiap aktivitas di tempat pada peta dan di rumah memakai 1 token. Token harian diperbarui setiap hari; token yang kamu beli tidak hangus dan berlaku di semua kariermu.
+20839|Token harianmu diperbarui besok.
+20840|Token harianmu diperbarui setiap hari. Token yang kamu beli bersifat permanen.
+20842|Jelajahi tempat di peta kota, perbesar rumahmu, dan pilih gayamu. Pakai Star Token harianmu untuk pengalaman dan naikkan level Star Life.

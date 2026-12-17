@@ -1150,3 +1150,10 @@
 20828|Tu n'as plus de jetons
 20829|Tes jetons hebdomadaires se renouvellent la semaine de jeu suivante.
 20830|Packs de jetons
+20831|Pubs restantes aujourd'hui
+20832|Tes Star Tokens du jour sont épuisés. Ils reviennent demain.
+20835|Tes Star Tokens et pubs du jour sont épuisés. Ils reviennent demain.
+20837|Chaque activité dans les lieux de la carte et à la maison coûte 1 jeton. Les jetons quotidiens se renouvellent chaque jour ; ceux que tu achètes n'expirent jamais et valent dans toutes tes carrières.
+20839|Tes jetons quotidiens se renouvellent demain.
+20840|Tes jetons quotidiens se renouvellent chaque jour. Les jetons achetés sont permanents.
+20842|Explore les lieux de la ville, agrandis ta maison et choisis ton style. Utilise tes Star Tokens quotidiens pour des expériences et monte ton niveau Star Life.

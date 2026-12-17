@@ -13,10 +13,23 @@ const Tokens = {
     return 'free';
   },
   paid() { return Tokens.tier() !== 'free'; },
-  weekly() { return Tokens.WEEK[Tokens.tier()]; },
+  // günlük sistem (yalnız yeni oyuncular, js/tokmode.js): hak gerçek günde yenilenir, sayılar uzaktan ayarlanabilir
+  daily() { try { return typeof TokMode !== 'undefined' && TokMode.on(); } catch (e) { return false; } },
+  weekly() { if (Tokens.daily()) { const c = TokMode.cfg(), t = Tokens.tier(); return t === 'dia' ? c.dia : t === 'prem' ? c.prem : c.free; } return Tokens.WEEK[Tokens.tier()]; },
+  adMax() { return Tokens.daily() ? TokMode.cfg().ads : Tokens.AD_MAX; },
+  // metin: haftalık / günlük sürüm
+  per(w, d) { return Tokens.daily() ? d : w; },
+  DAY_KEY: 'sf_tokday',
 
   // bu haftanın kaydı (kariyere bağlı): used = harcanan haftalık, ads = reklamla kazanılan, adUsed = harcanan reklam tokeni
   wk() {
+    if (Tokens.daily()) {
+      // günlük kayıt tüm kariyerler için ortak (kariyer değiştirerek yeni hak alınmaz)
+      const key = TokMode.day();
+      let v = null; try { v = JSON.parse(localStorage.getItem(Tokens.DAY_KEY) || 'null'); } catch (e) { v = null; }
+      if (!v || v.w !== key || typeof v.used !== 'number') { v = { w: key, used: 0, ads: 0, adUsed: 0 }; Tokens.saveWk(v); }
+      return v;
+    }
     const s = Game.state;
     if (!s || !s.season) return { w: '', used: 0, ads: 0, adUsed: 0 };
     const key = `${s.season.year}-${s.season.round}`;
@@ -47,6 +60,7 @@ const Tokens = {
       if (F) F.writeFile({ path: 'saves/tokens.txt', data: JSON.stringify(v), directory: SaveBak.DIR, encoding: 'utf8', recursive: true }).catch(() => {});
     } catch (e) { /* yok */ }
   },
+  saveWk(w) { if (w && String(w.w).charAt(0) === 'D') { try { localStorage.setItem(Tokens.DAY_KEY, JSON.stringify(w)); } catch (e) { /* yok */ } } },
   bought() { const v = Tokens.rec(); return Math.max(0, Math.floor(v.got - v.used)); },
   setBought(n) { const v = Tokens.rec(); v.got = v.used + Math.max(0, Math.floor(n)); Tokens.putRec(v); },
   addBought(n) { const v = Tokens.rec(); v.got += Math.max(0, Math.floor(n || 0)); Tokens.putRec(v); },
@@ -62,7 +76,7 @@ const Tokens = {
   has() { return Tokens.left() > 0; },
 
   // reklamla token: yalnız bedava oyuncu, haftada en fazla 2
-  adsLeft() { return Tokens.paid() ? 0 : Math.max(0, Tokens.AD_MAX - Tokens.wk().ads); },
+  adsLeft() { return Tokens.paid() ? 0 : Math.max(0, Tokens.adMax() - Tokens.wk().ads); },
   canAd() { return Tokens.adsLeft() > 0 && typeof Ads !== 'undefined' && !!Ads.show; },
 
   // 1 token harcar: önce haftalık, sonra reklamla kazanılan, sonra hediye, en son satın alınan. Harcanamazsa false.
@@ -70,8 +84,8 @@ const Tokens = {
   spend(ctx) {
     const w = Tokens.wk();
     let src = false;
-    if (Tokens.weekLeft() > 0) { w.used += 1; src = 'week'; }
-    else if (Tokens.adLeft() > 0) { w.adUsed += 1; src = 'ad'; }
+    if (Tokens.weekLeft() > 0) { w.used += 1; Tokens.saveWk(w); src = 'week'; }
+    else if (Tokens.adLeft() > 0) { w.adUsed += 1; Tokens.saveWk(w); src = 'ad'; }
     else if (Tokens.gift() > 0) { try { localStorage.setItem(Tokens.GIFT_KEY, String(Tokens.gift() - 1)); } catch (e) { /* yok */ } src = 'gift'; }
     else if (Tokens.bought() > 0) { const v = Tokens.rec(); v.used += 1; Tokens.putRec(v); src = 'buy'; }
     if (src) { try { document.dispatchEvent(new CustomEvent('sf:token', { detail: Object.assign({ src }, ctx || {}) })); } catch (e) { /* yok */ } }
@@ -84,8 +98,8 @@ const Tokens = {
     return Promise.resolve(Ads.show()).then((ok) => {
       if (!ok) return false;
       const w = Tokens.wk();
-      if (w.ads >= Tokens.AD_MAX) return false;
-      w.ads += 1;
+      if (w.ads >= Tokens.adMax()) return false;
+      w.ads += 1; Tokens.saveWk(w);
       try { Game.save(); } catch (e) { /* yok */ }
       return true;
     }).catch(() => false);
@@ -99,7 +113,7 @@ const Tokens = {
     const shopBtn = (big) => ({ t: big ? Paywall.cta(Icon('shop'), esc(T2('Token satın al'))) : esc(T2('Token satın al')), cls: big ? 'btn-big pw-cta' : 'btn-ghost', fn: () => setTimeout(() => Tokens.shop({ need: 1, after }), 60) });
     if (Tokens.canAd()) {
       Paywall.open({ kind: 'tok', mini: true, heroCls: 'pw-dim', title: esc(T2('Yıldız Tokenin bitti')), sub: esc(T2('Kısa bir reklam izleyerek 1 Yıldız Token kazanabilirsin.')),
-        hero: `<span class="pw-pill">${esc(T2('Bu hafta kalan reklam hakkı'))}:<b>${Tokens.adsLeft()}/${Tokens.AD_MAX}</b></span>`,
+        hero: `<span class="pw-pill">${esc(T2(Tokens.per('Bu hafta kalan reklam hakkı', 'Bugün kalan reklam hakkı')))}:<b>${Tokens.adsLeft()}/${Tokens.adMax()}</b></span>`,
         btns: [
           { t: Paywall.cta(Icon('play'), esc(T2('Reklam izle'))), cls: 'btn-big pw-cta', fn: () => { Tokens.watchAd().then((ok) => { if (ok) { if (after) after(); } else if (Game.toast) Game.toast(T2('Reklam tamamlanmadı'), 'bad'); }); } },
           shopBtn(false),
@@ -107,7 +121,8 @@ const Tokens = {
         ] });
       return;
     }
-    const msg = Tokens.paid() ? 'Bu haftaki Yıldız Tokenlerin bitti. Yeni hafta başladığında yenilenir.' : 'Bu haftaki Yıldız Tokenlerin ve reklam hakların bitti. Yeni hafta başladığında yenilenir.';
+    const msg = Tokens.daily() ? (Tokens.paid() ? 'Bugünkü Yıldız Tokenlerin bitti. Yarın yenilenir.' : 'Bugünkü Yıldız Tokenlerin ve reklam hakların bitti. Yarın yenilenir.')
+      : Tokens.paid() ? 'Bu haftaki Yıldız Tokenlerin bitti. Yeni hafta başladığında yenilenir.' : 'Bu haftaki Yıldız Tokenlerin ve reklam hakların bitti. Yeni hafta başladığında yenilenir.';
     Paywall.open({ kind: 'tok', mini: true, heroCls: 'pw-dim', title: esc(T2('Yıldız Tokenin bitti')), sub: esc(T2(msg)),
       btns: [shopBtn(true), { t: T2('Tamam'), cls: 'btn-ghost pw-link' }] });
   },
@@ -279,11 +294,11 @@ const Tokens = {
     const okb = opts._got > 0 ? `<div class="pw-ok" role="status">${Paywall.check}<span>${esc(T2('+{n} Yıldız Token hesabına eklendi').replace('{n}', opts._got))}${opts._st ? ' · ' + esc(T2('Yeni kıyafetler gardırobunda')) : ''}</span></div>` : '';
     const first = !rv.first ? `<div class="pw-perk">${Icon('gift')}<span>${esc(T2('İlk token alımında iki katı token!'))}</span></div>` : '';
     const prem = Tokens.paid() ? `<div class="pw-perk">${Icon('star')}<span>${esc(T2('Premium ayrıcalığı: her pakette +%20 token'))}</span></div>` : '';
-    const bal = `<div class="tk-bal pw-bal${opts._got > 0 ? ' pulse' : ''}"><span>${esc(T2('Bakiyen'))}</span><b>${left}</b><small>${esc(T2('Bu hafta'))}: ${Tokens.weekLeft()}/${Tokens.weekly()}${w.ads - w.adUsed > 0 ? ` · ${esc(T2('Reklamla'))}: ${w.ads - w.adUsed}` : ''} · ${esc(T2('Satın alınan'))}: ${Tokens.bought()}</small></div>`;
+    const bal = `<div class="tk-bal pw-bal${opts._got > 0 ? ' pulse' : ''}"><span>${esc(T2('Bakiyen'))}</span><b>${left}</b><small>${esc(T2(Tokens.per('Bu hafta', 'Bugün')))}: ${Tokens.weekLeft()}/${Tokens.weekly()}${w.ads - w.adUsed > 0 ? ` · ${esc(T2('Reklamla'))}: ${w.ads - w.adUsed}` : ''} · ${esc(T2('Satın alınan'))}: ${Tokens.bought()}</small></div>`;
     const m = Paywall.open({
       kind: 'tok', wide: true, title: esc(T2('Yıldız Token')), hero: bal + okb,
       body: `${need}${first}${prem}<div class="tk-grid">${cards}</div>${starter}
-        <p class="pw-fine">${esc(T2('Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.'))}</p>
+        <p class="pw-fine">${esc(T2(Tokens.per('Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Haftalık tokenler her hafta yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.', 'Haritadaki mekânlarda ve evde her aktivite 1 token harcar. Günlük tokenler her gün yenilenir; satın aldığın tokenler kaybolmaz ve tüm kariyerlerinde geçerlidir.')))}</p>
         ${can ? '' : `<p class="pw-fine">${esc(T2('Token paketleri mağaza uygulamasında satın alınabilir.'))}</p>`}`,
       foot: can ? Paywall.trust([T2('Abonelik yok'), T2('Satın aldığın tokenler kaybolmaz'), T2('Tüm kariyerlerinde geçerli'), T2(Paywall.store())]) : '',
       btns: [{ t: T2('Kapat'), cls: 'btn-ghost pw-link' }],

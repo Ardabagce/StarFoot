@@ -1150,3 +1150,10 @@
 20828|Hai finito i token
 20829|I token settimanali si rinnovano nella prossima settimana di gioco.
 20830|Pacchetti di token
+20831|Pubblicità rimaste oggi
+20832|Hai finito gli Star Token di oggi. Si rinnovano domani.
+20835|Hai finito gli Star Token e le pubblicità di oggi. Si rinnovano domani.
+20837|Ogni attività nei locali della mappa e a casa costa 1 token. I token giornalieri si rinnovano ogni giorno; quelli acquistati non scadono e valgono in tutte le tue carriere.
+20839|I token giornalieri si rinnovano domani.
+20840|I token giornalieri si rinnovano ogni giorno. I token acquistati restano per sempre.
+20842|Esplora i locali sulla mappa, ingrandisci la casa e scegli il tuo stile. Usa i tuoi Star Token giornalieri per le esperienze e sali di livello in Star Life.

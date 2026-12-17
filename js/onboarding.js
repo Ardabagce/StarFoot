@@ -220,7 +220,7 @@ const Onboarding = {
               <div class="onb-copy">
                 <div class="onb-kick">${p.kick}</div>
                 <h2>${p.t}</h2>
-                <p>${p.d}</p>
+                <p>${p.k === 'city' && typeof TokMode !== 'undefined' && TokMode.cfg().daily ? p.d.replace("Haftalık Yıldız Token'larınla", "Günlük Yıldız Token'larınla") : p.d}</p>
                 ${p.chips ? `<ul class="onb-chips">${p.chips.map((c) => `<li>${c}</li>`).join('')}</ul>` : ''}
                 ${p.extra || ''}
               </div>

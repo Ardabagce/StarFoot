@@ -26,7 +26,7 @@ const TokHint = (() => {
     try { if (localStorage.getItem(K) === today()) return; localStorage.setItem(K, today()); } catch (e) { return; }
     const ad = Tokens.canAd && Tokens.canAd();
     const d = document.createElement('div'); d.className = 'tk-out';
-    d.innerHTML = `<div class="tk-t"><b>⭐ ${esc(T2('Tokenlerin bitti'))}</b><small>${esc(T2('Haftalık tokenlerin bir sonraki oyun haftasında yenilenir.'))}</small></div>
+    d.innerHTML = `<div class="tk-t"><b>⭐ ${esc(T2('Tokenlerin bitti'))}</b><small>${esc(T2(Tokens.per('Haftalık tokenlerin bir sonraki oyun haftasında yenilenir.', 'Günlük tokenlerin yarın yenilenir.')))}</small></div>
       <div class="tk-b">${ad ? `<button type="button" data-tko="ad">📺 ${esc(T2('Reklam izle'))} (+1)</button>` : ''}<button type="button" data-tko="shop" class="${ad ? 'gh' : ''}">🛒 ${esc(T2('Token paketleri'))}</button></div>
       <button type="button" class="tk-x" data-tko="x" aria-label="${esc(T2('Kapat'))}">×</button>`;
     v.appendChild(d);

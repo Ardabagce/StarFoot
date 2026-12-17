@@ -56,7 +56,7 @@ const StarXP = (() => {
     return `<div class="ph-appv sl xp">${top}<div class="ph-body">
       <div class="xp-head"><div><b>${esc(T2('Yıldız Deneyimleri'))}</b><small>${esc(T2('Tokenle yaşanan, başka yoldan ulaşılamayan anlar.'))}</small></div><div class="xp-bal">${tok(left)}<button class="xp-buy" data-xp="buy" type="button">${esc(T2('Token al'))}</button></div></div>
       ${LIST.filter((x) => !x.when || x.when()).map(card).join('')}
-      <p class="ph-note">${esc(T2('Haftalık tokenlerin her oyun haftası yenilenir. Satın aldığın tokenler kalıcıdır.'))}</p>
+      <p class="ph-note">${esc(T2(Tokens.per('Haftalık tokenlerin her oyun haftası yenilenir. Satın aldığın tokenler kalıcıdır.', 'Günlük tokenlerin her gün yenilenir. Satın aldığın tokenler kalıcıdır.')))}</p>
     </div></div>`;
   }
   function apply(x) {
