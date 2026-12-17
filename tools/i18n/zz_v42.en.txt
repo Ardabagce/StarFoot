@@ -1048,4 +1048,103 @@
 20707|Morning walks do me a lot of good.
 20708|I feel really energetic today.
 20709|We haven't talked much lately. Could you make a bit more time for us?
+20712|{n} days
+20713|Ends in
+20714|Visit a kids' football school
+20715|Training with little players, autographs and plenty of photos.
+20716|Backstage at a concert
+20717|A backstage chat with your favourite artist and a night by the stage.
+20718|Dinner with a famous chef
+20719|A menu made just for you at the best restaurant in town.
+20720|Private recovery day
+20721|Physio, cryotherapy and a long sleep. If you're injured, you recover faster.
+20724|One-on-one session with an analyst
+20725|You go through your matches frame by frame and work out the coach's plan together.
+20726|Private training with a legendary coach
+20727|A one-on-one lesson from a legend. Your training-focus attribute gets a permanent +1.
+20730|New Year's Eve party
+20731|Fireworks on the city's best terrace, ringing in the New Year with your loved ones.
+20732|Night of the Stars, VIP table
+20733|Red carpet, famous guests and every camera on you.
+20734|Attribute
+20735|Experience it
+20736|Experiences
+20737|Star Experiences
+20738|Moments you can only live with tokens.
+20739|Get tokens
+20740|Your weekly tokens refresh every game week. Tokens you buy are yours to keep.
+20743|You're already at your peak in this attribute
+20744|Not enough tokens
+20745|You need {n} more tokens.
+20746|Play one week
+20747|Spend 2 Star Tokens
+20748|Visit a place in the city
+20749|Open 3 apps on your phone
+20750|Live a Star Experience
+20751|Daily quests
+20752|Today's quests
+20753|Complete all three quests for +1 extra token. Quests refresh every day.
+20756|{n}/3 done
+20757|Reward: Star Token
+20758|Reward ready
+20759|Your New Year gift: 3 Star Tokens and +10 morale.
+20760|You can use your tokens in the Experiences app or around the city.
+20761|Your New Year gift is ready
+20762|Open it and get 3 Star Tokens
+20763|A fan recognised you!
+20764|Hey, can we take a selfie? My friends won't believe it!
+20767|Take a selfie
+20768|Autograph request
+20769|Could you sign my shirt? I've supported this club since I was a kid.
+20772|A little fan
+20773|A kid runs up to you: "When I grow up, I'm going to be just like you!"
+20774|Show off a few ball tricks
+20775|A chat
+20776|That goal last match was amazing! Do you think we'll win the league this season?
+20779|Have a chat
+20780|Rival fan
+20781|What happened in yesterday's match? Anyway, let's still get a photo!
+20784|Laugh it off and pose for a photo
+20785|Politely decline
+20786|Lived this week
+20787|Lived this season
+20788|Fame required
+20789|First official match
+20790|Play in an official match.
+20791|Score your first goal.
+20792|50 goals
+20793|Reach 50 career goals.
+20794|First trophy
+20795|Lift a trophy.
+20826|Stardom
+20796|Familiar face
+20797|Raise your fame to 25.
+20798|Raise your fame to 60.
+20799|Be named player of the match 5 times.
+20827|National shirt
+20801|Play for the national team.
+20802|Life moments
+20803|Love
+20804|Start a relationship.
+20805|Marriage
+20806|Get married.
+20807|First selfie
+20808|Pose for a photo with a fan.
+20809|Live a Star Experience.
+20810|City
+20811|Explore the city
+20812|Visit 3 different places.
+20813|City regular
+20814|Visit 8 different places.
+20815|A lesson from a legend
+20816|Train with a legendary coach.
+20817|New Year's Eve
+20818|Celebrate New Year's Eve.
+20819|New memory in your album
+20820|Reward claimed
+20821|Claim reward
+20822|Set reward
+20823|Album
+20824|Memory Album
+20825|The unforgettable moments of your career collect here.
 19306|Villa with garden

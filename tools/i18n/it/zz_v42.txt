@@ -1048,3 +1048,102 @@
 20707|Le passeggiate al mattino mi fanno benissimo.
 20708|Oggi mi sento piena di energia.
 20709|Ultimamente non parliamo molto. Potresti dedicarci un po' più di tempo?
+20712|{n} giorni
+20713|Termina tra
+20714|Visita a una scuola calcio per bambini
+20715|Allenamento con i piccoli calciatori, autografi e tante foto.
+20716|Dietro le quinte di un concerto
+20717|Una chiacchierata nel backstage con il tuo artista preferito e una serata sotto il palco.
+20718|Cena con uno chef famoso
+20719|Un menù tutto per te nel miglior ristorante della città.
+20720|Giornata di recupero privata
+20721|Fisioterapia, crioterapia e una lunga dormita. Se sei infortunato, recuperi prima.
+20724|Sessione individuale con un match analyst
+20725|Rivedete le tue partite fotogramma per fotogramma e decifrate insieme il piano del mister.
+20726|Allenamento privato con un allenatore leggendario
+20727|Una lezione individuale da una leggenda. L'attributo del tuo focus d'allenamento sale di +1 per sempre.
+20730|Festa di Capodanno
+20731|Fuochi d'artificio sulla terrazza più bella della città e il nuovo anno con i tuoi cari.
+20732|Notte delle Stelle, tavolo VIP
+20733|Tappeto rosso, ospiti famosi e tutte le telecamere su di te.
+20734|Attributo
+20735|Vivila
+20736|Esperienze
+20737|Esperienze Star
+20738|Momenti che puoi vivere solo con i token.
+20739|Ottieni token
+20740|I token settimanali si rinnovano ogni settimana di gioco. I token acquistati restano per sempre.
+20743|Sei già al massimo in questo attributo
+20744|Token insufficienti
+20745|Ti servono altri {n} token.
+20746|Gioca una settimana
+20747|Spendi 2 Star Token
+20748|Visita un locale in città
+20749|Apri 3 app sul telefono
+20750|Vivi un'Esperienza Star
+20751|Missioni giornaliere
+20752|Missioni di oggi
+20753|Completa tutte e tre le missioni per +1 token extra. Le missioni si rinnovano ogni giorno.
+20756|{n}/3 completate
+20757|Premio: Star Token
+20758|Premio pronto
+20759|Il tuo regalo di Capodanno: 3 Star Token e +10 di morale.
+20760|Puoi usare i tuoi token nell'app Esperienze o in città.
+20761|Il tuo regalo di Capodanno è pronto
+20762|Aprilo e ricevi 3 Star Token
+20763|Un tifoso ti ha riconosciuto!
+20764|Ehi, facciamo un selfie? I miei amici non ci crederanno!
+20767|Fai un selfie
+20768|Richiesta di autografo
+20769|Mi firmi la maglia? Tifo per questo club da quando ero bambino.
+20772|Un piccolo tifoso
+20773|Un bambino ti corre incontro: "Da grande sarò come te!"
+20774|Mostra qualche numero col pallone
+20775|Chiacchierata
+20776|Il tuo gol nell'ultima partita era fantastico! Pensi che vinceremo il campionato quest'anno?
+20779|Fai due chiacchiere
+20780|Tifoso rivale
+20781|Cos'era quella partita di ieri? Vabbè, facciamo comunque una foto!
+20784|Riderci su e posare per la foto
+20785|Declinare con gentilezza
+20786|Fatto questa settimana
+20787|Fatto questa stagione
+20788|Fama richiesta
+20789|Prima partita ufficiale
+20790|Gioca una partita ufficiale.
+20791|Segna il tuo primo gol.
+20792|50 gol
+20793|Raggiungi 50 gol in carriera.
+20794|Primo trofeo
+20795|Alza un trofeo.
+20826|Fama
+20796|Volto noto
+20797|Porta la tua fama a 25.
+20798|Porta la tua fama a 60.
+20799|Vieni eletto migliore in campo 5 volte.
+20827|Maglia della nazionale
+20801|Gioca in nazionale.
+20802|Vita
+20803|Amore
+20804|Inizia una relazione.
+20805|Matrimonio
+20806|Sposati.
+20807|Primo selfie
+20808|Fatti una foto con un tifoso.
+20809|Vivi un'Esperienza Star.
+20810|Città
+20811|Esplora la città
+20812|Visita 3 locali diversi.
+20813|Habitué della città
+20814|Visita 8 locali diversi.
+20815|Lezione da una leggenda
+20816|Allenati con un allenatore leggendario.
+20817|Capodanno
+20818|Festeggia il Capodanno.
+20819|Nuovo ricordo nel tuo album
+20820|Premio riscattato
+20821|Riscuoti il premio
+20822|Premio del set
+20823|Album
+20824|Album dei ricordi
+20825|Qui si raccolgono i momenti indimenticabili della tua carriera.

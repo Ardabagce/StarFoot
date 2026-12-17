@@ -20,7 +20,7 @@ const Album = (() => {
       { k: 'goal50', n: '50 gol', h: 'Kariyerinde 50 gole ulaş.', ok: (p) => (tot(p).goals || 0) >= 50 },
       { k: 'cup', n: 'İlk kupa', h: 'Bir kupa kaldır.', ok: (p) => Array.isArray(p.trophies) && p.trophies.length >= 1 },
     ] },
-    { k: 'star', n: 'Yıldız', c: ['#ffb300', '#e65100'], cards: [
+    { k: 'star', n: 'Şöhret', c: ['#ffb300', '#e65100'], cards: [
       { k: 'known', n: 'Tanınan yüz', h: 'Ününü 25’e çıkar.', ok: (p) => (p.fame || 0) >= 25 },
       { k: 'icon', n: 'Şehrin yıldızı', h: 'Ününü 60’a çıkar.', ok: (p) => (p.fame || 0) >= 60 },
       { k: 'motm', n: 'Maçın adamı', h: '5 kez maçın adamı seçil.', ok: (p) => (tot(p).motm || 0) >= 5 },

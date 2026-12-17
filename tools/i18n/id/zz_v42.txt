@@ -1048,3 +1048,102 @@
 20707|Jalan pagi sangat baik untukku.
 20708|Hari ini aku merasa sangat bersemangat.
 20709|Akhir-akhir ini kita jarang bicara. Bisa luangkan waktu sedikit lebih banyak?
+20712|{n} hari
+20713|Berakhir dalam
+20714|Kunjungi sekolah sepak bola anak
+20715|Latihan bersama pemain cilik, tanda tangan, dan banyak foto.
+20716|Di belakang panggung konser
+20717|Ngobrol di belakang panggung dengan artis favoritmu dan semalam di depan panggung.
+20718|Makan malam bersama koki terkenal
+20719|Menu khusus untukmu di restoran terbaik di kota.
+20720|Hari pemulihan pribadi
+20721|Fisioterapi, krioterapi, dan tidur panjang. Kalau cedera, pemulihanmu lebih cepat.
+20724|Sesi pribadi dengan analis
+20725|Kalian menonton laga-lagamu bingkai demi bingkai dan memahami rencana pelatih bersama.
+20726|Latihan pribadi dengan pelatih legendaris
+20727|Pelajaran pribadi dari seorang legenda. Atribut fokus latihanmu naik +1 secara permanen.
+20730|Pesta malam Tahun Baru
+20731|Kembang api di teras terindah di kota dan tahun baru bersama orang tersayang.
+20732|Malam Para Bintang, meja VIP
+20733|Karpet merah, tamu terkenal, dan semua kamera tertuju padamu.
+20734|Atribut
+20735|Jalani
+20736|Pengalaman
+20737|Pengalaman Bintang
+20738|Momen yang hanya bisa dijalani dengan token.
+20739|Dapatkan token
+20740|Token mingguanmu diperbarui setiap minggu permainan. Token yang kamu beli bersifat permanen.
+20743|Kamu sudah di puncak untuk atribut ini
+20744|Token tidak cukup
+20745|Kamu butuh {n} token lagi.
+20746|Mainkan satu minggu
+20747|Gunakan 2 Star Token
+20748|Kunjungi satu tempat di kota
+20749|Buka 3 aplikasi di ponsel
+20750|Jalani satu Pengalaman Bintang
+20751|Misi harian
+20752|Misi hari ini
+20753|Selesaikan ketiga misi untuk +1 token tambahan. Misi diperbarui setiap hari.
+20756|{n}/3 selesai
+20757|Hadiah: Star Token
+20758|Hadiah siap
+20759|Hadiah Tahun Barumu: 3 Star Token dan +10 moral.
+20760|Kamu bisa memakai token di aplikasi Pengalaman atau di kota.
+20761|Hadiah Tahun Barumu sudah siap
+20762|Buka dan dapatkan 3 Star Token
+20763|Seorang fans mengenalimu!
+20764|Hei, boleh selfie? Teman-temanku pasti nggak percaya!
+20767|Ambil selfie
+20768|Permintaan tanda tangan
+20769|Bisa tanda tangani jerseyku? Aku dukung klub ini sejak kecil.
+20772|Penggemar cilik
+20773|Seorang anak berlari ke arahmu: "Kalau besar nanti, aku mau jadi sepertimu!"
+20774|Tunjukkan beberapa trik bola
+20775|Ngobrol
+20776|Golmu di laga terakhir keren banget! Menurutmu kita juara musim ini?
+20779|Ngobrol sebentar
+20780|Fans rival
+20781|Kenapa sih laga kemarin? Ya sudah, tetap foto bareng yuk!
+20784|Tertawa dan berfoto
+20785|Tolak dengan sopan
+20786|Sudah minggu ini
+20787|Sudah musim ini
+20788|Butuh ketenaran
+20789|Laga resmi pertama
+20790|Main di laga resmi.
+20791|Cetak gol pertamamu.
+20792|50 gol
+20793|Capai 50 gol sepanjang karier.
+20794|Trofi pertama
+20795|Angkat sebuah trofi.
+20826|Ketenaran
+20796|Wajah dikenal
+20797|Naikkan ketenaranmu ke 25.
+20798|Naikkan ketenaranmu ke 60.
+20799|Jadi pemain terbaik laga 5 kali.
+20827|Jersey timnas
+20801|Bermain untuk tim nasional.
+20802|Hidup
+20803|Cinta
+20804|Mulai sebuah hubungan.
+20805|Pernikahan
+20806|Menikahlah.
+20807|Selfie pertama
+20808|Berfoto dengan seorang fans.
+20809|Jalani satu Pengalaman Bintang.
+20810|Kota
+20811|Jelajahi kota
+20812|Kunjungi 3 tempat berbeda.
+20813|Pelanggan setia kota
+20814|Kunjungi 8 tempat berbeda.
+20815|Pelajaran dari legenda
+20816|Berlatih dengan pelatih legendaris.
+20817|Tahun Baru
+20818|Rayakan malam Tahun Baru.
+20819|Kenangan baru di albummu
+20820|Hadiah diklaim
+20821|Klaim hadiah
+20822|Hadiah set
+20823|Album
+20824|Album Kenangan
+20825|Momen tak terlupakan dalam kariermu terkumpul di sini.
