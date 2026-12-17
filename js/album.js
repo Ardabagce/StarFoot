@@ -66,6 +66,7 @@ const Album = (() => {
     cl[sk] = 1; try { localStorage.setItem(CL, JSON.stringify(cl)); } catch (e) { return false; }
     Tokens.addGift(PRIZE);
     try { Premium.track('album_set', { set: sk }); } catch (e) { /* yok */ }
+    try { if (typeof Review !== 'undefined' && Review.maybe) Review.maybe(1500); } catch (e) { /* yok */ }
     try { if (Tokens.refreshUI) Tokens.refreshUI(); } catch (e) { /* yok */ }
     try { Game.save(); } catch (e) { /* yok */ }
     return true;

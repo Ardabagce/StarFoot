@@ -1,7 +1,7 @@
 // Günlük Yıldız Token (yalnız bu sürümle gelen YENİ oyuncular): haftalık hak oyun haftası yerine gerçek günde yenilenir.
 //  • Kimin yeni olduğu: tanıtım (js/onboarding.js) yeni oyuncuyu doğrulayıp 'done'/'skipped' olarak işaretlediği an 'sf_tokmode' = 'd'.
 //    Eski oyuncular ('old' ya da hiç işaretsiz) eski haftalık sistemde kalır. Karar bir kez verilir ve yedeklenen kayıtla birlikte saklanır.
-//  • Uzaktan ayar (yalnız bu sistem için): starfoot.bagce.dev/cfg/tok.json. Okunamazsa son bilinen ayar, o da yoksa aşağıdaki varsayılan.
+//  • Uzaktan ayar (yalnız bu sistem için): starfoot.vercel.app/cfg/tok.json. Okunamazsa son bilinen ayar, o da yoksa aşağıdaki varsayılan.
 //    Açılışı hiç bekletmez (3 sn zaman aşımı, arka planda); değerler güvenli aralıklara sıkıştırılır, bozuk dosya yok sayılır.
 //  • Satın alınan ve hediye tokenlere, satın alma akışına dokunmaz; yalnız haftalık/günlük hakkı ve reklam hakkını belirler.
 const TokMode = (() => {
@@ -26,9 +26,10 @@ const TokMode = (() => {
   }
   const cohort = () => { try { return localStorage.getItem(K) === 'd'; } catch (e) { return false; } };
   const on = () => cohort() && cfg().daily;
+  // Vercel projesinin kendi adresi (bagce.dev başka sunucuda); dosya: depodaki cfg/tok.json
   const url = () => {
-    try { if (/(^|\.)bagce\.dev$/.test(location.hostname)) return '/cfg/tok.json'; } catch (e) { /* yok */ }
-    return 'https://starfoot.bagce.dev/cfg/tok.json';
+    try { if (location.hostname === 'starfoot.vercel.app') return '/cfg/tok.json'; } catch (e) { /* yok */ }
+    return 'https://starfoot.vercel.app/cfg/tok.json';
   };
   let busy = false;
   function pull(force) {

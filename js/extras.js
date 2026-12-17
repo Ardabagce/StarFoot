@@ -273,27 +273,39 @@ const Loot = {
 // (Reklamla gelen yeni oyuncu en heyecanlı olduğu ilk gün de sorulabilsin diye bekleme bir gün değil yarım saat.)
 const Review = {
   KEY: 'sf_review',
+  GAP: 7, // gün: iki istek arası (pencereyi gösterip göstermemeye Apple/Google karar verir; Apple yılda en fazla 3 kez gösterir)
   plugin() {
     const C = window.Capacitor;
     if (!C || !C.isNativePlatform || !C.isNativePlatform() || !['ios', 'android'].includes(C.getPlatform())) return null;
     try { return C.registerPlugin ? C.registerPlugin('StarfootReview') : C.Plugins.StarfootReview; } catch (e) { return null; }
   },
+  read() { try { const v = JSON.parse(localStorage.getItem(Review.KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } },
+  // güzel anlarda çağrılır: ilk açılıştan 20 dk sonra, en az ikinci oturumda ve son istekten 7 gün sonra
   maybe(delay = 1800) {
     const pl = Review.plugin();
     if (!pl) return;
-    let st = {};
-    try { st = JSON.parse(localStorage.getItem(Review.KEY) || '{}'); } catch (e) {}
+    const st = Review.read();
     const now = Date.now(), day = 864e5;
     if (!st.first) { st.first = now; try { localStorage.setItem(Review.KEY, JSON.stringify(st)); } catch (e) {} return; }
-    if (now - st.first < 30 * 60e3 || (st.last && now - st.last < 30 * day)) return;
+    if (now - st.first < 20 * 60e3 || (st.n || 1) < 2 || (st.last && now - st.last < Review.GAP * day)) return;
     st.last = now;
     try { localStorage.setItem(Review.KEY, JSON.stringify(st)); } catch (e) {}
     setTimeout(() => { try { pl.request().catch(() => {}); } catch (e) {} }, delay);
   },
-  // ilk açılış zamanını kaydeder (ilk gün istenmez)
-  init() { try { if (!localStorage.getItem(Review.KEY)) localStorage.setItem(Review.KEY, JSON.stringify({ first: Date.now() })); } catch (e) {} },
+  // ilk açılış zamanını ve oturum sayısını kaydeder (30 dk'dan uzun aradan sonra açılış yeni oturum sayılır)
+  init() {
+    try {
+      const st = Review.read(), now = Date.now();
+      if (!st.first) st.first = now;
+      if (!st.n) st.n = 1;
+      else if (st.open && now - st.open > 30 * 60e3) st.n += 1;
+      st.open = now;
+      localStorage.setItem(Review.KEY, JSON.stringify(st));
+    } catch (e) {}
+  },
 };
 Review.init();
+try { document.addEventListener('visibilitychange', () => { if (!document.hidden) Review.init(); }); } catch (e) { /* yok */ }
 
 // ---------- Reklam ----------
 // Android uygulamasında js/admob.js gerçek AdMob reklamını gösterir (window.StarfootAds).
