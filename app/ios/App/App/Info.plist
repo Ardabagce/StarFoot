@@ -18,6 +18,7 @@
 		<string>id</string>
 		<string>ar</string>
 		<string>ja</string>
+		<string>zh-Hans</string>
 	</array>
 	<key>CFBundleDisplayName</key>
         <string>StarFoot</string>

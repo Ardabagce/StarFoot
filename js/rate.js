@@ -1,5 +1,6 @@
 // "Bu oyunu değerlendir" penceresi için ek güzel anlar (Review.maybe kendi aralık/oturum sınırlarını uygular; pencere hiç zorlanmaz).
-//  • ilk profesyonel sözleşme (madalya 'pro') • satın alma sonrası teşekkür ekranı • Anı Albümü'nde set ödülü
+//  • ilk profesyonel sözleşme (madalya 'pro') • Anı Albümü'nde set ödülü
+//  • satın almadan hemen sonra, kaybedilen maçtan ya da reklamdan sonra istenmez
 //  • Yıldız Hayatı seviye atlama • sezonu ilk 3'te bitirme (altyapı hariç)
 (() => {
   const ask = (ms) => { try { if (typeof Review !== 'undefined' && Review.maybe) Review.maybe(ms); } catch (e) { /* yok */ } };
@@ -9,13 +10,6 @@
         const f = Ach.check;
         Ach.check = function () { const got = f.apply(this, arguments); try { if (Array.isArray(got) && got.some((a) => a && a.id === 'pro')) ask(3000); } catch (e) { /* yok */ } return got; };
         Ach.check.__rt = 1;
-      }
-    } catch (e) { /* yok */ }
-    try {
-      if (typeof Paywall !== 'undefined' && Paywall.thanks && !Paywall.thanks.__rt) {
-        const f = Paywall.thanks;
-        Paywall.thanks = function () { const r = f.apply(this, arguments); ask(3500); return r; };
-        Paywall.thanks.__rt = 1;
       }
     } catch (e) { /* yok */ }
     try {
