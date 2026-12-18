@@ -13,10 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/aso/rank.py
+      - run: python3 tools/aso/to_csv.py
       - run: |
           git config user.name "aso-bot"
           git config user.email "aso-bot@users.noreply.github.com"
-          git add store/aso/ranks.json
+          git add store/aso/ranks.json store/aso/keywords.csv store/aso/charts.csv
           git diff --cached --quiet && exit 0
           git commit -m "ASO sıraları $(date -u +%F) [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
