@@ -110,6 +110,7 @@
    "purpose": "APPROPRIATE_FOR_ALL_USERS",
    "priority": "HIGH",
    "purchase": "NO_COST_ASSOCIATED",
+   "deepLink": "starfoot://places",
    "publishStart": "2026-12-20T09:00:00Z",
    "eventStart": "2026-12-20T09:00:00Z",
    "eventEnd": "2027-01-07T21:00:00Z",
