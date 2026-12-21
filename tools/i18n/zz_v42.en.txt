@@ -1199,4 +1199,10 @@
 20895|Leagues have 20 players. Every Monday the top 3 go up and the bottom 3 go down.
 20898|A match has 5 chances: open play, through the defence, free kick, close range and penalty.
 20899|Your opponent is a real player from your league; you both play exactly the same chances.
+20900|Online
+20901|League table
+20902|Promotion zone
+20903|Relegation zone
+20904|Finish top 3 to move up
+20905|Top league! Win your group to claim the reward
 19306|Villa with garden

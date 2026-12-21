@@ -1199,3 +1199,9 @@
 20895|Ligen haben 20 Spieler. Jeden Montag steigen die ersten 3 auf und die letzten 3 ab.
 20898|Ein Spiel hat 5 Chancen: offenes Spiel, durch die Abwehr, Freistoß, kurze Distanz und Elfmeter.
 20899|Dein Gegner ist ein echter Spieler aus deiner Liga; ihr spielt beide genau dieselben Chancen.
+20900|Online
+20901|Tabelle
+20902|Aufstieg
+20903|Abstieg
+20904|Werde Top 3 und steig auf
+20905|Höchste Liga! Gewinne deine Gruppe und hol dir die Belohnung

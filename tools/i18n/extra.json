@@ -15454,5 +15454,11 @@
  "Her hafta ilk 3 üst lige çıkar, son 3 alta düşer. Grup birincisine ligine göre hediye token.": "Each week the top 3 go up and the bottom 3 go down. The group winner gets gift tokens based on their league.",
  "Ligler 20 kişiliktir. Her pazartesi ilk 3 üst lige çıkar, son 3 alta düşer.": "Leagues have 20 players. Every Monday the top 3 go up and the bottom 3 go down.",
  "Maç 5 pozisyondan oluşur: açık alan, savunma arası, serbest vuruş, yakın mesafe ve penaltı.": "A match has 5 chances: open play, through the defence, free kick, close range and penalty.",
- "Rakibin aynı ligdeki gerçek bir oyuncudur; ikiniz birebir aynı pozisyonları oynarsınız.": "Your opponent is a real player from your league; you both play exactly the same chances."
+ "Rakibin aynı ligdeki gerçek bir oyuncudur; ikiniz birebir aynı pozisyonları oynarsınız.": "Your opponent is a real player from your league; you both play exactly the same chances.",
+ "Online": "Online",
+ "Lig tablosu": "League table",
+ "Yükselme": "Promotion zone",
+ "Düşme": "Relegation zone",
+ "İlk 3'e gir, üst lige çık": "Finish top 3 to move up",
+ "Zirvedesin! Grubunda birinci ol, ödülü kap": "Top league! Win your group to claim the reward"
 }

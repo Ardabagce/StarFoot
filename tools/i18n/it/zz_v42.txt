@@ -1199,3 +1199,9 @@
 20895|Le leghe hanno 20 giocatori. Ogni lunedì i primi 3 salgono e gli ultimi 3 scendono.
 20898|Una partita ha 5 occasioni: gioco aperto, tra i difensori, punizione, distanza ravvicinata e rigore.
 20899|Il tuo avversario è un giocatore reale della tua lega; giocate entrambi esattamente le stesse occasioni.
+20900|Online
+20901|Classifica
+20902|Promozione
+20903|Retrocessione
+20904|Chiudi tra i primi 3 per salire
+20905|Lega massima! Vinci il tuo gruppo e prendi il premio

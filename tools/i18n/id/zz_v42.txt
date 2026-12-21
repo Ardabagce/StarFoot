@@ -1199,3 +1199,9 @@
 20895|Setiap liga berisi 20 pemain. Setiap Senin 3 teratas naik dan 3 terbawah turun.
 20898|Satu pertandingan berisi 5 peluang: permainan terbuka, menembus bek, tendangan bebas, jarak dekat, dan penalti.
 20899|Lawanmu adalah pemain sungguhan dari ligamu; kalian memainkan peluang yang persis sama.
+20900|Online
+20901|Klasemen
+20902|Promosi
+20903|Degradasi
+20904|Finis di 3 besar untuk naik
+20905|Liga tertinggi! Juarai grupmu dan raih hadiahnya

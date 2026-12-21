@@ -1199,3 +1199,9 @@
 20895|Las ligas tienen 20 jugadores. Cada lunes los 3 primeros suben y los 3 últimos bajan.
 20898|Un partido tiene 5 ocasiones: juego abierto, entre la defensa, tiro libre, corta distancia y penalti.
 20899|Tu rival es un jugador real de tu liga; los dos jugáis exactamente las mismas ocasiones.
+20900|En línea
+20901|Clasificación
+20902|Ascenso
+20903|Descenso
+20904|Termina entre los 3 primeros para subir
+20905|¡Liga máxima! Gana tu grupo y llévate el premio

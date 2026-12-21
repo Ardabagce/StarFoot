@@ -1199,3 +1199,9 @@
 20895|Les ligues comptent 20 joueurs. Chaque lundi, les 3 premiers montent et les 3 derniers descendent.
 20898|Un match compte 5 occasions : jeu ouvert, entre les défenseurs, coup franc, à bout portant et penalty.
 20899|Ton adversaire est un vrai joueur de ta ligue ; vous jouez tous les deux exactement les mêmes occasions.
+20900|En ligne
+20901|Classement
+20902|Montée
+20903|Relégation
+20904|Finis dans le top 3 pour monter
+20905|Ligue suprême ! Gagne ton groupe pour décrocher la récompense

@@ -70,25 +70,55 @@ const Duel = (() => {
     const q = p.length === 3 && p.every((x) => x && x.length <= 3) ? p : ['G', 'B', 'M'];
     return res === 'W' ? q[0] : res === 'L' ? q[2] : q[1];
   }
+  // lig arması (SVG): Amatör bronz · Profesyonel gümüş · Yıldız altın · Efsane mor-elmas
+  const METAL = [['#f3c08f', '#b06a33', '#5c2f12'], ['#f4f8fc', '#a9b6c8', '#4b5870'], ['#fff1a6', '#e5b22b', '#7a5208'], ['#f2d6ff', '#a45cf0', '#3a1170']];
+  let emN = 0;
+  function emblem(t, size, mode) {
+    t = Math.max(0, Math.min(3, t | 0)); const m = METAL[t], id = 'ttkg' + (emN++);
+    const star = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="url(#${id}s)"/>`; };
+    const mark = t === 0 ? star(50, 56, 17) : t === 1 ? star(38, 58, 12) + star(62, 58, 12) : t === 2 ? star(50, 46, 12) + star(33, 66, 10) + star(67, 66, 10)
+      : `<path d="M28 66 L24 40 L38 52 L50 32 L62 52 L76 40 L72 66 Z" fill="url(#${id}s)"/><circle cx="50" cy="76" r="5" fill="#7ff3ff"/>`;
+    return `<svg class="ttk-em ttk-m${t}${mode ? ' ' + mode : ''}" viewBox="0 0 100 112" width="${size}" height="${Math.round(size * 1.12)}" aria-hidden="true"><defs>
+      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
+      <linearGradient id="${id}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2240"/><stop offset="1" stop-color="#070b18"/></linearGradient>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${m[0]}"/></linearGradient></defs>
+      <path d="M50 3 L94 17 V52 C94 82 72 100 50 109 C28 100 6 82 6 52 V17 Z" fill="url(#${id})"/>
+      <path d="M50 12 L85 23 V52 C85 76 68 91 50 99 C32 91 15 76 15 52 V23 Z" fill="url(#${id}i)"/>
+      <path d="M50 12 L85 23 V34 C70 28 30 28 15 34 V23 Z" fill="#fff" opacity=".08"/>${mark}</svg>`;
+  }
   function left(t) {
     const ms = Math.max(0, t - Date.now()), d = Math.floor(ms / 864e5), h = Math.ceil(ms / 36e5);
     return d >= 2 ? `${d} ${T2('gün')}` : h >= 2 ? `${h} ${T2('saat')}` : T2('Son saat');
   }
-  function viewHtml(L, inbox) {
-    const cost = st.cost, can = st.today < st.max && cost != null;
+  const myIdx = (L) => (L && L.rows ? L.rows.findIndex((r) => r.me) : -1);
+  // yükselme yolu: dört arma; bulunduğun lig parlar, üsttekiler kilitli
+  function ladderHtml(t) {
+    const items = TIER.map((_, i) => `<div class="ttk-step${i === t ? ' now' : i > t ? ' lock' : ' done'}">${emblem(i, i === t ? 46 : 34, i > t ? 'lock' : '')}<small>${esc(tn(i))}</small></div>`).join('<i class="ttk-link"></i>');
+    const tip = t < 3 ? T2("İlk 3'e gir, üst lige çık") : T2('Zirvedesin! Grubunda birinci ol, ödülü kap');
+    return `<div class="ttk-ladder"><div class="ttk-steps">${items}</div><p>${esc(tip)}</p></div>`;
+  }
+  function tableHtml(L) {
+    const n = L.rows.length, reward = [2, 4, 8, 10][L.tier] || 0;
     const rows = L.rows.map((r, i) => {
-      const n = L.rows.length, zone = i < L.up ? 'up' : (L.down && i >= n - L.down && n >= 4) ? 'down' : '';
-      return `<tr class="${r.me ? 'me' : ''} ${zone}"><td>${i + 1}</td><td><i style="background:${esc(r.c1 || '#888')}"></i>${flag(r.nat)}${esc(r.nm)}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
+      const zone = i < L.up ? 'up' : (L.down && i >= n - L.down && n >= 4) ? 'down' : '';
+      const cut = (i === L.up - 1 && n > L.up) ? ' cut-up' : (L.down && n >= 4 && i === n - L.down - 1) ? ' cut-down' : '';
+      const rank = i === 0 ? `<span class="ttk-cup" data-emo>🏆</span>` : `${i + 1}`;
+      return `<tr class="${r.me ? 'me' : ''} ${zone}${cut}"><td class="ttk-rk">${rank}</td><td class="ttk-pl"><i style="background:${esc(r.c1 || '#888')}"></i>${flag(r.nat)}<span>${esc(r.nm)}</span>${i === 0 && reward ? `<em class="ttk-gift">+${reward} ⭐</em>` : ''}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
     }).join('');
-    const rw = st.reward ? `<div class="ttk-rw"><div><b>${esc(T2('Haftalık ödül'))}</b><small>${esc(tn(st.reward.tier))} · ${st.reward.moved > 0 ? esc(T2('Üst lige yükseldin!')) : st.reward.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small></div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Ödülü al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
+    return `<div class="ttk-box"><div class="ttk-box-h"><b>${esc(T2('Lig tablosu'))}</b><span class="ttk-key">${L.up ? `<i class="up"></i>${esc(T2('Yükselme'))}` : ''}${L.down ? `<i class="down"></i>${esc(T2('Düşme'))}` : ''}</span></div>
+      <div class="ttk-tw"><table class="ttk-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('Maç'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('puan'))}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+  function viewHtml(L, inbox, withHero) {
+    const cost = st.cost, can = st.today < st.max && cost != null, mi = myIdx(L);
+    const rw = st.reward ? `<div class="ttk-rw">${emblem(st.reward.tier, 34)}<div><b>${esc(T2('Haftalık ödül'))}</b><small>${esc(tn(st.reward.tier))} · ${st.reward.moved > 0 ? esc(T2('Üst lige yükseldin!')) : st.reward.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small></div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Ödülü al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
     const ib = (inbox || []).length ? `<div class="ttk-ib"><b>${esc(T2('Senin kaydınla oynananlar'))}</b>${inbox.slice(0, 5).map((x) => `<div class="ttk-ibr ${x.res}"><span>${flag(x.nat)}${esc(x.nm)}</span><span>${x.mine} – ${x.theirs}</span><em>${esc(T2(x.res === 'W' ? 'Kazandın!' : x.res === 'L' ? 'Kaybettin' : 'Berabere'))}</em></div>`).join('')}</div>` : '';
-    return `${rw}
-      <div class="ttk-head"><div><b>${esc(tn(L.tier))} ${L.grp}</b><small>${esc(T2('Lig bitimine'))}: ${esc(left(L.weekEnd))}</small></div><div class="ttk-day">${st.today}/${st.max}<small>${esc(T2('bugün'))}</small></div></div>
-      <button class="btn btn-big ttk-play" data-duel="play" type="button"${can ? '' : ' disabled'}>${can ? `${esc(T2('Maç yap'))} · ${cost} ⭐` : esc(T2('Bugünkü maçların bitti'))}</button>
-      <p class="ttk-note">${esc(T2('Aynı ligdeki gerçek bir oyuncunun aynı 5 pozisyondaki oyununa karşı oynarsın. Gol 50, köşeye yakınlık 30, hız 20 puan.'))}</p>
-      ${ib}
-      <div class="ttk-tw"><table class="ttk-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('Maç'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('puan'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="ttk-note">${esc(T2('Her hafta ilk 3 üst lige çıkar, son 3 alta düşer. Grup birincisine ligine göre hediye token.'))}</p>`;
+    const hero = `<div class="ttk-hero ttk-m${L.tier}"><div class="ttk-beams"></div>${emblem(L.tier, 92, 'big')}
+      <div class="ttk-hero-t"><small>${esc(T2('Teke Tek'))} · ${esc(T2('Arena'))}</small><b>${esc(tn(L.tier))} ${L.grp}</b>
+      <div class="ttk-pills"><span class="ttk-pill">⏱ ${esc(T2('Lig bitimine'))}: ${esc(left(L.weekEnd))}</span>${mi >= 0 ? `<span class="ttk-pill rk">${esc(T2('Sıran'))} #${mi + 1}/${L.rows.length}</span>` : ''}</div></div></div>`;
+    const playBox = `<div class="ttk-playbox"><div class="ttk-day"><b>${st.today}/${st.max}</b><small>${esc(T2('bugün'))}</small></div>
+      <button class="btn btn-big ttk-play${can ? '' : ' off'}" data-duel="play" type="button"${can ? '' : ' disabled'}>${can ? `<span>${esc(T2('Maç yap'))}</span><em>${cost} ⭐</em>` : esc(T2('Bugünkü maçların bitti'))}</button></div>`;
+    const mine = mi >= 8 ? `<div class="ttk-mine"><span>${esc(T2('Sen'))}</span><b>#${mi + 1}</b><span>${L.rows[mi].pts} ${esc(T2('puan'))}</span></div>` : '';
+    return `${withHero === false ? '' : hero}${rw}${playBox}${ib}${ladderHtml(L.tier)}${tableHtml(L)}${mine}`;
   }
   async function load() {
     if (document.querySelector('#duel-page:not(.hidden)')) return page();
@@ -129,6 +159,7 @@ const Duel = (() => {
   const getCur = () => { try { return JSON.parse(localStorage.getItem(CUR) || 'null'); } catch (e) { return null; } };
   // yarıda kalan maç (uygulama kapandı ya da bağlantı koptu): oynanan şutlarla bitir
   async function resume() {
+    if (busy) return; // bu oturumda oynanan maç yarım sayılmaz
     const c = getCur();
     if (!c || !c.mid) return;
     try { const r = await call('finish', { mid: c.mid, rounds: c.rounds || [] }); saveCur(null); if (r && r.res) Game.toast(`${T2('Yarım kalan Teke Tek maçı tamamlandı')}: ${r.my} – ${r.opp}`, r.res === 'W' ? 'good' : ''); } catch (e) { if (e && e.code === 'no_match') saveCur(null); }
@@ -137,6 +168,31 @@ const Duel = (() => {
     let el = document.getElementById('duel-ov');
     if (!el) { el = document.createElement('div'); el.id = 'duel-ov'; el.className = 'mt-moment drill hidden'; document.body.appendChild(el); }
     return el;
+  }
+  const calm = () => { try { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  // maç öncesi VS girişi: iki kart karşılıklı kayar
+  function vs(el, m) {
+    const me = card(), t = st && st.tier != null ? st.tier : m.tier;
+    const side = (cls, o, tier, extra) => `<div class="ttk-vs-c ${cls} ttk-m${tier}"><b class="o">${o.ovr}</b>${emblem(tier, 44)}<span class="n">${flag(o.nat)}${esc(o.nm || '?')}</span><small>${esc(tn(tier))}${extra || ''}</small></div>`;
+    const box = document.createElement('div');
+    box.className = 'ttk-vs';
+    box.innerHTML = `<div class="ttk-beams"></div>${side('l', me, t)}<div class="ttk-vs-x">VS</div>${side('r', m.opp || {}, m.tier, m.opp && m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : '')}`;
+    el.appendChild(box);
+    return new Promise((res) => setTimeout(() => { box.classList.add('out'); setTimeout(() => { box.remove(); res(); }, calm() ? 0 : 260); }, calm() ? 1100 : 2300));
+  }
+  async function rankNow() {
+    try { const L = await Promise.race([call('league'), new Promise((_, rj) => setTimeout(() => rj(new Error('t')), 5000))]); const i = myIdx(L); return i >= 0 ? i + 1 : 0; } catch (e) { return 0; }
+  }
+  function resultHtml(res, m, rounds, before, after) {
+    const pts = res.res === 'W' ? 3 : res.res === 'D' ? 1 : 0, oppNm = m.opp && m.opp.nm ? m.opp.nm : '?';
+    const rows = rounds.map((r, i) => { const o = (m.oppRounds[i] || {}).s || 0; return `<div class="ttk-rr" style="animation-delay:${(0.35 + i * 0.22).toFixed(2)}s"><span>${i + 1}</span><b class="${r.s > o ? 'win' : ''}">${r.s}</b><i></i><b class="${o > r.s ? 'win' : ''}">${o}</b></div>`; }).join('');
+    const mv = before && after ? (after < before ? `<span class="ttk-mv up">▲ ${before}. → ${after}.</span>` : after > before ? `<span class="ttk-mv down">▼ ${before}. → ${after}.</span>` : `<span class="ttk-mv">${after}.</span>`) : '';
+    const cf = res.res === 'W' && !calm() ? `<div class="ttk-cf">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7 + 3) % 100}%;animation-delay:${(i % 7) * 0.12}s"></i>`).join('')}</div>` : '';
+    return `<div class="ttk-result ${res.res}">${cf}<div class="ev-tag">${esc(T2('Teke Tek'))}</div>
+      <h2>${esc(T2(res.res === 'W' ? 'Kazandın!' : res.res === 'L' ? 'Kaybettin' : 'Berabere'))}</h2>
+      <div class="ttk-score"><div><small>${esc(T2('Sen'))}</small><b>${res.my}</b></div><span>–</span><div><small>${flag(m.opp && m.opp.nat)}${esc(oppNm)}</small><b>${res.opp}</b></div></div>
+      <div class="ttk-rrs">${rows}</div>
+      <div class="ttk-gain"><b>+${pts} ${esc(T2('puan'))}</b>${mv}</div></div>`;
   }
   async function play() {
     if (busy || !st || !on()) return;
@@ -170,6 +226,7 @@ const Duel = (() => {
       <div class="mm-tt"><div class="mm-title"><span id="ttk-me">0</span> – <span id="ttk-op">0</span></div><div class="mm-desc" id="ttk-desc">${esc(T2('Sen'))} · ${flag(m.opp.nat)}${esc(oppNm)} (${m.opp.ovr})${m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : ''}</div></div></div>
       <div class="dr-host" id="ttk-host"></div>`;
     el.classList.remove('hidden');
+    if (!cur.rounds.length) await vs(el, m);
     let me = cur.rounds.reduce((a, r) => a + r.s, 0), op = 0;
     try {
       const stt = Player.effStats(p), skill = SKILL[m.tier] || 0.3;
@@ -200,12 +257,9 @@ const Duel = (() => {
     if (res) {
       saveCur(null);
       track('duel_end', { res: res.res, my: res.my, opp: res.opp, tier: m.tier });
-      const pts = res.res === 'W' ? 3 : res.res === 'D' ? 1 : 0;
-      const rows = cur.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${r.s}</td><td>${(m.oppRounds[i] || {}).s || 0}</td></tr>`).join('');
-      Game.modal(`<div class="ev-tag">${esc(T2('Teke Tek'))}</div><h2>${esc(T2(res.res === 'W' ? 'Kazandın!' : res.res === 'L' ? 'Kaybettin' : 'Berabere'))}</h2>
-        <p class="ttk-res"><b>${res.my}</b> – <b>${res.opp}</b> · ${flag(m.opp && m.opp.nat)}${esc(oppNm)}</p>
-        <div class="ttk-tw"><table class="ttk-t sm"><thead><tr><th>#</th><th>${esc(T2('Sen'))}</th><th>${esc(T2('Rakip'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="muted">+${pts} ${esc(T2('puan'))}</p>`, [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
+      const before = st && st.rank ? st.rank : 0, after = before ? await rankNow() : 0;
+      if (after && st) st.rank = after;
+      Game.modal(resultHtml(res, m, cur.rounds, before, after), [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
     } else {
       Game.toast(T2('Sonuç gönderilemedi; bağlantı gelince otomatik tamamlanacak.'), 'bad');
     }
@@ -224,22 +278,23 @@ const Duel = (() => {
   const LAST = 'sf_duel_last'; // son bilinen özet (internetsiz ana menü kartı için)
   const form = (list) => (list || []).slice(0, 5).map((m) => `<i class="ttk-f ${m.res}">${esc(letter(m.res))}</i>`).join('');
   function pct(a, b) { return b ? Math.round((100 * a) / b) : 0; }
-  function cardHtml(me) {
+  function cardHtml(me, rank, total) {
     const p = P(), c = (Game.club && Game.club()) || {};
-    const c1 = me.c1 || c.c1 || '#1f6feb', c2 = me.c2 || c.c2 || '#ffffff';
+    const c1 = me.c1 || c.c1 || '#1f6feb';
     const pos = (typeof POSITIONS !== 'undefined' && POSITIONS[p.position] && POSITIONS[p.position].short) || p.position;
-    return `<div class="ttk-card" style="--c1:${esc(c1)};--c2:${esc(c2)}">
-      <div class="ttk-card-top"><div class="ttk-ovr"><b>${me.ovr}</b><small>${esc(pos)}</small></div><div class="ttk-tier">${esc(tn(me.tier))} ${me.grp}</div></div>
-      <div class="ttk-name">${flag(me.nat || (P() || {}).nation)}${esc(me.nm)}</div>
-      <div class="ttk-wdl"><div><b>${me.w}</b><small>${esc(letter('W'))}</small></div><span>-</span><div><b>${me.d}</b><small>${esc(letter('D'))}</small></div><span>-</span><div><b>${me.l}</b><small>${esc(letter('L'))}</small></div></div>
+    return `<div class="ttk-card ttk-m${me.tier}" style="--c1:${esc(c1)}"><i class="ttk-shine"></i>
+      <div class="ttk-card-top"><div class="ttk-ovr"><b>${me.ovr}</b><small>${esc(pos)}</small></div>${emblem(me.tier, 40)}${rank ? `<div class="ttk-rank"><b>#${rank}</b><small>/${total}</small></div>` : ''}</div>
+      <div class="ttk-name">${flag(me.nat || (P() || {}).nation)}<span>${esc(me.nm)}</span></div>
+      <div class="ttk-tier">${esc(tn(me.tier))} · ${me.grp}</div>
+      <div class="ttk-wdl"><div class="w"><b>${me.w}</b><small>${esc(letter('W'))}</small></div><span>-</span><div class="d"><b>${me.d}</b><small>${esc(letter('D'))}</small></div><span>-</span><div class="l"><b>${me.l}</b><small>${esc(letter('L'))}</small></div></div>
       <div class="ttk-stats">
         <div><b>${me.played}</b><small>${esc(T2('Maç'))}</small></div>
         <div><b>${pc(pct(me.w, me.played))}</b><small>${esc(T2('Galibiyet'))}</small></div>
         <div><b>${me.avg}</b><small>${esc(T2('Ort. puan'))}</small></div>
         <div><b>${me.best}</b><small>${esc(T2('En iyi'))}</small></div>
         <div><b>${pc(pct(me.goals, me.shots))}</b><small>${esc(T2('Gol isabeti'))}</small></div>
-      </div></div>
-      <div class="ttk-form"><span>${esc(T2('Son 5 maç'))}</span><div>${me.last.length ? form(me.last) : `<small>${esc(T2('Henüz maç yok'))}</small>`}</div></div>`;
+      </div>
+      <div class="ttk-form"><span>${esc(T2('Son 5 maç'))}</span><div>${me.last.length ? form(me.last) : `<small>${esc(T2('Henüz maç yok'))}</small>`}</div></div></div>`;
   }
   function lastHtml(me) {
     if (!me.last.length) return `<p class="ttk-note">${esc(T2('Henüz maç yok'))}</p>`;
@@ -270,14 +325,15 @@ const Duel = (() => {
     try { if (Phone.open && Phone.close) Phone.close(); } catch (e) { /* yok */ }
     const el = pageEl();
     el.classList.remove('hidden');
-    el.innerHTML = `<div class="ttk-pt"><button type="button" class="ttk-back" data-duel="back" aria-label="${esc(T2('Geri'))}">←</button><b>${esc(T2('Teke Tek'))}</b><span></span></div><div class="ttk-pb" id="duel-pg">${loading()}</div>`;
+    el.innerHTML = `<div class="ttk-pt"><button type="button" class="ttk-back" data-duel="back" aria-label="${esc(T2('Geri'))}">←</button><b>${esc(T2('Teke Tek'))}</b><span class="ttk-live"><i></i>${esc(T2('Online'))}</span></div><div class="ttk-pb" id="duel-pg">${loading()}</div>`;
     try {
       st = await call('hello', card());
       const [me, L, I] = await Promise.all([call('me'), call('league'), call('inbox')]);
-      try { localStorage.setItem(LAST, JSON.stringify({ tier: me.tier, grp: me.grp, w: me.w, d: me.d, l: me.l, last: me.last.slice(0, 5).map((m) => ({ res: m.res })) })); } catch (e) { /* yok */ }
       const root = el.querySelector('#duel-pg');
       if (!root || el.classList.contains('hidden')) return;
-      root.innerHTML = `${cardHtml(me)}${viewHtml(L, I.items)}
+      const mi = myIdx(L); st.rank = mi >= 0 ? mi + 1 : 0;
+      try { localStorage.setItem(LAST, JSON.stringify({ tier: me.tier, grp: me.grp, w: me.w, d: me.d, l: me.l, rank: st.rank, n: L.rows.length, today: st.today, max: st.max, end: L.weekEnd, last: me.last.slice(0, 5).map((m) => ({ res: m.res })) })); } catch (e) { /* yok */ }
+      root.innerHTML = `${viewHtml(L, I.items, true).replace('<div class="ttk-playbox"', cardHtml(me, st.rank, L.rows.length) + '<div class="ttk-playbox"')}
         <details class="ttk-sec"><summary>${esc(T2('Son 10 maç'))}</summary>${lastHtml(me)}</details>
         <details class="ttk-sec"><summary>${esc(T2('Puanlama nasıl yapılır?'))}</summary>${howHtml()}</details>`;
       await resume();
@@ -293,8 +349,10 @@ const Duel = (() => {
         const main = document.getElementById('main'), old = document.getElementById('duel-card');
         if (!(on() && Game.tab === 'home' && main)) { if (old) old.remove(); return; }
         let last = null; try { last = JSON.parse(localStorage.getItem(LAST) || 'null'); } catch (e) { last = null; }
-        const sub = last ? `${tn(last.tier)} ${last.grp} · ${last.w}-${last.d}-${last.l}` : T2('Online maç · haftalık ligler');
-        const html = `<button type="button" class="ttk-hub" data-duel="page"><span class="ttk-hub-ic">⚔️</span><span class="ttk-hub-t"><b>${esc(T2('Teke Tek'))}</b><small>${esc(sub)}</small></span><span class="ttk-hub-f">${last ? form(last.last) : ''}</span><span class="qs-go">›</span></button>`;
+        const t = last ? Math.max(0, Math.min(3, last.tier | 0)) : -1;
+        const sub = last ? `${tn(last.tier)} ${last.grp}${last.rank ? ' · #' + last.rank : ''}` : T2('Online maç · haftalık ligler');
+        const meta = last && last.max ? `<span class="ttk-hub-m">${last.end && last.end > Date.now() ? `⏱ ${esc(left(last.end))} · ` : ''}${esc(T2('bugün'))} ${last.today | 0}/${last.max}</span>` : '';
+        const html = `<button type="button" class="ttk-hub${t >= 0 ? ' ttk-m' + t : ''}" data-duel="page"><span class="ttk-hub-ic">${t >= 0 ? emblem(t, 30).replace(/ttkg\d+/g, 'ttkhub') : '<span data-emo>⚔️</span>'}</span><span class="ttk-hub-t"><b>${esc(T2('Teke Tek'))}</b><small>${esc(sub)}</small>${meta}</span><span class="ttk-hub-f">${last ? form(last.last) : ''}</span><span class="qs-go">›</span></button>`;
         if (old && main.contains(old)) { if (old.innerHTML !== html) old.innerHTML = html; return; }
         if (old) old.remove();
         const el = document.createElement('div'); el.id = 'duel-card'; el.innerHTML = html;
@@ -320,6 +378,6 @@ const Duel = (() => {
     setTimeout(() => { try { if (getCur() && on()) resume(); } catch (e) { /* yok */ } }, 6000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install();
-  return { on, load, play, page, hub, score, ident, _st: () => st };
+  return { on, load, play, page, hub, score, ident, _st: () => st, _resume: () => resume() };
 })();
 if (typeof window !== 'undefined') window.Duel = Duel;
