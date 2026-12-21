@@ -1157,3 +1157,45 @@
 20839|Tes jetons quotidiens se renouvellent demain.
 20840|Tes jetons quotidiens se renouvellent chaque jour. Les jetons achetés sont permanents.
 20842|Explore les lieux de la ville, agrandis ta maison et choisis ton style. Utilise tes Star Tokens quotidiens pour des expériences et monte ton niveau Star Life.
+20844|Face-à-face
+20845|Ligue Amateur
+20846|Ligue Pro
+20847|Ligue Étoile
+20848|Ligue Légende
+20849|Jouer un match
+20850|Connexion…
+20851|Tu as perdu
+20852|Match nul
+20853|Tu es relégué.
+20854|Promu !
+20855|Tu restes dans ta ligue.
+20856|Tu as joué tous tes matchs du jour
+20857|Meilleur
+20858|Précision des tirs
+20859|Récompense hebdo
+20860|Aucun match pour l'instant
+20861|Fin de la ligue dans
+20862|Matchs en ligne · ligues hebdo
+20863|Occasion
+20864|Comment marquer des points
+20865|Joués contre ta partie
+20866|10 derniers matchs
+20867|Retour au classement
+20868|Face-à-face nécessite une connexion internet
+20869|Ton match Face-à-face inachevé a été terminé
+20870|aujourd'hui
+20871|tokens cadeaux
+20872|heures
+20873|Dernière heure
+20874|adversaire IA
+20875|Vérifie ta connexion et réessaie. Le reste du jeu fonctionne hors ligne.
+20877|Impossible d'envoyer le résultat ; il sera finalisé automatiquement dès ton retour en ligne.
+20878|Le meilleur total sur 5 tirs l'emporte. Victoire 3 points, nul 1.
+20881|Tu joues contre la partie d'un vrai joueur de ta ligue sur les mêmes 5 occasions. But 50, placement 30, vitesse 20 points.
+20884|Un but vaut 50 points. Vise le coin, loin du gardien, pour jusqu'à +30, et tire vite pour jusqu'à +20. Poteau 5, tir raté 0.
+20888|Jusqu'à 10 matchs par jour. Coût : 1 token chacun pour les 3 premiers, puis 5, 10, 20, 30, 40, 50, 60.
+20891|Termine la semaine premier de ton groupe (3 matchs min.) pour gagner des tokens cadeaux : Amateur 2, Pro 4, Étoile 8, Légende 10.
+20892|Chaque semaine, les 3 premiers montent et les 3 derniers descendent. Le premier du groupe reçoit des tokens cadeaux selon sa ligue.
+20895|Les ligues comptent 20 joueurs. Chaque lundi, les 3 premiers montent et les 3 derniers descendent.
+20898|Un match compte 5 occasions : jeu ouvert, entre les défenseurs, coup franc, à bout portant et penalty.
+20899|Ton adversaire est un vrai joueur de ta ligue ; vous jouez tous les deux exactement les mêmes occasions.

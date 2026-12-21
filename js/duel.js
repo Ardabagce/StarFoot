@@ -34,7 +34,7 @@ const Duel = (() => {
   function card() {
     const p = P(), c = (Game.club && Game.club()) || {};
     const nm = `${p.name || ''} ${(p.surname || '').charAt(0)}.`.trim();
-    return { nm, ovr: Player.overall(p, true), pos: p.position, c1: c.c1, c2: c.c2 };
+    return { nm, ovr: Player.overall(p, true), pos: p.position, c1: c.c1, c2: c.c2, nat: p.nation || '' };
   }
   async function call(ep, body) {
     const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -53,27 +53,42 @@ const Duel = (() => {
     const top = Phone.ui && Phone.ui.top ? Phone.ui.top(T2('Teke Tek')) : '';
     return `<div class="ph-appv sl duel">${top}<div class="ph-body" id="duel-ph">${inner}</div></div>`;
   }
-  const offline = () => `<div class="dl-off"><b>${esc(T2('Teke Tek için internet gerekli'))}</b><small>${esc(T2('Bağlantını kontrol edip tekrar dene. Oyunun geri kalanı internetsiz çalışır.'))}</small><button class="sl-btn" data-duel="retry" type="button">${esc(T2('Tekrar dene'))}</button></div>`;
-  const loading = () => `<p class="dl-note">${esc(T2('Bağlanıyor…'))}</p>`;
+  const offline = () => `<div class="ttk-off"><b>${esc(T2('Teke Tek için internet gerekli'))}</b><small>${esc(T2('Bağlantını kontrol edip tekrar dene. Oyunun geri kalanı internetsiz çalışır.'))}</small><button class="sl-btn" data-duel="retry" type="button">${esc(T2('Tekrar dene'))}</button></div>`;
+  const loading = () => `<p class="ttk-note">${esc(T2('Bağlanıyor…'))}</p>`;
+  // lig adı: tam adla çevrilir ("Yıldız" tek başına kişi adı sayılıp çevrilmiyor)
+  // milli takım bayrağı (oyunun kendi ülke listesinden; bilinmeyen kodda boş)
+  function flag(code) {
+    if (!code || typeof Game === 'undefined' || !Game.nat) return '';
+    try { const n = Game.nat(String(code)); return n && n.flag ? `<span class="ttk-flag" data-emo>${esc(n.flag)}</span>` : ''; } catch (e) { return ''; }
+  }
+  // yüzde: Türkçede %40, diğer dillerde 40%
+  const pc = (v) => ((typeof I18N === 'undefined' || !I18N.lang || I18N.lang === 'tr') ? '%' + v : v + '%');
+  const tn = (i) => T2((TIER[i] || TIER[0]) + ' Ligi');
+  // G/B/M harfleri var olan "G-B-M" çevirisinden alınır (tek harfli anahtar başka metinleri değiştirmesin)
+  function letter(res) {
+    const p = String(T2('G-B-M')).split('-');
+    const q = p.length === 3 && p.every((x) => x && x.length <= 3) ? p : ['G', 'B', 'M'];
+    return res === 'W' ? q[0] : res === 'L' ? q[2] : q[1];
+  }
   function left(t) {
-    const ms = Math.max(0, t - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5);
-    return d > 0 ? `${d} ${T2('gün')} ${h} ${T2('saat')}` : `${h} ${T2('saat')}`;
+    const ms = Math.max(0, t - Date.now()), d = Math.floor(ms / 864e5), h = Math.ceil(ms / 36e5);
+    return d >= 2 ? `${d} ${T2('gün')}` : h >= 2 ? `${h} ${T2('saat')}` : T2('Son saat');
   }
   function viewHtml(L, inbox) {
     const cost = st.cost, can = st.today < st.max && cost != null;
     const rows = L.rows.map((r, i) => {
       const n = L.rows.length, zone = i < L.up ? 'up' : (L.down && i >= n - L.down && n >= 4) ? 'down' : '';
-      return `<tr class="${r.me ? 'me' : ''} ${zone}"><td>${i + 1}</td><td><i style="background:${esc(r.c1 || '#888')}"></i>${esc(r.nm)}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
+      return `<tr class="${r.me ? 'me' : ''} ${zone}"><td>${i + 1}</td><td><i style="background:${esc(r.c1 || '#888')}"></i>${flag(r.nat)}${esc(r.nm)}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
     }).join('');
-    const rw = st.reward ? `<div class="dl-rw"><div><b>${esc(T2('Haftalık ödül'))}</b><small>${esc(T2(TIER[st.reward.tier]))} · ${st.reward.moved > 0 ? esc(T2('Üst lige yükseldin!')) : st.reward.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small></div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
-    const ib = (inbox || []).length ? `<div class="dl-ib"><b>${esc(T2('Senin kaydınla oynananlar'))}</b>${inbox.slice(0, 5).map((x) => `<div class="dl-ibr ${x.res}"><span>${esc(x.nm)}</span><span>${x.mine} – ${x.theirs}</span><em>${esc(T2(x.res === 'W' ? 'Kazandın' : x.res === 'L' ? 'Kaybettin' : 'Berabere'))}</em></div>`).join('')}</div>` : '';
+    const rw = st.reward ? `<div class="ttk-rw"><div><b>${esc(T2('Haftalık ödül'))}</b><small>${esc(tn(st.reward.tier))} · ${st.reward.moved > 0 ? esc(T2('Üst lige yükseldin!')) : st.reward.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small></div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Ödülü al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
+    const ib = (inbox || []).length ? `<div class="ttk-ib"><b>${esc(T2('Senin kaydınla oynananlar'))}</b>${inbox.slice(0, 5).map((x) => `<div class="ttk-ibr ${x.res}"><span>${flag(x.nat)}${esc(x.nm)}</span><span>${x.mine} – ${x.theirs}</span><em>${esc(T2(x.res === 'W' ? 'Kazandın!' : x.res === 'L' ? 'Kaybettin' : 'Berabere'))}</em></div>`).join('')}</div>` : '';
     return `${rw}
-      <div class="dl-head"><div><b>${esc(T2(TIER[L.tier]))} ${L.grp}</b><small>${esc(T2('Lig bitimine'))}: ${esc(left(L.weekEnd))}</small></div><div class="dl-day">${st.today}/${st.max}<small>${esc(T2('bugün'))}</small></div></div>
-      <button class="btn btn-big dl-play" data-duel="play" type="button"${can ? '' : ' disabled'}>${can ? `${esc(T2('Maç yap'))} · ${cost} ⭐` : esc(T2('Bugünkü maçların bitti'))}</button>
-      <p class="dl-note">${esc(T2('Aynı ligdeki gerçek bir oyuncunun aynı 5 pozisyondaki oyununa karşı oynarsın. Gol 50, köşeye yakınlık 30, hız 20 puan.'))}</p>
+      <div class="ttk-head"><div><b>${esc(tn(L.tier))} ${L.grp}</b><small>${esc(T2('Lig bitimine'))}: ${esc(left(L.weekEnd))}</small></div><div class="ttk-day">${st.today}/${st.max}<small>${esc(T2('bugün'))}</small></div></div>
+      <button class="btn btn-big ttk-play" data-duel="play" type="button"${can ? '' : ' disabled'}>${can ? `${esc(T2('Maç yap'))} · ${cost} ⭐` : esc(T2('Bugünkü maçların bitti'))}</button>
+      <p class="ttk-note">${esc(T2('Aynı ligdeki gerçek bir oyuncunun aynı 5 pozisyondaki oyununa karşı oynarsın. Gol 50, köşeye yakınlık 30, hız 20 puan.'))}</p>
       ${ib}
-      <div class="dl-tw"><table class="dl-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('O'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('P'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="dl-note">${esc(T2('Her hafta ilk 3 üst lige çıkar, son 3 alta düşer. Grup birincisine ligine göre hediye token.'))}</p>`;
+      <div class="ttk-tw"><table class="ttk-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('Maç'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('puan'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="ttk-note">${esc(T2('Her hafta ilk 3 üst lige çıkar, son 3 alta düşer. Grup birincisine ligine göre hediye token.'))}</p>`;
   }
   async function load() {
     if (document.querySelector('#duel-page:not(.hidden)')) return page();
@@ -152,8 +167,8 @@ const Duel = (() => {
     const el = host(), p = P();
     const oppNm = m.opp && m.opp.nm ? m.opp.nm : '?';
     el.innerHTML = `<div class="mm-head"><div class="mm-min dr-tag">${esc(T2('TEKE TEK'))}</div>
-      <div class="mm-tt"><div class="mm-title"><span id="dl-me">0</span> – <span id="dl-op">0</span></div><div class="mm-desc" id="dl-desc">${esc(T2('Sen'))} · ${esc(oppNm)} (${m.opp.ovr})${m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : ''}</div></div></div>
-      <div class="dr-host" id="dl-host"></div>`;
+      <div class="mm-tt"><div class="mm-title"><span id="ttk-me">0</span> – <span id="ttk-op">0</span></div><div class="mm-desc" id="ttk-desc">${esc(T2('Sen'))} · ${flag(m.opp.nat)}${esc(oppNm)} (${m.opp.ovr})${m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : ''}</div></div></div>
+      <div class="dr-host" id="ttk-host"></div>`;
     el.classList.remove('hidden');
     let me = cur.rounds.reduce((a, r) => a + r.s, 0), op = 0;
     try {
@@ -161,10 +176,10 @@ const Duel = (() => {
       const own = Game.club() || { id: 'X', c1: '#1f6feb', c2: '#ffffff' };
       const kits = Sprites.kits(own, { id: 'OPP', c1: m.opp.c1 || '#5b6b8c', c2: m.opp.c2 || '#ffffff' });
       const narrow = window.innerWidth / window.innerHeight < 0.9;
-      const hostEl = el.querySelector('#dl-host');
+      const hostEl = el.querySelector('#ttk-host');
       for (let i = 0; i < SCENES.length; i++) {
         if (i < cur.rounds.length) { op += (m.oppRounds[i] || {}).s || 0; continue; }
-        el.querySelector('#dl-desc').textContent = `${T2('Pozisyon')} ${i + 1}/5 · ${oppNm}`;
+        el.querySelector('#ttk-desc').textContent = `${T2('Pozisyon')} ${i + 1}/5 · ${oppNm}`;
         // pozisyon (savunmacılar, top, kaleci) tohumdan kurulur; oyun sırasındaki çizim efektleri tohumu etkilemesin diye yalnız kurulumda
         const scene = await seeded((m.seed * 31 + i * 7919) | 0, async () => Scenes.make(SCENES[i], { skill, mates: [], number: p.shirt, position: p.position, pace: stt.pace, narrow }));
         const r = await MiniGame.play(hostEl, scene, { stats: stt, skill, cond: 0.8, kits, number: p.shirt, mateChance: () => 0 });
@@ -172,7 +187,7 @@ const Duel = (() => {
         const sc = score(r);
         cur.rounds.push(sc); saveCur(cur);
         me += sc.s; op += (m.oppRounds[i] || {}).s || 0;
-        el.querySelector('#dl-me').textContent = me; el.querySelector('#dl-op').textContent = op;
+        el.querySelector('#ttk-me').textContent = me; el.querySelector('#ttk-op').textContent = op;
       }
     } catch (e) { console.error(e); }
     let res = null;
@@ -188,8 +203,8 @@ const Duel = (() => {
       const pts = res.res === 'W' ? 3 : res.res === 'D' ? 1 : 0;
       const rows = cur.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${r.s}</td><td>${(m.oppRounds[i] || {}).s || 0}</td></tr>`).join('');
       Game.modal(`<div class="ev-tag">${esc(T2('Teke Tek'))}</div><h2>${esc(T2(res.res === 'W' ? 'Kazandın!' : res.res === 'L' ? 'Kaybettin' : 'Berabere'))}</h2>
-        <p class="dl-res"><b>${res.my}</b> – <b>${res.opp}</b> · ${esc(oppNm)}</p>
-        <div class="dl-tw"><table class="dl-t sm"><thead><tr><th>#</th><th>${esc(T2('Sen'))}</th><th>${esc(T2('Rakip'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="ttk-res"><b>${res.my}</b> – <b>${res.opp}</b> · ${flag(m.opp && m.opp.nat)}${esc(oppNm)}</p>
+        <div class="ttk-tw"><table class="ttk-t sm"><thead><tr><th>#</th><th>${esc(T2('Sen'))}</th><th>${esc(T2('Rakip'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="muted">+${pts} ${esc(T2('puan'))}</p>`, [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
     } else {
       Game.toast(T2('Sonuç gönderilemedi; bağlantı gelince otomatik tamamlanacak.'), 'bad');
@@ -207,34 +222,34 @@ const Duel = (() => {
 
   // ---------- Teke Tek sayfası (ana menüden) ----------
   const LAST = 'sf_duel_last'; // son bilinen özet (internetsiz ana menü kartı için)
-  const form = (list) => (list || []).slice(0, 5).map((m) => `<i class="dl-f ${m.res}">${esc(T2(m.res === 'W' ? 'G' : m.res === 'L' ? 'M' : 'B'))}</i>`).join('');
+  const form = (list) => (list || []).slice(0, 5).map((m) => `<i class="ttk-f ${m.res}">${esc(letter(m.res))}</i>`).join('');
   function pct(a, b) { return b ? Math.round((100 * a) / b) : 0; }
   function cardHtml(me) {
     const p = P(), c = (Game.club && Game.club()) || {};
     const c1 = me.c1 || c.c1 || '#1f6feb', c2 = me.c2 || c.c2 || '#ffffff';
     const pos = (typeof POSITIONS !== 'undefined' && POSITIONS[p.position] && POSITIONS[p.position].short) || p.position;
-    return `<div class="dl-card" style="--c1:${esc(c1)};--c2:${esc(c2)}">
-      <div class="dl-card-top"><div class="dl-ovr"><b>${me.ovr}</b><small>${esc(pos)}</small></div><div class="dl-tier">${esc(T2(TIER[me.tier]))} ${me.grp}</div></div>
-      <div class="dl-name">${esc(me.nm)}</div>
-      <div class="dl-wdl"><div><b>${me.w}</b><small>${esc(T2('G'))}</small></div><span>-</span><div><b>${me.d}</b><small>${esc(T2('B'))}</small></div><span>-</span><div><b>${me.l}</b><small>${esc(T2('M'))}</small></div></div>
-      <div class="dl-stats">
+    return `<div class="ttk-card" style="--c1:${esc(c1)};--c2:${esc(c2)}">
+      <div class="ttk-card-top"><div class="ttk-ovr"><b>${me.ovr}</b><small>${esc(pos)}</small></div><div class="ttk-tier">${esc(tn(me.tier))} ${me.grp}</div></div>
+      <div class="ttk-name">${flag(me.nat || (P() || {}).nation)}${esc(me.nm)}</div>
+      <div class="ttk-wdl"><div><b>${me.w}</b><small>${esc(letter('W'))}</small></div><span>-</span><div><b>${me.d}</b><small>${esc(letter('D'))}</small></div><span>-</span><div><b>${me.l}</b><small>${esc(letter('L'))}</small></div></div>
+      <div class="ttk-stats">
         <div><b>${me.played}</b><small>${esc(T2('Maç'))}</small></div>
-        <div><b>%${pct(me.w, me.played)}</b><small>${esc(T2('Galibiyet'))}</small></div>
+        <div><b>${pc(pct(me.w, me.played))}</b><small>${esc(T2('Galibiyet'))}</small></div>
         <div><b>${me.avg}</b><small>${esc(T2('Ort. puan'))}</small></div>
         <div><b>${me.best}</b><small>${esc(T2('En iyi'))}</small></div>
-        <div><b>%${pct(me.goals, me.shots)}</b><small>${esc(T2('Gol isabeti'))}</small></div>
+        <div><b>${pc(pct(me.goals, me.shots))}</b><small>${esc(T2('Gol isabeti'))}</small></div>
       </div></div>
-      <div class="dl-form"><span>${esc(T2('Son 5 maç'))}</span><div>${me.last.length ? form(me.last) : `<small>${esc(T2('Henüz maç yok'))}</small>`}</div></div>`;
+      <div class="ttk-form"><span>${esc(T2('Son 5 maç'))}</span><div>${me.last.length ? form(me.last) : `<small>${esc(T2('Henüz maç yok'))}</small>`}</div></div>`;
   }
   function lastHtml(me) {
-    if (!me.last.length) return `<p class="dl-note">${esc(T2('Henüz maç yok'))}</p>`;
+    if (!me.last.length) return `<p class="ttk-note">${esc(T2('Henüz maç yok'))}</p>`;
     return me.last.map((m) => {
       const d = new Date(m.t), dd = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
-      return `<div class="dl-lr"><i class="dl-f ${m.res}">${esc(T2(m.res === 'W' ? 'G' : m.res === 'L' ? 'M' : 'B'))}</i><span class="dl-lr-n">${esc(m.nm || '?')}${m.ovr ? ` <small>(${m.ovr})</small>` : ''}</span><b>${m.my} – ${m.opp}</b><small>${dd}</small></div>`;
+      return `<div class="ttk-lr"><i class="ttk-f ${m.res}">${esc(letter(m.res))}</i><span class="ttk-lr-n">${flag(m.nat)}${esc(m.nm || '?')}${m.ovr ? ` <small>(${m.ovr})</small>` : ''}</span><b>${m.my} – ${m.opp}</b><small>${dd}</small></div>`;
     }).join('');
   }
   function howHtml() {
-    return `<ul class="dl-how">
+    return `<ul class="ttk-how">
       <li>${esc(T2('Maç 5 pozisyondan oluşur: açık alan, savunma arası, serbest vuruş, yakın mesafe ve penaltı.'))}</li>
       <li>${esc(T2('Rakibin aynı ligdeki gerçek bir oyuncudur; ikiniz birebir aynı pozisyonları oynarsınız.'))}</li>
       <li>${esc(T2('Gol 50 puan. Köşeye ve kaleciden uzağa vurursan +30, çabuk vurursan +20 puan. Direk 5, kaçan şut 0.'))}</li>
@@ -246,7 +261,7 @@ const Duel = (() => {
   }
   function pageEl() {
     let el = document.getElementById('duel-page');
-    if (!el) { el = document.createElement('div'); el.id = 'duel-page'; el.className = 'dl-page duel hidden'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'duel-page'; el.className = 'ttk-page duel hidden'; document.body.appendChild(el); }
     return el;
   }
   function closePage() { const el = document.getElementById('duel-page'); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } try { Game.render(); } catch (e) { /* yok */ } }
@@ -255,7 +270,7 @@ const Duel = (() => {
     try { if (Phone.open && Phone.close) Phone.close(); } catch (e) { /* yok */ }
     const el = pageEl();
     el.classList.remove('hidden');
-    el.innerHTML = `<div class="dl-pt"><button type="button" class="dl-back" data-duel="back" aria-label="${esc(T2('Geri'))}">←</button><b>${esc(T2('Teke Tek'))}</b><span></span></div><div class="dl-pb" id="duel-pg">${loading()}</div>`;
+    el.innerHTML = `<div class="ttk-pt"><button type="button" class="ttk-back" data-duel="back" aria-label="${esc(T2('Geri'))}">←</button><b>${esc(T2('Teke Tek'))}</b><span></span></div><div class="ttk-pb" id="duel-pg">${loading()}</div>`;
     try {
       st = await call('hello', card());
       const [me, L, I] = await Promise.all([call('me'), call('league'), call('inbox')]);
@@ -263,8 +278,8 @@ const Duel = (() => {
       const root = el.querySelector('#duel-pg');
       if (!root || el.classList.contains('hidden')) return;
       root.innerHTML = `${cardHtml(me)}${viewHtml(L, I.items)}
-        <details class="dl-sec"><summary>${esc(T2('Son 10 maç'))}</summary>${lastHtml(me)}</details>
-        <details class="dl-sec"><summary>${esc(T2('Puanlama nasıl yapılır?'))}</summary>${howHtml()}</details>`;
+        <details class="ttk-sec"><summary>${esc(T2('Son 10 maç'))}</summary>${lastHtml(me)}</details>
+        <details class="ttk-sec"><summary>${esc(T2('Puanlama nasıl yapılır?'))}</summary>${howHtml()}</details>`;
       await resume();
     } catch (e) {
       const r = el.querySelector('#duel-pg');
@@ -278,8 +293,8 @@ const Duel = (() => {
         const main = document.getElementById('main'), old = document.getElementById('duel-card');
         if (!(on() && Game.tab === 'home' && main)) { if (old) old.remove(); return; }
         let last = null; try { last = JSON.parse(localStorage.getItem(LAST) || 'null'); } catch (e) { last = null; }
-        const sub = last ? `${T2(TIER[last.tier] || 'Amatör')} ${last.grp} · ${last.w}-${last.d}-${last.l}` : T2('Online maç · haftalık ligler');
-        const html = `<button type="button" class="dl-hub" data-duel="page"><span class="dl-hub-ic">⚔️</span><span class="dl-hub-t"><b>${esc(T2('Teke Tek'))}</b><small>${esc(sub)}</small></span><span class="dl-hub-f">${last ? form(last.last) : ''}</span><span class="qs-go">›</span></button>`;
+        const sub = last ? `${tn(last.tier)} ${last.grp} · ${last.w}-${last.d}-${last.l}` : T2('Online maç · haftalık ligler');
+        const html = `<button type="button" class="ttk-hub" data-duel="page"><span class="ttk-hub-ic">⚔️</span><span class="ttk-hub-t"><b>${esc(T2('Teke Tek'))}</b><small>${esc(sub)}</small></span><span class="ttk-hub-f">${last ? form(last.last) : ''}</span><span class="qs-go">›</span></button>`;
         if (old && main.contains(old)) { if (old.innerHTML !== html) old.innerHTML = html; return; }
         if (old) old.remove();
         const el = document.createElement('div'); el.id = 'duel-card'; el.innerHTML = html;

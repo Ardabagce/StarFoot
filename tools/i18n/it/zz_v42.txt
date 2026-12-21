@@ -1157,3 +1157,45 @@
 20839|I token giornalieri si rinnovano domani.
 20840|I token giornalieri si rinnovano ogni giorno. I token acquistati restano per sempre.
 20842|Esplora i locali sulla mappa, ingrandisci la casa e scegli il tuo stile. Usa i tuoi Star Token giornalieri per le esperienze e sali di livello in Star Life.
+20844|Testa a testa
+20845|Lega Amatori
+20846|Lega Professionisti
+20847|Lega Stelle
+20848|Lega Leggende
+20849|Gioca partita
+20850|Connessione…
+20851|Hai perso
+20852|Pareggio
+20853|Sei retrocesso.
+20854|Promosso!
+20855|Resti nella tua lega.
+20856|Hai giocato tutte le partite di oggi
+20857|Migliore
+20858|Precisione al tiro
+20859|Premio settimanale
+20860|Ancora nessuna partita
+20861|La lega finisce tra
+20862|Partite online · leghe settimanali
+20863|Occasione
+20864|Come funziona il punteggio
+20865|Giocate contro la tua partita
+20866|Ultime 10 partite
+20867|Torna alla classifica
+20868|Testa a testa richiede una connessione internet
+20869|La tua partita Testa a testa in sospeso è stata completata
+20870|oggi
+20871|token regalo
+20872|ore
+20873|Ultima ora
+20874|avversario IA
+20875|Controlla la connessione e riprova. Il resto del gioco funziona offline.
+20877|Impossibile inviare il risultato; verrà completato automaticamente quando tornerai online.
+20878|Vince chi totalizza di più con 5 tiri. Vittoria 3 punti, pareggio 1.
+20881|Giochi contro la partita di un giocatore reale della tua lega sulle stesse 5 occasioni. Gol 50, precisione 30, rapidità 20 punti.
+20884|Un gol vale 50 punti. Mira all'angolo, lontano dal portiere, per fino a +30, e tira in fretta per fino a +20. Palo 5, tiro sbagliato 0.
+20888|Fino a 10 partite al giorno. Costo: 1 token ciascuna per le prime 3, poi 5, 10, 20, 30, 40, 50, 60.
+20891|Chiudi la settimana primo nel tuo gruppo (min. 3 partite) e vinci token regalo: Amatori 2, Professionisti 4, Stelle 8, Leggende 10.
+20892|Ogni settimana i primi 3 salgono e gli ultimi 3 scendono. Il primo del gruppo riceve token regalo in base alla lega.
+20895|Le leghe hanno 20 giocatori. Ogni lunedì i primi 3 salgono e gli ultimi 3 scendono.
+20898|Una partita ha 5 occasioni: gioco aperto, tra i difensori, punizione, distanza ravvicinata e rigore.
+20899|Il tuo avversario è un giocatore reale della tua lega; giocate entrambi esattamente le stesse occasioni.

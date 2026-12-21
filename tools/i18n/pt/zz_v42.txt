@@ -1157,4 +1157,46 @@
 20839|Seus tokens diários renovam amanhã.
 20840|Seus tokens diários renovam todo dia. Os tokens comprados são permanentes.
 20842|Explore os lugares do mapa, aumente sua casa e escolha seu estilo. Use seus Star Tokens diários em experiências e suba seu nível de Star Life.
+20844|Cara a Cara
+20845|Liga Amadora
+20846|Liga Profissional
+20847|Liga Estrela
+20848|Liga Lenda
+20849|Jogar partida
+20850|Conectando…
+20851|Você perdeu
+20852|Empate
+20853|Você foi rebaixado.
+20854|Promovido!
+20855|Você continua na sua liga.
+20856|Você já jogou todas as partidas de hoje
+20857|Melhor
+20858|Precisão nos chutes
+20859|Recompensa semanal
+20860|Ainda não há partidas
+20861|A liga termina em
+20862|Partidas online · ligas semanais
+20863|Lance
+20864|Como funciona a pontuação
+20865|Jogaram contra a sua partida
+20866|Últimas 10 partidas
+20867|Voltar à tabela
+20868|Cara a Cara precisa de conexão com a internet
+20869|Sua partida Cara a Cara pendente foi concluída
+20870|hoje
+20871|tokens de presente
+20872|horas
+20873|Última hora
+20874|rival IA
+20875|Verifique sua conexão e tente de novo. O resto do jogo funciona offline.
+20877|Não foi possível enviar o resultado; ele será concluído automaticamente quando a conexão voltar.
+20878|Vence quem somar mais em 5 chutes. Vitória vale 3 pontos, empate 1.
+20881|Você joga contra a partida de um jogador real da sua liga nos mesmos 5 lances. Gol 50, colocação 30, rapidez 20 pontos.
+20884|Um gol vale 50 pontos. Mire no canto, longe do goleiro, para ganhar até +30, e chute rápido para ganhar até +20. Trave 5, chute para fora 0.
+20888|Até 10 partidas por dia. Custo: 1 token cada nas 3 primeiras, depois 5, 10, 20, 30, 40, 50, 60.
+20891|Termine a semana em primeiro no seu grupo (mín. 3 partidas) e ganhe tokens de presente: Amadora 2, Profissional 4, Estrela 8, Lenda 10.
+20892|Toda semana os 3 primeiros sobem e os 3 últimos descem. O líder do grupo ganha tokens de presente conforme a liga.
+20895|As ligas têm 20 jogadores. Toda segunda-feira os 3 primeiros sobem e os 3 últimos descem.
+20898|Uma partida tem 5 lances: jogo aberto, entre a defesa, falta, curta distância e pênalti.
+20899|Seu rival é um jogador real da sua liga; vocês dois jogam exatamente os mesmos lances.
 19306|Vila com jardim

@@ -1157,3 +1157,45 @@
 20839|Token harianmu diperbarui besok.
 20840|Token harianmu diperbarui setiap hari. Token yang kamu beli bersifat permanen.
 20842|Jelajahi tempat di peta kota, perbesar rumahmu, dan pilih gayamu. Pakai Star Token harianmu untuk pengalaman dan naikkan level Star Life.
+20844|Head to Head
+20845|Liga Amatir
+20846|Liga Profesional
+20847|Liga Bintang
+20848|Liga Legenda
+20849|Main pertandingan
+20850|Menghubungkan…
+20851|Kamu kalah
+20852|Seri
+20853|Kamu terdegradasi.
+20854|Promosi!
+20855|Kamu bertahan di ligamu.
+20856|Semua pertandingan hari ini sudah dimainkan
+20857|Terbaik
+20858|Akurasi tembakan
+20859|Hadiah mingguan
+20860|Belum ada pertandingan
+20861|Liga berakhir dalam
+20862|Pertandingan online · liga mingguan
+20863|Peluang
+20864|Cara penilaian
+20865|Dimainkan melawan rekamanmu
+20866|10 pertandingan terakhir
+20867|Kembali ke klasemen
+20868|Head to Head memerlukan koneksi internet
+20869|Pertandingan Head to Head yang tertunda telah selesai
+20870|hari ini
+20871|token hadiah
+20872|jam
+20873|Jam terakhir
+20874|lawan AI
+20875|Periksa koneksimu dan coba lagi. Bagian lain game tetap bisa dimainkan offline.
+20877|Hasil gagal dikirim; akan selesai otomatis saat kamu kembali online.
+20878|Total tertinggi dari 5 tembakan menang. Menang 3 poin, seri 1.
+20881|Kamu melawan rekaman pemain sungguhan di ligamu dengan 5 peluang yang sama. Gol 50, penempatan 30, kecepatan 20 poin.
+20884|Gol bernilai 50 poin. Arahkan ke pojok, jauh dari kiper, untuk hingga +30, dan tembak cepat untuk hingga +20. Tiang 5, meleset 0.
+20888|Maksimal 10 pertandingan per hari. Biaya: 1 token untuk masing-masing 3 pertama, lalu 5, 10, 20, 30, 40, 50, 60.
+20891|Selesaikan minggu sebagai juara grup (min. 3 pertandingan) untuk dapat token hadiah: Amatir 2, Profesional 4, Bintang 8, Legenda 10.
+20892|Setiap minggu 3 teratas naik dan 3 terbawah turun. Juara grup mendapat token hadiah sesuai liganya.
+20895|Setiap liga berisi 20 pemain. Setiap Senin 3 teratas naik dan 3 terbawah turun.
+20898|Satu pertandingan berisi 5 peluang: permainan terbuka, menembus bek, tendangan bebas, jarak dekat, dan penalti.
+20899|Lawanmu adalah pemain sungguhan dari ligamu; kalian memainkan peluang yang persis sama.

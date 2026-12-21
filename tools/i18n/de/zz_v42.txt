@@ -1157,3 +1157,45 @@
 20839|Deine Tages-Tokens erneuern sich morgen.
 20840|Deine Tages-Tokens erneuern sich täglich. Gekaufte Tokens bleiben dauerhaft.
 20842|Erkunde Orte auf der Stadtkarte, vergrößere dein Zuhause und wähle deinen Stil. Nutze deine täglichen Star Tokens für Erlebnisse und steigere dein Star-Life-Level.
+20844|Kopf an Kopf
+20845|Amateurliga
+20846|Profiliga
+20847|Sterneliga
+20848|Legendenliga
+20849|Spiel starten
+20850|Verbinde…
+20851|Verloren
+20852|Unentschieden
+20853|Du bist abgestiegen.
+20854|Aufgestiegen!
+20855|Du bleibst in deiner Liga.
+20856|Du hast alle heutigen Spiele gespielt
+20857|Bestwert
+20858|Schussgenauigkeit
+20859|Wochenbelohnung
+20860|Noch keine Spiele
+20861|Liga endet in
+20862|Online-Spiele · Wochenligen
+20863|Chance
+20864|So wird gepunktet
+20865|Gegen deinen Lauf gespielt
+20866|Letzte 10 Spiele
+20867|Zurück zur Tabelle
+20868|Kopf an Kopf braucht eine Internetverbindung
+20869|Dein offenes Kopf-an-Kopf-Spiel wurde abgeschlossen
+20870|heute
+20871|Geschenk-Tokens
+20872|Std.
+20873|Letzte Stunde
+20874|KI-Gegner
+20875|Prüfe deine Verbindung und versuch es erneut. Der Rest des Spiels funktioniert offline.
+20877|Ergebnis konnte nicht gesendet werden; es wird automatisch abgeschlossen, sobald du wieder online bist.
+20878|Wer mit 5 Schüssen mehr Punkte holt, gewinnt. Sieg 3 Punkte, Unentschieden 1.
+20881|Du spielst gegen den Lauf eines echten Spielers deiner Liga mit denselben 5 Chancen. Tor 50, Platzierung 30, Tempo 20 Punkte.
+20884|Ein Tor bringt 50 Punkte. Ziel in die Ecke, weg vom Torwart, für bis zu +30 und schieß schnell für bis zu +20. Pfosten 5, Fehlschuss 0.
+20888|Bis zu 10 Spiele pro Tag. Kosten: je 1 Token für die ersten 3, dann 5, 10, 20, 30, 40, 50, 60.
+20891|Beende die Woche als Gruppenerster (mind. 3 Spiele) und erhalte Geschenk-Tokens: Amateur 2, Profi 4, Sterne 8, Legenden 10.
+20892|Jede Woche steigen die ersten 3 auf und die letzten 3 ab. Der Gruppenerste erhält Geschenk-Tokens je nach Liga.
+20895|Ligen haben 20 Spieler. Jeden Montag steigen die ersten 3 auf und die letzten 3 ab.
+20898|Ein Spiel hat 5 Chancen: offenes Spiel, durch die Abwehr, Freistoß, kurze Distanz und Elfmeter.
+20899|Dein Gegner ist ein echter Spieler aus deiner Liga; ihr spielt beide genau dieselben Chancen.

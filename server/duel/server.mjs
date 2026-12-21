@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE INDEX IF NOT EXISTS runs_pick ON runs (week, tier, pid);
 CREATE INDEX IF NOT EXISTS m_pid ON matches (pid, day);
 CREATE INDEX IF NOT EXISTS m_opp ON matches (opp_pid, seen);`);
+// sonradan eklenen sütun: oyuncunun milli takımı (bayrak için, 3 harfli kod)
+if (!db.prepare('PRAGMA table_info(players)').all().some((c) => c.name === 'nat')) db.exec('ALTER TABLE players ADD COLUMN nat TEXT');
+const cleanNat = (x) => { const v = String(x || '').toUpperCase(); return /^[A-Z]{3}$/.test(v) ? v : null; };
+const BOT_NAT = ['TUR', 'TUR', 'TUR', 'BRA', 'ARG', 'FRA', 'ESP', 'GER', 'ENG', 'ITA', 'POR', 'NED', 'BEL', 'CRO', 'USA', 'MEX', 'JPN', 'KSA', 'MAR', 'SEN', 'NGA', 'URU', 'COL', 'POL', 'DEN', 'SUI'];
 
 const GROUP = 20, UP = 3, DOWN = 3, MAX_DAY = 10, ROUNDS = 5;
 const REWARD = [2, 4, 8, 10];
@@ -90,7 +94,7 @@ function fillBots(week, tier, grp) {
     const nm = BN[crypto.randomInt(BN.length)] + ' ' + BS[crypto.randomInt(BS.length)] + '.';
     const ovr = lo + crypto.randomInt(hi - lo + 1);
     const pal = [['#c0392b', '#ffffff'], ['#1f6feb', '#ffffff'], ['#27ae60', '#ffffff'], ['#f1c40f', '#1d2433'], ['#8e44ad', '#ffffff'], ['#111827', '#f4f4f4'], ['#e67e22', '#ffffff']][crypto.randomInt(7)];
-    run('INSERT INTO players (id,sk,nm,ovr,pos,c1,c2,tier,created,last) VALUES (?,?,?,?,?,?,?,?,?,?)', id, sha(crypto.randomBytes(16).toString('hex')), nm, ovr, 'FW', pal[0], pal[1], tier, Date.now(), Date.now());
+    run('INSERT INTO players (id,sk,nm,ovr,pos,c1,c2,tier,created,last,nat) VALUES (?,?,?,?,?,?,?,?,?,?,?)', id, sha(crypto.randomBytes(16).toString('hex')), nm, ovr, 'FW', pal[0], pal[1], tier, Date.now(), Date.now(), BOT_NAT[crypto.randomInt(BOT_NAT.length)]);
     run('INSERT INTO standings (week,pid,tier,grp) VALUES (?,?,?,?)', week, id, tier, grp);
     run('UPDATE players SET grp=? WHERE id=?', grp, id);
   }
@@ -177,9 +181,9 @@ const handlers = {
     let p = get('SELECT * FROM players WHERE id=?', b.id);
     if (p && p.sk !== sha(b.sk)) return [403, { err: 'auth' }];
     if (!p) {
-      run('INSERT INTO players (id,sk,nm,ovr,pos,c1,c2,tier,created,last) VALUES (?,?,?,?,?,?,?,?,?,?)', b.id, sha(b.sk), cleanName(b.nm), ovr, String(b.pos || 'FW').slice(0, 2), cleanColor(b.c1), cleanColor(b.c2), tierOf(ovr), now, now);
+      run('INSERT INTO players (id,sk,nm,ovr,pos,c1,c2,tier,created,last,nat) VALUES (?,?,?,?,?,?,?,?,?,?,?)', b.id, sha(b.sk), cleanName(b.nm), ovr, String(b.pos || 'FW').slice(0, 2), cleanColor(b.c1), cleanColor(b.c2), tierOf(ovr), now, now, cleanNat(b.nat));
     } else {
-      run('UPDATE players SET nm=?, ovr=?, pos=?, c1=?, c2=?, last=? WHERE id=?', cleanName(b.nm), ovr, String(b.pos || 'FW').slice(0, 2), cleanColor(b.c1), cleanColor(b.c2), now, b.id);
+      run('UPDATE players SET nm=?, ovr=?, pos=?, c1=?, c2=?, last=?, nat=COALESCE(?, nat) WHERE id=?', cleanName(b.nm), ovr, String(b.pos || 'FW').slice(0, 2), cleanColor(b.c1), cleanColor(b.c2), now, cleanNat(b.nat), b.id);
     }
     p = get('SELECT * FROM players WHERE id=?', b.id);
     const week = weekOf(), st = ensureGroup(p, week);
@@ -242,15 +246,15 @@ const handlers = {
   league(b, p) {
     const week = weekOf(), st = ensureGroup(p, week);
     tx(() => botTick(week, st.tier, st.grp));
-    const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1 FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.sf DESC, s.played ASC`, week, st.tier, st.grp);
+    const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1, pl.nat FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.sf DESC, s.played ASC`, week, st.tier, st.grp);
     return [200, { week, weekEnd: weekEnd(week), tier: st.tier, tierName: TIERS[st.tier], grp: st.grp, up: st.tier < 3 ? UP : 0, down: st.tier > 0 ? DOWN : 0,
-      rows: rows.map((r) => ({ me: r.pid === p.id, nm: r.nm, ovr: r.ovr, c1: r.c1, pts: r.pts, w: r.w, d: r.d, l: r.l, played: r.played, sf: r.sf })) }];
+      rows: rows.map((r) => ({ me: r.pid === p.id, nm: r.nm, ovr: r.ovr, c1: r.c1, nat: r.nat, pts: r.pts, w: r.w, d: r.d, l: r.l, played: r.played, sf: r.sf })) }];
   },
   inbox(b, p) {
-    const rows = all("SELECT m.*, pl.nm, pl.ovr FROM matches m JOIN players pl ON pl.id=m.pid WHERE m.opp_pid=? AND m.status='done' AND m.seen=0 ORDER BY m.finished DESC LIMIT 20", p.id);
+    const rows = all("SELECT m.*, pl.nm, pl.ovr, pl.nat FROM matches m JOIN players pl ON pl.id=m.pid WHERE m.opp_pid=? AND m.status='done' AND m.seen=0 ORDER BY m.finished DESC LIMIT 20", p.id);
     run("UPDATE matches SET seen=1 WHERE opp_pid=? AND status='done' AND seen=0", p.id);
     // rakip açısından: senin kayıtlı oyunun (opp_total) karşısında onun skoru (my_total)
-    return [200, { items: rows.map((r) => ({ nm: r.nm, ovr: r.ovr, mine: r.opp_total, theirs: r.my_total, res: r.res === 'W' ? 'L' : r.res === 'L' ? 'W' : 'D', t: r.finished })) }];
+    return [200, { items: rows.map((r) => ({ nm: r.nm, ovr: r.ovr, nat: r.nat, mine: r.opp_total, theirs: r.my_total, res: r.res === 'W' ? 'L' : r.res === 'L' ? 'W' : 'D', t: r.finished })) }];
   },
   // oyuncu kartı: tüm zamanlar G-B-M, istatistikler, son 10 maç (kendi oynadıkların ve senin kaydınla oynananlar)
   me(b, p) {
@@ -259,13 +263,13 @@ const handlers = {
     const def = get("SELECT SUM(res='L') w, SUM(res='D') d, SUM(res='W') l FROM matches WHERE opp_pid=? AND status='done'", p.id);
     const goals = all("SELECT rounds FROM runs WHERE pid=? AND bot=0", p.id).reduce((a, r) => a + JSON.parse(r.rounds).filter((x) => x.o === 'goal').length, 0);
     const shots = get("SELECT COUNT(*) n FROM runs WHERE pid=? AND bot=0", p.id).n * ROUNDS;
-    const last = all(`SELECT m.*, COALESCE(op.nm, substr(m.opp_pid, 5)) onm, r.ovr oovr FROM matches m LEFT JOIN players op ON op.id=m.opp_pid LEFT JOIN runs r ON r.id=m.opp_run
+    const last = all(`SELECT m.*, COALESCE(op.nm, substr(m.opp_pid, 5)) onm, op.nat onat, r.ovr oovr FROM matches m LEFT JOIN players op ON op.id=m.opp_pid LEFT JOIN runs r ON r.id=m.opp_run
       WHERE m.pid=? AND m.status='done' ORDER BY m.finished DESC LIMIT 10`, p.id);
     const wk = get('SELECT * FROM standings WHERE week=? AND pid=?', week, p.id);
-    return [200, { nm: p.nm, ovr: p.ovr, pos: p.pos, c1: p.c1, c2: p.c2, tier: st.tier, tierName: TIERS[st.tier], grp: st.grp,
+    return [200, { nm: p.nm, ovr: p.ovr, pos: p.pos, c1: p.c1, c2: p.c2, nat: p.nat, tier: st.tier, tierName: TIERS[st.tier], grp: st.grp,
       w: tot.w || 0, d: tot.d || 0, l: tot.l || 0, played: tot.n || 0, avg: Math.round(tot.avg || 0), best: tot.best || 0,
       goals, shots, defW: def.w || 0, defD: def.d || 0, defL: def.l || 0, week: { pts: wk.pts, played: wk.played, w: wk.w, d: wk.d, l: wk.l },
-      last: last.map((m) => ({ res: m.res, my: m.my_total, opp: m.opp_total, nm: m.onm, ovr: m.oovr, bot: String(m.opp_pid).startsWith('bot:'), t: m.finished })) }];
+      last: last.map((m) => ({ res: m.res, my: m.my_total, opp: m.opp_total, nm: m.onm, nat: m.onat, ovr: m.oovr, bot: String(m.opp_pid).startsWith('bot:'), t: m.finished })) }];
   },
   claim(b, p) {
     const rw = get('SELECT * FROM rewards WHERE pid=? AND week=? AND claimed=0', p.id, String(b.week || ''));
@@ -277,7 +281,7 @@ const handlers = {
 function matchView(m) {
   const r = get('SELECT * FROM runs WHERE id=?', m.opp_run);
   const bot = String(m.opp_pid).startsWith('bot:');
-  const op = bot ? { nm: m.opp_pid.slice(4), ovr: r.ovr, c1: '#5b6b8c', c2: '#ffffff', bot: true } : (() => { const x = get('SELECT nm, ovr, c1, c2 FROM players WHERE id=?', m.opp_pid) || {}; return { nm: x.nm, ovr: r.ovr, c1: x.c1, c2: x.c2, bot: false }; })();
+  const op = bot ? { nm: m.opp_pid.slice(4), ovr: r.ovr, c1: '#5b6b8c', c2: '#ffffff', bot: true } : (() => { const x = get('SELECT nm, ovr, c1, c2, nat FROM players WHERE id=?', m.opp_pid) || {}; return { nm: x.nm, ovr: r.ovr, c1: x.c1, c2: x.c2, nat: x.nat, bot: false }; })();
   return { mid: m.id, seed: m.seed, tier: m.tier, opp: op, oppRounds: JSON.parse(r.rounds), oppTotal: r.total };
 }
 function resultView(m) { return { mid: m.id, res: m.res, my: m.my_total, opp: m.opp_total }; }

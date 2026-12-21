@@ -1157,4 +1157,46 @@
 20839|Your daily tokens refresh tomorrow.
 20840|Your daily tokens refresh every day. Tokens you buy are yours to keep.
 20842|Explore places on the city map, grow your home and pick your style. Use your daily Star Tokens for experiences and level up your Star Life.
+20844|Head to Head
+20845|Amateur League
+20846|Professional League
+20847|Star League
+20848|Legend League
+20849|Play match
+20850|Connecting…
+20851|You lost
+20852|It's a draw
+20853|You were relegated.
+20854|Promoted!
+20855|You stayed in your league.
+20856|You've played all of today's matches
+20857|Best
+20858|Shot accuracy
+20859|Weekly reward
+20860|No matches yet
+20861|League ends in
+20862|Online matches · weekly leagues
+20863|Chance
+20864|How scoring works
+20865|Played against your run
+20866|Last 10 matches
+20867|Back to table
+20868|Head to Head needs an internet connection
+20869|Your unfinished Head to Head match was completed
+20870|today
+20871|gift tokens
+20872|hours
+20873|Final hour
+20874|AI opponent
+20875|Check your connection and try again. The rest of the game works offline.
+20877|Couldn't send the result; it will finish automatically once you're back online.
+20878|Highest total from 5 shots wins. A win is worth 3 points, a draw 1.
+20881|You play against a real player's run of the same 5 chances in your league. Goal 50, corner placement 30, speed 20 points.
+20884|A goal is worth 50 points. Aim for the corner, away from the keeper, for up to +30, and shoot quickly for up to +20. Woodwork 5, a miss 0.
+20888|Up to 10 matches a day. Cost: 1 token each for the first 3, then 5, 10, 20, 30, 40, 50, 60.
+20891|Finish the week top of your group (min. 3 matches) to win gift tokens: Amateur 2, Professional 4, Star 8, Legend 10.
+20892|Each week the top 3 go up and the bottom 3 go down. The group winner gets gift tokens based on their league.
+20895|Leagues have 20 players. Every Monday the top 3 go up and the bottom 3 go down.
+20898|A match has 5 chances: open play, through the defence, free kick, close range and penalty.
+20899|Your opponent is a real player from your league; you both play exactly the same chances.
 19306|Villa with garden

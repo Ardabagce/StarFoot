@@ -1157,3 +1157,45 @@
 20839|Tus tokens diarios se renuevan mañana.
 20840|Tus tokens diarios se renuevan cada día. Los tokens que compras son permanentes.
 20842|Recorre los lugares del mapa, amplía tu casa y elige tu estilo. Usa tus Star Tokens diarios en experiencias y sube tu nivel de Star Life.
+20844|Cara a Cara
+20845|Liga Amateur
+20846|Liga Profesional
+20847|Liga Estrella
+20848|Liga Leyenda
+20849|Jugar partido
+20850|Conectando…
+20851|Has perdido
+20852|Empate
+20853|Has descendido.
+20854|¡Ascendido!
+20855|Te mantienes en tu liga.
+20856|Ya jugaste todos los partidos de hoy
+20857|Mejor
+20858|Precisión de tiro
+20859|Recompensa semanal
+20860|Aún no hay partidos
+20861|La liga termina en
+20862|Partidos online · ligas semanales
+20863|Ocasión
+20864|Cómo se puntúa
+20865|Jugaron contra tu partida
+20866|Últimos 10 partidos
+20867|Volver a la tabla
+20868|Cara a Cara necesita conexión a internet
+20869|Se completó tu partido Cara a Cara pendiente
+20870|hoy
+20871|tokens de regalo
+20872|horas
+20873|Última hora
+20874|rival IA
+20875|Revisa tu conexión e inténtalo de nuevo. El resto del juego funciona sin conexión.
+20877|No se pudo enviar el resultado; se completará solo cuando vuelvas a tener conexión.
+20878|Gana quien sume más en 5 tiros. Victoria 3 puntos, empate 1.
+20881|Juegas contra la partida de un jugador real de tu liga en las mismas 5 ocasiones. Gol 50, colocación 30, rapidez 20 puntos.
+20884|Un gol vale 50 puntos. Apunta a la esquina, lejos del portero, para sumar hasta +30, y tira rápido para sumar hasta +20. Palo 5, fallo 0.
+20888|Hasta 10 partidos al día. Coste: 1 token cada uno los 3 primeros, luego 5, 10, 20, 30, 40, 50, 60.
+20891|Termina la semana primero de tu grupo (mín. 3 partidos) y gana tokens de regalo: Amateur 2, Profesional 4, Estrella 8, Leyenda 10.
+20892|Cada semana los 3 primeros suben y los 3 últimos bajan. El primero del grupo recibe tokens de regalo según su liga.
+20895|Las ligas tienen 20 jugadores. Cada lunes los 3 primeros suben y los 3 últimos bajan.
+20898|Un partido tiene 5 ocasiones: juego abierto, entre la defensa, tiro libre, corta distancia y penalti.
+20899|Tu rival es un jugador real de tu liga; los dos jugáis exactamente las mismas ocasiones.
