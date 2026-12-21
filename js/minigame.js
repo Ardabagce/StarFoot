@@ -722,7 +722,7 @@ const MiniGame = {
         }
         if (ball.y <= 0) {
           const ax = Math.abs(ball.x);
-          if (ax < PITCH.GOAL_W - 0.11 && ball.z < PITCH.BAR - 0.11) return finish('goal', 'GOOOL!', '#7cf0a0');
+          if (ax < PITCH.GOAL_W - 0.11 && ball.z < PITCH.BAR - 0.11) return finish('goal', 'GOOOL!', '#7cf0a0', { gx: ball.x, gz: ball.z, kx: keeper.x, kt: kickT }); // Teke Tek puanı için
           if (ax < PITCH.GOAL_W + 0.15 && ball.z < PITCH.BAR + 0.15) {
             return finish(ax >= PITCH.GOAL_W - 0.11 ? 'post' : 'bar', ax >= PITCH.GOAL_W - 0.11 ? 'DİREK!' : 'ÜST DİREK!', '#ff6b6b');
           }
