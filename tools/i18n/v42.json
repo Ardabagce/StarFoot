@@ -15949,5 +15949,70 @@ null
 "جارٍ حساب النتيجة…",
 "結果を集計中…",
 "正在计算结果…"
+],
+[
+"Ödül, grubundaki gerçek oyuncular arasındaki sıraya göre verilir; botlar ödül almaz. O hafta 1 maç oynaman yeterli.",
+"Prizes go by your rank among the real players in your group; bots don't win prizes. Playing 1 match that week is enough.",
+"Los premios van según tu puesto entre los jugadores reales de tu grupo; los bots no reciben premios. Basta con jugar 1 partido esa semana.",
+"Os prêmios seguem sua posição entre os jogadores reais do grupo; bots não ganham prêmios. Basta jogar 1 partida na semana.",
+"Preise richten sich nach deinem Rang unter den echten Spielern deiner Gruppe; Bots erhalten keine Preise. 1 Spiel in der Woche reicht.",
+"Les récompenses suivent ton rang parmi les vrais joueurs de ton groupe ; les bots n'en reçoivent pas. 1 match dans la semaine suffit.",
+"I premi seguono la tua posizione tra i giocatori reali del gruppo; i bot non ricevono premi. Basta giocare 1 partita nella settimana.",
+"Hadiah diberikan sesuai peringkatmu di antara pemain sungguhan di grupmu; bot tidak mendapat hadiah. Cukup main 1 pertandingan minggu itu.",
+"تُمنح الجوائز حسب ترتيبك بين اللاعبين الحقيقيين في مجموعتك؛ الروبوتات لا تحصل على جوائز. تكفي مباراة واحدة في ذلك الأسبوع.",
+"報酬はグループ内の実在プレイヤーの中での順位で決まり、ボットは対象外です。その週に1試合プレーすればOK。",
+"奖励按你在小组真实玩家中的排名发放，机器人不参与奖励。当周只需比赛1场即可。"
+],
+[
+"Bu haftanın ödülleri",
+"This week's prizes",
+"Premios de esta semana",
+"Prêmios desta semana",
+"Preise dieser Woche",
+"Récompenses de la semaine",
+"Premi di questa settimana",
+"Hadiah minggu ini",
+"جوائز هذا الأسبوع",
+"今週の報酬",
+"本周奖励"
+],
+[
+"Ödül geçmişin",
+"Your prize history",
+"Tu historial de premios",
+"Seu histórico de prêmios",
+"Deine Preis-Historie",
+"Historique de tes récompenses",
+"I tuoi premi",
+"Riwayat hadiahmu",
+"سجل جوائزك",
+"獲得報酬の履歴",
+"你的奖励记录"
+],
+[
+"Henüz ödül kazanmadın. Haftayı grubunda ilk 3'te bitir, ödülü kap!",
+"No prizes yet. Finish the week in your group's top 3 to grab one!",
+"Aún no has ganado premios. ¡Termina la semana entre los 3 primeros de tu grupo y llévate uno!",
+"Você ainda não ganhou prêmios. Termine a semana entre os 3 primeiros do seu grupo e leve um!",
+"Noch keine Preise. Beende die Woche unter den Top 3 deiner Gruppe und hol dir einen!",
+"Aucune récompense pour l'instant. Termine la semaine dans le top 3 de ton groupe pour en gagner une !",
+"Ancora nessun premio. Chiudi la settimana tra i primi 3 del tuo gruppo e conquistane uno!",
+"Belum ada hadiah. Selesaikan minggu di 3 besar grupmu untuk mendapatkannya!",
+"لم تربح جوائز بعد. أنهِ الأسبوع ضمن أول 3 في مجموعتك لتفوز بواحدة!",
+"まだ報酬はありません。グループの上位3位以内で週を終えて報酬をゲットしよう！",
+"还没有奖励。以小组前3名结束本周即可获得！"
+],
+[
+"Alınmayı bekliyor",
+"Waiting to be claimed",
+"Pendiente de recoger",
+"Aguardando coleta",
+"Wartet auf Abholung",
+"En attente de récupération",
+"In attesa di ritiro",
+"Menunggu diambil",
+"بانتظار الاستلام",
+"受け取り待ち",
+"待领取"
 ]
 ]

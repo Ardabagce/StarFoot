@@ -1223,4 +1223,9 @@
 20934|Entering the arena…
 20935|Finding an opponent…
 20936|Calculating the result…
+20937|Prizes go by your rank among the real players in your group; bots don't win prizes. Playing 1 match that week is enough.
+20940|This week's prizes
+20941|Your prize history
+20942|No prizes yet. Finish the week in your group's top 3 to grab one!
+20945|Waiting to be claimed
 19306|Villa with garden

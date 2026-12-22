@@ -1223,4 +1223,9 @@
 20934|Entrando na arena…
 20935|Procurando adversário…
 20936|Calculando o resultado…
+20937|Os prêmios seguem sua posição entre os jogadores reais do grupo; bots não ganham prêmios. Basta jogar 1 partida na semana.
+20940|Prêmios desta semana
+20941|Seu histórico de prêmios
+20942|Você ainda não ganhou prêmios. Termine a semana entre os 3 primeiros do seu grupo e leve um!
+20945|Aguardando coleta
 19306|Vila com jardim

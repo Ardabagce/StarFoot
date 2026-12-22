@@ -4902,6 +4902,16 @@ body > .fx-flash { position: fixed; }
 .ttk-dots i.done{background:var(--m2)}.ttk-dots i.now{background:var(--m1);box-shadow:0 0 10px var(--glow)}
 @keyframes ttk-fadein{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.ttk-em.pulse,.ttk-sk i,.ttk-radar i,.ttk-stepov,.ttk-stepov>b{animation:none!important}}
+.ttk-prz{margin:0 0 14px;padding:12px 12px 10px;border-radius:16px;background:linear-gradient(135deg,rgba(255,207,63,.14),rgba(255,255,255,.03));border:1px solid rgba(255,207,63,.35)}
+.ttk-prz .ttk-box-h{padding:0 2px 10px}.ttk-prz .ttk-box-h small{font:700 11px var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.ttk-prz-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;align-items:end}
+.ttk-prz-row div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:12px;background:rgba(0,0,0,.25)}
+.ttk-prz-row div.p1{padding-top:14px;background:linear-gradient(180deg,rgba(255,207,63,.28),rgba(0,0,0,.25));box-shadow:0 0 18px rgba(255,200,40,.3)}
+.ttk-prz-row span{font-size:26px;line-height:1}.ttk-prz-row div.p1 span{font-size:32px}
+.ttk-prz-row b{font:800 18px var(--display)}.ttk-prz-row div.p1 b{font-size:22px;color:#ffd65a}.ttk-prz-row small{font:700 11px var(--body);opacity:.7}
+.ttk-prz p{margin:10px 2px 0;font-size:12px;line-height:1.35;opacity:.75}
+.ttk-md{font-size:18px;width:24px;text-align:center}
+.ttk-lr small.pend{color:#ffd65a;opacity:1;font-weight:700}
 /* Teke Tek sayfası pencerelerin (token mağazası, onaylar: z 50) altında, alt menünün (30, telefon açıkken 47) üstünde */
 /* iPhone: sayfa kilidi açılıp kapanınca sabit alt menünün ekrandan kaybolmaması için kendi katmanında çizilir */
 @media (max-width: 900px){.tabs{-webkit-transform:translateZ(0);transform:translateZ(0)}}

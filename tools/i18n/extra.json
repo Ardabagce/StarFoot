@@ -15478,5 +15478,10 @@
  "Karakterini değiştirmek için kalan süre": "Time left before you can switch character",
  "Arenaya bağlanıyor…": "Entering the arena…",
  "Rakip aranıyor…": "Finding an opponent…",
- "Sonuç hesaplanıyor…": "Calculating the result…"
+ "Sonuç hesaplanıyor…": "Calculating the result…",
+ "Ödül, grubundaki gerçek oyuncular arasındaki sıraya göre verilir; botlar ödül almaz. O hafta 1 maç oynaman yeterli.": "Prizes go by your rank among the real players in your group; bots don't win prizes. Playing 1 match that week is enough.",
+ "Bu haftanın ödülleri": "This week's prizes",
+ "Ödül geçmişin": "Your prize history",
+ "Henüz ödül kazanmadın. Haftayı grubunda ilk 3'te bitir, ödülü kap!": "No prizes yet. Finish the week in your group's top 3 to grab one!",
+ "Alınmayı bekliyor": "Waiting to be claimed"
 }

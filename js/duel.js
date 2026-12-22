@@ -117,7 +117,7 @@ const Duel = (() => {
   function tableHtml(L) {
     const n = L.rows.length, prizes = L.prizes || [], on2 = !!L.prizeOn;
     // ödül çipi: gerçek oyuncular arasındaki ilk 3 sıraya (botlar sayılmaz)
-    const realRank = new Map(); L.rows.filter((r) => r.real !== false).forEach((r, k) => realRank.set(r, k));
+    const realRank = new Map(); L.rows.filter((r) => r.real !== false && r.played > 0).forEach((r, k) => realRank.set(r, k));
     const rows = L.rows.map((r, i) => {
       const zone = i < L.up ? 'up' : (L.down && i >= n - L.down && n >= 4) ? 'down' : '';
       const cut = (i === L.up - 1 && n > L.up) ? ' cut-up' : (L.down && n >= 4 && i === n - L.down - 1) ? ' cut-down' : '';
@@ -125,7 +125,7 @@ const Duel = (() => {
       return `<tr class="${r.me ? 'me' : ''} ${zone}${cut}"><td class="ttk-rk">${rank}</td><td class="ttk-pl"><i style="background:${esc(r.c1 || '#888')}"></i>${flag(r.nat)}<span>${esc(r.nm)}</span>${on2 && realRank.has(r) && realRank.get(r) < 3 && prizes[realRank.get(r)] ? `<em class="ttk-gift">+${prizes[realRank.get(r)]} ⭐</em>` : ''}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
     }).join('');
     return `<div class="ttk-box"><div class="ttk-box-h"><b>${esc(T2('Lig tablosu'))}</b><span class="ttk-key">${L.up ? `<i class="up"></i>${esc(T2('Yükselme'))}` : ''}${L.down ? `<i class="down"></i>${esc(T2('Düşme'))}` : ''}</span></div>
-      ${L.prizes && !L.prizeOn ? `<p class="ttk-pz">${esc(T2('Haftalık token ödülü, grubunda en az 10 aktif oyuncu olunca başlar'))} (${L.realActive || 0}/${L.need || 10})</p>` : ''}
+      ${L.prizes && !L.prizeOn && (L.need || 10) > 1 ? `<p class="ttk-pz">${esc(T2('Haftalık token ödülü, grubunda en az 10 aktif oyuncu olunca başlar'))} (${L.realActive || 0}/${L.need || 10})</p>` : ''}
       <div class="ttk-tw"><table class="ttk-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('Maç'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('puan'))}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
   function viewHtml(L, inbox, withHero) {
@@ -358,14 +358,29 @@ const Duel = (() => {
       Game.toast(T2('Sonuç gönderilemedi; bağlantı gelince otomatik tamamlanacak.'), 'bad');
     }
   }
-  async function claim() {
-    if (!st || !st.reward) return;
+  // ödül alma: tek seferlik kodla; bağlantı koparsa kod saklanır ve sonra aynı kodla yeniden istenir,
+  // tokenler cihaza yalnız bir kez eklenir (kayıp ya da çift ödeme olmaz)
+  const PEND = 'sf_duel_claim', DONE = 'sf_duel_claimed';
+  const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* yok */ } };
+  async function claim(silent) {
+    let pend = lsGet(PEND, null);
+    if (!pend && !(st && st.reward)) return;
+    if (!pend) { pend = { n: 'r-' + hex(10), w: st.reward.week }; lsSet(PEND, pend); }
     try {
-      const r = await call('claim', { week: st.reward.week });
-      if (r.amount > 0 && typeof Tokens !== 'undefined' && Tokens.addGift) { Tokens.addGift(r.amount); Game.toast(`+${r.amount} ⭐ ${T2('hediye token')}`, 'good'); try { if (Tokens.refreshUI) Tokens.refreshUI(); } catch (e) { /* yok */ } }
-      track('duel_reward', { amount: r.amount, tier: r.tier, moved: r.moved });
-    } catch (e) { /* sonra yeniden */ }
-    load();
+      const r = await call('claim', { n: pend.n, week: pend.w });
+      const done = lsGet(DONE, []);
+      if (!done.includes(pend.n)) {
+        if (r.amount > 0 && typeof Tokens !== 'undefined' && Tokens.addGift) { Tokens.addGift(r.amount); Game.toast(`+${r.amount} ⭐ ${T2('hediye token')}`, 'good'); try { if (Tokens.refreshUI) Tokens.refreshUI(); } catch (e) { /* yok */ } }
+        done.push(pend.n); lsSet(DONE, done.slice(-30));
+        track('duel_reward', { amount: r.amount, tier: r.tier, moved: r.moved, place: r.place || 0 });
+      }
+      lsSet(PEND, null);
+    } catch (e) {
+      if (!silent) Game.toast(T2('Teke Tek için internet gerekli'), 'bad');
+      return;
+    }
+    if (!silent) load();
   }
 
   // ---------- Teke Tek sayfası (ana menüden) ----------
@@ -397,6 +412,23 @@ const Duel = (() => {
       return `<div class="ttk-lr"><i class="ttk-f ${m.res}">${esc(letter(m.res))}</i><span class="ttk-lr-n">${flag(m.nat)}${esc(m.nm || '?')}${m.ovr ? ` <small>(${m.ovr})</small>` : ''}</span><b>${m.my} – ${m.opp}</b><small>${dd}</small></div>`;
     }).join('');
   }
+  // ödüller: bu haftanın ilk 3 ödülü ve oyuncunun ödül geçmişi
+  const MEDAL = ['🥇', '🥈', '🥉'];
+  function prizesHtml(me) {
+    const pz = me.prizes || [];
+    if (!pz.length) return '';
+    return `<div class="ttk-prz"><div class="ttk-box-h"><b>${esc(T2('Bu haftanın ödülleri'))}</b><small>${esc(tn(me.tier))}</small></div>
+      <div class="ttk-prz-row">${pz.slice(0, 3).map((n, i) => `<div class="p${i + 1}"><span data-emo>${MEDAL[i]}</span><b>${n} ⭐</b><small>${i + 1}.</small></div>`).join('')}</div>
+      <p>${esc(T2('Ödül, grubundaki gerçek oyuncular arasındaki sıraya göre verilir; botlar ödül almaz. O hafta 1 maç oynaman yeterli.'))}</p></div>`;
+  }
+  function rewardsHtml(me) {
+    const rs = me.rewards || [];
+    if (!rs.length) return `<p class="ttk-note">${esc(T2('Henüz ödül kazanmadın. Haftayı grubunda ilk 3\'te bitir, ödülü kap!'))}</p>`;
+    return rs.map((r) => {
+      const d = new Date(Date.parse(r.week + 'T00:00:00Z')), dd = `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      return `<div class="ttk-lr"><span data-emo class="ttk-md">${MEDAL[(r.place || 1) - 1] || '🏅'}</span><span class="ttk-lr-n">${esc(tn(r.tier))} · ${dd}</span><b>+${r.amount} ⭐</b><small class="${r.claimed ? '' : 'pend'}">${esc(T2(r.claimed ? 'Ödül alındı' : 'Alınmayı bekliyor'))}</small></div>`;
+    }).join('');
+  }
   function howHtml() {
     return `<ul class="ttk-how">
       <li>${esc(T2('Maç 10 bölümden oluşur: 5 şut (açık alan, savunma arası, serbest vuruş, yakın mesafe, penaltı) ve 5 mini oyun (çalım, kafa topu, verkaç, top kapma, hız koşusu).'))}</li>
@@ -406,7 +438,7 @@ const Duel = (() => {
       <li>${esc(T2('10 bölümün toplamı yüksek olan kazanır. Galibiyet 3, beraberlik 1 puan.'))}</li>
       <li>${esc(T2('Ligler 20 kişiliktir. Her pazartesi ilk 3 üst lige çıkar, son 3 alta düşer.'))}</li>
       <li>${esc(T2('Hafta sonunda ilk 3 token kazanır. Birinci: Amatör 50, Profesyonel 80, Yıldız 110, Efsane 140. İkinci bunun yarısını, üçüncü ikincinin yarısını alır.'))}</li>
-      <li>${esc(T2('Ödül için o hafta en az 10 maç oynamalısın ve grubunda en az 10 aktif oyuncu olmalı.'))}</li>
+      <li>${esc(T2('Ödül, grubundaki gerçek oyuncular arasındaki sıraya göre verilir; botlar ödül almaz. O hafta 1 maç oynaman yeterli.'))}</li>
       <li>${esc(T2('Günde en fazla 10 maç. İlk 3 maç ücretsiz; 4. ve 5. maç 1 token ya da bir reklam; sonraki maçlar 1, 2, 3, 4, 5 token.'))}</li>
       <li>${esc(T2('Teke Tek tek karakterle oynanır. Karakter değişikliği 7 günde bir yapılabilir; o haftanın puanı sıfırlanır.'))}</li>
     </ul>`;
@@ -456,13 +488,16 @@ const Duel = (() => {
     try {
       st = await call('hello', card());
       if (st && st.wrongChar) { const r0 = el.querySelector('#duel-pg'); if (r0) r0.innerHTML = wrongHtml(st); return; }
+      // önceki ödül alma isteği yarıda kaldıysa aynı kodla tamamla
+      if (lsGet(PEND, null)) { await claim(true); st = await call('hello', card()); }
       const [me, L, I] = await Promise.all([call('me'), call('league'), call('inbox')]);
       const root = el.querySelector('#duel-pg');
       if (!root || el.classList.contains('hidden')) return;
       const mi = myIdx(L); st.rank = mi >= 0 ? mi + 1 : 0;
       try { localStorage.setItem(LAST, JSON.stringify({ tier: me.tier, grp: me.grp, w: me.w, d: me.d, l: me.l, rank: st.rank, n: L.rows.length, today: st.today, max: st.max, end: L.weekEnd, last: me.last.slice(0, 5).map((m) => ({ res: m.res })) })); } catch (e) { /* yok */ }
-      root.innerHTML = `${viewHtml(L, I.items, true).replace('<div class="ttk-playbox"', cardHtml(me, st.rank, L.rows.length) + '<div class="ttk-playbox"')}
+      root.innerHTML = `${viewHtml(L, I.items, true).replace('<div class="ttk-playbox"', cardHtml(me, st.rank, L.rows.length) + '<div class="ttk-playbox"').replace('<div class="ttk-ladder">', prizesHtml(me) + '<div class="ttk-ladder">')}
         <details class="ttk-sec"><summary>${esc(T2('Son 10 maç'))}</summary>${lastHtml(me)}</details>
+        <details class="ttk-sec"><summary>${esc(T2('Ödül geçmişin'))}</summary>${rewardsHtml(me)}</details>
         <details class="ttk-sec"><summary>${esc(T2('Puanlama nasıl yapılır?'))}</summary>${howHtml()}</details>`;
       await resume();
     } catch (e) {
