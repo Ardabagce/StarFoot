@@ -1221,9 +1221,24 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     const info = homeInfo();
     R.info = info;
     syncLayout(info);
-    const lt = lite();
-    glEnter(); R.gl = 1;
-    const ren = new T.WebGLRenderer({ canvas: R.cv, antialias: !lt, powerPreference: 'low-power' });
+    const lt = lite() || !!R.forceLite;
+    if (!R.gl) { glEnter(); R.gl = 1; }
+    // iPhone'da çizim alanı bazen geçici olarak oluşturulamıyor (önceki alan geç bırakılıyor, bellek baskısı):
+    // kısa beklemeyle ve daha hafif ayarlarla en fazla 2 kez daha denenir; hata yalnız son denemede bildirilir
+    let ren;
+    try {
+      ren = new T.WebGLRenderer(R.glTry ? { canvas: R.cv, antialias: false, powerPreference: 'default' } : { canvas: R.cv, antialias: !lt, powerPreference: 'low-power' });
+    } catch (e) {
+      if ((R.glTry || 0) < 2 && R.alive !== false) {
+        R.glTry = (R.glTry || 0) + 1; R.forceLite = true;
+        try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry', { k: 'home3d', n: R.glTry }); } catch (x) { /* yok */ }
+        const me = R;
+        setTimeout(() => { if (R !== me) return; try { start(); } catch (x) { fail(x); } }, 450 * R.glTry);
+        return;
+      }
+      throw e;
+    }
+    if (R.glTry) { try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry_ok', { k: 'home3d', n: R.glTry }); } catch (x) { /* yok */ } }
     ren.setPixelRatio(pixelRatio(lt));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;

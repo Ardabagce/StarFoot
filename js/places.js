@@ -1209,9 +1209,25 @@ const Places = (() => {
     if (P) { const l = P.el.querySelector('.h3-lt'); if (l) l.textContent = T2('Bu cihazda 3D mekân açılamadı.'); const pb = P.el.querySelector('.h3-pb'); if (pb) pb.remove(); }
   }
   function start() {
-    const d = P.def, lt = P.lite;
-    if (K.glEnter) { K.glEnter(); P.gl = 1; }
-    const ren = new T.WebGLRenderer({ canvas: P.cv, antialias: !lt, powerPreference: 'low-power' });
+    const d = P.def;
+    if (P.glTry) P.lite = true;
+    const lt = P.lite;
+    if (K.glEnter && !P.gl) { K.glEnter(); P.gl = 1; }
+    // iPhone'da çizim alanı bazen geçici olarak oluşturulamıyor: kısa beklemeyle ve daha hafif ayarlarla en fazla 2 kez daha denenir
+    let ren;
+    try {
+      ren = new T.WebGLRenderer(P.glTry ? { canvas: P.cv, antialias: false, powerPreference: 'default' } : { canvas: P.cv, antialias: !lt, powerPreference: 'low-power' });
+    } catch (e) {
+      if ((P.glTry || 0) < 2 && P.alive !== false) {
+        P.glTry = (P.glTry || 0) + 1;
+        try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry', { k: 'places', n: P.glTry }); } catch (x) { /* yok */ }
+        const me = P;
+        setTimeout(() => { if (P !== me) return; try { start(); } catch (x) { fail(x); } }, 450 * P.glTry);
+        return;
+      }
+      throw e;
+    }
+    if (P.glTry) { try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry_ok', { k: 'places', n: P.glTry }); } catch (x) { /* yok */ } }
     ren.setPixelRatio(K.pixelRatio ? K.pixelRatio(lt) : lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = d.outdoor ? 1.0 : 1.05;
     ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
