@@ -4875,6 +4875,33 @@ body > .fx-flash { position: fixed; }
 .ttk-rrs{max-width:300px}.ttk-rr{grid-template-columns:96px 1fr 10px 1fr;padding:3px 8px;font-size:12px}.ttk-rr b{font-size:14px}.ttk-rr span{display:flex;align-items:baseline;gap:6px;text-align:left}.ttk-rr span em{font:600 11px var(--body);font-style:normal;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttk-playbox{flex-wrap:wrap}.ttk-adplay{flex:1 1 100%;flex-direction:row;gap:8px;padding:10px 12px;min-height:44px}.ttk-adplay small{font-size:12px}
 @media (max-width:370px){.ttk-pt .ttk-live{display:none}.ttk-adplay{min-width:70px}}
+/* Teke Tek: bekleme ve yükleme */
+.ttk-load{display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 0 10px}
+.ttk-load>b{font:800 16px var(--display);text-transform:uppercase;letter-spacing:.14em;color:var(--m1)}
+.ttk-em.pulse{animation:ttk-pulse2 1.4s ease-in-out infinite;filter:drop-shadow(0 0 18px var(--glow))}
+@keyframes ttk-pulse2{50%{transform:scale(1.07);filter:drop-shadow(0 0 30px var(--glow))}}
+.ttk-sk{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
+.ttk-sk i{display:block;height:46px;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.04) 70%);background-size:300% 100%;animation:ttk-shim 1.3s linear infinite}
+.ttk-sk i.c{height:190px;border-radius:22px}
+@keyframes ttk-shim{from{background-position:100% 0}to{background-position:0 0}}
+.ttk-wait{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(60% 45% at 50% 45%,var(--glow),transparent 70%),linear-gradient(180deg,#0f1738,#04060f);color:#fff}
+.ttk-wait>b{position:relative;font:800 20px var(--display);text-transform:uppercase;letter-spacing:.12em}
+.ttk-radar{position:relative;display:grid;place-items:center;width:150px;height:150px}
+.ttk-radar .ttk-em{position:relative;z-index:1}
+.ttk-radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--m1);opacity:0;animation:ttk-ring 1.8s ease-out infinite}
+.ttk-radar i:last-child{animation-delay:.9s}
+.ttk-wait.calc .ttk-radar i{border-style:dashed;animation-duration:1.2s}
+@keyframes ttk-ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.ttk-stepov{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:linear-gradient(180deg,rgba(15,23,56,.96),rgba(4,6,15,.96));color:#fff;animation:ttk-fadein .2s both;transition:opacity .2s}
+.ttk-stepov.out{opacity:0}
+.ttk-stepov small{font:700 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--m1)}
+.ttk-stepov>b{font:900 40px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;animation:ttk-pop .35s both}
+.ttk-stepov p{max-width:320px;margin:4px 0 0;font-size:14px;line-height:1.4;opacity:.85}
+.ttk-dots{display:flex;gap:6px;margin-top:14px}
+.ttk-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ttk-dots i.done{background:var(--m2)}.ttk-dots i.now{background:var(--m1);box-shadow:0 0 10px var(--glow)}
+@keyframes ttk-fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ttk-em.pulse,.ttk-sk i,.ttk-radar i,.ttk-stepov,.ttk-stepov>b{animation:none!important}}
 /* Teke Tek sayfası pencerelerin (token mağazası, onaylar: z 50) altında, alt menünün (30, telefon açıkken 47) üstünde */
 /* iPhone: sayfa kilidi açılıp kapanınca sabit alt menünün ekrandan kaybolmaması için kendi katmanında çizilir */
 @media (max-width: 900px){.tabs{-webkit-transform:translateZ(0);transform:translateZ(0)}}

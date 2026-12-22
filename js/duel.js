@@ -67,7 +67,11 @@ const Duel = (() => {
     return `<div class="ph-appv sl duel">${top}<div class="ph-body" id="duel-ph">${inner}</div></div>`;
   }
   const offline = () => `<div class="ttk-off"><b>${esc(T2('Teke Tek için internet gerekli'))}</b><small>${esc(T2('Bağlantını kontrol edip tekrar dene. Oyunun geri kalanı internetsiz çalışır.'))}</small><button class="sl-btn" data-duel="retry" type="button">${esc(T2('Tekrar dene'))}</button></div>`;
-  const loading = () => `<p class="ttk-note">${esc(T2('Bağlanıyor…'))}</p>`;
+  // yükleniyor: son bilinen ligin arması nabız atar, kart ve tablo yer tutucuları parlar
+  const loading = () => {
+    let t = 0; try { const l = JSON.parse(localStorage.getItem('sf_duel_last') || 'null'); if (l && l.tier != null) t = Math.max(0, Math.min(3, l.tier | 0)); } catch (e) { t = 0; }
+    return `<div class="ttk-load ttk-m${t}">${emblem(t, 74, 'pulse')}<b>${esc(T2('Arenaya bağlanıyor…'))}</b><div class="ttk-sk"><i class="c"></i><i></i><i></i><i></i></div></div>`;
+  };
   // lig adı: tam adla çevrilir ("Yıldız" tek başına kişi adı sayılıp çevrilmiyor)
   // milli takım bayrağı (oyunun kendi ülke listesinden; bilinmeyen kodda boş)
   function flag(code) {
@@ -188,6 +192,25 @@ const Duel = (() => {
     if (!el) { el = document.createElement('div'); el.id = 'duel-ov'; el.className = 'mt-moment drill hidden'; document.body.appendChild(el); }
     return el;
   }
+  // maç katmanında bekleme ekranları (rakip aranıyor, sonuç hesaplanıyor)
+  function waitScreen(el, txt, kind) {
+    const t = st && st.tier != null ? st.tier : 0;
+    let box = el.querySelector('.ttk-wait');
+    if (!box) { box = document.createElement('div'); el.appendChild(box); }
+    box.className = `ttk-wait ttk-m${t} ${kind || ''}`;
+    box.innerHTML = `<div class="ttk-beams"></div><div class="ttk-radar">${emblem(t, 64)}<i></i><i></i></div><b>${esc(txt)}</b>`;
+    return box;
+  }
+  // bölüm geçiş kartı: "Bölüm 3/10 · Kafa topu" ve kısa talimat
+  function stepCard(el, i, n, k, d) {
+    const t = st && st.tier != null ? st.tier : 0;
+    const box = document.createElement('div');
+    box.className = `ttk-stepov ttk-m${t}`;
+    box.innerHTML = `<small>${esc(T2('Bölüm'))} ${i + 1}/${n}</small><b>${esc(T2(KNAME[k] || 'Şut'))}</b>${d ? `<p>${esc(T2(d.d))}</p>` : ''}<div class="ttk-dots">${Array.from({ length: n }, (_, j) => `<i class="${j < i ? 'done' : j === i ? 'now' : ''}"></i>`).join('')}</div>`;
+    el.appendChild(box);
+    const ms = calm() ? 500 : d ? 1500 : 900;
+    return new Promise((res) => setTimeout(() => { box.classList.add('out'); setTimeout(() => { box.remove(); res(); }, calm() ? 0 : 220); }, ms));
+  }
   const calm = () => { try { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   // maç öncesi VS girişi: iki kart karşılıklı kayar
   function vs(el, m) {
@@ -245,8 +268,12 @@ const Duel = (() => {
       track('duel_ad', { n: st.today + 1 });
     }
     let m;
+    const el0 = host();
+    el0.innerHTML = ''; el0.classList.remove('hidden');
+    waitScreen(el0, T2('Rakip aranıyor…'), 'search');
     try { m = await call('start', { v: 2, cid: cid() }); } catch (e) {
       busy = false;
+      el0.classList.add('hidden'); el0.innerHTML = '';
       const c = e && e.code;
       if (c === 'wrong_char') { page(); return; }
       Game.toast(T2(c === 'daily_limit' ? 'Bugünkü maçların bitti' : 'Teke Tek için internet gerekli'), 'bad');
@@ -257,7 +284,7 @@ const Duel = (() => {
       const fee = viaAd && m.ad ? 0 : (m.cost != null ? m.cost : cost);
       if (fee > 0) {
         const ok = typeof Places !== 'undefined' && Places.tok && Places.tok.spend ? Places.tok.spend(fee, { k: 'duel' }) : true;
-        if (!ok) { busy = false; Tokens.shop({ src: 'duel', need: fee }); return; }
+        if (!ok) { busy = false; el0.classList.add('hidden'); el0.innerHTML = ''; Tokens.shop({ src: 'duel', need: fee }); return; }
       }
       track('duel_start', { n: m.n, cost: fee, ad: viaAd ? 1 : 0, tier: m.tier, bot: m.opp && m.opp.bot ? 1 : 0 });
     }
@@ -291,6 +318,7 @@ const Duel = (() => {
         el.querySelector('#ttk-desc').textContent = `${T2('Bölüm')} ${i + 1}/${N} · ${T2(KNAME[k] || 'Şut')}${d ? ' · ' + T2(d.d) : ' · ' + oppNm}`;
         // telefonda açıklama satırı gizli: bölüm bilgisi her zaman görünen etikette
         { const tg = el.querySelector('.dr-tag'); if (tg) tg.textContent = `${i + 1}/${N} · ${T2(KNAME[k] || 'Şut')}`; }
+        await stepCard(el, i, N, k, d);
         let sc;
         if (k === 'shot') {
           // pozisyon (savunmacılar, top, kaleci) tohumdan kurulur; oyun sırasındaki çizim efektleri tohumu etkilemesin diye yalnız kurulumda
@@ -304,15 +332,18 @@ const Duel = (() => {
           sc = { o: String(r.result), s: MINI_PTS[r.result] || 0 };
         }
         cur.rounds.push(sc); saveCur(cur);
+        // ilerleme sunucuya da (uygulama kapanırsa maç o ana kadarki puanla biter); hata olursa maç sürer
+        call('progress', { mid: cur.mid, rounds: cur.rounds }).catch(() => {});
         me += sc.s; op += (m.oppRounds[i] || {}).s || 0;
         el.querySelector('#ttk-me').textContent = me; el.querySelector('#ttk-op').textContent = op;
       }
     } catch (e) { console.error(e); }
     let res = null;
+    { const hostEl = el.querySelector('#ttk-host'); if (hostEl) hostEl.innerHTML = ''; }
+    waitScreen(el, T2('Sonuç hesaplanıyor…'), 'calc');
     for (let k = 0; k < 3 && !res; k++) {
       try { res = await call('finish', { mid: cur.mid, rounds: cur.rounds }); } catch (e) { if (e && e.code === 'no_match') break; await new Promise((r) => setTimeout(r, 1500)); }
     }
-    el.classList.add('hidden'); el.innerHTML = '';
     MiniGame._abort = null;
     busy = false;
     if (res) {
@@ -320,8 +351,10 @@ const Duel = (() => {
       track('duel_end', { res: res.res, my: res.my, opp: res.opp, tier: m.tier });
       const before = st && st.rank ? st.rank : 0, after = before ? await rankNow() : 0;
       if (after && st) st.rank = after;
+      el.classList.add('hidden'); el.innerHTML = '';
       Game.modal(resultHtml(res, m, cur.rounds, before, after), [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
     } else {
+      el.classList.add('hidden'); el.innerHTML = '';
       Game.toast(T2('Sonuç gönderilemedi; bağlantı gelince otomatik tamamlanacak.'), 'bad');
     }
   }

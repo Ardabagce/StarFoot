@@ -15475,5 +15475,8 @@
  "Ligde yalnız tek karakterle oynayabilirsin. O karakterle oynamak için kariyerler ekranından ona geç.": "You can play in the league with one character only. To play with that character, switch to it from the careers screen.",
  "Bu karakterle değiştir": "Switch to this character",
  "Değiştirirsen bu haftanın puanın sıfırlanır ve ligin yeni karakterinin gücüne göre belirlenir. Sonraki değişiklik 7 gün sonra yapılabilir.": "If you switch, this week's points are reset and your league is set by your new character's rating. You can switch again in 7 days.",
- "Karakterini değiştirmek için kalan süre": "Time left before you can switch character"
+ "Karakterini değiştirmek için kalan süre": "Time left before you can switch character",
+ "Arenaya bağlanıyor…": "Entering the arena…",
+ "Rakip aranıyor…": "Finding an opponent…",
+ "Sonuç hesaplanıyor…": "Calculating the result…"
 }

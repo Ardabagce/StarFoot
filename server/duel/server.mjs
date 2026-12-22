@@ -35,6 +35,8 @@ addCol('players', 'nat', 'TEXT');
 addCol('players', 'cid', 'TEXT'); addCol('players', 'cid_at', 'INT DEFAULT 0'); addCol('players', 'since', 'INT DEFAULT 0');
 // maç biçimi: 1 = eski 5 şut, 2 = 10 bölüm
 addCol('runs', 'fmt', 'INT DEFAULT 1'); addCol('matches', 'fmt', 'INT DEFAULT 1'); addCol('rewards', 'place', 'INT DEFAULT 0');
+// maç ilerlemesi: her bölümden sonra istemci gönderir; yarım kalan maç bu puanla biter
+addCol('matches', 'prog', 'TEXT');
 db.exec('CREATE INDEX IF NOT EXISTS st_grp ON standings (week, tier, grp)');
 // Ligleri ve geçmişi sıfırlama: Coolify'da DUEL_RESET yeni bir değere ayarlanıp yeniden başlatılınca bir kez çalışır
 // (aynı değerle tekrar başlatmak bir şey silmez; yeniden sıfırlamak için değeri değiştir).
@@ -160,6 +162,8 @@ function rollover() {
   tx(() => {
     if (meta('week') === cur) return;
     const last = done || prevWeek(cur);
+    // geçen haftadan yarım kalan maçlar sıralamadan önce o ana kadarki puanla biter
+    for (const m of all("SELECT * FROM matches WHERE week=? AND status='open' AND fmt=?", last, FMT)) { const pl = get('SELECT * FROM players WHERE id=?', m.pid); if (pl) settle(m, pl, cleanRounds(parseProg(m.prog))); }
     const groups = all('SELECT tier, grp FROM standings WHERE week=? GROUP BY tier, grp', last);
     for (const { tier, grp } of groups) {
       const rows = all('SELECT * FROM standings WHERE week=? AND tier=? AND grp=? ORDER BY pts DESC, played ASC, sf DESC', last, tier, grp);
@@ -274,6 +278,7 @@ const handlers = {
       run('UPDATE players SET nm=?, ovr=?, pos=?, c1=?, c2=?, last=?, nat=COALESCE(?, nat) WHERE id=?', cleanName(b.nm), ovr, String(b.pos || 'FW').slice(0, 2), cleanColor(b.c1), cleanColor(b.c2), now, cleanNat(b.nat), b.id);
     }
     p = get('SELECT * FROM players WHERE id=?', b.id);
+    tx(() => closeOpen(p, false));
     const week = weekOf(), st = ensureGroup(p, week);
     const today = get("SELECT COUNT(*) n FROM matches WHERE pid=? AND day=?", p.id, dayOf()).n;
     const rw = get('SELECT * FROM rewards WHERE pid=? AND claimed=0 AND (amount>0 OR moved<>0) ORDER BY week DESC LIMIT 1', p.id);
@@ -286,8 +291,11 @@ const handlers = {
     const week = weekOf(), day = dayOf(), st = ensureGroup(p, week);
     tx(() => botTick(week, st.tier, st.grp));
     // yarım kalan maç: aynı maçı geri ver (ücret yeniden alınmasın)
-    const open = get("SELECT * FROM matches WHERE pid=? AND status='open' AND fmt=? AND created>? ORDER BY created DESC LIMIT 1", p.id, FMT, Date.now() - 30 * 60e3);
+    // hiç bölüm oynanmamış yeni bir maç (ör. bağlantı koptu, istek tekrarlandı): aynı maç, ücret yeniden alınmaz
+    const open = get("SELECT * FROM matches WHERE pid=? AND status='open' AND fmt=? AND created>? AND (prog IS NULL OR prog='[]') ORDER BY created DESC LIMIT 1", p.id, FMT, Date.now() - 2 * 60e3);
     if (open) return [200, Object.assign(matchView(open), { resumed: true })];
+    // yarıda bırakılmış maçlar o ana kadarki puanla biter
+    tx(() => closeOpen(p, true));
     const today = get('SELECT COUNT(*) n FROM matches WHERE pid=? AND day=?', p.id, day).n;
     if (today >= MAX_DAY) return [429, { err: 'daily_limit', max: MAX_DAY }];
     const seed = crypto.randomInt(1, 2 ** 31 - 1);
@@ -310,34 +318,26 @@ const handlers = {
     if (!m) return [404, { err: 'no_match' }];
     if (m.status === 'done') return [200, resultView(m)];
     if ((m.fmt || 1) !== FMT) { run("UPDATE matches SET status='void' WHERE id=?", m.id); return [404, { err: 'no_match' }]; }
-    const rounds = Array.isArray(b.rounds) ? b.rounds.slice(0, ROUNDS) : [];
-    while (rounds.length < ROUNDS) rounds.push({ o: 'quit', s: 0 });
-    const clean = [];
-    rounds.forEach((r, i) => {
-      const o = String(r && r.o || 'miss').slice(0, 10);
-      let s = clampI(r && r.s, 0, 100);
-      if (o === 'quit') s = 0;
-      else if (KINDS[i] === 'shot') { if (o === 'goal') { if (s < 50) s = 50; } else s = (o === 'post' || o === 'bar') ? Math.min(s, 5) : 0; }
-      else s = MINI[o] || 0; // mini oyun puanı sunucuda belirlenir
-      clean.push({ o, s });
-    });
+    let clean = cleanRounds(b.rounds);
+    // sunucudaki ilerleme daha uzunsa o esas alınır (telefonda son bölümler kaybolmuş olabilir)
+    const pr = cleanRounds(parseProg(m.prog));
+    if (played(pr) > played(clean)) clean = pr;
     // her pozisyon en az ~1,5 sn sürer: imkânsız hızdaki gönderimleri reddet
-    if (Date.now() - m.created < 1500 * clean.filter((r) => r.o !== 'quit').length) return [400, { err: 'too_fast' }];
-    const total = clean.reduce((a, r) => a + r.s, 0);
-    const opp = get('SELECT * FROM runs WHERE id=?', m.opp_run);
-    const res = total > opp.total ? 'W' : total < opp.total ? 'L' : 'D';
-    return tx(() => {
-      const st = ensureGroup(p, m.week);
-      const r = run('INSERT INTO runs (pid,week,seed,tier,ovr,rounds,total,created,fmt) VALUES (?,?,?,?,?,?,?,?,?)', p.id, m.week, m.seed, st.tier, p.ovr, JSON.stringify(clean), total, Date.now(), m.fmt || 1);
-      run("UPDATE matches SET status='done', my_run=?, my_total=?, opp_total=?, res=?, finished=? WHERE id=?", Number(r.lastInsertRowid), total, opp.total, res, Date.now(), m.id);
-      const pts = res === 'W' ? 3 : res === 'D' ? 1 : 0;
-      run(`UPDATE standings SET pts=pts+?, w=w+?, d=d+?, l=l+?, played=played+1, sf=sf+? WHERE week=? AND pid=?`, pts, +(res === 'W'), +(res === 'D'), +(res === 'L'), total, m.week, p.id);
-      const k = 24, exp = 1 / (1 + 10 ** (((opp.ovr - p.ovr) * 8) / 400));
-      run('UPDATE players SET mmr=mmr+? WHERE id=?', Math.round(k * ((res === 'W' ? 1 : res === 'D' ? 0.5 : 0) - exp)), p.id);
-      return [200, resultView(get('SELECT * FROM matches WHERE id=?', m.id))];
-    });
+    if (Date.now() - m.created < 1500 * played(clean)) return [400, { err: 'too_fast' }];
+    return tx(() => settle(m, p, clean));
+  },
+  // bölüm bitince ilerleme kaydı (maç yarıda kalırsa bu puanla biter)
+  progress(b, p) {
+    const m = get("SELECT * FROM matches WHERE id=? AND pid=? AND status='open'", String(b.mid || ''), p.id);
+    if (!m || (m.fmt || 1) !== FMT) return [200, { ok: false }];
+    const clean = cleanRounds(b.rounds), n = played(clean);
+    if (Date.now() - m.created < 1500 * n) return [400, { err: 'too_fast' }];
+    if (n < played(cleanRounds(parseProg(m.prog)))) return [200, { ok: true, kept: true }];
+    run('UPDATE matches SET prog=? WHERE id=?', JSON.stringify(clean.slice(0, n)), m.id);
+    return [200, { ok: true, n }];
   },
   league(b, p) {
+    tx(() => closeOpen(p, false));
     const week = weekOf(), st = ensureGroup(p, week);
     tx(() => botTick(week, st.tier, st.grp));
     const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1, pl.nat FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.played ASC, s.sf DESC`, week, st.tier, st.grp);
@@ -393,6 +393,42 @@ const handlers = {
     return [200, { amount: rw.amount, moved: rw.moved, tier: rw.tier, place: rw.place || 0 }];
   },
 };
+function parseProg(x) { try { const v = JSON.parse(x || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+const played = (clean) => clean.filter((r) => r.o !== 'quit').length;
+// istemcinin bölümleri: sınırlar ve puanlar sunucuda uygulanır; eksik bölümler 'quit' (0)
+function cleanRounds(arr) {
+  const rounds = Array.isArray(arr) ? arr.slice(0, ROUNDS) : [];
+  while (rounds.length < ROUNDS) rounds.push({ o: 'quit', s: 0 });
+  return rounds.map((r, i) => {
+    const o = String(r && r.o || 'miss').slice(0, 10);
+    let s = clampI(r && r.s, 0, 100);
+    if (o === 'quit') s = 0;
+    else if (KINDS[i] === 'shot') { if (o === 'goal') { if (s < 50) s = 50; } else s = (o === 'post' || o === 'bar') ? Math.min(s, 5) : 0; }
+    else s = MINI[o] || 0; // mini oyun puanı sunucuda belirlenir
+    return { o, s };
+  });
+}
+// maçı sonuçlandırır (çağıran işlem/transaction içinde): kayıt, tablo, güç puanı
+function settle(m, p, clean) {
+  const total = clean.reduce((a, r) => a + r.s, 0);
+  const opp = get('SELECT * FROM runs WHERE id=?', m.opp_run);
+  const res = total > opp.total ? 'W' : total < opp.total ? 'L' : 'D';
+  const st = ensureGroup(p, m.week);
+  const r = run('INSERT INTO runs (pid,week,seed,tier,ovr,rounds,total,created,fmt) VALUES (?,?,?,?,?,?,?,?,?)', p.id, m.week, m.seed, st.tier, p.ovr, JSON.stringify(clean), total, Date.now(), m.fmt || 1);
+  run("UPDATE matches SET status='done', my_run=?, my_total=?, opp_total=?, res=?, finished=? WHERE id=?", Number(r.lastInsertRowid), total, opp.total, res, Date.now(), m.id);
+  const pts = res === 'W' ? 3 : res === 'D' ? 1 : 0;
+  run(`UPDATE standings SET pts=pts+?, w=w+?, d=d+?, l=l+?, played=played+1, sf=sf+? WHERE week=? AND pid=?`, pts, +(res === 'W'), +(res === 'D'), +(res === 'L'), total, m.week, p.id);
+  const k = 24, exp = 1 / (1 + 10 ** (((opp.ovr - p.ovr) * 8) / 400));
+  run('UPDATE players SET mmr=mmr+? WHERE id=?', Math.round(k * ((res === 'W' ? 1 : res === 'D' ? 0.5 : 0) - exp)), p.id);
+  return [200, resultView(get('SELECT * FROM matches WHERE id=?', m.id))];
+}
+// yarım kalan maçlar: STALE süresi geçince (ya da yeni maç başlatılınca) o ana kadarki puanla biter
+const STALE = 10 * 60e3;
+function closeOpen(p, all2) {
+  const rows = all("SELECT * FROM matches WHERE pid=? AND status='open' AND fmt=?" + (all2 ? '' : ' AND created<?'), ...(all2 ? [p.id, FMT] : [p.id, FMT, Date.now() - STALE]));
+  for (const m of rows) settle(m, p, cleanRounds(parseProg(m.prog)));
+  return rows.length;
+}
 function matchView(m) {
   const r = get('SELECT * FROM runs WHERE id=?', m.opp_run);
   const bot = String(m.opp_pid).startsWith('bot:');
@@ -417,7 +453,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, {});
   const url = new URL(req.url, 'http://x');
   if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, week: weekOf() });
-  const m = /^\/v1\/(hello|start|finish|league|inbox|claim|me|bind)$/.exec(url.pathname);
+  const m = /^\/v1\/(hello|start|finish|progress|league|inbox|claim|me|bind)$/.exec(url.pathname);
   if (req.method !== 'POST' || !m) return send(res, 404, { err: 'not_found' });
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   if (limited(ip)) return send(res, 429, { err: 'rate' });
