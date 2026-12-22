@@ -1205,4 +1205,19 @@
 20903|Relegation zone
 20904|Finish top 3 to move up
 20905|Top league! Win your group to claim the reward
+20908|Round
+20909|Weekly token prizes start once your group has at least 10 active players
+20910|A match has 10 rounds: 5 shots (open play, through the defence, free kick, close range, penalty) and 5 mini games (dribbling, header, one-two, tackle, sprint).
+20911|Mini games: success 80, partial 40, fail 0 points.
+20912|Highest total over 10 rounds wins. A win is worth 3 points, a draw 1.
+20914|At the end of the week the top 3 win tokens. 1st: Amateur 50, Professional 80, Star 110, Legend 140. 2nd gets half of that, 3rd gets half of 2nd.
+20918|To win a prize you must play at least 10 matches that week, and your group needs at least 10 active players.
+20919|Up to 10 matches a day. The first 3 are free; matches 4 and 5 cost 1 token or one ad; after that 1, 2, 3, 4, 5 tokens.
+20921|Head to Head is played with one character. You can switch character once every 7 days; that week's points are reset.
+20924|Head to Head is linked to another of your characters
+20925|Your linked character
+20926|You can play in the league with one character only. To play with that character, switch to it from the careers screen.
+20929|Switch to this character
+20930|If you switch, this week's points are reset and your league is set by your new character's rating. You can switch again in 7 days.
+20933|Time left before you can switch character
 19306|Villa with garden

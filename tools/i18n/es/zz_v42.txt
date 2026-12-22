@@ -1205,3 +1205,18 @@
 20903|Descenso
 20904|Termina entre los 3 primeros para subir
 20905|¡Liga máxima! Gana tu grupo y llévate el premio
+20908|Ronda
+20909|Los premios semanales de tokens empiezan cuando tu grupo tenga al menos 10 jugadores activos
+20910|Un partido tiene 10 rondas: 5 tiros (juego abierto, entre la defensa, tiro libre, corta distancia, penalti) y 5 minijuegos (regate, cabezazo, pared, entrada, sprint).
+20911|Minijuegos: éxito 80, parcial 40, fallo 0 puntos.
+20912|Gana quien sume más en las 10 rondas. Victoria 3 puntos, empate 1.
+20914|Al final de la semana los 3 primeros ganan tokens. 1.º: Amateur 50, Profesional 80, Estrella 110, Leyenda 140. El 2.º recibe la mitad y el 3.º la mitad del 2.º.
+20918|Para ganar premio debes jugar al menos 10 partidos esa semana y tu grupo necesita al menos 10 jugadores activos.
+20919|Hasta 10 partidos al día. Los 3 primeros son gratis; el 4.º y el 5.º cuestan 1 token o un anuncio; después 1, 2, 3, 4, 5 tokens.
+20921|Cara a Cara se juega con un solo personaje. Puedes cambiarlo una vez cada 7 días; los puntos de esa semana se reinician.
+20924|Cara a Cara está vinculado a otro de tus personajes
+20925|Tu personaje vinculado
+20926|Solo puedes jugar la liga con un personaje. Para jugar con él, cámbialo desde la pantalla de carreras.
+20929|Cambiar a este personaje
+20930|Si cambias, tus puntos de esta semana se reinician y tu liga se fija según la media del nuevo personaje. Podrás volver a cambiar en 7 días.
+20933|Tiempo restante para cambiar de personaje

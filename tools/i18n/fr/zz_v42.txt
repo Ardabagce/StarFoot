@@ -1205,3 +1205,18 @@
 20903|Relégation
 20904|Finis dans le top 3 pour monter
 20905|Ligue suprême ! Gagne ton groupe pour décrocher la récompense
+20908|Manche
+20909|Les récompenses hebdo en tokens commencent dès que ton groupe compte au moins 10 joueurs actifs
+20910|Un match compte 10 manches : 5 tirs (jeu ouvert, entre les défenseurs, coup franc, à bout portant, penalty) et 5 mini-jeux (dribble, tête, une-deux, tacle, sprint).
+20911|Mini-jeux : réussite 80, partielle 40, échec 0 point.
+20912|Le meilleur total sur 10 manches l'emporte. Victoire 3 points, nul 1.
+20914|En fin de semaine, les 3 premiers gagnent des tokens. 1er : Amateur 50, Pro 80, Étoile 110, Légende 140. Le 2e reçoit la moitié, le 3e la moitié du 2e.
+20918|Pour gagner une récompense, joue au moins 10 matchs dans la semaine ; ton groupe doit compter au moins 10 joueurs actifs.
+20919|Jusqu'à 10 matchs par jour. Les 3 premiers sont gratuits ; les 4e et 5e coûtent 1 token ou une pub ; ensuite 1, 2, 3, 4, 5 tokens.
+20921|Le Face-à-face se joue avec un seul personnage. Tu peux en changer une fois tous les 7 jours ; les points de la semaine sont remis à zéro.
+20924|Le Face-à-face est lié à un autre de tes personnages
+20925|Ton personnage lié
+20926|Tu ne peux jouer la ligue qu'avec un seul personnage. Pour jouer avec lui, passe-y depuis l'écran des carrières.
+20929|Passer à ce personnage
+20930|Si tu changes, tes points de la semaine sont remis à zéro et ta ligue dépend de la note du nouveau personnage. Prochain changement possible dans 7 jours.
+20933|Temps restant avant de changer de personnage

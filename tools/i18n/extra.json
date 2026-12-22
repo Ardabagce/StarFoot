@@ -15460,5 +15460,20 @@
  "Yükselme": "Promotion zone",
  "Düşme": "Relegation zone",
  "İlk 3'e gir, üst lige çık": "Finish top 3 to move up",
- "Zirvedesin! Grubunda birinci ol, ödülü kap": "Top league! Win your group to claim the reward"
+ "Zirvedesin! Grubunda birinci ol, ödülü kap": "Top league! Win your group to claim the reward",
+ "Bölüm": "Round",
+ "Haftalık token ödülü, grubunda en az 10 aktif oyuncu olunca başlar": "Weekly token prizes start once your group has at least 10 active players",
+ "Maç 10 bölümden oluşur: 5 şut (açık alan, savunma arası, serbest vuruş, yakın mesafe, penaltı) ve 5 mini oyun (çalım, kafa topu, verkaç, top kapma, hız koşusu).": "A match has 10 rounds: 5 shots (open play, through the defence, free kick, close range, penalty) and 5 mini games (dribbling, header, one-two, tackle, sprint).",
+ "Mini oyunlar: başarılı 80, yarım 40, başarısız 0 puan.": "Mini games: success 80, partial 40, fail 0 points.",
+ "10 bölümün toplamı yüksek olan kazanır. Galibiyet 3, beraberlik 1 puan.": "Highest total over 10 rounds wins. A win is worth 3 points, a draw 1.",
+ "Hafta sonunda ilk 3 token kazanır. Birinci: Amatör 50, Profesyonel 80, Yıldız 110, Efsane 140. İkinci bunun yarısını, üçüncü ikincinin yarısını alır.": "At the end of the week the top 3 win tokens. 1st: Amateur 50, Professional 80, Star 110, Legend 140. 2nd gets half of that, 3rd gets half of 2nd.",
+ "Ödül için o hafta en az 10 maç oynamalısın ve grubunda en az 10 aktif oyuncu olmalı.": "To win a prize you must play at least 10 matches that week, and your group needs at least 10 active players.",
+ "Günde en fazla 10 maç. İlk 3 maç ücretsiz; 4. ve 5. maç 1 token ya da bir reklam; sonraki maçlar 1, 2, 3, 4, 5 token.": "Up to 10 matches a day. The first 3 are free; matches 4 and 5 cost 1 token or one ad; after that 1, 2, 3, 4, 5 tokens.",
+ "Teke Tek tek karakterle oynanır. Karakter değişikliği 7 günde bir yapılabilir; o haftanın puanı sıfırlanır.": "Head to Head is played with one character. You can switch character once every 7 days; that week's points are reset.",
+ "Teke Tek başka bir karakterine kayıtlı": "Head to Head is linked to another of your characters",
+ "Kayıtlı karakterin": "Your linked character",
+ "Ligde yalnız tek karakterle oynayabilirsin. O karakterle oynamak için kariyerler ekranından ona geç.": "You can play in the league with one character only. To play with that character, switch to it from the careers screen.",
+ "Bu karakterle değiştir": "Switch to this character",
+ "Değiştirirsen bu haftanın puanın sıfırlanır ve ligin yeni karakterinin gücüne göre belirlenir. Sonraki değişiklik 7 gün sonra yapılabilir.": "If you switch, this week's points are reset and your league is set by your new character's rating. You can switch again in 7 days.",
+ "Karakterini değiştirmek için kalan süre": "Time left before you can switch character"
 }

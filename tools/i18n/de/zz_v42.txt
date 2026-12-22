@@ -1205,3 +1205,18 @@
 20903|Abstieg
 20904|Werde Top 3 und steig auf
 20905|Höchste Liga! Gewinne deine Gruppe und hol dir die Belohnung
+20908|Runde
+20909|Wöchentliche Token-Preise starten, sobald deine Gruppe mindestens 10 aktive Spieler hat
+20910|Ein Spiel hat 10 Runden: 5 Schüsse (offenes Spiel, durch die Abwehr, Freistoß, kurze Distanz, Elfmeter) und 5 Minispiele (Dribbling, Kopfball, Doppelpass, Tackling, Sprint).
+20911|Minispiele: Erfolg 80, teilweise 40, Fehlschlag 0 Punkte.
+20912|Wer in 10 Runden mehr Punkte holt, gewinnt. Sieg 3 Punkte, Unentschieden 1.
+20914|Am Wochenende gewinnen die ersten 3 Tokens. 1.: Amateur 50, Profi 80, Sterne 110, Legenden 140. Der 2. erhält die Hälfte, der 3. die Hälfte des 2.
+20918|Für einen Preis musst du in der Woche mindestens 10 Spiele spielen, und deine Gruppe braucht mindestens 10 aktive Spieler.
+20919|Bis zu 10 Spiele pro Tag. Die ersten 3 sind gratis; Spiel 4 und 5 kosten 1 Token oder eine Werbung; danach 1, 2, 3, 4, 5 Tokens.
+20921|Kopf an Kopf spielst du mit einer Figur. Du kannst sie alle 7 Tage wechseln; die Punkte der Woche werden zurückgesetzt.
+20924|Kopf an Kopf ist mit einer anderen deiner Figuren verknüpft
+20925|Deine verknüpfte Figur
+20926|Du kannst die Liga nur mit einer Figur spielen. Um mit ihr zu spielen, wechsle im Karriere-Bildschirm zu ihr.
+20929|Zu dieser Figur wechseln
+20930|Wenn du wechselst, werden die Punkte dieser Woche zurückgesetzt und deine Liga richtet sich nach der Stärke der neuen Figur. Erneut wechseln kannst du in 7 Tagen.
+20933|Zeit bis zum nächsten Figurenwechsel

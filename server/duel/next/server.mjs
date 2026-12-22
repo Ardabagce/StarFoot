@@ -2,7 +2,8 @@
 // Bağımlılık yok: Node 22+ (node:http, node:sqlite, node:crypto). Veri: DATA_DIR/duel.db (kalıcı birim).
 // Ligler: 0 Amatör, 1 Profesyonel, 2 Yıldız, 3 Efsane; her lig 20 kişilik gruplara bölünür.
 // Hafta: Pazartesi 00:00 (Türkiye saati). Hafta sonunda her grupta ilk 3 bir üst lige çıkar, son 3 bir alta düşer
-// (Amatörden aşağı, Efsaneden yukarı yok). Grubunda birinci olan (en az 3 maçla) ligine göre hediye token alır (2-4-8-10).
+// (Amatörden aşağı, Efsaneden yukarı yok). Ödül: gerçek oyuncular arasındaki sıraya göre ilk 3 (birinci 50-80-110-140,
+// ikinci yarısı, üçüncü onun yarısı); grupta en az 10 gerçek aktif oyuncu (≥3 maç) olmalı, ödül alan haftada en az 10 maç oynamış olmalı.
 // Maç (biçim 2): 10 bölüm = 5 şut (0-100) + 5 mini oyun (başarılı 80, yarım 40, başarısız 0). Rakip, aynı ligdeki gerçek
 // bir oyuncunun kayıtlı oyunudur; gerçek rakip yoksa oyuncunun kendi seviyesine göre ayarlanan bot (kazanma oranı ~%20-25).
 // Teke Tek kaydı tek karaktere bağlıdır (cid); karakter değişikliği 7 günde bir, hafta puanını sıfırlar, lig gücüne göre yeniden yerleşir.
@@ -33,7 +34,7 @@ addCol('players', 'nat', 'TEXT');
 // karakter bağlama: cid (kariyer kimliği), cid_at (son değişiklik), since (kart istatistiklerinin başladığı an)
 addCol('players', 'cid', 'TEXT'); addCol('players', 'cid_at', 'INT DEFAULT 0'); addCol('players', 'since', 'INT DEFAULT 0');
 // maç biçimi: 1 = eski 5 şut, 2 = 10 bölüm
-addCol('runs', 'fmt', 'INT DEFAULT 1'); addCol('matches', 'fmt', 'INT DEFAULT 1');
+addCol('runs', 'fmt', 'INT DEFAULT 1'); addCol('matches', 'fmt', 'INT DEFAULT 1'); addCol('rewards', 'place', 'INT DEFAULT 0');
 db.exec('CREATE INDEX IF NOT EXISTS st_grp ON standings (week, tier, grp)');
 const cleanNat = (x) => { const v = String(x || '').toUpperCase(); return /^[A-Z]{3}$/.test(v) ? v : null; };
 const BOT_NAT = ['TUR', 'TUR', 'TUR', 'BRA', 'ARG', 'FRA', 'ESP', 'GER', 'ENG', 'ITA', 'POR', 'NED', 'BEL', 'CRO', 'USA', 'MEX', 'JPN', 'KSA', 'MAR', 'SEN', 'NGA', 'URU', 'COL', 'POL', 'DEN', 'SUI'];
@@ -46,9 +47,11 @@ const MINI = { success: 80, partial: 40 };
 const SWITCH_MS = 7 * 864e5;
 const BOTS_ON = process.env.DUEL_BOTS !== '0';
 const BOT_OFF = +(process.env.DUEL_BOT_OFF || 200); // bir ligde haftalık gerçek oyuncu bu sayıya ulaşınca yeni bot eklenmez
-const REWARD = [2, 4, 8, 10];
+const REWARD = [[50, 80, 110, 140], [25, 40, 55, 70], [13, 20, 28, 35]]; // [sıra][lig]
+const REWARD_MIN_REAL = 10, REWARD_MIN_PLAYED = 10, ACTIVE_MIN = 3;
 const TIERS = ['Amatör', 'Profesyonel', 'Yıldız', 'Efsane'];
-const COST = [1, 1, 1, 5, 10, 20, 30, 40, 50, 60]; // istemci bu tabloya göre token alır; sunucu günlük sınırı uygular
+const COST = [0, 0, 0, 1, 1, 1, 2, 3, 4, 5]; // istemci bu tabloya göre token alır (4. ve 5. maç reklamla da olur); sunucu günlük sınırı uygular
+const AD_OK = [3, 4]; // reklamla oynanabilen maçlar (0'dan sayılır)
 
 // ---------- zaman (Türkiye: UTC+3, yaz saati yok) ----------
 const TR = 3 * 3600e3;
@@ -156,9 +159,13 @@ function rollover() {
         const pl = get('SELECT ovr FROM players WHERE id=?', r.pid);
         const nt = Math.min(3, Math.max(tier + moved, isBot(r.pid) || !pl ? 0 : tierOf(pl.ovr)));
         if (nt !== tier) { run('UPDATE players SET tier=? WHERE id=?', nt, r.pid); moved = nt - tier; }
-        const amount = i === 0 && r.played >= 3 ? REWARD[tier] : 0;
-        run('INSERT OR IGNORE INTO rewards (week,pid,tier,amount,moved) VALUES (?,?,?,?,?)', last, r.pid, tier, amount, moved);
+        run('INSERT OR IGNORE INTO rewards (week,pid,tier,amount,moved) VALUES (?,?,?,?,?)', last, r.pid, tier, 0, moved);
       });
+      // token ödülü: yalnız gerçek oyuncular arasındaki sıra; grupta yeterli gerçek rekabet yoksa ödül yok
+      const real = active.filter((r) => !isBot(r.pid));
+      if (real.filter((r) => r.played >= ACTIVE_MIN).length >= REWARD_MIN_REAL) {
+        real.slice(0, 3).forEach((r, i) => { if (r.played >= REWARD_MIN_PLAYED) run('UPDATE rewards SET amount=?, place=? WHERE week=? AND pid=?', REWARD[i][tier], i + 1, last, r.pid); });
+      }
     }
     meta('week', cur);
   });
@@ -256,7 +263,7 @@ const handlers = {
     const today = get("SELECT COUNT(*) n FROM matches WHERE pid=? AND day=?", p.id, dayOf()).n;
     const rw = get('SELECT * FROM rewards WHERE pid=? AND claimed=0 AND (amount>0 OR moved<>0) ORDER BY week DESC LIMIT 1', p.id);
     const inbox = get('SELECT COUNT(*) n FROM matches WHERE opp_pid=? AND status=? AND seen=0', p.id, 'done').n;
-    return [200, { fmt: FMT, kinds: KINDS, tier: st.tier, tierName: TIERS[st.tier], grp: st.grp, week, weekEnd: weekEnd(week), today, max: MAX_DAY, cost: COST[today] ?? null, costs: COST, reward: rw ? { week: rw.week, amount: rw.amount, moved: rw.moved, tier: rw.tier } : null, inbox }];
+    return [200, { fmt: FMT, kinds: KINDS, tier: st.tier, tierName: TIERS[st.tier], grp: st.grp, week, weekEnd: weekEnd(week), today, max: MAX_DAY, cost: COST[today] ?? null, costs: COST, ad: AD_OK.includes(today), prizes: REWARD, prizeRule: { real: REWARD_MIN_REAL, played: REWARD_MIN_PLAYED }, reward: rw ? { week: rw.week, amount: rw.amount, moved: rw.moved, tier: rw.tier, place: rw.place || 0 } : null, inbox }];
   },
   start(b, p) {
     if ((+b.v || 1) < FMT) return [426, { err: 'upgrade' }];
@@ -281,7 +288,7 @@ const handlers = {
     // pozisyonları rakibin oynadığı tohumla aynı yap: iki taraf birebir aynı şutları oynar
     const or = get('SELECT * FROM runs WHERE id=?', oppRun);
     run("INSERT INTO matches (id,week,day,pid,opp_pid,opp_run,seed,tier,status,created,fmt) VALUES (?,?,?,?,?,?,?,?,'open',?,?)", id, week, day, p.id, oppPid, oppRun, or.seed, st.tier, Date.now(), FMT);
-    return [200, Object.assign(matchView(get('SELECT * FROM matches WHERE id=?', id)), { n: today + 1, cost: COST[today] })];
+    return [200, Object.assign(matchView(get('SELECT * FROM matches WHERE id=?', id)), { n: today + 1, cost: COST[today], ad: AD_OK.includes(today) })];
   },
   finish(b, p) {
     const m = get('SELECT * FROM matches WHERE id=? AND pid=?', String(b.mid || ''), p.id);
@@ -319,8 +326,10 @@ const handlers = {
     const week = weekOf(), st = ensureGroup(p, week);
     tx(() => botTick(week, st.tier, st.grp));
     const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1, pl.nat FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.sf DESC, s.played ASC`, week, st.tier, st.grp);
+    const realActive = rows.filter((r) => !isBot(r.pid) && r.played >= ACTIVE_MIN).length;
     return [200, { week, weekEnd: weekEnd(week), tier: st.tier, tierName: TIERS[st.tier], grp: st.grp, up: st.tier < 3 ? UP : 0, down: st.tier > 0 ? DOWN : 0,
-      rows: rows.map((r) => ({ me: r.pid === p.id, nm: r.nm, ovr: r.ovr, c1: r.c1, nat: r.nat, pts: r.pts, w: r.w, d: r.d, l: r.l, played: r.played, sf: r.sf })) }];
+      prizes: REWARD.map((x) => x[st.tier]), prizeOn: realActive >= REWARD_MIN_REAL, realActive, need: REWARD_MIN_REAL, minPlayed: REWARD_MIN_PLAYED,
+      rows: rows.map((r) => ({ me: r.pid === p.id, real: !isBot(r.pid), nm: r.nm, ovr: r.ovr, c1: r.c1, nat: r.nat, pts: r.pts, w: r.w, d: r.d, l: r.l, played: r.played, sf: r.sf })) }];
   },
   inbox(b, p) {
     const rows = all("SELECT m.*, pl.nm, pl.ovr, pl.nat FROM matches m JOIN players pl ON pl.id=m.pid WHERE m.opp_pid=? AND m.status='done' AND m.seen=0 ORDER BY m.finished DESC LIMIT 20", p.id);
@@ -366,7 +375,7 @@ const handlers = {
     const rw = get('SELECT * FROM rewards WHERE pid=? AND week=? AND claimed=0', p.id, String(b.week || ''));
     if (!rw) return [200, { amount: 0 }];
     run('UPDATE rewards SET claimed=1 WHERE pid=? AND week=?', p.id, rw.week);
-    return [200, { amount: rw.amount, moved: rw.moved, tier: rw.tier }];
+    return [200, { amount: rw.amount, moved: rw.moved, tier: rw.tier, place: rw.place || 0 }];
   },
 };
 function matchView(m) {

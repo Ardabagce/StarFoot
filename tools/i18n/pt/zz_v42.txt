@@ -1205,4 +1205,19 @@
 20903|Rebaixamento
 20904|Termine entre os 3 primeiros para subir
 20905|Liga máxima! Vença seu grupo e leve o prêmio
+20908|Rodada
+20909|Os prêmios semanais de tokens começam quando seu grupo tiver pelo menos 10 jogadores ativos
+20910|Uma partida tem 10 rodadas: 5 chutes (jogo aberto, entre a defesa, falta, curta distância, pênalti) e 5 minijogos (drible, cabeceio, tabela, desarme, arrancada).
+20911|Minijogos: sucesso 80, parcial 40, falha 0 pontos.
+20912|Vence quem somar mais nas 10 rodadas. Vitória vale 3 pontos, empate 1.
+20914|No fim da semana os 3 primeiros ganham tokens. 1.º: Amadora 50, Profissional 80, Estrela 110, Lenda 140. O 2.º recebe metade e o 3.º metade do 2.º.
+20918|Para ganar prêmio você precisa jogar pelo menos 10 partidas na semana e seu grupo precisa de pelo menos 10 jogadores ativos.
+20919|Até 10 partidas por dia. As 3 primeiras são grátis; a 4.ª e a 5.ª custam 1 token ou um anúncio; depois 1, 2, 3, 4, 5 tokens.
+20921|Cara a Cara é jogado com um único personagem. Você pode trocá-lo uma vez a cada 7 dias; os pontos da semana são zerados.
+20924|Cara a Cara está vinculado a outro personagem seu
+20925|Seu personagem vinculado
+20926|Você só pode jogar a liga com um personagem. Para jogar com ele, troque na tela de carreiras.
+20929|Trocar para este personagem
+20930|Se você trocar, os pontos desta semana são zerados e sua liga é definida pela força do novo personagem. Você poderá trocar de novo em 7 dias.
+20933|Tempo restante para trocar de personagem
 19306|Vila com jardim

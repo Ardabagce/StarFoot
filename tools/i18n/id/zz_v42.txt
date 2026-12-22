@@ -1205,3 +1205,18 @@
 20903|Degradasi
 20904|Finis di 3 besar untuk naik
 20905|Liga tertinggi! Juarai grupmu dan raih hadiahnya
+20908|Babak
+20909|Hadiah token mingguan dimulai saat grupmu punya minimal 10 pemain aktif
+20910|Satu pertandingan berisi 10 babak: 5 tembakan (permainan terbuka, menembus bek, tendangan bebas, jarak dekat, penalti) dan 5 mini game (dribel, sundulan, umpan satu-dua, tekel, sprint).
+20911|Mini game: berhasil 80, sebagian 40, gagal 0 poin.
+20912|Total tertinggi dari 10 babak menang. Menang 3 poin, seri 1.
+20914|Di akhir minggu, 3 teratas mendapat token. Juara 1: Amatir 50, Profesional 80, Bintang 110, Legenda 140. Juara 2 mendapat setengahnya, juara 3 setengah dari juara 2.
+20918|Untuk dapat hadiah, kamu harus main minimal 10 pertandingan minggu itu dan grupmu perlu minimal 10 pemain aktif.
+20919|Maksimal 10 pertandingan per hari. 3 pertama gratis; pertandingan ke-4 dan ke-5 seharga 1 token atau satu iklan; setelah itu 1, 2, 3, 4, 5 token.
+20921|Head to Head dimainkan dengan satu karakter. Kamu bisa ganti karakter sekali tiap 7 hari; poin minggu itu direset.
+20924|Head to Head terhubung ke karaktermu yang lain
+20925|Karakter terhubungmu
+20926|Kamu hanya bisa main liga dengan satu karakter. Untuk main dengan karakter itu, beralih ke karakter tersebut dari layar karier.
+20929|Ganti ke karakter ini
+20930|Jika ganti, poin minggu ini direset dan ligamu ditentukan oleh kekuatan karakter baru. Kamu bisa ganti lagi setelah 7 hari.
+20933|Sisa waktu untuk ganti karakter

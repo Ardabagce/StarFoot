@@ -1205,3 +1205,18 @@
 20903|Retrocessione
 20904|Chiudi tra i primi 3 per salire
 20905|Lega massima! Vinci il tuo gruppo e prendi il premio
+20908|Round
+20909|I premi settimanali in token partono quando il tuo gruppo ha almeno 10 giocatori attivi
+20910|Una partita ha 10 round: 5 tiri (gioco aperto, tra i difensori, punizione, distanza ravvicinata, rigore) e 5 minigiochi (dribbling, colpo di testa, uno-due, contrasto, scatto).
+20911|Minigiochi: successo 80, parziale 40, fallimento 0 punti.
+20912|Vince chi totalizza di più nei 10 round. Vittoria 3 punti, pareggio 1.
+20914|A fine settimana i primi 3 vincono token. 1°: Amatori 50, Professionisti 80, Stelle 110, Leggende 140. Il 2° riceve la metà, il 3° la metà del 2°.
+20918|Per vincere un premio devi giocare almeno 10 partite nella settimana e il tuo gruppo deve avere almeno 10 giocatori attivi.
+20919|Fino a 10 partite al giorno. Le prime 3 sono gratis; la 4ª e la 5ª costano 1 token o una pubblicità; poi 1, 2, 3, 4, 5 token.
+20921|Testa a testa si gioca con un solo personaggio. Puoi cambiarlo una volta ogni 7 giorni; i punti della settimana si azzerano.
+20924|Testa a testa è collegato a un altro tuo personaggio
+20925|Il tuo personaggio collegato
+20926|Puoi giocare la lega con un solo personaggio. Per usarlo, passa a lui dalla schermata delle carriere.
+20929|Passa a questo personaggio
+20930|Se cambi, i punti di questa settimana si azzerano e la tua lega dipende dalla forza del nuovo personaggio. Potrai cambiare di nuovo tra 7 giorni.
+20933|Tempo rimanente per cambiare personaggio
