@@ -4710,7 +4710,7 @@ body > .fx-flash { position: fixed; }
 .al-f{margin-top:8px;display:flex;justify-content:flex-end}
 .al-pr{font-size:12px;opacity:.7}
 /* Teke Tek: arena */
-.ttk-page{position:fixed;inset:0;z-index:60;background:#060a17;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.ttk-page{position:fixed;inset:0;z-index:48;background:#060a17;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .ttk-page.hidden{display:none}
 .ttk-pt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0d1430,#060a17)}
 .ttk-pt b{flex:1;font:800 21px var(--display);text-transform:uppercase;letter-spacing:.08em}
@@ -4875,5 +4875,8 @@ body > .fx-flash { position: fixed; }
 .ttk-rrs{max-width:300px}.ttk-rr{grid-template-columns:96px 1fr 10px 1fr;padding:3px 8px;font-size:12px}.ttk-rr b{font-size:14px}.ttk-rr span{display:flex;align-items:baseline;gap:6px;text-align:left}.ttk-rr span em{font:600 11px var(--body);font-style:normal;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttk-playbox{flex-wrap:wrap}.ttk-adplay{flex:1 1 100%;flex-direction:row;gap:8px;padding:10px 12px;min-height:44px}.ttk-adplay small{font-size:12px}
 @media (max-width:370px){.ttk-pt .ttk-live{display:none}.ttk-adplay{min-width:70px}}
+/* Teke Tek sayfası pencerelerin (token mağazası, onaylar: z 50) altında, alt menünün (30, telefon açıkken 47) üstünde */
+/* iPhone: sayfa kilidi açılıp kapanınca sabit alt menünün ekrandan kaybolmaması için kendi katmanında çizilir */
+@media (max-width: 900px){.tabs{-webkit-transform:translateZ(0);transform:translateZ(0)}}
 @media (prefers-reduced-motion: reduce){.ttk-shine,.ttk-live i,.ttk-rr,.ttk-play,.ttk-vs-c,.ttk-vs-x,.ttk-result h2,.ttk-rr,.ttk-cf i{animation:none!important}}
 @media (max-width:360px){.ttk-hero-t>b{font-size:25px}.ttk-step{width:54px}.ttk-wdl b{font-size:30px}}

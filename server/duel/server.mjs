@@ -36,6 +36,21 @@ addCol('players', 'cid', 'TEXT'); addCol('players', 'cid_at', 'INT DEFAULT 0'); 
 // maç biçimi: 1 = eski 5 şut, 2 = 10 bölüm
 addCol('runs', 'fmt', 'INT DEFAULT 1'); addCol('matches', 'fmt', 'INT DEFAULT 1'); addCol('rewards', 'place', 'INT DEFAULT 0');
 db.exec('CREATE INDEX IF NOT EXISTS st_grp ON standings (week, tier, grp)');
+// Ligleri ve geçmişi sıfırlama: Coolify'da DUEL_RESET yeni bir değere ayarlanıp yeniden başlatılınca bir kez çalışır
+// (aynı değerle tekrar başlatmak bir şey silmez; yeniden sıfırlamak için değeri değiştir).
+{
+  const want = String(process.env.DUEL_RESET || '').trim();
+  const r0 = db.prepare("SELECT v FROM meta WHERE k='reset'").get();
+  if (want && (!r0 || r0.v !== want)) {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.exec('DELETE FROM players; DELETE FROM runs; DELETE FROM matches; DELETE FROM standings; DELETE FROM rewards;');
+      db.prepare("INSERT INTO meta (k,v) VALUES ('reset',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").run(want);
+      db.exec('COMMIT');
+      console.log('teke tek: ligler ve geçmiş sıfırlandı (DUEL_RESET=' + want + ')');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
+  }
+}
 const cleanNat = (x) => { const v = String(x || '').toUpperCase(); return /^[A-Z]{3}$/.test(v) ? v : null; };
 const BOT_NAT = ['TUR', 'TUR', 'TUR', 'BRA', 'ARG', 'FRA', 'ESP', 'GER', 'ENG', 'ITA', 'POR', 'NED', 'BEL', 'CRO', 'USA', 'MEX', 'JPN', 'KSA', 'MAR', 'SEN', 'NGA', 'URU', 'COL', 'POL', 'DEN', 'SUI'];
 
@@ -147,7 +162,7 @@ function rollover() {
     const last = done || prevWeek(cur);
     const groups = all('SELECT tier, grp FROM standings WHERE week=? GROUP BY tier, grp', last);
     for (const { tier, grp } of groups) {
-      const rows = all('SELECT * FROM standings WHERE week=? AND tier=? AND grp=? ORDER BY pts DESC, sf DESC, played ASC', last, tier, grp);
+      const rows = all('SELECT * FROM standings WHERE week=? AND tier=? AND grp=? ORDER BY pts DESC, played ASC, sf DESC', last, tier, grp);
       const active = rows.filter((r) => r.played > 0);
       active.forEach((r, i) => {
         let moved = 0;
@@ -325,7 +340,7 @@ const handlers = {
   league(b, p) {
     const week = weekOf(), st = ensureGroup(p, week);
     tx(() => botTick(week, st.tier, st.grp));
-    const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1, pl.nat FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.sf DESC, s.played ASC`, week, st.tier, st.grp);
+    const rows = all(`SELECT s.*, pl.nm, pl.ovr, pl.c1, pl.nat FROM standings s JOIN players pl ON pl.id=s.pid WHERE s.week=? AND s.tier=? AND s.grp=? ORDER BY s.pts DESC, s.played ASC, s.sf DESC`, week, st.tier, st.grp);
     const realActive = rows.filter((r) => !isBot(r.pid) && r.played >= ACTIVE_MIN).length;
     return [200, { week, weekEnd: weekEnd(week), tier: st.tier, tierName: TIERS[st.tier], grp: st.grp, up: st.tier < 3 ? UP : 0, down: st.tier > 0 ? DOWN : 0,
       prizes: REWARD.map((x) => x[st.tier]), prizeOn: realActive >= REWARD_MIN_REAL, realActive, need: REWARD_MIN_REAL, minPlayed: REWARD_MIN_PLAYED,
