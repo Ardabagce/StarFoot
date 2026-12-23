@@ -533,10 +533,13 @@ const handlers = {
     if ((b.rm || b.rmOf) && !RM_ON) return [403, { err: 'rematch_off' }];
     if (v3 && b.rm) {
       rmTake = rematchFor(p, b.rm);
-      if (!rmTake) return [410, { err: 'rematch_gone' }];
+      if (!rmTake || rmTake.tier !== st.tier) return [410, { err: 'rematch_gone' }];
     } else if (v3 && b.rmOf) {
       const om = get("SELECT * FROM matches WHERE id=? AND pid=? AND status='done'", String(b.rmOf), p.id);
       if (!om || isBotId(om.opp_pid) || !get('SELECT id FROM players WHERE id=?', om.opp_pid)) return [400, { err: 'rematch_bad' }];
+      // aynı hafta ve rakip şu an aynı ligde olmalı (lig/karakter değiştiyse rövanş yok)
+      const ost = get('SELECT tier FROM standings WHERE week=? AND pid=?', week, om.opp_pid);
+      if (om.week !== week || !ost || ost.tier !== st.tier) return [400, { err: 'rematch_bad' }];
       if (get("SELECT COUNT(*) n FROM matches WHERE pid=? AND for_pid=? AND day=?", p.id, om.opp_pid, day).n) return [409, { err: 'rematch_sent' }];
       if (get('SELECT 1 x FROM blocks WHERE (by_pid=? AND pid=?) OR (by_pid=? AND pid=?)', p.id, om.opp_pid, om.opp_pid, p.id)) return [403, { err: 'rematch_blocked' }];
       rmFor = om.opp_pid;
@@ -616,11 +619,13 @@ const handlers = {
     const blk = blockedBy(p.id), today = dayOf();
     const q = `SELECT m.*, COALESCE(op.nm, substr(m.opp_pid, 5)) onm, op.hid ohid, op.nat onat, r.ovr oovr, r.rounds orounds, mr.rounds mrounds FROM matches m LEFT JOIN players op ON op.id=m.opp_pid
       LEFT JOIN runs r ON r.id=m.opp_run LEFT JOIN runs mr ON mr.id=m.my_run WHERE m.pid=? AND m.wt IS NOT NULL AND m.status='done'`;
+    const myT = (get('SELECT tier FROM standings WHERE week=? AND pid=?', weekOf(), p.id) || {}).tier;
+    const sameTier = (pid) => { const x = get('SELECT tier FROM standings WHERE week=? AND pid=?', weekOf(), pid); return !!x && x.tier === myT; };
     const sent = new Set(all('SELECT for_pid FROM matches WHERE pid=? AND for_pid IS NOT NULL AND day=?', p.id, today).map((r) => r.for_pid));
     const view = (r) => { const real = !isBotId(r.opp_pid);
       return { mid: r.id, nm: shownName(p.id, r.opp_pid, r.onm, r.ohid, blk), ovr: r.oovr, nat: r.onat, mine: r.my_total, theirs: r.opp_total, res: r.res, bot: !real, nw: !r.seen, t: r.finished, live: !!r.live,
         myRounds: r.mrounds ? JSON.parse(r.mrounds) : [], oppRounds: r.orounds ? JSON.parse(r.orounds) : [], rk: real ? rk(r.opp_pid) : undefined,
-        canRm: RM_ON && real && !blk.has(r.opp_pid) && !sent.has(r.opp_pid) && r.week === weekOf() }; };
+        canRm: RM_ON && real && !blk.has(r.opp_pid) && !sent.has(r.opp_pid) && r.week === weekOf() && sameTier(r.opp_pid) }; };
     const items = all(q + ' AND m.seen=0 ORDER BY m.finished DESC LIMIT 20', p.id).map(view);
     const recent = all(q + ' AND m.finished>? ORDER BY m.finished DESC LIMIT 6', p.id, Date.now() - 2 * 864e5).map(view);
     run("UPDATE matches SET seen=1 WHERE pid=? AND wt IS NOT NULL AND status='done' AND seen=0", p.id);
@@ -1105,7 +1110,7 @@ const V={
   m.appendChild(el('div',{class:'row'},[tr,en]));m.appendChild(el('div',{class:'row'},['Ölçüt: ',met,' Lig: ',tier,' En az maç: ',minM]));m.appendChild(el('div',{class:'row'},['Başlangıç: ',from,' Bitiş: ',to]));m.appendChild(el('div',{class:'row'},['Ödüller (sırayla 1., 2., 3. …, token): ',pr]));
   let ecode=Array.from(crypto.getRandomValues(new Uint8Array(6)),(x)=>x.toString(16).padStart(2,'0')).join('');
   m.appendChild(el('div',{class:'row'},[el('button',{class:'on',text:'Etkinliği başlat',on:async()=>{try{await api('event','',{code:ecode,tr:tr.value,en:en.value,metric:met.value,tier:tier.value===''?null:Number(tier.value),minMatches:Number(minM.value),from:Date.parse(from.value),to:Date.parse(to.value),prizes:pr.value.split(/[ ,;]+/).filter(Boolean).map(Number)});V.events();}catch(e){msg.className='flag';msg.textContent='Kaydedilemedi: ad, ölçüt, zaman (en çok 31 gün, bitiş gelecekte), ödüller 1-10 sıra × 0-500';}}}),msg]));
-  m.appendChild(el('p',{class:'muted',text:'Etkinlik süresince oynanan Teke Tek maçları sayılır. Bitince ödüller sıradakilere kendiliğinden hediye olarak gider (oyuncu Teke Tek\'i açınca alır). Eşitlikte daha az maçla ulaşan, sonra önce ulaşan öne geçer.'}));
+  m.appendChild(el('p',{class:'muted',text:'Etkinlik süresince oynanan Teke Tek maçları sayılır. Bitince ödüller sıradakilere kendiliğinden hediye olarak gider (oyuncu Teke Tek sayfasını açınca alır). Eşitlikte daha az maçla ulaşan, sonra önce ulaşan öne geçer.'}));
   o.items.forEach((e)=>{const now=Date.now(),stt=e.paid?'Bitti · ödüller dağıtıldı':now<e.from?'Başlamadı':now>e.to?'Bitti · ödüller dağıtılıyor':'Sürüyor';
    m.appendChild(el('h2',{text:(e.tr||e.en)+' · '+stt}));m.appendChild(el('p',{class:'muted',text:ML[e.metric]+' · '+(e.tier==null?'tüm ligler':o.tiers[e.tier])+' · en az '+e.minMatches+' maç · '+dt(e.from)+' → '+dt(e.to)+' · ödüller '+e.prizes.join(' / ')}));
    if(!e.paid)m.appendChild(el('button',{class:'warn',text:'İptal et',on:async()=>{await api('event','',{cancel:e.id});V.events();}}));
