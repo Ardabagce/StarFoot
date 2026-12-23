@@ -354,6 +354,41 @@ def vitals(a):
             print('####', t, 'rapor', x.get('appVersion'), x.get('deviceModel', {}).get('marketingName'), x.get('osVersion'), x.get('eventTime'))
             print('\n'.join(x.get('reportText', '').splitlines()[:45]))
 
+def voided(a):
+    """Yalnız oku: son 30 günde iptal edilen (iade / ters ibraz / dolandırıcılık) tek seferlik satın almalar, nedeni ve paketi.
+    Kayıtta kişisel veri yok: sipariş numarasının yalnız ilk bloğu yazılır, satın alma anahtarı hiç yazılmaz."""
+    import datetime as dt, time
+    s = session()
+    REASON = {0: 'diğer', 1: 'pişmanlık (iade)', 2: 'ürün gelmedi', 3: 'kusurlu', 4: 'yanlışlıkla', 5: 'dolandırıcılık', 6: 'aile dolandırıcılığı', 7: 'ters ibraz'}
+    SOURCE = {0: 'kullanıcı', 1: 'geliştirici', 2: 'Google'}
+    skus = [p['sku'] for p in CFG.get('products', []) if p.get('sku')]
+    start = int((time.time() - 30 * 86400) * 1000)
+    items, tok = [], None
+    while True:
+        p = {'startTime': start, 'type': 0, 'maxResults': 1000}
+        if tok: p['token'] = tok
+        d = ok(s.get(f'{API}/{PKG}/purchases/voidedpurchases', params=p), 'voided')
+        items += d.get('voidedPurchases', [])
+        tok = (d.get('tokenPagination') or {}).get('nextPageToken')
+        if not tok: break
+    print(f'== son 30 günde iptal edilen tek seferlik satın alma: {len(items)}')
+    by = {}
+    for v in sorted(items, key=lambda x: int(x.get('voidedTimeMillis', 0))):
+        sku = '?'
+        for k in skus:
+            r = s.get(f'{API}/{PKG}/purchases/products/{k}/tokens/{v.get("purchaseToken")}')
+            if r.ok: sku = k; break
+        pt = dt.datetime.utcfromtimestamp(int(v.get('purchaseTimeMillis', 0)) / 1000).strftime('%Y-%m-%d %H:%M')
+        vt = dt.datetime.utcfromtimestamp(int(v.get('voidedTimeMillis', 0)) / 1000).strftime('%Y-%m-%d %H:%M')
+        rs, so = REASON.get(v.get('voidedReason'), v.get('voidedReason')), SOURCE.get(v.get('voidedSource'), v.get('voidedSource'))
+        # gizlilik: tam sipariş numarası ve satın alma anahtarı kayda yazılmaz; yalnız eşleştirmek için ilk blok
+        oid = str(v.get('orderId') or '')
+        print(f'   {oid[:8]}… | {sku} | alındı {pt} | iptal {vt} | neden: {rs} | iptal eden: {so}')
+        key = (sku, rs, so); by[key] = by.get(key, 0) + 1
+    print('== özet (paket, neden, iptal eden): adet')
+    for k, n in sorted(by.items(), key=lambda x: -x[1]): print('  ', k, n)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -371,5 +406,6 @@ if __name__ == '__main__':
     sub.add_parser('vitals')
     sub.add_parser('products_read')
     sub.add_parser('rollout')
+    sub.add_parser('voided')
     a = ap.parse_args()
-    {'upload': upload, 'products': products, 'sale': sale, 'check': check, 'listing': listing, 'datasafety': datasafety, 'vitals': vitals, 'products_read': products_read, 'rollout': rollout}[a.cmd](a)
+    {'upload': upload, 'products': products, 'sale': sale, 'check': check, 'listing': listing, 'datasafety': datasafety, 'vitals': vitals, 'products_read': products_read, 'rollout': rollout, 'voided': voided}[a.cmd](a)
