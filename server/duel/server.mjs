@@ -1012,18 +1012,48 @@ const ADMIN = {
   },
 };
 const ADMIN_HTML = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teke Tek · Yönetim</title>
-<style>:root{color-scheme:dark}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecf6}
-header{position:sticky;top:0;background:#111a36;border-bottom:1px solid #26305a;padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:2}
-header b{font-size:16px;margin-right:8px}button,select,input{font:inherit;border-radius:8px;border:1px solid #33407a;background:#18224a;color:#e8ecf6;padding:6px 10px}button.on{background:#ffcf3f;color:#1b1400;border-color:#ffcf3f}button.warn{border-color:#ff6b6e;color:#ffb3b4}
-main{padding:16px;max-width:1240px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:16px}
-.card{background:#141c3c;border:1px solid #26305a;border-radius:12px;padding:12px}.card small{display:block;opacity:.7}.card b{font-size:22px}.card i{display:block;font-style:normal;font-size:12px;opacity:.65}
-.tw{overflow-x:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #222b52;white-space:nowrap}th{font-size:12px;opacity:.7;text-transform:uppercase}
-tr.bot td{opacity:.5}a{color:#8fb4ff;cursor:pointer}.flag{color:#ff8a8c}.ok{color:#7ee2a8}.muted{opacity:.65}#login{max-width:420px;margin:60px auto;text-align:center}#login input{width:100%;box-sizing:border-box;margin:10px 0}
-h2{font-size:16px;margin:20px 0 8px}.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-bottom:12px}.chart{background:#141c3c;border:1px solid #26305a;border-radius:12px;padding:10px 12px}.chart b{font-size:13px}.chart svg{width:100%;height:150px;display:block}
-.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span{width:150px;opacity:.8}.bar i{display:block;height:14px;background:#ffcf3f;border-radius:4px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.res-W{color:#7ee2a8}.res-L{color:#ff8a8c}.res-D{color:#ffd76a}</style></head><body>
-<div id="login"><h1>Teke Tek · Yönetim</h1><p class="muted">Coolify'daki DUEL_ADMIN_KEY değerini gir. Anahtar yalnız bu tarayıcı sekmesinde tutulur.</p><input id="key" type="password" autocomplete="off"><button id="go">Giriş</button><p id="err" class="flag"></p></div>
-<div id="app" hidden><header><b>Teke Tek · Yönetim</b><button data-v="overview" class="on">Genel</button><button data-v="daily">Günlük</button><button data-v="matchmaking">Eşleşme</button><button data-v="leagues">Ligler</button><button data-v="winners">Kazananlar</button><button data-v="gifts">Hediye</button><button data-v="events">Etkinlik</button><button data-v="players">Oyuncular</button><button data-v="names">Adlar</button><button data-v="suspicious">Şüpheli</button><button data-v="config">Ayarlar</button><button id="out">Çıkış</button></header><main id="main"></main></div>
+<style>
+:root{color-scheme:dark;--bg:#070b19;--bg2:#0c1330;--panel:#111a3d;--panel2:#16214b;--line:#26315f;--line2:#1d2750;--ink:#eef1fb;--mut:#97a3c9;--gold:#ffcf3f;--gold2:#ffb21a;--blue:#6ea8ff;--green:#5ee0a0;--red:#ff7b80;--violet:#b48cff}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 85% -10%,rgba(110,168,255,.14),transparent 60%),radial-gradient(900px 420px at -10% 0%,rgba(255,207,63,.10),transparent 55%),var(--bg);background-attachment:fixed;min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));background:rgba(9,14,36,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}.brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;background:linear-gradient(135deg,var(--gold),#ff8a3d);box-shadow:0 6px 18px rgba(255,178,26,.35)}
+.brand b{font-size:15px;letter-spacing:.02em;line-height:1.15}.brand b small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);padding:8px 12px;border-radius:10px;font-weight:600;white-space:nowrap}nav button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1300;box-shadow:0 4px 14px rgba(255,190,40,.28)}
+#out{flex:none;background:transparent;border:1px solid var(--line);color:var(--mut)}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 12px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(110,168,255,.2)}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#3b4a88}button:disabled{opacity:.55;cursor:default}
+button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1300;border-color:transparent}button.warn{background:rgba(255,123,128,.08);border-color:rgba(255,123,128,.55);color:#ffc0c2}
+main{padding:20px max(16px,env(safe-area-inset-left)) 48px;max-width:1280px;margin:0 auto}
+h2{display:flex;align-items:center;gap:10px;font-size:16px;margin:26px 0 12px}h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--gold),var(--gold2))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:16px;padding:14px 16px 13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc,var(--blue))}
+.card:nth-child(5n+1){--acc:var(--gold)}.card:nth-child(5n+2){--acc:var(--blue)}.card:nth-child(5n+3){--acc:var(--green)}.card:nth-child(5n+4){--acc:var(--violet)}.card:nth-child(5n+5){--acc:#ff9a5c}
+.card small{display:block;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.02em}.card b{display:block;font-size:26px;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}.card i{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px}
+.tw{overflow-x:auto;margin-bottom:20px;background:var(--panel);border:1px solid var(--line2);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:9px 12px;white-space:nowrap}
+thead th{position:sticky;top:0;background:#141e46;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+tbody tr{border-bottom:1px solid var(--line2)}tbody tr:last-child{border-bottom:0}tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{background:rgba(110,168,255,.07)}
+td input{padding:6px 10px}tr.bot td{opacity:.45}
+a{color:var(--blue);cursor:pointer;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.flag{color:var(--red)}.ok{color:var(--green)}.muted{color:var(--mut)}p.muted{max-width:860px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px;margin-bottom:14px}
+.chart{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:16px;padding:12px 14px 10px}.chart b{font-size:13px}.chart svg{width:100%;height:auto;display:block;margin-top:6px}.chart .muted span{font-size:12px;font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0}.bar span{width:170px;color:var(--mut);font-weight:600}.bar i{display:block;height:16px;border-radius:6px;background:linear-gradient(90deg,var(--gold2),var(--gold))}.bar b{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}input[type=checkbox]{width:16px;height:16px;accent-color:var(--gold)}
+.res-W{color:var(--green)}.res-L{color:var(--red)}.res-D{color:#ffd76a}
+#login{max-width:420px;margin:12vh auto 0;padding:32px 28px;text-align:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#login .lg{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--gold),#ff8a3d);box-shadow:0 10px 30px rgba(255,178,26,.35)}
+#login h1{font-size:22px;margin:0 0 6px}#login input{width:100%;margin:16px 0 10px;padding:12px 14px;text-align:center}#login #go{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1300;border:0}
+@media (max-width:720px){header{flex-wrap:wrap;gap:8px}.brand{flex:1}nav{order:3;flex-basis:100%}main{padding-top:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card b{font-size:20px}.charts{grid-template-columns:1fr}.bar span{width:120px}h2{font-size:15px}}
+</style></head><body>
+<div id="login"><div class="lg">⚽</div><h1>Teke Tek · Yönetim</h1><p class="muted">Coolify'daki DUEL_ADMIN_KEY değerini gir. Anahtar yalnız bu tarayıcı sekmesinde tutulur.</p><input id="key" type="password" autocomplete="off" placeholder="Yönetim anahtarı"><button id="go">Giriş yap</button><p id="err" class="flag"></p></div>
+<div id="app" hidden><header><div class="brand"><i>⚽</i><b>Teke Tek<small>Yönetim</small></b></div><nav><button data-v="overview" class="on">Genel</button><button data-v="daily">Günlük</button><button data-v="matchmaking">Eşleşme</button><button data-v="leagues">Ligler</button><button data-v="winners">Kazananlar</button><button data-v="gifts">Hediye</button><button data-v="events">Etkinlik</button><button data-v="players">Oyuncular</button><button data-v="names">Adlar</button><button data-v="suspicious">Şüpheli</button><button data-v="config">Ayarlar</button></nav><button id="out">Çıkış</button></header><main id="main"></main></div>
 <script>
 (function(){
 const TIER=['Amatör','Profesyonel','Yıldız','Efsane'];
@@ -1038,13 +1068,22 @@ const who=(nm,id)=>el('a',{text:nm||'?',on:()=>show('player','id='+encodeURIComp
 const NS='http://www.w3.org/2000/svg';
 function svg(tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e;}
 // çizgi/sütun grafik: series = [{name, color, vals, bars}]
-function chart(title,labels,series){const W=600,H=150,pl=34,pb=18,pt=8;const box=el('div',{class:'chart'},[el('b',{text:title})]);const g=svg('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'none'});
- const max=Math.max(1,...series.flatMap((s)=>s.vals.map((v)=>v==null?0:v)));const x=(i)=>pl+(W-pl-6)*(labels.length<2?0.5:i/(labels.length-1));const y=(v)=>H-pb-(H-pb-pt)*(v/max);
- for(let k=0;k<=2;k++){const v=Math.round(max*k/2);g.appendChild(svg('line',{x1:pl,x2:W,y1:y(v),y2:y(v),stroke:'#26305a'}));const t=svg('text',{x:2,y:y(v)+4,fill:'#8a93b8','font-size':11});t.textContent=String(v);g.appendChild(t);}
- [0,Math.floor((labels.length-1)/2),labels.length-1].forEach((i)=>{if(labels[i]==null)return;const t=svg('text',{x:Math.min(W-40,Math.max(pl,x(i)-18)),y:H-3,fill:'#8a93b8','font-size':11});t.textContent=labels[i].slice(5);g.appendChild(t);});
- series.forEach((s)=>{if(s.bars){const bw=Math.max(2,(W-pl)/labels.length*0.6);s.vals.forEach((v,i)=>{if(!v)return;g.appendChild(svg('rect',{x:x(i)-bw/2,y:y(v),width:bw,height:H-pb-y(v),fill:s.color,opacity:.85}));});}
-  else{let d='';s.vals.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);});g.appendChild(svg('path',{d,fill:'none',stroke:s.color,'stroke-width':2.2}));}});
- box.appendChild(g);box.appendChild(el('div',{class:'muted'},series.map((s)=>el('span',{style:'margin-right:12px;color:'+s.color,text:'■ '+s.name}))));return box;}
+let chN=0;
+function chart(title,labels,series){const W=innerWidth<720?Math.max(300,Math.round(innerWidth-58)):560,H=W<500?180:190,pl=36,pr=40,pb=20,pt=14,id='cg'+(chN++);
+ const last=series[0]&&series[0].vals.length?series[0].vals[series[0].vals.length-1]:null;
+ const box=el('div',{class:'chart'},[el('div',{style:'display:flex;justify-content:space-between;align-items:baseline;gap:8px'},[el('b',{text:title}),el('span',{class:'muted',style:'font-size:12px',text:last==null?'':'Son: '+last})])]);
+ const g=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title});const defs=svg('defs',{});g.appendChild(defs);
+ const max=Math.max(1,...series.flatMap((s)=>s.vals.map((v)=>v==null?0:v)));const x=(i)=>pl+(W-pl-pr)*(labels.length<2?0.5:i/(labels.length-1));const y=(v)=>H-pb-(H-pb-pt)*(v/max);
+ for(let k=0;k<=2;k++){const v=Math.round(max*k/2);g.appendChild(svg('line',{x1:pl,x2:W-pr+10,y1:y(v),y2:y(v),stroke:k?'#1f2a55':'#2c3870','stroke-dasharray':k?'3 5':''}));const t=svg('text',{x:pl-8,y:y(v)+4,fill:'#8a93b8','font-size':11,'text-anchor':'end'});t.textContent=String(v);g.appendChild(t);}
+ [0,Math.floor((labels.length-1)/2),labels.length-1].forEach((i,k)=>{if(labels[i]==null)return;const t=svg('text',{x:x(i),y:H-4,fill:'#8a93b8','font-size':11,'text-anchor':k===0?'start':k===2?'end':'middle'});t.textContent=labels[i].slice(5).replace('-','.');g.appendChild(t);});
+ series.forEach((s,si)=>{const gid=id+'_'+si;const lg=svg('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});lg.appendChild(svg('stop',{offset:'0','stop-color':s.color,'stop-opacity':s.bars?1:.35}));lg.appendChild(svg('stop',{offset:'1','stop-color':s.color,'stop-opacity':s.bars?.55:0}));defs.appendChild(lg);
+  if(s.bars){const bw=Math.max(3,(W-pl-pr)/labels.length*0.62);s.vals.forEach((v,i)=>{if(!v)return;const r=svg('rect',{x:x(i)-bw/2,y:y(v),width:bw,height:Math.max(1,H-pb-y(v)),rx:Math.min(3,bw/3),fill:'url(#'+gid+')'});const tt=svg('title',{});tt.textContent=labels[i]+': '+v;r.appendChild(tt);g.appendChild(r);});}
+  else{const pts=[];s.vals.forEach((v,i)=>{if(v!=null)pts.push([x(i),y(v),v,i]);});if(!pts.length)return;
+   const d=pts.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+   g.appendChild(svg('path',{d:d+'L'+pts[pts.length-1][0].toFixed(1)+','+(H-pb)+'L'+pts[0][0].toFixed(1)+','+(H-pb)+'Z',fill:'url(#'+gid+')'}));
+   g.appendChild(svg('path',{d,fill:'none',stroke:s.color,'stroke-width':2.4,'stroke-linejoin':'round','stroke-linecap':'round'}));
+   const lp=pts[pts.length-1];g.appendChild(svg('circle',{cx:lp[0],cy:lp[1],r:4,fill:s.color,stroke:'#0c1330','stroke-width':2}));const vt=svg('text',{x:lp[0]+7,y:lp[1]+4,fill:s.color,'font-size':11,'font-weight':700});vt.textContent=String(lp[2]);g.appendChild(vt);}});
+ box.appendChild(g);box.appendChild(el('div',{class:'muted'},series.map((s)=>el('span',{style:'margin-right:14px;color:'+s.color,text:'● '+s.name}))));return box;}
 const V={
  async overview(){const o=await api('overview');const m=$('#main');m.textContent='';
   m.appendChild(el('div',{class:'cards'},[card('Hafta',o.week),card('Gerçek oyuncu',o.players),card('Bu hafta aktif',o.activeWeek),card('Bugün aktif',o.activeToday),card('Bugün maç',o.matchesToday),card('Bu hafta maç',o.matchesWeek),card('Bu hafta bota karşı',o.vsBotWeek),card('Şu an oynanan',o.openMatches),card('Rakip bekleyen',o.waitingMatches),card('Bu hafta gerçek rakipli',o.pairedWeek),card('Bot (bu hafta)',o.bots+(o.botsOn?'':' · kapalı')),card('Bekleyen ödül',o.rewardsPending.n+' · '+o.rewardsPending.s+' ⭐'),card('Alınan ödül',o.rewardsClaimed.n+' · '+o.rewardsClaimed.s+' ⭐')]));
@@ -1060,7 +1099,7 @@ const V={
   c.appendChild(chart('Token ve reklam',L,[{name:'Harcanan token (tahmini)',color:'#ffcf3f',vals:R.map((r)=>r.tok),bars:true},{name:'Reklamlı maç',color:'#7ee2a8',vals:R.map((r)=>r.ads)}]));
   m.appendChild(el('p',{class:'muted',text:'Token tahmini: günün kaçıncı maçı olduğuna göre ücret tablosundan ('+o.costs.join(', ')+'). 4. ve 5. maç reklamla açıldıysa 0 sayılır; eski sürümde bu bilinmez ve token sayılır. Geri dönme: o gün ilk kez Teke Tek oynayanların ertesi gün / 7 gün sonra tekrar oynama oranı.'}));
   m.appendChild(el('h2',{text:'Haftalar'}));m.appendChild(table([['Hafta',(r)=>r.week],['Oyuncu',(r)=>r.players],['Maç',(r)=>r.m],['Token (tahmini)',(r)=>r.tok],['Reklamlı maç',(r)=>r.ads],['Ücretli maç oynayan',(r)=>r.payers+' ('+(r.players?Math.round(100*r.payers/r.players):0)+'%)'],['Dağıtılan ödül',(r)=>r.prize+' ⭐'],['Alınan',(r)=>r.prizeClaimed+' ⭐']],o.weeks));
-  m.appendChild(el('h2',{text:'Günler'}));m.appendChild(table([['Gün',(r)=>r.day],['Aktif',(r)=>r.active],['Yeni',(r)=>r.fresh],['Maç',(r)=>r.matches],['Oyuncu başı',(r)=>r.perPlayer],['Token',(r)=>r.tok],['Reklam',(r)=>r.ads],['Ücretli oynayan',(r)=>r.payers],['1. gün',(r)=>r.d1==null?'':r.d1+'%'],['7. gün',(r)=>r.d7==null?'':r.d7+'%']],R.slice().reverse()));},
+  m.appendChild(el('h2',{text:'Günler'}));m.appendChild(table([['Gün',(r)=>r.day],['Aktif',(r)=>r.active],['Yeni',(r)=>r.fresh],['Maç',(r)=>r.matches],['Oyuncu başı',(r)=>r.perPlayer],['Token',(r)=>r.tok],['Reklam',(r)=>r.ads],['Ücretli oynayan',(r)=>r.payers],['1. gün',(r)=>r.d1==null?'':r.d1+'%'],['7. gün',(r)=>r.d7==null?'':r.d7+'%']],R.slice().reverse(),(r)=>r.matches||r.active?'':'bot'));},
  async matchmaking(){const o=await api('matchmaking');const m=$('#main');m.textContent='';
   m.appendChild(el('div',{class:'cards'},[card('Rakip bekleyen (şu an)',o.waiting,o.playing+' tanesinde rakip oynuyor'),card('En eski bekleyen',o.oldestMin+' dk','sınır '+o.waitMin+' dk, sonra bot'),card('Gerçek rakip bulan',o.humanPct+'%',o.human+' / '+o.slots+' (son 7 gün)'),card('Ortanca bekleme',o.medianMin==null?'—':o.medianMin+' dk','%90: '+(o.p90Min==null?'—':o.p90Min+' dk')),card('Bota kalan',o.bot),card('Botun kazandığı',o.botWinPct==null?'—':o.botWinPct+'%','hedef ~%22'),card('Eski sürüm bot maçı',o.oldClientBot,o.oldClientBotWinPct==null?'':'bot kazandı %'+o.oldClientBotWinPct),card('Alınan maç (7 gün)',o.taken)]));
   m.appendChild(el('h2',{text:'Bekleme süresi (gerçek rakip)'}));const mx=Math.max(1,...o.buckets.map((b)=>b.n));o.buckets.forEach((b)=>m.appendChild(el('div',{class:'bar'},[el('span',{text:b.l}),el('i',{style:'width:'+Math.max(2,Math.round(300*b.n/mx))+'px'}),el('b',{text:String(b.n)})])));
