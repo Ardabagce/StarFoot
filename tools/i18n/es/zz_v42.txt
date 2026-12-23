@@ -1228,3 +1228,58 @@
 20941|Tu historial de premios
 20942|Aún no has ganado premios. ¡Termina la semana entre los 3 primeros de tu grupo y llévate uno!
 20945|Pendiente de recoger
+20946|No jugado
+20947|Al palo
+20948|Fallado
+20949|h
+20950|rival de práctica
+20951|Invitaciones de revancha
+20952|Tus partidos esperando rival
+20953|Tu puntuación
+20954|Tu rival está jugando ahora
+20955|como máximo
+20956|Cuando alguien juegue contra tu partido, ambos sumaréis vuestros puntos. Si se acaba el tiempo, tu partido se decide contra un rival de práctica.
+20959|El evento empieza en
+20960|Este evento es para otra liga
+20961|Aún no estás en la clasificación
+20962|al menos
+20963|Aún no hay nadie. ¡Sé el primero!
+20966|Cuentan los partidos Cara a Cara que juegues durante el evento. Al terminar, los premios llegan solos como regalo.
+20969|Tus partidos resueltos
+20970|Ver repetición
+20971|Regalo
+20972|Se guardó tu partido Cara a Cara sin terminar
+20973|buscando rival
+20974|Repetición del partido
+20975|Jugasteis a la vez y ambos sumasteis vuestros puntos.
+20976|Buscando rival… empieza, alguien puede unirse
+20977|Rival encontrado
+20978|Verás el resultado en Cara a Cara cuando tu rival termine.
+20979|rondas
+20980|Tu rival sigue jugando…
+20981|Esperar en segundo plano
+20982|¡Tu partido está guardado!
+20983|Cuando un jugador de tu liga juegue las mismas jugadas, el partido se decide y ambos sumáis vuestros puntos. Verás el resultado en la página Cara a Cara.
+20986|Como máximo en
+20987|Si no aparece un rival real, tu partido se decide contra un rival de práctica.
+20988|Denunciar nombre
+20989|Gracias, hemos recibido tu denuncia.
+20990|Bloquear
+20991|Bloqueado. Su nombre se te oculta y no podrá enviarte revanchas.
+20994|¿Nombre inapropiado? Puedes denunciarlo o bloquearlo. El nombre de un jugador bloqueado se te oculta y no puede pedirte revancha.
+20998|Tu rival es un jugador real de tu liga que también juega este partido; ambos jugáis exactamente las mismas jugadas. Cada uno gana sus propios puntos.
+21001|Si alguien acaba de empezar un partido, te unes en directo: ves al instante la puntuación de tu rival en cada ronda.
+21002|Si no hay rival, juegas tu partido y queda esperando uno. Se decide cuando alguien de tu liga juega el mismo partido.
+21005|Tiempo de espera
+21006|Puedes pedir revancha a tu rival en tus partidos resueltos; se decide cuando acepte y juegue.
+21007|Al final de la semana, los 3 primeros de cada grupo ganan tokens (1.º / 2.º / 3.º):
+21008|Partidos por día
+21009|Coste de los partidos en orden
+21010|Algunos partidos también se desbloquean viendo un anuncio.
+21011|Si ves un nombre inapropiado, tócalo para denunciarlo o bloquearlo.
+21012|Mayor puntuación en un partido
+21013|Más victorias
+21014|Más puntos de liga
+21015|Más goles marcados
+21016|Más partidos jugados
+21017|Evento Cara a Cara

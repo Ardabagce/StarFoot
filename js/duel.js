@@ -108,6 +108,81 @@ const Duel = (() => {
     return d >= 2 ? `${d} ${T2('gün')}` : h >= 2 ? `${h} ${T2('saat')}` : T2('Son saat');
   }
   const myIdx = (L) => (L && L.rows ? L.rows.findIndex((r) => r.me) : -1);
+  // sunucudan gelen ayarlar (uygulama güncellemesi gerekmeden değişebilir); eski sunucuda varsayılanlar
+  const feat = () => Object.assign({ live: false, rematch: false, report: false, block: false, waitMin: 120, poll: 2500 }, (st && st.feat) || {});
+  // bölüm sonucu etiketi (rakibin bölümü için)
+  function outLabel(k, r) {
+    if (!r || r.o === 'quit') return T2('Oynanmadı');
+    if (k === 'shot') return r.o === 'goal' ? T2('Gol') : r.o === 'post' || r.o === 'bar' ? T2('Direk') : T2('Kaçtı');
+    return T2(r.o === 'success' ? 'Başarılı' : r.o === 'partial' ? 'Yarım' : 'Başarısız');
+  }
+  const kindAt = (i) => (Array.isArray(st && st.kinds) ? st.kinds : KINDS)[i] || 'shot';
+  // kalan süre: "1 sa 20 dk" / "35 dk"
+  function mins(t) {
+    const m = Math.max(1, Math.ceil((t - Date.now()) / 60e3)), h = Math.floor(m / 60);
+    return h ? (m % 60 ? `${h} ${T2('sa')} ${m % 60} ${T2('dk')}` : `${h} ${T2('sa')}`) : `${m} ${T2('dk')}`;
+  }
+  // rakip adı: bot ise "antrenman rakibi" etiketi; gerçek oyuncuya dokununca bildir/engelle
+  function whoHtml(o, cls) {
+    if (!o) return `<span class="${cls || ''}">?</span>`;
+    const tag = o.bot ? ` <em class="ttk-botg">${esc(T2('antrenman rakibi'))}</em>` : '';
+    const tap = !o.bot && o.rk && (feat().report || feat().block) ? ` data-duel="who" data-rk="${esc(o.rk)}" data-nm="${esc(o.nm || '')}" role="button" tabindex="0"` : '';
+    return `<span class="${cls || ''}${tap ? ' ttk-tap' : ''}"${tap}>${flag(o.nat)}${esc(o.nm || '?')}</span>${tag}`;
+  }
+  // duyuru şeridi (panelden): dile göre Türkçe ya da İngilizce metin, düz yazı
+  function annHtml() {
+    const a = st && st.ann;
+    if (!a || !(a.tr || a.en)) return '';
+    const lang = typeof I18N !== 'undefined' && I18N.lang ? I18N.lang : 'tr';
+    const txt = lang === 'tr' ? a.tr || a.en : a.en || a.tr;
+    const k = ['info', 'gold', 'red'].includes(a.kind) ? a.kind : 'info';
+    return `<div class="ttk-ann ${k}" role="status"><span data-emo>${k === 'gold' ? '🏆' : k === 'red' ? '⚠️' : '📣'}</span><p>${esc(txt)}</p></div>`;
+  }
+  // rövanş davetleri
+  function invitesHtml(I) {
+    const inv = (I && I.invites) || [];
+    if (!inv.length || !feat().rematch) return '';
+    const can = st.today < st.max && st.cost != null;
+    return `<div class="ttk-inv"><b>${esc(T2('Rövanş davetleri'))}</b>${inv.slice(0, 3).map((x) => `<div class="ttk-invr"><span>${flag(x.nat)}${esc(x.nm || '?')}<small>${esc(T2(x.playing ? 'Şu an oynuyor — katılırsan canlı!' : 'Rövanş istiyor'))}</small></span>${can ? `<button class="sl-btn" type="button" data-duel="accept" data-id="${esc(x.id)}">${esc(T2('Kabul et'))}<em>${st.cost === 0 ? esc(T2('Ücretsiz')) : st.cost + ' ⭐'}</em></button>` : ''}</div>`).join('')}</div>`;
+  }
+  // rakip bekleyen maçlar
+  function waitingHtml(I) {
+    const w = (I && I.waiting) || [];
+    if (!w.length) return '';
+    return `<div class="ttk-ib ttk-wl"><b>${esc(T2('Rakip bekleyen maçların'))}</b>${w.slice(0, 5).map((x) => `<div class="ttk-ibr"><span>${esc(T2('Senin puanın'))}: <b>${x.my}</b></span><em>${x.playing ? `<i class="ttk-dotlive"></i>${esc(T2('Rakibin şu an oynuyor'))}` : esc(T2(x.rematch ? 'Rövanş bekleniyor' : 'Rakip aranıyor')) + ' · ' + esc(T2('en geç')) + ' ' + esc(mins(x.until))}</em></div>`).join('')}
+      <p class="ttk-note">${esc(T2('Biri senin maçına karşı oynayınca ikiniz de puanınızı alırsınız. Süre dolarsa maçın antrenman rakibiyle sonuçlanır.'))}</p></div>`;
+  }
+  // etkinlikler (panelden): ad, kalan süre, ödüller, senin yerin; dokununca ilk 10
+  const EVM = { best: 'En yüksek tek maç puanı', wins: 'En çok galibiyet', points: 'En çok puan', goals: 'En çok gol', matches: 'En çok maç' };
+  let evCache = [];
+  const evName = (e) => { const tr = (typeof I18N === 'undefined' || !I18N.lang || I18N.lang === 'tr'); return (tr ? e.tr || e.en : e.en || e.tr) || ''; };
+  function eventsHtml(E) {
+    const items = ((E && E.items) || []).filter((e) => e && e.id && Array.isArray(e.prizes));
+    evCache = items;
+    if (!items.length) return '';
+    return items.slice(0, 3).map((e, i) => {
+      const now = Date.now(), soon = e.from > now;
+      const when = soon ? `${T2('Etkinlik başlıyor')}: ${mins(e.from)}` : e.ended ? T2(e.paid ? 'Bitti · ödüller dağıtıldı' : 'Bitti · ödüller dağıtılıyor') : `⏱ ${mins(e.to)}`;
+      const me = e.me ? `${esc(T2('Sıran'))} #${e.me.rank}/${e.players} · ${e.me.v}` : e.eligible === false ? esc(T2('Bu etkinlik başka bir lig için')) : esc(T2('Henüz sıralamada değilsin')) + (e.minMatches > 1 ? ` (${esc(T2('en az'))} ${e.minMatches} ${esc(T2('maç'))})` : '');
+      return `<button type="button" class="ttk-ev${e.ended ? ' end' : ''}" data-duel="event" data-i="${i}"><span class="ttk-ev-ic" data-emo>🏅</span><span class="ttk-ev-t"><b>${esc(evName(e))}</b><small>${esc(T2(EVM[e.metric] || 'Teke Tek etkinliği'))} · ${esc(when)}</small><small class="me">${me}</small></span><span class="ttk-ev-p">${e.prizes.slice(0, 3).map((p, k) => `<i>${k + 1}. ${p}⭐</i>`).join('')}</span></button>`;
+    }).join('');
+  }
+  function eventSheet(i) {
+    const e = evCache[i]; if (!e) return;
+    track('duel_event_view', {});
+    const rows = (e.top || []).map((r, k) => `<div class="ttk-lr${r.me ? ' me' : ''}"><b class="ttk-evk">${k + 1}</b><span class="ttk-lr-n">${flag(r.nat)}${esc(r.nm || '?')}</span><b>${r.v}</b><small>${r.prize ? '+' + r.prize + ' ⭐' : ''}</small></div>`).join('') || `<p class="ttk-note">${esc(T2('Henüz kimse yok. İlk sen ol!'))}</p>`;
+    const meRow = e.me && e.me.rank > 10 ? `<div class="ttk-lr me"><b class="ttk-evk">${e.me.rank}</b><span class="ttk-lr-n">${esc(T2('Sen'))}</span><b>${e.me.v}</b><small></small></div>` : '';
+    Game.modal(`<h3>${esc(evName(e))}</h3><p class="ttk-note">${esc(T2(EVM[e.metric] || 'Teke Tek etkinliği'))}${e.minMatches > 1 ? ` · ${esc(T2('en az'))} ${e.minMatches} ${esc(T2('maç'))}` : ''} · ${esc(T2('Ödüller'))}: ${e.prizes.map((p, k) => `${k + 1}. ${p} ⭐`).join(', ')}</p><div class="ttk-evl">${rows}${meRow}</div><p class="ttk-note">${esc(T2('Etkinlik süresince oynadığın Teke Tek maçları sayılır. Bitince ödüller kendiliğinden hediye olarak gelir.'))}</p>`, [{ t: esc(T2('Tamam')), cls: 'btn-big' }]);
+  }
+  // sonuçlanan maçlar: tekrar izle, rövanş
+  let recentCache = [];
+  function recentHtml(I) {
+    const r = (I && (I.recent || I.items)) || [];
+    recentCache = r.slice(0, 6);
+    if (!r.length) return '';
+    return `<div class="ttk-ib"><b>${esc(T2('Sonuçlanan maçların'))}</b>${recentCache.map((x, i) => `<div class="ttk-ibr ${esc(x.res || '')}${x.nw ? ' nw' : ''}"><span>${whoHtml({ nm: x.nm, nat: x.nat, bot: x.bot, rk: x.rk })}${x.nw ? ` <i class="ttk-new">${esc(T2('Yeni'))}</i>` : ''}${x.live ? ` <i class="ttk-livetag">${esc(T2('CANLI'))}</i>` : ''}</span><span>${x.mine} – ${x.theirs}</span><em>${esc(T2(x.res === 'W' ? 'Kazandın!' : x.res === 'L' ? 'Kaybettin' : 'Berabere'))}</em>
+      <span class="ttk-ibb">${Array.isArray(x.myRounds) && x.myRounds.length ? `<button type="button" class="sl-btn ghost" data-duel="replay" data-i="${i}">▶ ${esc(T2('İzle'))}</button>` : ''}${x.canRm && feat().rematch && st.today < st.max && st.cost != null ? `<button type="button" class="sl-btn" data-duel="rematch" data-mid="${esc(x.mid)}">${esc(T2('Rövanş'))}</button>` : ''}</span></div>`).join('')}</div>`;
+  }
   // yükselme yolu: dört arma; bulunduğun lig parlar, üsttekiler kilitli
   function ladderHtml(t) {
     const items = TIER.map((_, i) => `<div class="ttk-step${i === t ? ' now' : i > t ? ' lock' : ' done'}">${emblem(i, i === t ? 46 : 34, i > t ? 'lock' : '')}<small>${esc(tn(i))}</small></div>`).join('<i class="ttk-link"></i>');
@@ -122,16 +197,17 @@ const Duel = (() => {
       const zone = i < L.up ? 'up' : (L.down && i >= n - L.down && n >= 4) ? 'down' : '';
       const cut = (i === L.up - 1 && n > L.up) ? ' cut-up' : (L.down && n >= 4 && i === n - L.down - 1) ? ' cut-down' : '';
       const rank = i === 0 ? `<span class="ttk-cup" data-emo>🏆</span>` : `${i + 1}`;
-      return `<tr class="${r.me ? 'me' : ''} ${zone}${cut}"><td class="ttk-rk">${rank}</td><td class="ttk-pl"><i style="background:${esc(r.c1 || '#888')}"></i>${flag(r.nat)}<span>${esc(r.nm)}</span>${on2 && realRank.has(r) && realRank.get(r) < 3 && prizes[realRank.get(r)] ? `<em class="ttk-gift">+${prizes[realRank.get(r)]} ⭐</em>` : ''}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
+      return `<tr class="${r.me ? 'me' : ''} ${zone}${cut}"><td class="ttk-rk">${rank}</td><td class="ttk-pl"><i style="background:${esc(r.c1 || '#888')}"></i>${r.me ? `${flag(r.nat)}<span>${esc(r.nm)}</span>` : whoHtml({ nm: r.nm, nat: r.nat, bot: r.real === false, rk: r.rk })}${on2 && realRank.has(r) && realRank.get(r) < 3 && prizes[realRank.get(r)] ? `<em class="ttk-gift">+${prizes[realRank.get(r)]} ⭐</em>` : ''}</td><td>${r.played}</td><td>${r.w}-${r.d}-${r.l}</td><td><b>${r.pts}</b></td></tr>`;
     }).join('');
     return `<div class="ttk-box"><div class="ttk-box-h"><b>${esc(T2('Lig tablosu'))}</b><span class="ttk-key">${L.up ? `<i class="up"></i>${esc(T2('Yükselme'))}` : ''}${L.down ? `<i class="down"></i>${esc(T2('Düşme'))}` : ''}</span></div>
       ${L.prizes && !L.prizeOn && (L.need || 10) > 1 ? `<p class="ttk-pz">${esc(T2('Haftalık token ödülü, grubunda en az 10 aktif oyuncu olunca başlar'))} (${L.realActive || 0}/${L.need || 10})</p>` : ''}
       <div class="ttk-tw"><table class="ttk-t"><thead><tr><th>#</th><th>${esc(T2('Oyuncu'))}</th><th>${esc(T2('Maç'))}</th><th>${esc(T2('G-B-M'))}</th><th>${esc(T2('puan'))}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
-  function viewHtml(L, inbox, withHero) {
+  function viewHtml(L, I, withHero, E) {
     const cost = st.cost, can = st.today < st.max && cost != null, mi = myIdx(L);
-    const rw = st.reward ? `<div class="ttk-rw">${emblem(st.reward.tier, 34)}<div><b>${esc(T2('Haftalık ödül'))}${st.reward.place ? ` · #${st.reward.place}` : ''}</b><small>${esc(tn(st.reward.tier))} · ${st.reward.moved > 0 ? esc(T2('Üst lige yükseldin!')) : st.reward.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small></div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Ödülü al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
-    const ib = (inbox || []).length ? `<div class="ttk-ib"><b>${esc(T2('Senin kaydınla oynananlar'))}</b>${inbox.slice(0, 5).map((x) => `<div class="ttk-ibr ${x.res}"><span>${flag(x.nat)}${esc(x.nm)}</span><span>${x.mine} – ${x.theirs}</span><em>${esc(T2(x.res === 'W' ? 'Kazandın!' : x.res === 'L' ? 'Kaybettin' : 'Berabere'))}</em></div>`).join('')}</div>` : '';
+    const R = st.reward || {}, gift = +R.gift || 0, onlyGift = gift > 0 && !R.place && !R.moved && R.amount <= gift;
+    const rw = st.reward ? `<div class="ttk-rw${gift ? ' gift' : ''}">${onlyGift ? '<span class="ttk-gift-ic" data-emo>🎁</span>' : emblem(R.tier, 34)}<div>${onlyGift ? '' : `<b>${esc(T2('Haftalık ödül'))}${R.place ? ` · #${R.place}` : ''}</b><small>${esc(tn(R.tier))} · ${R.moved > 0 ? esc(T2('Üst lige yükseldin!')) : R.moved < 0 ? esc(T2('Bir alt lige düştün.')) : esc(T2('Ligde kaldın.'))}</small>`}${gift ? `<b>🎁 ${esc(T2('Hediye'))}: +${gift} ⭐</b>${R.note ? `<small>${esc(R.note)}</small>` : ''}` : ''}</div>${st.reward.amount > 0 ? `<button class="sl-btn" data-duel="claim" type="button">+${st.reward.amount} ⭐ ${esc(T2('Ödülü al'))}</button>` : `<button class="sl-btn ghost" data-duel="claim" type="button">${esc(T2('Tamam'))}</button>`}</div>` : '';
+    const ib = invitesHtml(I) + waitingHtml(I) + recentHtml(I);
     const hero = `<div class="ttk-hero ttk-m${L.tier}"><div class="ttk-beams"></div>${emblem(L.tier, 92, 'big')}
       <div class="ttk-hero-t"><small>${esc(T2('Teke Tek'))} · ${esc(T2('Arena'))}</small><b>${esc(tn(L.tier))} ${L.grp}</b>
       <div class="ttk-pills"><span class="ttk-pill">⏱ ${esc(T2('Lig bitimine'))}: ${esc(left(L.weekEnd))}</span>${mi >= 0 ? `<span class="ttk-pill rk">${esc(T2('Sıran'))} #${mi + 1}/${L.rows.length}</span>` : ''}</div></div></div>`;
@@ -140,7 +216,7 @@ const Duel = (() => {
     const playBox = `<div class="ttk-playbox"><div class="ttk-day"><b>${st.today}/${st.max}</b><small>${esc(T2('bugün'))}</small></div>
       <button class="btn btn-big ttk-play${can ? '' : ' off'}" data-duel="play" type="button"${can ? '' : ' disabled'}>${can ? `<span>${esc(T2('Maç yap'))}</span><em>${price}</em>` : esc(T2('Bugünkü maçların bitti'))}</button>${adBtn}</div>`;
     const mine = mi >= 8 ? `<div class="ttk-mine"><span>${esc(T2('Sen'))}</span><b>#${mi + 1}</b><span>${L.rows[mi].pts} ${esc(T2('puan'))}</span></div>` : '';
-    return `${withHero === false ? '' : hero}${rw}${playBox}${ib}${ladderHtml(L.tier)}${tableHtml(L)}${mine}`;
+    return `${annHtml()}${withHero === false ? '' : hero}${rw}${playBox}${eventsHtml(E)}${ib}${ladderHtml(L.tier)}${tableHtml(L)}${mine}`;
   }
   async function load() {
     if (document.querySelector('#duel-page:not(.hidden)')) return page();
@@ -152,7 +228,7 @@ const Duel = (() => {
       if (st && st.wrongChar) return page();
       const [L, I] = await Promise.all([call('league'), call('inbox')]);
       if (!document.getElementById('duel-ph')) return;
-      document.getElementById('duel-ph').innerHTML = viewHtml(L, I.items);
+      document.getElementById('duel-ph').innerHTML = viewHtml(L, I);
       await resume();
     } catch (e) {
       const r = document.getElementById('duel-ph');
@@ -185,7 +261,7 @@ const Duel = (() => {
     if (busy) return; // bu oturumda oynanan maç yarım sayılmaz
     const c = getCur();
     if (!c || !c.mid) return;
-    try { const r = await call('finish', { mid: c.mid, rounds: c.rounds || [] }); saveCur(null); if (r && r.res) Game.toast(`${T2('Yarım kalan Teke Tek maçı tamamlandı')}: ${r.my} – ${r.opp}`, r.res === 'W' ? 'good' : ''); } catch (e) { if (e && e.code === 'no_match') saveCur(null); }
+    try { const r = await call('finish', { mid: c.mid, rounds: c.rounds || [] }); saveCur(null); if (r && r.res) Game.toast(`${T2('Yarım kalan Teke Tek maçı tamamlandı')}: ${r.my} – ${r.opp}`, r.res === 'W' ? 'good' : ''); else if (r && r.pending) Game.toast(`${T2('Yarım kalan Teke Tek maçın kaydedildi')}: ${r.my}`, ''); } catch (e) { if (e && e.code === 'no_match') saveCur(null); }
   }
   function host() {
     let el = document.getElementById('duel-ov');
@@ -193,12 +269,12 @@ const Duel = (() => {
     return el;
   }
   // maç katmanında bekleme ekranları (rakip aranıyor, sonuç hesaplanıyor)
-  function waitScreen(el, txt, kind) {
+  function waitScreen(el, txt, kind, sub, btn) {
     const t = st && st.tier != null ? st.tier : 0;
     let box = el.querySelector('.ttk-wait');
     if (!box) { box = document.createElement('div'); el.appendChild(box); }
     box.className = `ttk-wait ttk-m${t} ${kind || ''}`;
-    box.innerHTML = `<div class="ttk-beams"></div><div class="ttk-radar">${emblem(t, 64)}<i></i><i></i></div><b>${esc(txt)}</b>`;
+    box.innerHTML = `<div class="ttk-beams"></div><div class="ttk-radar">${emblem(t, 64)}<i></i><i></i></div><b>${esc(txt)}</b>${sub ? `<small class="ttk-wsub">${sub}</small>` : ''}${btn ? `<button type="button" class="sl-btn ghost ttk-wbtn">${esc(btn)}</button>` : ''}`;
     return box;
   }
   // bölüm geçiş kartı: "Bölüm 3/10 · Kafa topu" ve kısa talimat
@@ -218,7 +294,8 @@ const Duel = (() => {
     const side = (cls, o, tier, extra) => `<div class="ttk-vs-c ${cls} ttk-m${tier}"><b class="o">${o.ovr}</b>${emblem(tier, 44)}<span class="n">${flag(o.nat)}${esc(o.nm || '?')}</span><small>${esc(tn(tier))}${extra || ''}</small></div>`;
     const box = document.createElement('div');
     box.className = 'ttk-vs';
-    box.innerHTML = `<div class="ttk-beams"></div>${side('l', me, t)}<div class="ttk-vs-x">VS</div>${side('r', m.opp || {}, m.tier, m.opp && m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : '')}`;
+    const foe = m.opp || { nm: '?', ovr: '?' };
+    box.innerHTML = `<div class="ttk-beams"></div>${side('l', me, t)}<div class="ttk-vs-x">VS${m.live ? `<i class="ttk-livetag">${esc(T2('CANLI'))}</i>` : ''}</div>${side('r', foe, m.tier, m.opp && m.opp.bot ? ' · ' + esc(T2('antrenman rakibi')) : m.wait ? ' · ' + esc(T2('rakip aranıyor')) : '')}`;
     el.appendChild(box);
     return new Promise((res) => setTimeout(() => { box.classList.add('out'); setTimeout(() => { box.remove(); res(); }, calm() ? 0 : 260); }, calm() ? 1100 : 2300));
   }
@@ -227,14 +304,16 @@ const Duel = (() => {
   }
   function resultHtml(res, m, rounds, before, after) {
     const pts = res.res === 'W' ? 3 : res.res === 'D' ? 1 : 0, oppNm = m.opp && m.opp.nm ? m.opp.nm : '?';
-    const rows = rounds.map((r, i) => { const o = (m.oppRounds[i] || {}).s || 0; const kk = (Array.isArray(st && st.kinds) ? st.kinds : KINDS)[i] || 'shot'; return `<div class="ttk-rr" style="animation-delay:${(0.35 + i * 0.16).toFixed(2)}s"><span>${i + 1}<em>${esc(T2(KNAME[kk] || 'Şut'))}</em></span><b class="${r.s > o ? 'win' : ''}">${r.s}</b><i></i><b class="${o > r.s ? 'win' : ''}">${o}</b></div>`; }).join('');
+    const orr = Array.isArray(m.oppRounds) ? m.oppRounds : [];
+    const rows = rounds.map((r, i) => { const o = (orr[i] || {}).s || 0; const kk = (Array.isArray(st && st.kinds) ? st.kinds : KINDS)[i] || 'shot'; return `<div class="ttk-rr" style="animation-delay:${(0.35 + i * 0.16).toFixed(2)}s"><span>${i + 1}<em>${esc(T2(KNAME[kk] || 'Şut'))}</em></span><b class="${r.s > o ? 'win' : ''}">${r.s}</b><i></i><b class="${o > r.s ? 'win' : ''}">${o}</b></div>`; }).join('');
     const mv = before && after ? (after < before ? `<span class="ttk-mv up">▲ ${before}. → ${after}.</span>` : after > before ? `<span class="ttk-mv down">▼ ${before}. → ${after}.</span>` : `<span class="ttk-mv">${after}.</span>`) : '';
     const cf = res.res === 'W' && !calm() ? `<div class="ttk-cf">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7 + 3) % 100}%;animation-delay:${(i % 7) * 0.12}s"></i>`).join('')}</div>` : '';
     return `<div class="ttk-result ${res.res}">${cf}<div class="ev-tag">${esc(T2('Teke Tek'))}</div>
       <h2>${esc(T2(res.res === 'W' ? 'Kazandın!' : res.res === 'L' ? 'Kaybettin' : 'Berabere'))}</h2>
-      <div class="ttk-score"><div><small>${esc(T2('Sen'))}</small><b>${res.my}</b></div><span>–</span><div><small>${flag(m.opp && m.opp.nat)}${esc(oppNm)}</small><b>${res.opp}</b></div></div>
+      ${m.replay ? `<p class="ttk-note">${esc(T2('Maç tekrarı'))}</p>` : ''}
+      <div class="ttk-score"><div><small>${esc(T2('Sen'))}</small><b>${res.my}</b></div><span>–</span><div><small>${m.opp ? whoHtml(m.opp) : esc(oppNm)}</small><b>${res.opp}</b></div></div>
       <div class="ttk-rrs">${rows}</div>
-      <div class="ttk-gain"><b>+${pts} ${esc(T2('puan'))}</b>${mv}</div></div>`;
+      <div class="ttk-gain"><b>+${pts} ${esc(T2('puan'))}</b>${mv}</div>${m.live ? `<p class="ttk-note">${esc(T2('İkiniz de aynı anda oynadınız; ikiniz de puanınızı aldınız.'))}</p>` : ''}</div>`;
   }
   // mini oyun bölümü (antrenmandaki oyunlar; sonuç: success / partial / fail)
   function mini(k, hostEl, o) {
@@ -249,8 +328,20 @@ const Duel = (() => {
     }
     return Promise.resolve({ result: 'fail' });
   }
+  // canlı durum yoklayıcı: rakip katıldı mı, rakibin bölümleri (canlı maçta ve rakip bekleyen maçta)
+  function poller(m, onUpd) {
+    let busyP = false, stop = false, iv = 0;
+    const tickP = async () => {
+      if (busyP || stop) return; busyP = true;
+      try { const L = await call('live', { mid: m.mid }); if (!stop && L) onUpd(L); } catch (e) { /* ağ: sonraki turda */ } finally { busyP = false; }
+    };
+    iv = setInterval(tickP, Math.max(1500, +feat().poll || 2500));
+    return { stop() { stop = true; clearInterval(iv); }, now: tickP };
+  }
+  const errText = (c) => T2(c === 'daily_limit' ? 'Bugünkü maçların bitti' : c === 'rematch_gone' ? 'Bu rövanş artık geçerli değil' : c === 'rematch_sent' ? 'Bu oyuncuya bugün zaten rövanş istedin' : /^rematch/.test(String(c)) ? 'Rövanş şu an yapılamıyor' : c === 'rate' ? 'Çok sık denendi, biraz sonra tekrar dene' : 'Teke Tek için internet gerekli');
   // useAd: 4. ve 5. maç token yerine ödüllü reklamla (reklam tamamlanmazsa maç başlamaz, hak harcanmaz)
-  async function play(useAd) {
+  // extra: { rm: davet } rövanşı kabul, { rmOf: maç } rövanş iste
+  async function play(useAd, extra) {
     if (busy || !st || !on()) return;
     const cost = st.cost;
     if (cost == null) return;
@@ -271,12 +362,13 @@ const Duel = (() => {
     const el0 = host();
     el0.innerHTML = ''; el0.classList.remove('hidden');
     waitScreen(el0, T2('Rakip aranıyor…'), 'search');
-    try { m = await call('start', { v: 2, cid: cid() }); } catch (e) {
+    try { m = await call('start', Object.assign({ v: 3, cid: cid(), ad: viaAd ? 1 : 0 }, extra || {})); } catch (e) {
       busy = false;
       el0.classList.add('hidden'); el0.innerHTML = '';
       const c = e && e.code;
       if (c === 'wrong_char') { page(); return; }
-      Game.toast(T2(c === 'daily_limit' ? 'Bugünkü maçların bitti' : 'Teke Tek için internet gerekli'), 'bad');
+      Game.toast(errText(c), 'bad');
+      if (/^rematch/.test(String(c))) page();
       return;
     }
     if (!m.resumed) {
@@ -286,25 +378,50 @@ const Duel = (() => {
         const ok = typeof Places !== 'undefined' && Places.tok && Places.tok.spend ? Places.tok.spend(fee, { k: 'duel' }) : true;
         if (!ok) { busy = false; el0.classList.add('hidden'); el0.innerHTML = ''; Tokens.shop({ src: 'duel', need: fee }); return; }
       }
-      track('duel_start', { n: m.n, cost: fee, ad: viaAd ? 1 : 0, tier: m.tier, bot: m.opp && m.opp.bot ? 1 : 0 });
+      track('duel_start', { n: m.n, cost: fee, ad: viaAd ? 1 : 0, tier: m.tier, bot: m.opp && m.opp.bot ? 1 : 0, live: m.live ? 1 : 0, wait: m.wait ? 1 : 0, rm: extra ? 1 : 0 });
     }
+    if (!Array.isArray(m.oppRounds)) m.oppRounds = [];
     const prev = getCur();
     const cur = { mid: m.mid, rounds: prev && prev.mid === m.mid ? prev.rounds || [] : [] };
     saveCur(cur);
     try { if (Phone.open && Phone.close) Phone.close(); } catch (e) { /* yok */ }
     { const pgEl = document.getElementById('duel-page'); if (pgEl) pgEl.classList.add('hidden'); }
     const el = host(), p = P();
-    const oppNm = m.opp && m.opp.nm ? m.opp.nm : '?';
+    // canlı/eşzamanlı: rakibin bölümleri geldikçe skor ve akış güncellenir; rakibi bitmiş maçta bölümler sen oynadıkça açılır
+    const together = () => !!(m.wait || m.live);
+    const oppName = () => (m.opp && m.opp.nm ? m.opp.nm : T2('Rakip'));
+    const descLine = () => `${esc(T2('Sen'))} · ${m.opp ? `${flag(m.opp.nat)}${esc(m.opp.nm || '?')} (${m.opp.ovr || '?'})${m.opp.bot ? ' · ' + esc(T2('antrenman rakibi')) : ''}` : esc(T2('Rakip aranıyor… sen başla, biri katılabilir'))}`;
     el.innerHTML = `<div class="mm-head"><div class="mm-min dr-tag">${esc(T2('TEKE TEK'))}</div>
-      <div class="mm-tt"><div class="mm-title"><span id="ttk-me">0</span> – <span id="ttk-op">0</span></div><div class="mm-desc" id="ttk-desc">${esc(T2('Sen'))} · ${flag(m.opp.nat)}${esc(oppNm)} (${m.opp.ovr})${m.opp.bot ? ' · ' + esc(T2('yapay rakip')) : ''}</div></div></div>
+      <div class="mm-tt"><div class="mm-title"><span id="ttk-me">0</span> – <span id="ttk-op">0</span></div><div class="mm-desc" id="ttk-desc">${descLine()}</div></div><i class="ttk-livetag${m.live ? '' : ' hidden'}" id="ttk-lv">${esc(T2('CANLI'))}</i></div>
+      <div class="ttk-feed" id="ttk-feed" aria-live="polite"></div>
       <div class="dr-host" id="ttk-host"></div>`;
     el.classList.remove('hidden');
     if (!cur.rounds.length) await vs(el, m);
-    let me = cur.rounds.reduce((a, r) => a + r.s, 0), op = 0;
+    let me = cur.rounds.reduce((a, r) => a + r.s, 0), op = 0, seenOpp = together() ? m.oppRounds.length : 0;
+    const setScore = () => { const a = el.querySelector('#ttk-me'), b = el.querySelector('#ttk-op'); if (a) a.textContent = me; if (b) b.textContent = op; };
+    const feed = (html) => { const f = el.querySelector('#ttk-feed'); if (!f) return; f.innerHTML = html; f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); };
+    const oppLine = (i, r) => `<b>${esc(oppName())}</b> · ${i + 1}. ${esc(T2(KNAME[kindAt(i)] || 'Şut'))}: ${esc(outLabel(kindAt(i), r))}${r && r.s ? ` <em>+${r.s}</em>` : ''}`;
+    if (together()) { op = m.oppRounds.reduce((a, r) => a + (r.s || 0), 0); setScore(); }
+    const pol = together() ? poller(m, (L) => {
+      if (L.opp && !m.opp) {
+        m.opp = L.opp; m.live = true;
+        const d = el.querySelector('#ttk-desc'), lv = el.querySelector('#ttk-lv');
+        if (lv) lv.classList.remove('hidden');
+        if (d && !d.dataset.step) d.innerHTML = descLine();
+        feed(`<i class="ttk-dotlive"></i>${esc(T2('Rakip bulundu'))}: <b>${esc(m.opp.nm || '?')}</b> · ${esc(T2('CANLI'))}`);
+        track('duel_live_found', {});
+      }
+      if (Array.isArray(L.oppRounds) && L.oppRounds.length >= m.oppRounds.length) {
+        m.oppRounds = L.oppRounds;
+        op = m.oppRounds.reduce((a, r) => a + (r.s || 0), 0); setScore();
+        if (m.oppRounds.length > seenOpp) { const k = m.oppRounds.length - 1; feed(oppLine(k, m.oppRounds[k])); seenOpp = m.oppRounds.length; }
+      }
+    }) : null;
     try {
       const stt = Player.effStats(p), skill = SKILL[m.tier] || 0.3;
       const own = Game.club() || { id: 'X', c1: '#1f6feb', c2: '#ffffff' };
-      const kits = Sprites.kits(own, { id: 'OPP', c1: m.opp.c1 || '#5b6b8c', c2: m.opp.c2 || '#ffffff' });
+      const oc = m.opp || {};
+      const kits = Sprites.kits(own, { id: 'OPP', c1: oc.c1 || '#5b6b8c', c2: oc.c2 || '#ffffff' });
       const narrow = window.innerWidth / window.innerHeight < 0.9;
       const hostEl = el.querySelector('#ttk-host');
       const kinds = Array.isArray(st.kinds) && st.kinds.length === KINDS.length ? st.kinds : KINDS;
@@ -313,9 +430,10 @@ const Duel = (() => {
       let si = 0;
       for (let i = 0; i < N; i++) {
         const k = kinds[i], shotI = k === 'shot' ? si++ : -1;
-        if (i < cur.rounds.length) { op += (m.oppRounds[i] || {}).s || 0; continue; }
+        if (i < cur.rounds.length) { if (!together()) op += (m.oppRounds[i] || {}).s || 0; continue; }
         const d = KDRILL[k] && typeof DRILLS !== 'undefined' && DRILLS[KDRILL[k]] ? DRILLS[KDRILL[k]] : null;
-        el.querySelector('#ttk-desc').textContent = `${T2('Bölüm')} ${i + 1}/${N} · ${T2(KNAME[k] || 'Şut')}${d ? ' · ' + T2(d.d) : ' · ' + oppNm}`;
+        const dl = el.querySelector('#ttk-desc'); dl.dataset.step = '1';
+        dl.textContent = `${T2('Bölüm')} ${i + 1}/${N} · ${T2(KNAME[k] || 'Şut')}${d ? ' · ' + T2(d.d) : ' · ' + oppName()}`;
         // telefonda açıklama satırı gizli: bölüm bilgisi her zaman görünen etikette
         { const tg = el.querySelector('.dr-tag'); if (tg) tg.textContent = `${i + 1}/${N} · ${T2(KNAME[k] || 'Şut')}`; }
         await stepCard(el, i, N, k, d);
@@ -334,8 +452,10 @@ const Duel = (() => {
         cur.rounds.push(sc); saveCur(cur);
         // ilerleme sunucuya da (uygulama kapanırsa maç o ana kadarki puanla biter); hata olursa maç sürer
         call('progress', { mid: cur.mid, rounds: cur.rounds }).catch(() => {});
-        me += sc.s; op += (m.oppRounds[i] || {}).s || 0;
-        el.querySelector('#ttk-me').textContent = me; el.querySelector('#ttk-op').textContent = op;
+        me += sc.s;
+        if (!together()) { const o = m.oppRounds[i]; op += (o || {}).s || 0; if (o) feed(oppLine(i, o)); }
+        else if (pol) pol.now();
+        setScore();
       }
     } catch (e) { console.error(e); }
     let res = null;
@@ -344,19 +464,88 @@ const Duel = (() => {
     for (let k = 0; k < 3 && !res; k++) {
       try { res = await call('finish', { mid: cur.mid, rounds: cur.rounds }); } catch (e) { if (e && e.code === 'no_match') break; await new Promise((r) => setTimeout(r, 1500)); }
     }
+    if (pol) pol.stop();
     MiniGame._abort = null;
+    if (res) saveCur(null);
+    // canlı: rakip hâlâ oynuyor → sonucu birlikte bekle (istersen arka planda)
+    if (res && res.pending && res.live) {
+      const L = await waitLive(el, m, res);
+      if (L && L.status === 'done') res = { mid: m.mid, res: L.res, my: L.my, opp: L.oppTotal };
+      else { busy = false; el.classList.add('hidden'); el.innerHTML = ''; Game.toast(T2('Rakibin bitirince sonucu Teke Tek\'te göreceksin.'), ''); page(); return; }
+    }
     busy = false;
-    if (res) {
-      saveCur(null);
-      track('duel_end', { res: res.res, my: res.my, opp: res.opp, tier: m.tier });
+    if (res && res.res) {
+      track('duel_end', { res: res.res, my: res.my, opp: res.opp, tier: m.tier, live: m.live ? 1 : 0 });
+      // eşzamanlı maçta rakibin son hâli (bölümler, ad) sonuçtan önce alınır
+      if (together() || !m.oppRounds.length) { try { const L = await call('live', { mid: m.mid, seen: 1 }); if (L) { if (L.opp) m.opp = L.opp; if (Array.isArray(L.oppRounds)) m.oppRounds = L.oppRounds; } } catch (e) { /* yok */ } }
       const before = st && st.rank ? st.rank : 0, after = before ? await rankNow() : 0;
       if (after && st) st.rank = after;
       el.classList.add('hidden'); el.innerHTML = '';
-      Game.modal(resultHtml(res, m, cur.rounds, before, after), [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
+      const btns = [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }];
+      if (feat().rematch && m.opp && !m.opp.bot && m.opp.rk) btns.unshift({ t: esc(T2('Rövanş')), cls: 'btn-ghost', fn: () => rematch(m.mid) });
+      Game.modal(resultHtml(res, m, cur.rounds, before, after), btns);
+    } else if (res && res.pending) {
+      track('duel_end', { res: 'wait', my: res.my, tier: m.tier });
+      el.classList.add('hidden'); el.innerHTML = '';
+      Game.modal(pendingHtml(res, cur.rounds), [{ t: esc(T2('Tabloya dön')), cls: 'btn-big', fn: () => page() }]);
     } else {
       el.classList.add('hidden'); el.innerHTML = '';
       Game.toast(T2('Sonuç gönderilemedi; bağlantı gelince otomatik tamamlanacak.'), 'bad');
     }
+  }
+  // canlı maçta önce bitiren: rakibin ilerlemesini izleyerek sonucu bekler (en çok ~7 dk; "arka planda bekle" ile çıkılabilir)
+  function waitLive(el, m, res) {
+    return new Promise((resolve) => {
+      let done = false, iv = 0, n = 0;
+      const fin = (v) => { if (done) return; done = true; clearInterval(iv); resolve(v); };
+      const draw = (L) => {
+        const rr = (L && L.oppRounds) || m.oppRounds || [], tot = rr.reduce((a, r) => a + (r.s || 0), 0);
+        const sub = `${esc((L && L.opp && L.opp.nm) || (m.opp && m.opp.nm) || '?')} · ${rr.length}/10 ${esc(T2('bölüm'))} · ${tot} ${esc(T2('puan'))}<br>${esc(T2('Senin puanın'))}: <b>${res.my}</b>`;
+        const box = waitScreen(el, T2('Rakibin hâlâ oynuyor…'), 'calc live', sub, T2('Arka planda bekle'));
+        const b = box.querySelector('.ttk-wbtn'); if (b) b.onclick = () => fin(null);
+      };
+      draw(null);
+      const tickW = async () => {
+        if (done) return;
+        if (++n > 170) return fin(null); // ~7 dk
+        try { const L = await call('live', { mid: m.mid, seen: 1 }); if (done) return; if (L.status === 'done') return fin(L); draw(L); } catch (e) { /* sonraki tur */ }
+      };
+      iv = setInterval(tickW, Math.max(1500, +feat().poll || 2500));
+      tickW();
+    });
+  }
+  // rakip bekleyen maç: puan kaydedildi, sonuç gelince bildirilecek
+  function pendingHtml(res, rounds) {
+    const wm = +res.waitMin || feat().waitMin || 120;
+    const tm = wm >= 60 ? `${Math.round(wm / 60)} ${T2('saat')}` : `${wm} ${T2('dk')}`;
+    return `<div class="ttk-result P"><div class="ev-tag">${esc(T2('Teke Tek'))}</div>
+      <h2>${esc(T2('Maçın kaydedildi!'))}</h2>
+      <div class="ttk-score one"><div><small>${esc(T2('Senin puanın'))}</small><b>${res.my}</b></div></div>
+      <p>${esc(T2('Ligindeki bir oyuncu aynı pozisyonları oynayınca maç sonuçlanır ve ikiniz de puanınızı alırsınız. Sonucu Teke Tek sayfasında göreceksin.'))}</p>
+      <p class="ttk-note">${esc(T2('En geç'))} ${esc(tm)}. ${esc(T2('Gerçek rakip çıkmazsa maçın antrenman rakibiyle sonuçlanır.'))}</p></div>`;
+  }
+  // tekrar izle: iki tarafın bölümleri karşılıklı
+  function replay(i) {
+    const x = recentCache[i];
+    if (!x) return;
+    track('duel_replay', {});
+    const m = { opp: { nm: x.nm, nat: x.nat, bot: x.bot, rk: x.rk }, oppRounds: x.oppRounds || [], replay: true, live: x.live };
+    const btns = [{ t: esc(T2('Tamam')), cls: 'btn-big' }];
+    if (x.canRm && feat().rematch && st && st.today < st.max && st.cost != null) btns.unshift({ t: esc(T2('Rövanş')), cls: 'btn-ghost', fn: () => rematch(x.mid) });
+    Game.modal(resultHtml({ res: x.res, my: x.mine, opp: x.theirs }, m, x.myRounds || [], 0, 0), btns);
+  }
+  function rematch(mid) {
+    if (!st || st.today >= st.max || st.cost == null) { Game.toast(T2('Bugünkü maçların bitti'), 'bad'); return; }
+    track('duel_rematch', {});
+    play(false, { rmOf: mid });
+  }
+  // bildir / engelle (sohbet yok: engelleme adı gizler ve rövanş davetlerini kapatır; eşleşmeyi etkilemez)
+  function whoSheet(rk, nm) {
+    const f = feat(), btns = [];
+    if (f.report) btns.push({ t: esc(T2('Adı bildir')), cls: 'btn-ghost', fn: async () => { try { await call('report', { rk }); Game.toast(T2('Teşekkürler, bildirimin alındı.'), 'good'); track('duel_report', {}); } catch (e) { Game.toast(T2('Teke Tek için internet gerekli'), 'bad'); } } });
+    if (f.block) btns.push({ t: esc(T2('Engelle')), cls: 'btn-ghost', fn: async () => { try { await call('block', { rk }); Game.toast(T2('Engellendi. Adı sana gizlenir ve rövanş daveti gelmez.'), 'good'); track('duel_block', {}); page(); } catch (e) { Game.toast(T2(e && e.code === 'too_many' ? 'Engelleme sınırına ulaştın' : 'Teke Tek için internet gerekli'), 'bad'); } } });
+    btns.push({ t: esc(T2('Vazgeç')), cls: 'btn-big' });
+    Game.modal(`<h3>${esc(nm || '?')}</h3><p>${esc(T2('Uygunsuz bir ad mı? Bildirebilir ya da engelleyebilirsin. Engellediğin oyuncunun adı sana gizlenir ve senden rövanş isteyemez.'))}</p>`, btns);
   }
   // ödül alma: tek seferlik kodla; bağlantı koparsa kod saklanır ve sonra aynı kodla yeniden istenir,
   // tokenler cihaza yalnız bir kez eklenir (kayıp ya da çift ödeme olmaz)
@@ -425,22 +614,35 @@ const Duel = (() => {
     const rs = me.rewards || [];
     if (!rs.length) return `<p class="ttk-note">${esc(T2('Henüz ödül kazanmadın. Haftayı grubunda ilk 3\'te bitir, ödülü kap!'))}</p>`;
     return rs.map((r) => {
+      if (r.gift) { const g = new Date(r.t || Date.now()), gd = `${String(g.getDate()).padStart(2, '0')}.${String(g.getMonth() + 1).padStart(2, '0')}`;
+        return `<div class="ttk-lr"><span data-emo class="ttk-md">🎁</span><span class="ttk-lr-n">${esc(T2('Hediye'))}${r.note ? ' · ' + esc(r.note) : ''} · ${gd}</span><b>+${r.amount} ⭐</b><small class="${r.claimed ? '' : 'pend'}">${esc(T2(r.claimed ? 'Ödül alındı' : 'Alınmayı bekliyor'))}</small></div>`; }
       const d = new Date(Date.parse(r.week + 'T00:00:00Z')), dd = `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
       return `<div class="ttk-lr"><span data-emo class="ttk-md">${MEDAL[(r.place || 1) - 1] || '🏅'}</span><span class="ttk-lr-n">${esc(tn(r.tier))} · ${dd}</span><b>+${r.amount} ⭐</b><small class="${r.claimed ? '' : 'pend'}">${esc(T2(r.claimed ? 'Ödül alındı' : 'Alınmayı bekliyor'))}</small></div>`;
     }).join('');
   }
+  // kurallar: sayılar sunucudan (ödüller, ücretler, maç sayısı, bekleme süresi panelden değişebilir)
   function howHtml() {
+    const S0 = st || {}, f = feat();
+    const pz = Array.isArray(S0.prizes) && S0.prizes.length === 3 ? S0.prizes : [[50, 80, 110, 140], [25, 40, 55, 70], [13, 20, 28, 35]];
+    const costs = Array.isArray(S0.costs) && S0.costs.length ? S0.costs : [0, 0, 0, 1, 1, 1, 2, 3, 4, 5];
+    const wm = +f.waitMin || 120, wt = wm >= 60 && wm % 60 === 0 ? `${wm / 60} ${T2('saat')}` : `${wm} ${T2('dk')}`;
+    const prizeRows = TIER.map((_, t) => `${esc(tn(t))}: ${pz.map((row) => row[t]).join(' / ')} ⭐`).join('<br>');
+    const costTxt = costs.map((c) => (c === 0 ? T2('Ücretsiz') : c + ' ⭐')).join(', ');
     return `<ul class="ttk-how">
       <li>${esc(T2('Maç 10 bölümden oluşur: 5 şut (açık alan, savunma arası, serbest vuruş, yakın mesafe, penaltı) ve 5 mini oyun (çalım, kafa topu, verkaç, top kapma, hız koşusu).'))}</li>
-      <li>${esc(T2('Rakibin aynı ligdeki gerçek bir oyuncudur; ikiniz birebir aynı pozisyonları oynarsınız.'))}</li>
+      <li>${esc(T2('Rakibin ligindeki gerçek bir oyuncudur ve o da bu maçı oynar; ikiniz birebir aynı pozisyonları oynarsınız. İkiniz de puanınızı kendiniz kazanırsınız.'))}</li>
+      ${f.live ? `<li>${esc(T2('Biri maça yeni başlamışsa canlı katılırsın: rakibin her bölümdeki puanını anında görürsün.'))}</li>` : ''}
+      <li>${esc(T2('Rakip yoksa maçını oynarsın ve maç rakip bekler. Ligindeki biri aynı maçı oynayınca sonuçlanır.'))} ${esc(T2('Bekleme süresi'))}: ${esc(wt)}. ${esc(T2('Gerçek rakip çıkmazsa maçın antrenman rakibiyle sonuçlanır.'))}</li>
+      ${f.rematch ? `<li>${esc(T2('Sonuçlanan maçlarında rakibine rövanş isteyebilirsin; o kabul edip oynayınca sonuçlanır.'))}</li>` : ''}
       <li>${esc(T2('Gol 50 puan. Köşeye ve kaleciden uzağa vurursan +30, çabuk vurursan +20 puan. Direk 5, kaçan şut 0.'))}</li>
       <li>${esc(T2('Mini oyunlar: başarılı 80, yarım 40, başarısız 0 puan.'))}</li>
       <li>${esc(T2('10 bölümün toplamı yüksek olan kazanır. Galibiyet 3, beraberlik 1 puan.'))}</li>
       <li>${esc(T2('Ligler 20 kişiliktir. Her pazartesi ilk 3 üst lige çıkar, son 3 alta düşer.'))}</li>
-      <li>${esc(T2('Hafta sonunda ilk 3 token kazanır. Birinci: Amatör 50, Profesyonel 80, Yıldız 110, Efsane 140. İkinci bunun yarısını, üçüncü ikincinin yarısını alır.'))}</li>
+      <li>${esc(T2('Hafta sonunda her grupta ilk 3 token kazanır (1. / 2. / 3.):'))}<br>${prizeRows}</li>
       <li>${esc(T2('Ödül, grubundaki gerçek oyuncular arasındaki sıraya göre verilir; botlar ödül almaz. O hafta 1 maç oynaman yeterli.'))}</li>
-      <li>${esc(T2('Günde en fazla 10 maç. İlk 3 maç ücretsiz; 4. ve 5. maç 1 token ya da bir reklam; sonraki maçlar 1, 2, 3, 4, 5 token.'))}</li>
+      <li>${esc(T2('Günlük maç sayısı'))}: ${costs.length}. ${esc(T2('Maç ücretleri sırayla'))}: ${esc(costTxt)}. ${esc(T2('Bazı maçlar reklam izleyerek de açılabilir.'))}</li>
       <li>${esc(T2('Teke Tek tek karakterle oynanır. Karakter değişikliği 7 günde bir yapılabilir; o haftanın puanı sıfırlanır.'))}</li>
+      ${f.report || f.block ? `<li>${esc(T2('Uygunsuz bir ad görürsen adına dokunup bildirebilir ya da engelleyebilirsin.'))}</li>` : ''}
     </ul>`;
   }
   // token göstergesi: bakiye + "+" (satın alma penceresi; satın alma koduna dokunmaz)
@@ -490,12 +692,14 @@ const Duel = (() => {
       if (st && st.wrongChar) { const r0 = el.querySelector('#duel-pg'); if (r0) r0.innerHTML = wrongHtml(st); return; }
       // önceki ödül alma isteği yarıda kaldıysa aynı kodla tamamla
       if (lsGet(PEND, null)) { await claim(true); st = await call('hello', card()); }
-      const [me, L, I] = await Promise.all([call('me'), call('league'), call('inbox')]);
+      const [me, L, I, E] = await Promise.all([call('me'), call('league'), call('inbox'), st.events > 0 ? call('events').catch(() => null) : Promise.resolve(null)]);
       const root = el.querySelector('#duel-pg');
       if (!root || el.classList.contains('hidden')) return;
       const mi = myIdx(L); st.rank = mi >= 0 ? mi + 1 : 0;
+      // sen yokken sonuçlanan maçlar: ilkini kısa bildirimle göster
+      { const nw = (I.items || [])[0]; if (nw) Game.toast(`${nw.nm || '?'}: ${nw.mine} – ${nw.theirs} · ${T2(nw.res === 'W' ? 'Kazandın!' : nw.res === 'L' ? 'Kaybettin' : 'Berabere')}`, nw.res === 'W' ? 'good' : ''); }
       try { localStorage.setItem(LAST, JSON.stringify({ tier: me.tier, grp: me.grp, w: me.w, d: me.d, l: me.l, rank: st.rank, n: L.rows.length, today: st.today, max: st.max, end: L.weekEnd, last: me.last.slice(0, 5).map((m) => ({ res: m.res })) })); } catch (e) { /* yok */ }
-      root.innerHTML = `${viewHtml(L, I.items, true).replace('<div class="ttk-playbox"', cardHtml(me, st.rank, L.rows.length) + '<div class="ttk-playbox"').replace('<div class="ttk-ladder">', prizesHtml(me) + '<div class="ttk-ladder">')}
+      root.innerHTML = `${viewHtml(L, I, true, E).replace('<div class="ttk-playbox"', cardHtml(me, st.rank, L.rows.length) + '<div class="ttk-playbox"').replace('<div class="ttk-ladder">', prizesHtml(me) + '<div class="ttk-ladder">')}
         <details class="ttk-sec"><summary>${esc(T2('Son 10 maç'))}</summary>${lastHtml(me)}</details>
         <details class="ttk-sec"><summary>${esc(T2('Ödül geçmişin'))}</summary>${rewardsHtml(me)}</details>
         <details class="ttk-sec"><summary>${esc(T2('Puanlama nasıl yapılır?'))}</summary>${howHtml()}</details>`;
@@ -528,13 +732,18 @@ const Duel = (() => {
     if (typeof Phone === 'undefined' || typeof Game === 'undefined') return;
     Phone.ext = Phone.ext || []; Phone.views = Phone.views || {};
     const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2.2-5 5-5s5 2 5 5M12 20c0-3 2.2-5 5-5s5 2 5 5"/></svg>';
-    Phone.ext.push({ k: 'duel', n: 'Teke Tek', bg: 'linear-gradient(135deg,#00b894,#0a3d62)', ic, on, badge: () => (st && (st.inbox > 0 || st.reward) ? 1 : 0) });
+    Phone.ext.push({ k: 'duel', n: 'Teke Tek', bg: 'linear-gradient(135deg,#00b894,#0a3d62)', ic, on, badge: () => (st && (st.inbox > 0 || st.reward || st.invites > 0) ? 1 : 0) });
     Phone.views.duel = () => { setTimeout(page, 0); return shell(loading()); };
     document.addEventListener('click', (e) => {
       const b = e.target && e.target.closest && e.target.closest('[data-duel]');
       if (!b) return;
       e.stopPropagation();
       const k = b.dataset.duel;
+      if (k === 'who') { if (b.dataset.rk) whoSheet(b.dataset.rk, b.dataset.nm); return; }
+      if (k === 'replay') { replay(+b.dataset.i); return; }
+      if (k === 'event') { eventSheet(+b.dataset.i); return; }
+      if (k === 'rematch') { rematch(b.dataset.mid); return; }
+      if (k === 'accept') { track('duel_rm_accept', {}); play(false, { rm: b.dataset.id }); return; }
       if (k === 'play') play(false); else if (k === 'playad') play(true); else if (k === 'shop') { track('duel_tokshop', {}); try { Tokens.shop({ src: 'duel' }); } catch (x) { /* yok */ } } else if (k === 'bind') bindAsk(); else if (k === 'claim') claim(); else if (k === 'retry') load(); else if (k === 'page') page(); else if (k === 'back') closePage();
     }, true);
     // yarım kalan maçı açılışta sessizce tamamla

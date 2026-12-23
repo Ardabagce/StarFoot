@@ -1228,3 +1228,58 @@
 20941|Deine Preis-Historie
 20942|Noch keine Preise. Beende die Woche unter den Top 3 deiner Gruppe und hol dir einen!
 20945|Wartet auf Abholung
+20946|Nicht gespielt
+20947|Pfosten
+20948|Vergeben
+20949|Std.
+20950|Trainingsgegner
+20951|Revanche-Einladungen
+20952|Deine Spiele warten auf Gegner
+20953|Deine Punktzahl
+20954|Dein Gegner spielt gerade
+20955|spätestens
+20956|Wenn jemand gegen dein Spiel antritt, bekommt ihr beide eure Punkte. Läuft die Zeit ab, wird dein Spiel gegen einen Trainingsgegner gewertet.
+20959|Event startet in
+20960|Dieses Event ist für eine andere Liga
+20961|Du bist noch nicht in der Rangliste
+20962|mindestens
+20963|Noch niemand. Sei der Erste!
+20966|Es zählen die Kopf-an-Kopf-Spiele, die du während des Events spielst. Danach kommen die Preise automatisch als Geschenk.
+20969|Deine entschiedenen Spiele
+20970|Wiederholung ansehen
+20971|Geschenk
+20972|Dein unvollendetes Kopf-an-Kopf-Spiel wurde gespeichert
+20973|Gegner wird gesucht
+20974|Spielwiederholung
+20975|Ihr habt gleichzeitig gespielt und beide eure Punkte bekommen.
+20976|Gegner wird gesucht… fang an, jemand kann einsteigen
+20977|Gegner gefunden
+20978|Du siehst das Ergebnis in Kopf an Kopf, sobald dein Gegner fertig ist.
+20979|Runden
+20980|Dein Gegner spielt noch…
+20981|Im Hintergrund warten
+20982|Dein Spiel ist gespeichert!
+20983|Sobald ein Spieler deiner Liga dieselben Situationen spielt, wird das Spiel entschieden und ihr bekommt beide eure Punkte. Das Ergebnis siehst du auf der Kopf-an-Kopf-Seite.
+20986|Spätestens in
+20987|Findet sich kein echter Gegner, wird dein Spiel gegen einen Trainingsgegner gewertet.
+20988|Namen melden
+20989|Danke, deine Meldung ist eingegangen.
+20990|Blockieren
+20991|Blockiert. Der Name wird dir ausgeblendet und du bekommst keine Revanche-Einladungen.
+20994|Unangemessener Name? Du kannst ihn melden oder blockieren. Der Name blockierter Spieler wird dir ausgeblendet und sie können keine Revanche fordern.
+20998|Dein Gegner ist ein echter Spieler deiner Liga, der dieses Spiel ebenfalls spielt; ihr spielt genau dieselben Situationen. Jeder holt seine eigenen Punkte.
+21001|Hat jemand gerade ein Spiel begonnen, steigst du live ein: Du siehst sofort die Punkte deines Gegners in jeder Runde.
+21002|Gibt es keinen Gegner, spielst du dein Spiel und es wartet auf einen. Es wird entschieden, sobald jemand deiner Liga dasselbe Spiel spielt.
+21005|Wartezeit
+21006|In deinen entschiedenen Spielen kannst du eine Revanche fordern; sie wird entschieden, sobald der Gegner annimmt und spielt.
+21007|Am Wochenende gewinnen die Top 3 jeder Gruppe Tokens (1. / 2. / 3.):
+21008|Spiele pro Tag
+21009|Spielkosten der Reihe nach
+21010|Manche Spiele kannst du auch mit einem Werbevideo freischalten.
+21011|Siehst du einen unangemessenen Namen, tippe darauf, um ihn zu melden oder zu blockieren.
+21012|Höchste Punktzahl in einem Spiel
+21013|Meiste Siege
+21014|Meiste Ligapunkte
+21015|Meiste erzielte Tore
+21016|Meiste gespielte Spiele
+21017|Kopf-an-Kopf-Event

@@ -4917,3 +4917,34 @@ body > .fx-flash { position: fixed; }
 @media (max-width: 900px){.tabs{-webkit-transform:translateZ(0);transform:translateZ(0)}}
 @media (prefers-reduced-motion: reduce){.ttk-shine,.ttk-live i,.ttk-rr,.ttk-play,.ttk-vs-c,.ttk-vs-x,.ttk-result h2,.ttk-rr,.ttk-cf i{animation:none!important}}
 @media (max-width:360px){.ttk-hero-t>b{font-size:25px}.ttk-step{width:54px}.ttk-wdl b{font-size:30px}}
+/* Teke Tek v3: duyuru şeridi, davetler, bekleyen/sonuçlanan maçlar, canlı etiketi, rakip akışı, hediye */
+.ttk-ann{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;font:600 13px/1.4 var(--body);background:rgba(65,130,255,.14);border:1px solid rgba(110,165,255,.45);color:#cfe0ff}
+.ttk-ann p{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}.ttk-ann span{flex:none;font-size:18px;line-height:1}
+.ttk-ann.gold{background:rgba(255,207,63,.14);border-color:rgba(255,207,63,.5);color:#ffe7a3}.ttk-ann.red{background:rgba(255,90,90,.14);border-color:rgba(255,110,110,.5);color:#ffd0d0}
+.ttk-inv{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(93,234,148,.16),rgba(93,234,148,.04));border:1px solid rgba(93,234,148,.45)}
+.ttk-inv>b{display:block;font:800 13px var(--display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.ttk-invr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.ttk-invr span{min-width:0;display:flex;flex-direction:column;font-weight:700}.ttk-invr small{font-weight:500;font-size:11.5px;opacity:.8}
+.ttk-invr .sl-btn{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.1}.ttk-invr .sl-btn em{font-style:normal;font-size:10.5px;opacity:.85}
+.ttk-ibr{flex-wrap:wrap;align-items:center}.ttk-ibr>span:first-child{min-width:0;flex:1 1 40%;overflow:hidden;text-overflow:ellipsis}
+.ttk-ibr.nw{box-shadow:inset 3px 0 0 #ffcf3f;background:rgba(255,207,63,.08)}
+.ttk-ibb{flex:1 0 100%;display:flex;justify-content:flex-end;gap:6px}.ttk-ibb:empty{display:none}.ttk-ibb .sl-btn{padding:4px 10px;font-size:12px;min-height:0}
+.ttk-wl .ttk-ibr em{font-weight:600;color:#cfe0ff;display:flex;align-items:center;gap:6px}
+.ttk-new{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:#ffcf3f;color:#1b1400;vertical-align:middle}
+.ttk-livetag{display:inline-block;font-style:normal;font:800 10px/1 var(--body);letter-spacing:.08em;padding:3px 6px;border-radius:6px;background:#ff3b4e;color:#fff;vertical-align:middle;animation:ttkLive 1.6s ease-in-out infinite}
+.ttk-livetag.hidden{display:none}.ttk-vs-x .ttk-livetag{display:block;margin:6px auto 0;width:max-content}
+.ttk-dotlive{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b4e;animation:ttkLive 1.2s ease-in-out infinite;vertical-align:middle}
+@keyframes ttkLive{0%,100%{opacity:1}50%{opacity:.45}}
+.ttk-botg{font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.1);color:#b9c3e0;white-space:nowrap;vertical-align:middle}
+.ttk-tap{cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px}
+.ttk-feed{position:relative;z-index:6;min-height:22px;margin:0 10px;padding:3px 10px;border-radius:8px;font:600 12.5px var(--body);color:#dfe8ff;background:rgba(10,16,40,.55);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttk-feed:empty{visibility:hidden}.ttk-feed em{font-style:normal;color:#5dea94;font-weight:800}.ttk-feed.pop{animation:ttkFeed .5s ease-out}
+@keyframes ttkFeed{0%{transform:translateY(-4px);opacity:.2}100%{transform:none;opacity:1}}
+.ttk-wsub{position:relative;font:600 13px/1.5 var(--body);opacity:.85;text-align:center;padding:0 18px}.ttk-wbtn{position:relative}
+.ttk-score.one{justify-content:center}.ttk-result.P h2{color:#9cc3ff}.ttk-result p{font-size:13px;line-height:1.45;margin:6px 4px}
+.ttk-rw.gift{background:linear-gradient(90deg,rgba(255,120,200,.18),rgba(255,207,63,.08));border-color:rgba(255,150,210,.5)}.ttk-gift-ic{font-size:28px;line-height:1}
+@media (prefers-reduced-motion:reduce){.ttk-livetag,.ttk-dotlive,.ttk-feed.pop{animation:none}}
+.ttk-ev{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,170,60,.5);background:linear-gradient(90deg,rgba(255,150,40,.2),rgba(255,207,63,.06));color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ttk-ev.end{opacity:.75}.ttk-ev-ic{font-size:24px;flex:none}.ttk-ev-t{flex:1;min-width:0;display:flex;flex-direction:column}.ttk-ev-t b{font:800 14px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttk-ev-t small{font-size:11.5px;opacity:.85}.ttk-ev-t small.me{color:#ffd76a;opacity:1;font-weight:700}
+.ttk-ev-p{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}.ttk-ev-p i{font-style:normal;font:700 11px var(--body);white-space:nowrap}
+.ttk-evl{max-height:52vh;overflow:auto;margin:6px 0}.ttk-evl .ttk-lr.me{background:rgba(255,207,63,.12);border-radius:8px}.ttk-evk{width:22px;text-align:center;flex:none}

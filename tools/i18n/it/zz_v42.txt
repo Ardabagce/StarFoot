@@ -1228,3 +1228,58 @@
 20941|I tuoi premi
 20942|Ancora nessun premio. Chiudi la settimana tra i primi 3 del tuo gruppo e conquistane uno!
 20945|In attesa di ritiro
+20946|Non giocato
+20947|Palo
+20948|Sbagliato
+20949|h
+20950|avversario d'allenamento
+20951|Inviti alla rivincita
+20952|Le tue partite in attesa di avversario
+20953|Il tuo punteggio
+20954|Il tuo avversario sta giocando ora
+20955|al massimo
+20956|Quando qualcuno gioca contro la tua partita, prendete entrambi i vostri punti. Se il tempo scade, la tua partita si decide contro un avversario d'allenamento.
+20959|L'evento inizia tra
+20960|Questo evento è per un'altra lega
+20961|Non sei ancora in classifica
+20962|almeno
+20963|Ancora nessuno. Sii il primo!
+20966|Contano le partite Testa a testa giocate durante l'evento. Alla fine i premi arrivano da soli come regalo.
+20969|Le tue partite concluse
+20970|Guarda il replay
+20971|Regalo
+20972|La tua partita Testa a testa incompiuta è stata salvata
+20973|cerco avversario
+20974|Replay della partita
+20975|Avete giocato nello stesso momento e avete preso entrambi i vostri punti.
+20976|Cerco avversario… inizia, qualcuno può unirsi
+20977|Avversario trovato
+20978|Vedrai il risultato in Testa a testa quando il tuo avversario finisce.
+20979|round
+20980|Il tuo avversario sta ancora giocando…
+20981|Attendi in background
+20982|La tua partita è salvata!
+20983|Quando un giocatore della tua lega gioca le stesse azioni, la partita si decide e prendete entrambi i vostri punti. Vedrai il risultato nella pagina Testa a testa.
+20986|Al massimo entro
+20987|Se non arriva un avversario reale, la tua partita si decide contro un avversario d'allenamento.
+20988|Segnala il nome
+20989|Grazie, la tua segnalazione è stata ricevuta.
+20990|Blocca
+20991|Bloccato. Il suo nome ti viene nascosto e non può inviarti rivincite.
+20994|Nome inappropriato? Puoi segnalarlo o bloccarlo. Il nome di un giocatore bloccato ti viene nascosto e non può chiederti la rivincita.
+20998|Il tuo avversario è un giocatore reale della tua lega che gioca anche lui questa partita; giocate esattamente le stesse azioni. Ognuno guadagna i propri punti.
+21001|Se qualcuno ha appena iniziato una partita, ti unisci in diretta: vedi subito il punteggio del tuo avversario in ogni round.
+21002|Se non c'è un avversario, giochi la tua partita e resta in attesa. Si decide quando qualcuno della tua lega gioca la stessa partita.
+21005|Tempo di attesa
+21006|Nelle tue partite concluse puoi chiedere la rivincita; si decide quando l'avversario accetta e gioca.
+21007|A fine settimana i primi 3 di ogni gruppo vincono token (1° / 2° / 3°):
+21008|Partite al giorno
+21009|Costo delle partite in ordine
+21010|Alcune partite si sbloccano anche guardando una pubblicità.
+21011|Se vedi un nome inappropriato, toccalo per segnalarlo o bloccarlo.
+21012|Punteggio più alto in una partita
+21013|Più vittorie
+21014|Più punti in classifica
+21015|Più gol segnati
+21016|Più partite giocate
+21017|Evento Testa a testa

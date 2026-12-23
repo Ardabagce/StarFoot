@@ -1228,4 +1228,59 @@
 20941|Your prize history
 20942|No prizes yet. Finish the week in your group's top 3 to grab one!
 20945|Waiting to be claimed
+20946|Not played
+20947|Hit the post
+20948|Missed
+20949|h
+20950|practice opponent
+20951|Rematch invites
+20952|Your matches awaiting an opponent
+20953|Your score
+20954|Your opponent is playing now
+20955|at most
+20956|When someone plays against your match, you both get your points. If time runs out, your match is settled against a practice opponent.
+20959|Event starts in
+20960|This event is for another league
+20961|You're not ranked yet
+20962|at least
+20963|No one yet. Be the first!
+20966|Head to Head matches you play during the event count. When it ends, prizes arrive automatically as gifts.
+20969|Your settled matches
+20970|Watch replay
+20971|Gift tokens
+20972|Your unfinished Head to Head match was saved
+20973|looking for opponent
+20974|Match replay
+20975|You both played at the same time, and you both got your points.
+20976|Looking for an opponent… start playing, someone may join
+20977|Opponent found
+20978|You'll see the result in Head to Head when your opponent finishes.
+20979|rounds
+20980|Your opponent is still playing…
+20981|Wait in the background
+20982|Your match is saved!
+20983|When a player in your league plays the same chances, the match is settled and you both get your points. You'll see the result on the Head to Head page.
+20986|At most within
+20987|If no real opponent shows up, your match is settled against a practice opponent.
+20988|Report name
+20989|Thanks, your report was received.
+20990|Block player
+20991|Blocked. Their name is hidden from you and they can't send you rematch invites.
+20994|Inappropriate name? You can report or block it. A blocked player's name is hidden from you and they can't ask you for a rematch.
+20998|Your opponent is a real player in your league who also plays this match; you both play exactly the same chances. Each of you earns your own points.
+21001|If someone has just started a match, you join live: you see your opponent's score in each round instantly.
+21002|If there's no opponent, you play your match and it waits for one. It's settled when someone in your league plays the same match.
+21005|Waiting time
+21006|You can ask your opponent for a rematch in your settled matches; it's settled once they accept and play.
+21007|At the end of the week, the top 3 in each group win tokens (1st / 2nd / 3rd):
+21008|Matches per day
+21009|Match costs in order
+21010|Some matches can also be unlocked by watching an ad.
+21011|If you see an inappropriate name, tap it to report or block.
+21012|Highest single-match score
+21013|Most wins
+21014|Most league points
+21015|Most goals scored
+21016|Most matches played
+21017|Head to Head event
 19306|Villa with garden

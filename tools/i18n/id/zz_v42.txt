@@ -1228,3 +1228,58 @@
 20941|Riwayat hadiahmu
 20942|Belum ada hadiah. Selesaikan minggu di 3 besar grupmu untuk mendapatkannya!
 20945|Menunggu diambil
+20946|Tidak dimainkan
+20947|Kena tiang
+20948|Meleset
+20949|j
+20950|lawan latihan
+20951|Undangan tanding ulang
+20952|Pertandinganmu menunggu lawan
+20953|Skor kamu
+20954|Lawanmu sedang bermain
+20955|paling lambat
+20956|Saat seseorang bermain melawan pertandinganmu, kalian berdua mendapat poin masing-masing. Jika waktu habis, pertandinganmu ditentukan melawan lawan latihan.
+20959|Event dimulai dalam
+20960|Event ini untuk liga lain
+20961|Kamu belum masuk peringkat
+20962|minimal
+20963|Belum ada siapa pun. Jadilah yang pertama!
+20966|Pertandingan Head to Head selama event dihitung. Setelah selesai, hadiah otomatis datang sebagai hadiah kiriman.
+20969|Pertandinganmu yang selesai
+20970|Tonton ulang
+20971|Hadiah
+20972|Pertandingan Head to Head yang belum selesai telah disimpan
+20973|mencari lawan
+20974|Tayangan ulang
+20975|Kalian bermain bersamaan dan sama-sama mendapat poin.
+20976|Mencari lawan… mulai saja, seseorang bisa bergabung
+20977|Lawan ditemukan
+20978|Kamu akan melihat hasilnya di Head to Head saat lawanmu selesai.
+20979|babak
+20980|Lawanmu masih bermain…
+20981|Tunggu di latar belakang
+20982|Pertandinganmu tersimpan!
+20983|Saat pemain di ligamu memainkan peluang yang sama, pertandingan selesai dan kalian berdua mendapat poin. Hasilnya bisa dilihat di halaman Head to Head.
+20986|Paling lambat dalam
+20987|Jika tidak ada lawan sungguhan, pertandinganmu ditentukan melawan lawan latihan.
+20988|Laporkan nama
+20989|Terima kasih, laporanmu sudah diterima.
+20990|Blokir
+20991|Diblokir. Namanya disembunyikan darimu dan ia tak bisa mengirim undangan tanding ulang.
+20994|Nama tidak pantas? Kamu bisa melaporkan atau memblokirnya. Nama pemain yang diblokir disembunyikan darimu dan ia tak bisa meminta tanding ulang.
+20998|Lawanmu adalah pemain sungguhan di ligamu yang juga memainkan pertandingan ini; kalian memainkan peluang yang persis sama. Masing-masing meraih poinnya sendiri.
+21001|Jika seseorang baru memulai pertandingan, kamu bergabung secara langsung: skor lawan di tiap babak langsung terlihat.
+21002|Jika tidak ada lawan, kamu memainkan pertandinganmu dan menunggu lawan. Hasilnya ditentukan saat seseorang di ligamu memainkan pertandingan yang sama.
+21005|Waktu tunggu
+21006|Di pertandingan yang selesai, kamu bisa meminta tanding ulang; hasilnya ditentukan setelah lawan menerima dan bermain.
+21007|Di akhir minggu, 3 teratas tiap grup memenangkan token (1 / 2 / 3):
+21008|Pertandingan per hari
+21009|Biaya pertandingan berurutan
+21010|Beberapa pertandingan juga bisa dibuka dengan menonton iklan.
+21011|Jika melihat nama yang tidak pantas, ketuk untuk melaporkan atau memblokir.
+21012|Skor tertinggi dalam satu pertandingan
+21013|Kemenangan terbanyak
+21014|Poin liga terbanyak
+21015|Gol terbanyak
+21016|Pertandingan terbanyak
+21017|Event Head to Head

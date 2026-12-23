@@ -1228,3 +1228,58 @@
 20941|Historique de tes récompenses
 20942|Aucune récompense pour l'instant. Termine la semaine dans le top 3 de ton groupe pour en gagner une !
 20945|En attente de récupération
+20946|Non joué
+20947|Poteau
+20948|Raté
+20949|h
+20950|adversaire d'entraînement
+20951|Invitations à la revanche
+20952|Tes matchs en attente d'adversaire
+20953|Ton score
+20954|Ton adversaire joue en ce moment
+20955|au plus tard
+20956|Quand quelqu'un joue contre ton match, vous gagnez tous les deux vos points. Si le temps est écoulé, ton match est joué contre un adversaire d'entraînement.
+20959|L'événement commence dans
+20960|Cet événement concerne une autre ligue
+20961|Tu n'es pas encore classé
+20962|au moins
+20963|Personne pour l'instant. Sois le premier !
+20966|Les matchs Face-à-face joués pendant l'événement comptent. À la fin, les prix arrivent automatiquement en cadeau.
+20969|Tes matchs terminés
+20970|Voir le replay
+20971|Cadeau
+20972|Ton match Face-à-face inachevé a été enregistré
+20973|recherche d'adversaire
+20974|Replay du match
+20975|Vous avez joué en même temps et avez tous les deux gagné vos points.
+20976|Recherche d'adversaire… commence, quelqu'un peut te rejoindre
+20977|Adversaire trouvé
+20978|Tu verras le résultat dans Face-à-face quand ton adversaire aura fini.
+20979|manches
+20980|Ton adversaire joue encore…
+20981|Attendre en arrière-plan
+20982|Ton match est enregistré !
+20983|Quand un joueur de ta ligue joue les mêmes actions, le match est décidé et vous gagnez tous les deux vos points. Tu verras le résultat sur la page Face-à-face.
+20986|Au plus tard dans
+20987|Si aucun vrai adversaire ne se présente, ton match est joué contre un adversaire d'entraînement.
+20988|Signaler le nom
+20989|Merci, ton signalement a été reçu.
+20990|Bloquer
+20991|Bloqué. Son nom t'est masqué et il ne peut plus t'envoyer de revanche.
+20994|Nom inapproprié ? Tu peux le signaler ou le bloquer. Le nom d'un joueur bloqué t'est masqué et il ne peut pas te demander de revanche.
+20998|Ton adversaire est un vrai joueur de ta ligue qui joue aussi ce match ; vous jouez exactement les mêmes actions. Chacun gagne ses propres points.
+21001|Si quelqu'un vient de commencer un match, tu le rejoins en direct : tu vois aussitôt le score de ton adversaire à chaque manche.
+21002|S'il n'y a pas d'adversaire, tu joues ton match et il en attend un. Il est décidé quand quelqu'un de ta ligue joue le même match.
+21005|Temps d'attente
+21006|Dans tes matchs terminés, tu peux demander une revanche ; elle est décidée quand ton adversaire accepte et joue.
+21007|En fin de semaine, les 3 premiers de chaque groupe gagnent des jetons (1er / 2e / 3e) :
+21008|Matchs par jour
+21009|Coût des matchs dans l'ordre
+21010|Certains matchs peuvent aussi être débloqués en regardant une pub.
+21011|Si tu vois un nom inapproprié, touche-le pour le signaler ou le bloquer.
+21012|Meilleur score sur un match
+21013|Le plus de victoires
+21014|Le plus de points de ligue
+21015|Le plus de buts marqués
+21016|Le plus de matchs joués
+21017|Événement Face-à-face
