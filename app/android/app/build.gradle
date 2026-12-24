@@ -19,7 +19,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Sürüm kodu her derlemede artar: GitHub Actions'ta 100 + çalışma numarası
         versionCode((System.getenv("VERSION_CODE") ?: "100").toInteger())
-        versionName "1.0.39"
+        versionName "1.0.40"
         resValue "string", "facebook_app_id", metaAppId
         resValue "string", "facebook_client_token", metaClientToken
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -73,6 +73,8 @@ dependencies {
     // Sürümler AdMob eklentisinin kullandığı Google Mobile Ads 25.4 ile uyumlu seçildi (iOS'ta da aynı ağlar var).
     // Google Play uygulama içi puan penceresi (In-App Review)
     implementation 'com.google.android.play:review:2.0.2'
+    // Unity adaptörü Unity Ads SDK'sını kendisi getirmez: SDK ayrıca eklenmezse Unity Android'de hiç teklif vermez
+    implementation 'com.unity3d.ads:unity-ads:4.20.1'
     implementation 'com.google.ads.mediation:unity:4.20.1.0'
     implementation 'com.google.ads.mediation:vungle:7.7.8.0'
     // Meta SDK yalnız yükleme/açılış/satın alma olayları için (giriş ve paylaşım yok)
