@@ -1283,3 +1283,14 @@
 21015|Gol terbanyak
 21016|Pertandingan terbanyak
 21017|Event Head to Head
+21018|Diskon
+21019|Diskon {n}%
+21020|Diskon waktu terbatas! Harga kembali normal setelah promo berakhir.
+21023|Versi baru sudah siap! Perbarui untuk melihat yang baru.
+21026|Perbarui
+21027|Perlu koneksi internet
+21028|Hadiah misi ×{n}!
+21029|Hadiah login harian ×{n}!
+21030|Main tanpa iklan dan buka keuntungan
+21031|Semua termasuk, sekali beli
+21032|Level tertinggi: semua dalam satu

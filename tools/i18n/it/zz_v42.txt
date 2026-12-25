@@ -1283,3 +1283,14 @@
 21015|Più gol segnati
 21016|Più partite giocate
 21017|Evento Testa a testa
+21018|Saldi
+21019|{n}% di sconto
+21020|Saldi per un periodo limitato! Al termine i prezzi tornano normali.
+21023|È disponibile una nuova versione! Aggiorna per scoprire le novità.
+21026|Aggiorna
+21027|Connessione Internet necessaria
+21028|Ricompense delle missioni ×{n}!
+21029|Ricompensa giornaliera ×{n}!
+21030|Gioca senza pubblicità e sblocca vantaggi
+21031|Tutto incluso, acquisto unico
+21032|Livello massimo: tutto in uno

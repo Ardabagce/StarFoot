@@ -17,6 +17,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { install as installApp, APP_NAV, APP_CSS, APP_JS } from './app.mjs';
 
 const PORT = +(process.env.PORT || 8080);
 const DATA = process.env.DATA_DIR || './data';
@@ -718,6 +719,24 @@ const handlers = {
       return [200, { amount, moved: g ? 0 : last.moved, tier: last.tier, place: g ? 0 : last.place || 0, gift: rows.filter((r) => r.week.startsWith('g-')).reduce((a, r) => a + r.amount, 0) }];
     });
   },
+  // ana ekrandan hediye (uygulama 1.0.40+): yalnız panelden gönderilen hediyeler; haftalık lig ödülü Teke Tek sayfasında alınır
+  gifts(b, p) {
+    const rows = all("SELECT amount, note FROM rewards WHERE pid=? AND claimed=0 AND week LIKE 'g-%' AND amount>0", p.id);
+    return [200, { total: rows.reduce((a, r) => a + r.amount, 0), items: rows.map((r) => ({ amount: r.amount, note: r.note || '' })) }];
+  },
+  // hediye alma: istemci kodu (n) ile; aynı kodla tekrar istenirse aynı miktar döner (çift ödeme yok), Teke Tek ödül almayla aynı satırları kilitli işler
+  claimg(b, p) {
+    const n = /^[a-z0-9-]{8,40}$/i.test(String(b.n || '')) ? String(b.n) : null;
+    if (!n) return [400, { err: 'bad' }];
+    const prev = get('SELECT COUNT(*) c, COALESCE(SUM(amount),0) a FROM rewards WHERE pid=? AND claim_nonce=?', p.id, n);
+    if (prev.c) return [200, { amount: prev.a, again: true }];
+    return txSafe(() => {
+      const rows = all("SELECT amount, note FROM rewards WHERE pid=? AND claimed=0 AND week LIKE 'g-%'", p.id);
+      if (!rows.length) return [200, { amount: 0 }];
+      run("UPDATE rewards SET claimed=1, claim_nonce=? WHERE pid=? AND claimed=0 AND week LIKE 'g-%'", n, p.id);
+      return [200, { amount: rows.reduce((a, r) => a + (r.amount || 0), 0), note: rows[0].note || '' }];
+    });
+  },
 };
 function parseProg(x) { try { const v = JSON.parse(x || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
 const played = (clean) => clean.filter((r) => r.o !== 'quit').length;
@@ -1050,10 +1069,11 @@ label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px
 #login{max-width:420px;margin:12vh auto 0;padding:32px 28px;text-align:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #login .lg{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--gold),#ff8a3d);box-shadow:0 10px 30px rgba(255,178,26,.35)}
 #login h1{font-size:22px;margin:0 0 6px}#login input{width:100%;margin:16px 0 10px;padding:12px 14px;text-align:center}#login #go{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1d1300;border:0}
+${APP_CSS}
 @media (max-width:720px){header{flex-wrap:wrap;gap:8px}.brand{flex:1}nav{order:3;flex-basis:100%}main{padding-top:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card b{font-size:20px}.charts{grid-template-columns:1fr}.bar span{width:120px}h2{font-size:15px}}
 </style></head><body>
 <div id="login"><div class="lg">⚽</div><h1>Teke Tek · Yönetim</h1><p class="muted">Coolify'daki DUEL_ADMIN_KEY değerini gir. Anahtar yalnız bu tarayıcı sekmesinde tutulur.</p><input id="key" type="password" autocomplete="off" placeholder="Yönetim anahtarı"><button id="go">Giriş yap</button><p id="err" class="flag"></p></div>
-<div id="app" hidden><header><div class="brand"><i>⚽</i><b>Teke Tek<small>Yönetim</small></b></div><nav><button data-v="overview" class="on">Genel</button><button data-v="daily">Günlük</button><button data-v="matchmaking">Eşleşme</button><button data-v="leagues">Ligler</button><button data-v="winners">Kazananlar</button><button data-v="gifts">Hediye</button><button data-v="events">Etkinlik</button><button data-v="players">Oyuncular</button><button data-v="names">Adlar</button><button data-v="suspicious">Şüpheli</button><button data-v="config">Ayarlar</button></nav><button id="out">Çıkış</button></header><main id="main"></main></div>
+<div id="app" hidden><header><div class="brand"><i>⚽</i><b>Teke Tek<small>Yönetim</small></b></div><nav><span class="navsep first">Teke Tek</span><button data-v="overview" class="on">Genel</button><button data-v="daily">Günlük</button><button data-v="matchmaking">Eşleşme</button><button data-v="leagues">Ligler</button><button data-v="winners">Kazananlar</button><button data-v="gifts">Hediye</button><button data-v="events">Etkinlik</button><button data-v="players">Oyuncular</button><button data-v="names">Adlar</button><button data-v="suspicious">Şüpheli</button><button data-v="config">Ayarlar</button>${APP_NAV}</nav><button id="out">Çıkış</button></header><main id="main"></main></div>
 <script>
 (function(){
 const TIER=['Amatör','Profesyonel','Yıldız','Efsane'];
@@ -1189,7 +1209,8 @@ const V={
   m.appendChild(el('h2',{text:'Değişiklik geçmişi'}));m.appendChild(table([['Zaman',(r)=>dt(r.t)],['Değişiklik',(r)=>r.what]],o.log));},
  async suspicious(){const o=await api('suspicious');const m=$('#main');m.textContent='';if(!o.rows.length){m.appendChild(el('p',{class:'muted',text:'Şüpheli bir durum yok.'}));return;}m.appendChild(table([['Oyuncu',(r)=>who(r.nm,r.pid)],['Neden',(r)=>el('span',{class:'flag',text:r.why})]],o.rows));},
 };
-function show(v,q){document.querySelectorAll('header button[data-v]').forEach((b)=>b.classList.toggle('on',b.dataset.v===v||(v==='player'&&b.dataset.v==='players')));window.scrollTo(0,0);V[v](q).catch((e)=>{if(e.message!=='auth'){$('#main').textContent='Hata: '+e.message;}});}
+${APP_JS}
+function show(v,q){document.querySelectorAll('header button[data-v]').forEach((b)=>b.classList.toggle('on',b.dataset.v===v||(v==='player'&&b.dataset.v==='players')||(v==='error'&&b.dataset.v==='errors')));window.scrollTo(0,0);V[v](q).catch((e)=>{if(e.message!=='auth'){$('#main').textContent='Hata: '+e.message;}});}
 function logout(msg){KEY='';try{sessionStorage.removeItem('ttk_admin');}catch(e){}$('#app').hidden=true;$('#login').hidden=false;$('#err').textContent=msg||'';}
 async function login(){KEY=$('#key').value.trim();try{await api('overview');try{sessionStorage.setItem('ttk_admin',KEY);}catch(e){}$('#login').hidden=true;$('#app').hidden=false;show('overview');}catch(e){if(e.message!=='auth')$('#err').textContent='Bağlanılamadı';}}
 $('#go').onclick=login;$('#key').addEventListener('keydown',(e)=>{if(e.key==='Enter')login();});$('#out').onclick=()=>logout('');
@@ -1270,6 +1291,14 @@ function adminRoute(req, res, url, ip) {
     } catch (e) { console.error(e); return send(res, 400, { err: 'bad' }); } });
     return;
   }
+  if (url.pathname === '/admin/api/app' && req.method === 'POST') {
+    // uygulama geneli ayarlar (app.mjs doğrular; geçmişe yazar)
+    if (adminLimited(ip)) return send(res, 429, { err: 'rate' });
+    if (!adminOk(req)) { adminFail(ip); return send(res, 401, { err: 'auth' }); }
+    let body = ''; req.on('data', (c) => { body += c; if (body.length > 40000) req.destroy(); });
+    req.on('end', () => { try { const [c, o] = APPM.adminPost('app', JSON.parse(body || '{}')); return send(res, c, o); } catch (e) { console.error(e); return send(res, 400, { err: 'bad' }); } });
+    return;
+  }
   if (url.pathname === '/admin/api/config' && req.method === 'POST') {
     // ödüller ve duyuru şeridi: doğrulanır, kaydedilir, geçmişe yazılır
     if (adminLimited(ip)) return send(res, 429, { err: 'rate' });
@@ -1300,6 +1329,12 @@ function adminRoute(req, res, url, ip) {
     } catch (e) { return send(res, 400, { err: 'bad' }); } });
     return;
   }
+  const ma = /^\/admin\/api\/(app|usage|errors|error|purchases)$/.exec(url.pathname);
+  if (ma && req.method === 'GET') {
+    if (adminLimited(ip)) return send(res, 429, { err: 'rate' });
+    if (!adminOk(req)) { adminFail(ip); return send(res, 401, { err: 'auth' }); }
+    try { return send(res, 200, APPM.ADM[ma[1]](url.searchParams)); } catch (e) { console.error(e); return send(res, 500, { err: 'server' }); }
+  }
   const m = /^\/admin\/api\/(overview|daily|matchmaking|leagues|group|winners|gifts|events|players|player|names|config|suspicious)$/.exec(url.pathname);
   if (!m || req.method !== 'GET') return send(res, 404, { err: 'not_found' });
   if (adminLimited(ip)) return send(res, 429, { err: 'rate' });
@@ -1321,14 +1356,17 @@ const send = (res, code, obj) => {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, GET, OPTIONS', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(obj));
 };
+// uygulama geneli uzaktan yönetim (app.mjs): ayarlar, kullanım, hatalar, satın almalar
+const APPM = installApp({ db, get, all, run, meta, txSafe, send });
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204, {});
   const url = new URL(req.url, 'http://x');
   if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, week: weekOf() });
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return adminRoute(req, res, url, String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim());
-  const m = /^\/v1\/(hello|start|finish|progress|live|league|inbox|events|report|block|claim|me|bind)$/.exec(url.pathname);
-  if (req.method !== 'POST' || !m) return send(res, 404, { err: 'not_found' });
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  if (url.pathname === '/v1/app' || /^\/v1\/(ping|err|iap|rc)$/.test(url.pathname)) { if (APPM.route(req, res, url, ip, (k) => limited(k, IP_MAX))) return; }
+  const m = /^\/v1\/(hello|start|finish|progress|live|league|inbox|events|report|block|claim|me|bind|gifts|claimg)$/.exec(url.pathname);
+  if (req.method !== 'POST' || !m) return send(res, 404, { err: 'not_found' });
   if (limited('i:' + ip, IP_MAX)) return send(res, 429, { err: 'rate' });
   let body = '';
   req.on('data', (c) => { body += c; if (body.length > 20000) req.destroy(); });
@@ -1354,4 +1392,4 @@ if (process.env.DUEL_NO_LISTEN !== '1') {
   // istek gelmese de (gece) süresi dolan bekleyen maçlar dakikada bir sonuçlanır
   setInterval(() => { try { rollover(); sweep(true); } catch (e) { console.error(e); } }, 60e3).unref();
 }
-export { badName, server, db, weekOf, dayOf, rollover, sweep, handlers, meta, botRun, botTarget, KINDS, ADMIN, WAIT_MS };
+export { APPM, badName, server, db, weekOf, dayOf, rollover, sweep, handlers, meta, botRun, botTarget, KINDS, ADMIN, WAIT_MS };

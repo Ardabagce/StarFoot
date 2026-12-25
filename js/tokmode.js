@@ -19,6 +19,8 @@ const TokMode = (() => {
   }
   let memo = null;
   function cfg() {
+    // 1.0.40+: panelden (duel.bagce.dev/admin › Uygulama › Günlük token) ayar varsa o geçerli; yoksa Vercel dosyası
+    try { const r = typeof Remote !== 'undefined' ? Remote.tok() : null; if (r) return norm(r); } catch (e) { /* yok */ }
     if (memo) return memo;
     let c = null; try { c = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) { c = null; }
     memo = norm(c && c.c);

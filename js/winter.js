@@ -8,8 +8,9 @@ const Winter = (() => {
   const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
   const esc = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
   const md = () => { const d = new Date(); return (d.getMonth() + 1) * 100 + d.getDate(); }; // ör. 1231, 105
-  const on = () => { const v = md(); return v >= 1215 || v <= 107; };
-  const giftOn = () => { const v = md(); return v === 1231 || v <= 107; };
+  const killed = () => (typeof Remote !== 'undefined' && Remote.off('winter')); // panelden kapatıldı
+  const on = () => { const v = md(); return (v >= 1215 || v <= 107) && !killed(); };
+  const giftOn = () => { const v = md(); return (v === 1231 || v <= 107) && !killed(); };
   const year = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); }; // hangi yılın yılbaşı
   const got = () => { try { return localStorage.getItem(K + '_' + year()) === '1'; } catch (e) { return true; } };
   const lite = () => { try { return (typeof Perf !== 'undefined' && Perf.low) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return true; } };

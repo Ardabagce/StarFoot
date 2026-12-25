@@ -30,6 +30,14 @@ Eşzamansız online maç ve haftalık 20 kişilik ligler. Ek paket yok (Node 22,
 - **Adlar:** süzgece takılan/bildirilen/engellenen adlar; gizle, onayla, otomatik.
 - **Ayarlar:** duyuru şeridi (TR/EN, renk, başlangıç-bitiş), haftalık ödüller, maç ücretleri (dizinin uzunluğu = günlük maç sayısı), reklamla açılan maçlar, bekleme süresi, canlı maç, rövanş, botlar, botun kazanma hedefi, adı gizlemek için bildirim sayısı. Değişiklikler hemen uygulanır, uygulama güncellemesi gerekmez; hepsi değişiklik geçmişinde.
 
+## Uygulama geneli yönetim (StarFoot 1.0.40+, `app.mjs`)
+Panelde "Uygulama" başlığı altında dört sekme:
+- **Ayarlar:** ana ekran duyuru şeridi (11 dil, renk, dokununca açılacak yer, platform, tarih), indirim kampanyası (tarih, oran, ürünler, başlık, hatırlatma sayısı; fiyat her zaman mağazadan okunur), ana ekran Premium kartı, reklam (geçiş reklamı sıklığı/aralığı, ödüllü birim sırası, enerji ödülü, platform bazında reklamı kapatma), günlük token (1.0.40+; eski sürümler `cfg/tok.json` okur), etkinlikler (görev ödülü / günlük giriş ödülü ×1,5–×3, en çok 14 gün), herkese hediye token (cihaz başına bir kez, en çok 20), güncelleme uyarısı (en düşük sürüm), acil kapatma anahtarları (Teke Tek, indirim, kart, duyuru, kış şenliği, görevler, albüm, hediye, güncelleme kartı). Her kayıt doğrulanır, geçmişe yazılır ve geri alınabilir.
+- **Kullanım:** günlük aktif cihaz (Android/iOS), yeni, üye oranı, sürüm/dil/bölge/üyelik dağılımı (cihaz başına günde bir kayıt, rastgele cihaz kodu; kişisel veri yok; 120 gün).
+- **Hatalar:** oyuncu cihazlarındaki JS hataları; imza başına sayı, etkilenen cihaz, sürüm, ekran, yığın (45 gün).
+- **Satın almalar:** RevenueCat webhook'u (gerçek satın almalar, iadeler, ürün/gün özetleri) ve uygulamanın "satın alındı" dediği işlemlerden RevenueCat'te karşılığı olmayanlar (şüpheli; ör. değiştirilmiş uygulama).
+Uçlar: `GET /v1/app`, `POST /v1/ping`, `/v1/err`, `/v1/iap`, `/v1/rc` (webhook), `/v1/gifts`, `/v1/claimg` (panel hediyeleri ana ekrandan, Teke Tek ödül almayla aynı kayıpsız yol).
+
 ## Ayarlar (Coolify ortam değişkenleri, isteğe bağlı; panel ayarları bunların üstüne yazar)
 - `DUEL_ADMIN_KEY`: panel anahtarı.
 - `DUEL_BOTS=0`: botları tamamen kapatır.
@@ -38,3 +46,4 @@ Eşzamansız online maç ve haftalık 20 kişilik ligler. Ek paket yok (Node 22,
 - `DUEL_WAIT_MIN=120`: rakip bekleme süresinin varsayılanı (dk).
 - `DUEL_IP_MAX=900`, `DUEL_PL_MAX=240`: dakikalık istek sınırı (IP başına / oyuncu başına).
 - `DUEL_RESET=<yeni değer>`: ligleri ve geçmişi bir kez sıfırlar.
+- `DUEL_RC_AUTH`: RevenueCat webhook anahtarı (en az 16 karakter). RevenueCat › Project settings › Integrations › Webhooks: adres `https://duel.bagce.dev/v1/rc`, Authorization header aynı değer. Tanımlı değilse `/v1/rc` kapalıdır.

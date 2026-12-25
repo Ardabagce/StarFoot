@@ -149,6 +149,20 @@ const RCStore = {
     RCStore.info = r && r.customerInfo;
     return { purchases: RCStore.list(RCStore.info) };
   },
+  // Satın alma tamamlandıktan SONRA panel için kısa özet (ürün, işlem numarası, RevenueCat kullanıcı kodu): js/remote.js
+  // kuyruğa yazar ve arka planda gönderir. Sonucu beklenmez; burada çıkan hiçbir hata satın almayı etkilemez.
+  note(pid, sid, rid, rec) {
+    try {
+      const u = (RCStore.info && RCStore.info.originalAppUserId) || '';
+      setTimeout(() => {
+        try {
+          if (typeof Remote === 'undefined' || !Remote.iap) return;
+          const tx = sid || rid || ('notx-' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36));
+          Remote.iap(pid, tx, sid && rid && sid !== rid ? rid : '', u, rec);
+        } catch (e) { /* yok */ }
+      }, 0);
+    } catch (e) { /* yok */ }
+  },
   async purchaseProduct({ productIdentifier }) {
     await RCStore.ready();
     if (!RCStore.prods[productIdentifier]) await RCStore.getProducts({ productIdentifiers: [productIdentifier] }).catch(() => {});
@@ -172,6 +186,7 @@ const RCStore = {
       // iki numara birlikte döner: rcId (geri yüklemede görülen) ve storeId (mağaza); tokenler ikisini de kaydeder
       const nt = before && r && r.customerInfo ? RCStore.newTx(r.customerInfo, productIdentifier, before) : null;
       const rid = nt ? String(nt.transactionIdentifier) : '';
+      RCStore.note(productIdentifier, sid, rid, false);
       return { productIdentifier, transactionId: sid || rid, storeId: sid, rcId: rid };
     } catch (e) {
       if (e && (e.userCancelled || (e.data && e.data.userCancelled) || String(e.code) === '1' || /cancel/i.test(String(e.message || '')))) throw new Error('cancelled');
@@ -187,7 +202,7 @@ const RCStore = {
             const info = ci && ci.customerInfo;
             if (info) RCStore.info = info;
             const nt = ((info && info.nonSubscriptionTransactions) || []).find((t) => t && t.productIdentifier === productIdentifier && t.transactionIdentifier && !before.has(t.transactionIdentifier));
-            if (nt) { try { Premium.track('purchase_recovered', { item_id: productIdentifier }); } catch (e3) { /* yok */ } return { productIdentifier, transactionId: nt.transactionIdentifier, rcId: String(nt.transactionIdentifier), storeId: '', recovered: true }; }
+            if (nt) { try { Premium.track('purchase_recovered', { item_id: productIdentifier }); } catch (e3) { /* yok */ } RCStore.note(productIdentifier, '', String(nt.transactionIdentifier), true); return { productIdentifier, transactionId: nt.transactionIdentifier, rcId: String(nt.transactionIdentifier), storeId: '', recovered: true }; }
           } catch (e2) { /* bir sonraki denemede */ }
         }
       }

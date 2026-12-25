@@ -1283,4 +1283,15 @@
 21015|Most goals scored
 21016|Most matches played
 21017|Head to Head event
+21018|Sale
+21019|{n}% off
+21020|Limited-time sale! Prices go back to normal when it ends.
+21023|A new version is ready! Update to see what’s new.
+21026|Update now
+21027|Internet connection required
+21028|Mission rewards ×{n}!
+21029|Daily login reward ×{n}!
+21030|Play ad-free and unlock perks
+21031|Everything included, one-time purchase
+21032|Top tier: all in one
 19306|Villa with garden

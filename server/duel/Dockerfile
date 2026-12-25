@@ -1,7 +1,7 @@
 # StarFoot Teke Tek sunucusu (Coolify: Build Pack = Dockerfile, Base Directory = /server/duel)
 FROM node:22-alpine
 WORKDIR /app
-COPY server.mjs ./
+COPY server.mjs app.mjs ./
 ENV PORT=8080 DATA_DIR=/data NODE_ENV=production
 # /data kalıcı birim olarak bağlanır; bağlama türü ne olursa olsun yazılabilsin diye kök kullanıcıyla çalışır.
 RUN mkdir -p /data

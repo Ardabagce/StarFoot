@@ -103,6 +103,8 @@ const DAILY_REW = [
   { ic: '🎁', l: (n) => `Büyük sandık: ${U.money(n)} + 1 stat`, m: 4, st: 1, big: true },
 ];
 const Daily = {
+  // panelden etkinlik: günlük giriş para ödülü katlama (×1,5 / ×2 / ×3); etkinlik yoksa 1
+  mult() { try { return typeof Remote !== 'undefined' ? Remote.mult('daily') : 1; } catch (e) { return 1; } },
   state() { return Meta.get('sf_daily', { last: null, day: 0 }); },
   streak() { const d = Daily.state(); return d.last === Meta.today() || d.last === Meta.today(-1) ? d.day : 0; },
   // Hub'a girince: bugün alınmadıysa ödül penceresi
@@ -115,7 +117,7 @@ const Daily = {
     const day = cont ? (d.day % 7) + 1 : 1;
     const broken = !cont && d.last && d.day > 1;
     const tiles = DAILY_REW.map((r, i) => {
-      const n = r.m ? Meta.cash(r.m) : 0;
+      const n = r.m ? Math.round(Meta.cash(r.m) * Daily.mult()) : 0;
       const k = i + 1;
       return `<div class="dl-t ${k < day ? 'got' : k === day ? 'now' : ''} ${r.big ? 'big' : ''}"><small>${k}. gün</small><i>${r.ic}</i><b>${r.l(n)}</b></div>`;
     }).join('');
@@ -130,7 +132,7 @@ const Daily = {
   claim(day) {
     const s = Game.state, p = s.player, r = DAILY_REW[day - 1];
     const parts = [];
-    if (r.m) { const n = Meta.cash(r.m); p.money += n; parts.push(U.money(n)); }
+    if (r.m) { const n = Math.round(Meta.cash(r.m) * Daily.mult()); p.money += n; parts.push(U.money(n)); }
     if (r.e) { Player.addEnergy(p, r.e); parts.push(`+${r.e} enerji`); }
     if (r.mo) { Player.addMorale(p, r.mo); parts.push(`+${r.mo} moral`); }
     if (r.st) parts.push(`+${r.st} ${Meta.trainBoost(r.st)}`);

@@ -24,6 +24,11 @@
   const rwUnits = [];
   if (hasNewRw) rwUnits.push({ id: testing ? TEST_RV : newRw, rwi: false });
   if (unit('rewarded')) rwUnits.push({ id: unit('rewarded'), rwi });
+  // panelden (Remote): önce "Ödüllü geçiş" birimi denensin mi (varsayılan: önce Ödüllü). Açılışta bir kez okunur.
+  try { const ra = typeof Remote !== 'undefined' ? Remote.ads() : null; if (ra && ra.rwFirst === 'rwi' && rwUnits.length > 1) rwUnits.reverse(); } catch (e) { /* yok */ }
+  // panelden: iki geçiş reklamı arası en az süre (oyun anında okur) ve platformda bütün reklamları kapatma anahtarı
+  const gapSec = () => { try { const v = typeof AD_CONFIG !== 'undefined' ? Number(AD_CONFIG.interstitialGapSec) : NaN; return Number.isFinite(v) && v >= 0 ? v : cfg.interstitialGapSec || 0; } catch (e) { return cfg.interstitialGapSec || 0; } };
+  const adsOff = () => { try { return typeof Remote !== 'undefined' && Remote.adsOff(); } catch (e) { return false; } };
   const st = { ready: false, canAds: false, privacy: false, rw: false, it: false, matches: 0, lastIt: 0, rwi, rwAt: 0, itAt: 0, showAt: 0, rwFail: 0, itFail: 0, rwN: 0, itN: 0, rwNext: 0 };
   // Reklam dolmazsa (no-fill) arka planda üst üste istek gönderilmez: art arda başarısızlıkta bekleme 30 sn → 1 → 2 → 5 → 10 dk.
   // Oyuncu reklam düğmesine dokununca bekleme beklenmez, hemen denenir.
@@ -83,7 +88,7 @@
     try { return typeof Game !== 'undefined' && typeof Game.seasonAdSoon === 'function' && !!Game.seasonAdSoon(); } catch (e) { return false; }
   };
   const scan = () => {
-    if (!st.ready || !st.canAds || busy() || premium()) return;
+    if (!st.ready || !st.canAds || busy() || premium() || adsOff()) return;
     if (document.visibilityState && document.visibilityState !== 'visible') return;
     // yüklenemediyse (reklam yok) ekran değiştikçe üst üste istek gönderilmez: artan bekleme (dokunulunca yine hemen denenir)
     const now = Date.now();
@@ -164,7 +169,7 @@
     // Ödüllü reklam: izlenip ödül kazanılırsa true döner
     async show() {
       // 13 yaş ve altı (AgeGate): reklam yok, AdMob hiç başlatılmaz
-      if (!ios && typeof AgeGate !== 'undefined' && AgeGate.kid()) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
+      if ((!ios && typeof AgeGate !== 'undefined' && AgeGate.kid()) || adsOff()) { if (typeof Game !== 'undefined') Game.toast(I18N.t('Şu an reklam yok. Biraz sonra tekrar dene.'), 'bad'); return false; }
       start();
       if (st.rw && Date.now() - st.rwAt > MAX_AGE) st.rw = false; // süresi dolmuş reklam gösterilmez
       const done = !st.ready || !st.rw ? loadingOv() : () => {};
@@ -194,10 +199,10 @@
     // Maç sonu geçiş reklamı (sıklık sınırlı)
     async afterMatch() {
       if (typeof Premium !== 'undefined' && Premium.active) return false; // Premium: geçiş reklamı yok
-      if (!cfg.interstitialEvery || !st.canAds || !unit('interstitial')) return;
+      if (!cfg.interstitialEvery || !st.canAds || !unit('interstitial') || adsOff()) return;
       st.matches++;
       const now = Date.now() / 1000;
-      if (st.matches % cfg.interstitialEvery !== 0 || now - st.lastIt < (cfg.interstitialGapSec || 0)) return;
+      if (st.matches % cfg.interstitialEvery !== 0 || now - st.lastIt < gapSec()) return;
       if (st.it && Date.now() - st.itAt > MAX_AGE) st.it = false;
       if (!st.it) { prepInter(); return; }
       if (busy()) return;
@@ -210,8 +215,8 @@
     // Sezon başı / sezon ortası geçiş reklamı (oyun Game.seasonAd ile en fazla sezonda 2 kez çağırır)
     async interstitial() {
       if (typeof Premium !== 'undefined' && Premium.active) return false; // Premium: geçiş reklamı yok
-      if (!st.ready || !st.canAds || !unit('interstitial')) return false;
-      if (Date.now() / 1000 - st.lastIt < (cfg.interstitialGapSec || 0)) return false;
+      if (!st.ready || !st.canAds || !unit('interstitial') || adsOff()) return false;
+      if (Date.now() / 1000 - st.lastIt < gapSec()) return false;
       if (st.it && Date.now() - st.itAt > MAX_AGE) st.it = false;
       if (!st.it) await withTimeout(prepInter(), 4000);
       if (!st.it || busy()) return false;

@@ -24,6 +24,7 @@ const Duel = (() => {
       const s = Game.state;
       if (!s || !s.player || Game.inStreet() || s.mode === 'wc' || s.player.position === 'GK') return false;
       if (typeof AgeGate !== 'undefined' && AgeGate.kid && AgeGate.kid()) return false;
+      if ((typeof Remote !== 'undefined' && Remote.off('duel'))) return false; // panelden kapatıldı
       return true;
     } catch (e) { return false; }
   }

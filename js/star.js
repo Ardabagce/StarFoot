@@ -634,7 +634,7 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- Güncelleme duyurusu (her sürümde bir kez) ----------
-const APP_VER = '1.0.37';
+const APP_VER = '1.0.40';
 // Duyuru içeriğinin sürümü: yeni duyuru yazılınca güncellenir (yalnız sürüm atlamak tekrar göstermez)
 const WN_VER = '1.0.31';
 const WhatsNew = {

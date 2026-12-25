@@ -18,7 +18,7 @@ const Quest = (() => {
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const get = () => { try { const v = JSON.parse(localStorage.getItem(K) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
   const put = (v) => { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) { /* yok */ } };
-  const on = () => { try { return typeof Tokens !== 'undefined' && !!(Game.state && Game.state.player); } catch (e) { return false; } };
+  const on = () => { try { return typeof Tokens !== 'undefined' && !!(Game.state && Game.state.player) && !(typeof Remote !== 'undefined' && Remote.off('quests')); } catch (e) { return false; } };
   function D() {
     const v = get(), d = today();
     if (v.d !== d || !Array.isArray(v.m)) {
@@ -49,6 +49,8 @@ const Quest = (() => {
     m.c = 1;
     let r = 1;
     if (v.m.every((x) => x.c)) r += 1; // üç görevin hepsi: +1 bonus
+    // panelden etkinlik: görev ödülü katlama (×1,5 / ×2 / ×3)
+    try { if (typeof Remote !== 'undefined') r = Math.max(r, Math.round(r * Remote.mult('quest'))); } catch (e) { /* yok */ }
     put(v); Tokens.addGift(r);
     try { Premium.track('mission_claim', { k: m.k, tokens: r }); } catch (e) { /* yok */ }
     return r;

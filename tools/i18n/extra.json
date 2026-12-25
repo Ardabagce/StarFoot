@@ -15538,5 +15538,16 @@
  "En çok puan": "Most league points",
  "En çok gol": "Most goals scored",
  "En çok maç": "Most matches played",
- "Teke Tek etkinliği": "Head to Head event"
+ "Teke Tek etkinliği": "Head to Head event",
+ "İndirim": "Sale",
+ "%{n} indirim": "{n}% off",
+ "Sınırlı süre indirim! Kampanya bitince fiyatlar normale dönüyor.": "Limited-time sale! Prices go back to normal when it ends.",
+ "Yeni sürüm hazır! Güncelleyip yeniliklere göz at.": "A new version is ready! Update to see what’s new.",
+ "Güncelle": "Update now",
+ "İnternet bağlantısı gerekli": "Internet connection required",
+ "Görev ödülleri ×{n}!": "Mission rewards ×{n}!",
+ "Günlük giriş ödülü ×{n}!": "Daily login reward ×{n}!",
+ "Reklamsız oyna, ayrıcalıkları aç": "Play ad-free and unlock perks",
+ "Her şey dahil, tek seferlik": "Everything included, one-time purchase",
+ "En üst seviye: hepsi bir arada": "Top tier: all in one"
 }

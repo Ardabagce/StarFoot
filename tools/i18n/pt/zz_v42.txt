@@ -1283,4 +1283,15 @@
 21015|Mais gols marcados
 21016|Mais partidas jogadas
 21017|Evento Cara a Cara
+21018|Promoção
+21019|{n}% de desconto
+21020|Promoção por tempo limitado! Quando acabar, os preços voltam ao normal.
+21023|Nova versão disponível! Atualize para ver as novidades.
+21026|Atualizar
+21027|É necessária conexão com a internet
+21028|Recompensas de missões ×{n}!
+21029|Recompensa diária ×{n}!
+21030|Jogue sem anúncios e desbloqueie vantagens
+21031|Tudo incluído, pagamento único
+21032|Nível máximo: tudo em um
 19306|Vila com jardim

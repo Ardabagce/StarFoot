@@ -1283,3 +1283,14 @@
 21015|Más goles marcados
 21016|Más partidos jugados
 21017|Evento Cara a Cara
+21018|Oferta
+21019|{n}% de descuento
+21020|¡Oferta por tiempo limitado! Al terminar, los precios vuelven a la normalidad.
+21023|¡Nueva versión disponible! Actualiza para ver las novedades.
+21026|Actualizar
+21027|Se necesita conexión a internet
+21028|¡Recompensas de misiones ×{n}!
+21029|¡Recompensa diaria ×{n}!
+21030|Juega sin anuncios y desbloquea ventajas
+21031|Todo incluido, pago único
+21032|Nivel máximo: todo en uno

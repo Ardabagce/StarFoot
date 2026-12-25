@@ -8,7 +8,7 @@ const Album = (() => {
   const T2 = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
   const esc = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
   const P = () => Game.state && Game.state.player;
-  const on = () => { try { const s = Game.state; return !!(s && s.player && !Game.inStreet()); } catch (e) { return false; } };
+  const on = () => { try { const s = Game.state; return !!(s && s.player && !Game.inStreet()) && !(typeof Remote !== 'undefined' && Remote.off('album')); } catch (e) { return false; } };
   const tot = (p) => p.totals || {};
   const gfOf = (p) => (p.life && p.life.gf) || null;
   const nPl = (p) => Object.keys((p.album && p.album.pl) || {}).length;

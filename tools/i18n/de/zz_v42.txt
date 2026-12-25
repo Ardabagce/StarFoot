@@ -1283,3 +1283,14 @@
 21015|Meiste erzielte Tore
 21016|Meiste gespielte Spiele
 21017|Kopf-an-Kopf-Event
+21018|Angebot
+21019|{n}% Rabatt
+21020|Angebot nur für kurze Zeit! Danach gelten wieder die normalen Preise.
+21023|Eine neue Version ist da! Aktualisiere, um die Neuerungen zu sehen.
+21026|Aktualisieren
+21027|Internetverbindung erforderlich
+21028|Missionsbelohnungen ×{n}!
+21029|Tägliche Belohnung ×{n}!
+21030|Ohne Werbung spielen, Vorteile freischalten
+21031|Alles inklusive, einmalig
+21032|Höchste Stufe: alles in einem

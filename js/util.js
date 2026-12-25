@@ -245,6 +245,8 @@ const ScreenGuard = {
       const F = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAnalytics;
       if (F && F.logEvent) F.logEvent({ name: 'js_error', params: { error_message: String(msg || '').slice(0, 95), error_file: String(src || '').split('/').pop().slice(0, 30), error_line: line || 0, error_screen: ScreenGuard.where(), error_stack: ScreenGuard.stack(err), app_version: typeof APP_VER !== 'undefined' ? APP_VER : '', webview: ScreenGuard.engine(), tester: ScreenGuard.tester() ? 1 : 0 } }).catch(() => {});
     } catch (e) { /* yok */ }
+    // panel (duel.bagce.dev/admin › Hatalar): hata imzası, sürüm, ekran; oturumda en çok 15, geliştirici cihazı hariç (js/remote.js)
+    try { if (typeof Remote !== 'undefined' && !ScreenGuard.tester()) Remote.err(msg, src, line, ScreenGuard.stack(err), ScreenGuard.where(), ScreenGuard.engine()); } catch (e) { /* yok */ }
   },
   // tarayıcı motoru ve sürümü (ör. "chrome 69", "safari 17"): eski WebView hatalarını ayırmak için
   engine() {
