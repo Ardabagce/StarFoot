@@ -79,28 +79,100 @@ const Sale = {
   },
   // Paywall.open bu pencereye rozet eklensin mi: indirimdeki ürünler ve gerçekten satın alma düğmesi olan pencere
   wants(o) {
+    if (o && o.kind === 'sale3') return Sale.on(); // üç seçenekli indirim penceresi: rozet üstte
     if (!Sale.on() || !o || ['prem', 'plus', 'dia'].indexOf(o.kind) < 0 || Sale.items().indexOf(o.kind) < 0) return false;
     return (o.btns || []).some((b) => b && typeof b.fn === 'function' && /pw-cta/.test(b.cls || ''));
   },
+  // Hatırlatma ve bant: oyuncunun alabileceği kampanya ürünleri tek pencerede (Premium yoksa Premium · Premium+ · Diamond;
+  // Premium varsa Premium+ ve Diamond yükseltmeleri). Yalnız Premium+ sahibine (tek seçenek Diamond) Diamond penceresi açılır.
   open(src) {
-    const txt = Sale.txt();
-    if (Sale.remote()) {
-      // panel kampanyası: kampanyadaki ürünlerden oyuncunun alabileceği ilki
-      const k2 = Sale.nextIn();
-      try {
-        if (k2 === 'prem' && typeof Star !== 'undefined') Star.pitch(null, src, txt);
-        else if (k2 === 'plus' && typeof Plus !== 'undefined') Plus.pitch(null, src, txt);
-        else if (k2 === 'dia' && typeof Diamond !== 'undefined') Diamond.pitch(src);
-      } catch (e) { /* pencere açılamadı */ }
-      return;
-    }
-    const k = Sale.next();
     try {
-      // Premium'u olmayana da Premium+ önerilir (Diamond seçeneği aynı pencerede); Premium+ yoksa Premium yedek
-      if ((k === 'prem' || k === 'plus') && typeof Plus !== 'undefined') Plus.pitch(null, src, txt);
-      else if (k === 'prem' && typeof Star !== 'undefined') Star.pitch(null, src, txt);
-      else if (k === 'dia' && typeof Diamond !== 'undefined') Diamond.pitch(src);
+      const it = Sale.items(), opts = Sale.opts().filter((k) => it.includes(k));
+      if (!opts.length) return;
+      if (opts.length === 1 && opts[0] === 'dia' && typeof Diamond !== 'undefined') { Diamond.pitch(src); return; }
+      Sale.choose(src, opts);
     } catch (e) { /* pencere açılamadı */ }
+  },
+  // oyuncunun alabileceği ürünler (sahip olduğu kapsama göre; Diamond sahibine hiçbiri)
+  opts() {
+    if (typeof Diamond !== 'undefined' && Diamond.active) return [];
+    const plus = typeof Plus !== 'undefined' && Plus.active, prem = typeof Premium !== 'undefined' && Premium.active;
+    const r = [];
+    if (!plus && !prem) r.push('prem');
+    if (!plus && typeof Plus !== 'undefined') r.push('plus');
+    if (typeof Diamond !== 'undefined') r.push('dia');
+    return r;
+  },
+  // ürünün mağazadan gelen güncel fiyatı (yükseltme fiyatı dahil); gelmediyse '' (o ürün gösterilmez)
+  priceOf(k) {
+    try {
+      if (k === 'prem') return Premium.loaded ? Premium.price || '' : '';
+      if (k === 'plus') return Plus.priceOf(Plus.key()) || '';
+      if (k === 'dia') return Diamond.priceOf(Diamond.key()) || '';
+    } catch (e) { /* yok */ }
+    return '';
+  },
+  // fiyatı henüz gelmeyen ürünler için mağazadan yükleme (her ürünün kendi yükleyicisi)
+  loadPrices(opts) {
+    const L = [];
+    try {
+      if (opts.includes('prem') && !Sale.priceOf('prem')) L.push(Premium.loadProduct());
+      if (opts.includes('plus') && !Sale.priceOf('plus')) L.push(Plus.load());
+      if (opts.includes('dia') && !Sale.priceOf('dia')) L.push(Diamond.load());
+    } catch (e) { /* yok */ }
+    const all = Promise.all(L.map((p) => Promise.resolve(p).catch(() => false)));
+    return Promise.race([all, new Promise((r) => setTimeout(r, 8000))]);
+  },
+  // üç seçenekli pencere: her ürün kendi fiyatı, tek satırlık farkı ve kendi satın alma düğmesiyle.
+  // Satın alma mevcut fonksiyonlarla (Premium.buy / Plus.buy / Diamond.buy): çift satın alma koruması, bekleyen ödeme ve geri yükleme aynen.
+  choose(src, opts) {
+    const T = Sale.T, e = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
+    const can = typeof Premium !== 'undefined' && Premium.available();
+    if (!can || !opts || !opts.length) return null;
+    const prem = Premium.active, plus = typeof Plus !== 'undefined' && Plus.active;
+    const tok = 'sl' + Date.now().toString(36);
+    const row = (k) => {
+      const pr = Sale.priceOf(k);
+      if (!pr) return '';
+      if (k === 'prem') return `<div class="sl3-r prem"><div class="sl3-h"><b lang="en">Premium</b></div><p>${e(T('Reklamsız oyun, altın rozet, Starpedia ve lüks yaşam'))}</p><button type="button" class="btn btn-big pw-cta sl3-b" data-sl3="prem">${Paywall.cta(Icon('star'), 'Premium al', pr)}</button></div>`;
+      if (k === 'plus') return `<div class="sl3-r plus"><div class="sl3-h"><b lang="en">Premium+</b><small class="pw-best">${e(T('En iyi değer'))}</small></div><p>${e(prem ? T("Premium'una ekle: kaleci kariyeri, 10 kariyer slotu, geri al ve 2 oyun modu") : T("Premium'un tamamı + kaleci kariyeri, 10 kariyer slotu, geri al ve 2 oyun modu"))}</p><button type="button" class="btn btn-big pw-plusalt sl3-b" data-sl3="plus">${Paywall.cta(Icon('star'), prem ? "Premium+'a yükselt" : 'Premium+ al', pr)}</button></div>`;
+      const up = typeof Diamond !== 'undefined' && Diamond.key() !== 'full';
+      return `<div class="sl3-r dia"><div class="sl3-h"><b lang="en">Diamond</b></div><p>${e(plus ? T("Premium+'ına ekle: Teknik Direktör modu ve altın koleksiyon") : T("Her şey: Premium+'ın tamamı, 3 oyun modu ve altın koleksiyon"))}</p><button type="button" class="btn btn-big dia-btn sl3-b" data-sl3="dia">${Paywall.cta(Diamond.gem(18), up ? "Diamond'a yükselt" : 'Diamond al', pr)}</button></div>`;
+    };
+    const rows = () => {
+      const h = opts.map(row).join('');
+      return h || `<p class="sl3-wait">${e(T(Sale._fail ? 'Mağazaya şu an ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.' : 'Fiyatlar yükleniyor…'))}</p>`;
+    };
+    const buy = (k) => {
+      Paywall.close();
+      if (k === 'prem') { Premium.src = src; const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); }
+      else if (k === 'plus') { const was = Plus.active; Plus.buy(src).then((ok) => { if (ok && !was && Plus.active) Paywall.thanks('plus'); }); }
+      else if (k === 'dia') Diamond.buy(src).then((ok) => { if (ok) Paywall.thanks('dia'); });
+    };
+    const bind = (m) => { if (m && m.querySelectorAll) m.querySelectorAll('[data-sl3]').forEach((b) => { b.onclick = () => buy(b.dataset.sl3); }); };
+    Sale._fail = false;
+    if (typeof Nudge !== 'undefined' && Nudge.seen) Nudge.seen();
+    const m = Paywall.open({
+      // üst kısım kısa tutulur (küçük ekranda Premium ilk bakışta görünsün): indirim rozeti ve başlık
+      kind: 'sale3', wide: true, title: e(T('Hangisi sana uygun?')),
+      body: `<div class="sl3" data-sl3tok="${tok}">${rows()}</div>`,
+      foot: Paywall.trustOnce(),
+      btns: [{ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() }, { t: 'Kapat', cls: 'btn-ghost pw-link' }],
+    });
+    bind(m);
+    Premium.track('sale_view', { source: src, items: opts.filter((k) => Sale.priceOf(k)).join(',') || 'none' });
+    // fiyatı gelmeyen ürün: mağazadan yüklenir, pencere hâlâ açıksa yerinde güncellenir
+    if (opts.some((k) => !Sale.priceOf(k))) {
+      Sale.loadPrices(opts).then(() => {
+        const box = document.querySelector(`#modal:not(.hidden) [data-sl3tok="${tok}"]`);
+        if (!box) return;
+        if (!opts.some((k) => Sale.priceOf(k))) Sale._fail = true;
+        box.innerHTML = rows();
+        try { if (typeof UI !== 'undefined' && UI.strip) UI.strip(box); } catch (x) { /* yok */ }
+        bind(box);
+      });
+    }
+    return m;
   },
   // ana sayfa bandı: kapatılınca 1 gün görünmez; son 3 güne girilince (önceden kapatılmışsa) bir kez daha görünür
   bandHidden() {
@@ -123,14 +195,14 @@ const Sale = {
           el.id = 'sale-band';
           el.className = 'sale-band';
           const plus = typeof Plus !== 'undefined' && Plus.active, dia = typeof Diamond !== 'undefined', it = Sale.items();
-          const prem = Sale.remote() && it.includes('prem') && !plus && !(typeof Premium !== 'undefined' && Premium.active);
+          const prem = it.includes('prem') && !plus && !(typeof Premium !== 'undefined' && Premium.active);
           const cta = (prem ? `<span class="sb-c" data-sb="prem">Premium</span>` : '') + (plus || !it.includes('plus') ? '' : `<span class="sb-c" data-sb="plus">Premium+</span>`) + (dia && it.includes('dia') ? `<span class="sb-c dia" data-sb="dia">💎 Diamond</span>` : '');
           el.innerHTML = `<button type="button" class="sb-go"><b>${Sale.emo()} ${U.esc(Sale.title())} · ${U.esc(Sale.pctTxt())}</b><span class="sb-cd">${U.esc(Sale.T('Bitmesine'))} <em data-sale-cd>${U.esc(Sale.clock())}</em></span><span class="sb-cs">${cta}</span></button><button type="button" class="sb-x" aria-label="${U.esc(Sale.T('Kapat'))}">${typeof Icon === 'function' ? Icon('close') : '×'}</button>`;
           el.querySelector('.sb-go').onclick = (ev) => {
             const c = ev.target && ev.target.closest && ev.target.closest('[data-sb]'), k = c ? c.dataset.sb : '';
             Premium.track('sale_band', { days: Sale.daysLeft(), pick: k || 'band' });
             const txt = Sale.txt();
-            try { if (k === 'prem' && typeof Star !== 'undefined') return Star.pitch(null, 'sale_band_prem', txt); if (k === 'dia' && typeof Diamond !== 'undefined') return Diamond.pitch('sale_band_dia'); if (k === 'plus' && typeof Plus !== 'undefined') return Plus.pitch(null, 'sale_band_plus', txt); } catch (e) { /* yok */ }
+            try { if (k === 'prem') return Sale.open('sale_band_prem'); if (k === 'dia' && typeof Diamond !== 'undefined') return Diamond.pitch('sale_band_dia'); if (k === 'plus' && typeof Plus !== 'undefined') return Plus.pitch(null, 'sale_band_plus', txt); } catch (e) { /* yok */ }
             Sale.open('sale_band');
           };
           el.querySelector('.sb-x').onclick = () => { const o = Sale.get(); o.x = Date.now(); Sale.put(o); el.remove(); };

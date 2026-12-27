@@ -302,3 +302,30 @@ html.pw-ty-on #toasts { visibility: hidden; }
 }
 @media (max-height: 700px) { .pw-mini .pw-emb { width: 56px; height: 56px; } .pw-mini .pw-medal .pw-coin.big { width: 40px; height: 40px; } }
 @media (max-width: 340px) { .pw .btn.pw-cta, .pw .modal-btns .btn.pw-cta:last-child { font-size: 16.5px; padding: 8px 12px; } .pw-cta-p { font-size: 15px; padding: 5px 8px; } }
+
+/* ---------- İndirim: üç seçenekli pencere (js/sale.js › Sale.choose) ---------- */
+.sl3 { display: flex; flex-direction: column; gap: 10px; text-align: start; }
+.sl3-r { position: relative; border-radius: 16px; padding: 12px 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); min-width: 0; }
+.sl3-r.prem { background: linear-gradient(135deg, rgba(255, 207, 63, .17), rgba(255, 207, 63, .05)); border: 1.5px solid rgba(255, 207, 63, .65); }
+.sl3-r.plus { border-color: rgba(242, 193, 78, .4); }
+.sl3-r.dia { background: linear-gradient(135deg, rgba(127, 220, 255, .12), rgba(58, 141, 255, .05)); border-color: rgba(127, 220, 255, .45); }
+.sl3-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sl3-h b { font: 800 italic 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.sl3-r.prem .sl3-h b { color: #ffcf3f; } .sl3-r.plus .sl3-h b { color: #ffe38a; } .sl3-r.dia .sl3-h b { color: #9be7ff; }
+.sl3-h .pw-best { background: #f2c14e; color: #2a1f05; font: 800 10.5px/1.4 var(--body); letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+.sl3-r p { margin: 4px 0 10px; font-size: 13.5px; line-height: 1.35; color: #c9d3ee; overflow-wrap: anywhere; }
+.pw .sl3-r .btn.sl3-b { width: 100%; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 8px 14px; border-radius: 14px; clip-path: none; font: 800 italic 17px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.pw .sl3-r .btn.pw-cta { min-height: 52px; }
+.pw .sl3-r .btn.pw-plusalt { background: linear-gradient(135deg, #2a1f05, #3b2c08); color: #ffe38a; border: 1.5px solid #f2c14e; box-shadow: none; }
+.pw .sl3-r .btn.dia-btn { border: 0; box-shadow: 0 6px 18px rgba(58, 141, 255, .25); }
+.pw .sl3-r .pw-cta-l > span { min-width: 0; overflow-wrap: anywhere; }
+.sl3-wait { text-align: center; color: #9fb0d6; padding: 18px 0; margin: 0; }
+/* Premium+ penceresi: Premium'u olmayana "Yalnız Premium al" (ana düğmenin altında) */
+.pw .modal-btns .btn.pw-premonly { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffe38a; border-color: rgba(255, 207, 63, .45); font: 700 15px/1.2 var(--body); text-transform: none; letter-spacing: 0; padding: 8px 14px; }
+.pw .modal-btns .btn.pw-premonly .pw-cta-p { font-size: 15px; background: rgba(255, 207, 63, .14); }
+@media (max-width: 340px) { .pw .sl3-r .btn.sl3-b { font-size: 15px; padding: 8px 10px; } .sl3-r p { font-size: 13px; } }
+/* üç seçenekli pencerede üst kısım küçük: madalyon ve başlık */
+.pw-k-sale3 .pw-emb { width: 56px; height: 56px; margin-bottom: 2px; }
+.pw-k-sale3 .pw-medal .pw-st { width: 26px; height: 26px; }
+.pw-k-sale3 .pw-title { font-size: 26px; }
+.pw-k-sale3 .pw-sale { margin-bottom: 10px; }

@@ -1294,3 +1294,13 @@
 21030|Joue sans pub et débloque des avantages
 21031|Tout compris, achat unique
 21032|Niveau ultime : tout-en-un
+21033|Lequel te convient ?
+21034|Jeu sans pub, badge doré, Starpedia et vie de luxe
+21035|Tout Premium + carrière de gardien, 10 emplacements de carrière, annulation et 2 modes de jeu
+21036|En plus de ton Premium : carrière de gardien, 10 emplacements de carrière, annulation et 2 modes de jeu
+21037|Tout : Premium+ complet, 3 modes de jeu et la collection dorée
+21038|En plus de ton Premium+ : mode Entraîneur et collection dorée
+21039|Premium seul
+21040|Chargement des prix…
+21041|Passer à Premium+
+21042|Passer à Diamond

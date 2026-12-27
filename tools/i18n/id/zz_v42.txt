@@ -1294,3 +1294,13 @@
 21030|Main tanpa iklan dan buka keuntungan
 21031|Semua termasuk, sekali beli
 21032|Level tertinggi: semua dalam satu
+21033|Mana yang cocok untukmu?
+21034|Main tanpa iklan, lencana emas, Starpedia, dan hidup mewah
+21035|Semua Premium + karier kiper, 10 slot karier, urungkan, dan 2 mode permainan
+21036|Tambahan untuk Premium-mu: karier kiper, 10 slot karier, urungkan, dan 2 mode permainan
+21037|Semuanya: Premium+ lengkap, 3 mode permainan, dan koleksi emas
+21038|Tambahan untuk Premium+-mu: mode Manajer dan koleksi emas
+21039|Premium saja
+21040|Memuat harga…
+21041|Upgrade ke Premium+
+21042|Upgrade ke Diamond

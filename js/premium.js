@@ -591,9 +591,11 @@ const Plus = {
     // ürün bilgisi geldi ama Premium+ App Store'da yoksa: hata veren düğme yerine "Yakında" ve Premium seçeneği
     const soon = can && Plus.loaded && !pr;
     if (soon) {
-      if (!up) btns.push({ t: Paywall.cta(Icon('star'), 'Premium al', Premium.price), cls: 'btn-big pw-cta', fn: () => { const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
+      if (!up) btns.push({ t: Paywall.cta(Icon('star'), 'Premium al', Premium.price), cls: 'btn-big pw-cta', fn: () => { Premium.src = src + '_prem'; const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
       else btns.push({ t: 'Premium+ çok yakında', cls: 'btn-ghost', fn: () => {} });
     } else if (can) btns.push({ t: Paywall.cta(Icon('star'), up ? 'Yükselt' : 'Premium+ al', pr), cls: 'btn-big pw-cta', fn: () => { const was = Plus.active; Plus.buy(src).then((ok) => { if (ok && !was && Plus.active) Paywall.thanks('plus'); }); } });
+    // Premium'u olmayana: ana düğmenin altında yalnız Premium (mağazadan fiyatı geldiyse; fiyatsız düğme gösterilmez)
+    if (can && !up && !soon && Premium.loaded && Premium.price) btns.push({ t: Paywall.cta(Icon('star'), 'Yalnız Premium al', Premium.price), cls: 'btn-ghost pw-premonly', fn: () => { Premium.src = src + '_prem'; const was = Premium.active; Promise.resolve(Premium.buy()).then(() => { if (!was && Premium.active) Paywall.thanks('prem'); }); } });
     if (can) btns.push({ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() });
     btns.push({ t: 'Kapat', cls: 'btn-ghost pw-link' });
     const pmod = Paywall.open({

@@ -1294,3 +1294,13 @@
 21030|Ohne Werbung spielen, Vorteile freischalten
 21031|Alles inklusive, einmalig
 21032|Höchste Stufe: alles in einem
+21033|Was passt zu dir?
+21034|Werbefrei spielen, Goldabzeichen, Starpedia und Luxusleben
+21035|Alles aus Premium + Torwartkarriere, 10 Karriereplätze, Rückgängig und 2 Spielmodi
+21036|Zu deinem Premium dazu: Torwartkarriere, 10 Karriereplätze, Rückgängig und 2 Spielmodi
+21037|Alles: Premium+ komplett, 3 Spielmodi und die Gold-Kollektion
+21038|Zu deinem Premium+ dazu: Trainer-Modus und die Gold-Kollektion
+21039|Nur Premium holen
+21040|Preise werden geladen …
+21041|Auf Premium+ upgraden
+21042|Auf Diamond upgraden

@@ -1294,4 +1294,14 @@
 21030|Jogue sem anúncios e desbloqueie vantagens
 21031|Tudo incluído, pagamento único
 21032|Nível máximo: tudo em um
+21033|Qual é o ideal para você?
+21034|Jogo sem anúncios, selo dourado, Starpedia e vida de luxo
+21035|Todo o Premium + carreira de goleiro, 10 espaços de carreira, desfazer e 2 modos de jogo
+21036|Adicione ao seu Premium: carreira de goleiro, 10 espaços de carreira, desfazer e 2 modos de jogo
+21037|Tudo: Premium+ completo, 3 modos de jogo e a coleção dourada
+21038|Adicione ao seu Premium+: modo Treinador e a coleção dourada
+21039|Só o Premium
+21040|Carregando preços…
+21041|Fazer upgrade para Premium+
+21042|Fazer upgrade para Diamond
 19306|Vila com jardim

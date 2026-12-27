@@ -1294,3 +1294,13 @@
 21030|Juega sin anuncios y desbloquea ventajas
 21031|Todo incluido, pago único
 21032|Nivel máximo: todo en uno
+21033|¿Cuál es para ti?
+21034|Juego sin anuncios, insignia dorada, Starpedia y vida de lujo
+21035|Todo Premium + carrera de portero, 10 ranuras de carrera, deshacer y 2 modos de juego
+21036|Añade a tu Premium: carrera de portero, 10 ranuras de carrera, deshacer y 2 modos de juego
+21037|Todo: Premium+ completo, 3 modos de juego y la colección dorada
+21038|Añade a tu Premium+: modo Entrenador y la colección dorada
+21039|Solo Premium
+21040|Cargando precios…
+21041|Mejorar a Premium+
+21042|Mejorar a Diamond

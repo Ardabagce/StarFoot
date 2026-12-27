@@ -1294,3 +1294,13 @@
 21030|Gioca senza pubblicità e sblocca vantaggi
 21031|Tutto incluso, acquisto unico
 21032|Livello massimo: tutto in uno
+21033|Quale fa per te?
+21034|Gioco senza pubblicità, badge dorato, Starpedia e vita di lusso
+21035|Tutto Premium + carriera da portiere, 10 slot carriera, annulla e 2 modalità di gioco
+21036|In più al tuo Premium: carriera da portiere, 10 slot carriera, annulla e 2 modalità di gioco
+21037|Tutto: Premium+ completo, 3 modalità di gioco e la collezione oro
+21038|In più al tuo Premium+: modalità Allenatore e collezione oro
+21039|Solo Premium
+21040|Caricamento prezzi…
+21041|Passa a Premium+
+21042|Passa a Diamond
