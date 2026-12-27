@@ -719,7 +719,7 @@ const handlers = {
       return [200, { amount, moved: g ? 0 : last.moved, tier: last.tier, place: g ? 0 : last.place || 0, gift: rows.filter((r) => r.week.startsWith('g-')).reduce((a, r) => a + r.amount, 0) }];
     });
   },
-  // ana ekrandan hediye (uygulama 1.0.40+): yalnız panelden gönderilen hediyeler; haftalık lig ödülü Teke Tek sayfasında alınır
+  // ana ekrandan hediye (uygulama 1.0.41+): yalnız panelden gönderilen hediyeler; haftalık lig ödülü Teke Tek sayfasında alınır
   gifts(b, p) {
     const rows = all("SELECT amount, note FROM rewards WHERE pid=? AND claimed=0 AND week LIKE 'g-%' AND amount>0", p.id);
     return [200, { total: rows.reduce((a, r) => a + r.amount, 0), items: rows.map((r) => ({ amount: r.amount, note: r.note || '' })) }];

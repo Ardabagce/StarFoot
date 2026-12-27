@@ -1,4 +1,4 @@
-// Uygulama geneli uzaktan yönetim (StarFoot 1.0.40 ve sonrası). Teke Tek'ten bağımsızdır; aynı veritabanını ve paneli kullanır.
+// Uygulama geneli uzaktan yönetim (StarFoot 1.0.41 ve sonrası). Teke Tek'ten bağımsızdır; aynı veritabanını ve paneli kullanır.
 //  • /v1/app (GET): panelden yazılan uygulama ayarları (duyuru, kampanya, Premium kartı, reklam, token, etkinlik, güncelleme, hediye, kapatma anahtarları)
 //  • /v1/ping: günlük kullanım (cihaz başına günde bir satır; kişisel veri yok: rastgele cihaz kodu, sürüm, platform, dil, bölge, üyelik)
 //  • /v1/err: uygulamadaki JS hataları (imza başına günlük sayaç ve etkilenen cihaz sayısı)
@@ -98,7 +98,7 @@ export function validApp(b) {
   }
   if (b.upd != null) {
     const a = b.upd, t = txt(a.txt, 140, false);
-    if ((a.a && !VER.test(a.a)) || (a.i && !VER.test(a.i))) e.push('Güncelleme: sürüm 1.0.40 biçiminde olmalı');
+    if ((a.a && !VER.test(a.a)) || (a.i && !VER.test(a.i))) e.push('Güncelleme: sürüm 1.0.41 biçiminde olmalı');
     else c.upd = { a: a.a || '', i: a.i || '', txt: t || {} };
   }
   if (b.gift != null) {
@@ -321,7 +321,7 @@ function langBox(o,n,ph){const ins={};const main=el('div',{class:'grid2'});const
  const d=el('details',{class:'lg'},[el('summary',{text:'Diğer diller (isteğe bağlı)'}),more]);return {box:el('div',null,[main,d]),val:()=>{const r={};Object.keys(ins).forEach((l)=>{const v=ins[l].value.trim();if(v)r[l]=v;});return r;},ins};}
 Object.assign(V,{
  async appcfg(q){const o=await api('app');const m=$('#main');m.textContent='';const c=JSON.parse(JSON.stringify(o.cfg||{}));const msg=el('p');const get={};if(q==='ok'){msg.className='ok';msg.textContent='Kaydedildi ve yayınlandı ✓ Oyuncular uygulamayı açınca ya da en geç 30 dk içinde alır.';}
-  m.appendChild(el('p',{class:'muted',text:'Bu ayarlar StarFoot 1.0.40 ve sonrasında geçerli. Oyuncu uygulamayı açınca ya da arka plandan dönünce (en geç 30 dk içinde) yeni ayarı alır. İnternet yoksa son bilinen ayar, o da yoksa uygulamanın kendi varsayılanı geçerli. Değerler güvenli aralıkların dışına çıkamaz; her kayıt geçmişe yazılır ve geri alınabilir.'}));
+  m.appendChild(el('p',{class:'muted',text:'Bu ayarlar StarFoot 1.0.41 ve sonrasında geçerli. Oyuncu uygulamayı açınca ya da arka plandan dönünce (en geç 30 dk içinde) yeni ayarı alır. İnternet yoksa son bilinen ayar, o da yoksa uygulamanın kendi varsayılanı geçerli. Değerler güvenli aralıkların dışına çıkamaz; her kayıt geçmişe yazılır ve geri alınabilir.'}));
   const sec=(title,sub,st,kids)=>{const s=el('div',{class:'sec'},[el('h3',null,[title,st||'',sub?el('small',{text:sub}):'']) ].concat(kids));m.appendChild(s);return s;};
   /* duyuru */
   {const a=c.ann||{kind:'info',link:'',plat:'all',txt:{}};const L=langBox(a.txt,160);const kind=sel2([['info','Mavi (bilgi)'],['gold','Altın (ödül/kampanya)'],['red','Kırmızı (önemli)']],a.kind);const link=sel2([['','Bağlantı yok'],['premium','Premium penceresi'],['plus','Premium+ penceresi'],['dia','Diamond penceresi'],['tokens','Token mağazası'],['duel','Teke Tek'],['quests','Günlük görevler'],['update','Mağazada güncelle']],a.link||'');const pl=sel2([['all','Herkes'],['android','Yalnız Android'],['ios','Yalnız iOS']],a.plat||'all');
@@ -346,7 +346,7 @@ Object.assign(V,{
    get.ads=()=>({itGap:Math.round(+gap.value),energy:Math.round(+en.value),itStart:s1[0].checked,itMid:s2[0].checked,itFirst:s3[0].checked,offA:o1[0].checked,offI:o2[0].checked,rwFirst:rf.value});get.adsKeep=()=>!!c.ads;}
   /* token */
   {const a=c.tok||{daily:true,free:3,prem:5,dia:10,ads:2};const dl=chk2(a.daily,'Günlük token açık (yeni oyuncular gerçek günde yenilenir)');const f=el('input',{type:'number',min:'1',max:'10',value:String(a.free)}),p=el('input',{type:'number',min:'1',max:'20',value:String(a.prem)}),d=el('input',{type:'number',min:'1',max:'40',value:String(a.dia)}),ad=el('input',{type:'number',min:'0',max:'5',value:String(a.ads)});
-   sec('🪙 Günlük token','1.0.40 ve sonrası buradan okur; eski sürümler Vercel’deki dosyayı okumaya devam eder',el('span',{class:'st'+(c.tok?' live':''),text:c.tok?'panelden':'Vercel dosyası'}),[dl[1],el('div',{class:'grid2'},[fld('Ücretsiz oyuncu / gün',f),fld('Premium / gün',p),fld('Diamond / gün',d),fld('Reklamla token / gün',ad)])]);
+   sec('🪙 Günlük token','1.0.41 ve sonrası buradan okur; eski sürümler Vercel’deki dosyayı okumaya devam eder',el('span',{class:'st'+(c.tok?' live':''),text:c.tok?'panelden':'Vercel dosyası'}),[dl[1],el('div',{class:'grid2'},[fld('Ücretsiz oyuncu / gün',f),fld('Premium / gün',p),fld('Diamond / gün',d),fld('Reklamla token / gün',ad)])]);
    get.tok=()=>({daily:dl[0].checked,free:Math.round(+f.value),prem:Math.round(+p.value),dia:Math.round(+d.value),ads:Math.round(+ad.value)});get.tokKeep=()=>!!c.tok;}
   /* etkinlik */
   {const list=(c.ev||[]).slice();const box=el('div');const rows=[];const KN={quest:'Görev ödülü katlama (günlük görev tokenleri)',daily:'Günlük giriş ödülü katlama (para)'};
@@ -359,7 +359,7 @@ Object.assign(V,{
    sec('🎁 Herkese hediye token','bu tarihler arasında uygulamayı açan herkes bir kez alır (cihaz başına)',status(c.gift),[on[1],el('div',{class:'grid2'},[fld('Miktar (1-20)',amt),fld('Başlangıç',from),fld('Bitiş',to)]),el('p',{class:'muted',text:'Hediye notu (ör. “Yeni yıl hediyesi”):'}),L.box,el('p',{class:'muted',text:'Kimliği belli tek oyuncuya ya da çekilişle göndermek için Teke Tek › Hediye sekmesini kullan. Yeni bir hediye için kapatıp yeniden aç: her açılış yeni bir hediyedir.'})]);
    get.gift=()=>on[0].checked?{id:(c.gift&&c.gift.amount===Math.round(+amt.value)?c.gift.id:''),amount:Math.round(+amt.value),from:keepT(a.from,from.value),to:keepT(a.to,to.value),txt:L.val()}:null;}
   /* güncelleme */
-  {const a=c.upd||{a:'',i:'',txt:{}};const va=el('input',{placeholder:'ör. 1.0.40',value:a.a||''}),vi=el('input',{placeholder:'ör. 1.0.40',value:a.i||''});const L=langBox(a.txt,140);
+  {const a=c.upd||{a:'',i:'',txt:{}};const va=el('input',{placeholder:'ör. 1.0.41',value:a.a||''}),vi=el('input',{placeholder:'ör. 1.0.41',value:a.i||''});const L=langBox(a.txt,140);
    sec('⬆️ Güncelleme uyarısı','bu sürümden eski olanlara ana ekranda kapatılabilir “Güncelle” kartı (günde bir)',el('span',{class:'st'+((a.a||a.i)?' live':''),text:(a.a||a.i)?'açık':'kapalı'}),[el('div',{class:'grid2'},[fld('Android en düşük sürüm (boş = kapalı)',va),fld('iOS en düşük sürüm (boş = kapalı)',vi)]),el('p',{class:'muted',text:'Metin (boşsa “Yeni sürüm hazır! Güncelleyip yeniliklere göz at.”):'}),L.box,el('div',{class:'warnbox',text:'Sürümü yalnız mağazada herkese açıldıktan sonra yaz; aşamalı yayında henüz alamayan oyuncu “güncelle” der ama bulamaz.'})]);
    get.upd=()=>(va.value.trim()||vi.value.trim())?{a:va.value.trim(),i:vi.value.trim(),txt:L.val()}:null;}
   /* kapatma */
@@ -373,7 +373,7 @@ Object.assign(V,{
   m.appendChild(el('h2',{text:'Geçmiş'}));m.appendChild(table([['Zaman',(r)=>dt(r.t)],['Değişiklik',(r)=>r.what],['',(r,i)=>el('a',{text:'bundan önceki hale dön',on:async()=>{if(!confirm('Bu değişiklikten önceki ayara dönülsün mü?'))return;try{await apiP('app',{undo:o.hist.indexOf(r)+1});V.appcfg('ok');}catch(e){alert(e.message);}}})]],o.hist));},
  async usage(q){const o=await api('usage',q||'days=30');const m=$('#main');m.textContent='';const R=o.rows,last=R[R.length-1]||{};
   const s=sel2([['14','Son 14 gün'],['30','Son 30 gün'],['60','Son 60 gün'],['120','Son 120 gün']],(new URLSearchParams(q||'days=30')).get('days')||'30');s.onchange=()=>V.usage('days='+s.value);m.appendChild(el('div',{class:'row'},['Dönem: ',s]));
-  m.appendChild(el('p',{class:'muted',text:'1.0.40 ve sonrasını kullanan cihazlar sayılır (günde bir kez, kişisel veri yok). Eski sürümdekiler burada görünmez.'}));
+  m.appendChild(el('p',{class:'muted',text:'1.0.41 ve sonrasını kullanan cihazlar sayılır (günde bir kez, kişisel veri yok). Eski sürümdekiler burada görünmez.'}));
   m.appendChild(el('div',{class:'cards'},[card('Bugün aktif',last.n||0,(last.a||0)+' Android · '+(last.i||0)+' iOS'),card('Son 7 gün',o.wau),card('Son 30 gün',o.mau),card('Bugün yeni',last.f||0),card('Bugün üye (Premium+)',last.paid||0,last.n?Math.round(100*(last.paid||0)/last.n)+'%':'')]));
   const L=R.map((r)=>r.day);if(R.length>1){const c=el('div',{class:'charts'});m.appendChild(c);
   c.appendChild(chart('Günlük aktif cihaz',L,[{name:'Android',color:'#5ee0a0',vals:R.map((r)=>r.a)},{name:'iOS',color:'#6ea8ff',vals:R.map((r)=>r.i)}]));c.appendChild(chart('Yeni cihaz / üye',L,[{name:'Yeni',color:'#ffcf3f',vals:R.map((r)=>r.f)},{name:'Üye',color:'#b48cff',vals:R.map((r)=>r.paid)}]));}
@@ -393,7 +393,7 @@ Object.assign(V,{
   if(!o.rcOn)m.appendChild(el('div',{class:'warnbox',text:'RevenueCat bağlantısı kapalı. Açmak için: Coolify’da DUEL_RC_AUTH adında en az 16 karakterlik gizli bir değer ekle ve yeniden başlat; sonra RevenueCat › Project settings › Integrations › Webhooks’ta adres olarak https://duel.bagce.dev/v1/rc, Authorization header olarak aynı değeri gir.'}));
   else if(!o.total)m.appendChild(el('div',{class:'warnbox',text:'Bağlantı açık ama RevenueCat’ten henüz kayıt gelmedi. RevenueCat › Webhooks’ta “Send test event” ile deneyebilirsin.'}));
   const D=o.daily,sum=D.reduce((a,r)=>a+r.usd,0),n=D.reduce((a,r)=>a+r.n,0);
-  m.appendChild(el('div',{class:'cards'},[card('Satın alma',n,'RevenueCat'),card('Ciro (USD, tahmini)',Math.round(sum*100)/100),card('İade',o.refunds.filter((r)=>r.type!=='REFUND_REVERSED').length),card('Uygulamanın bildirdiği',o.reported,'1.0.40 ve sonrası'),card('Eşleşmeyen',o.sus.length,'şüpheli')]));
+  m.appendChild(el('div',{class:'cards'},[card('Satın alma',n,'RevenueCat'),card('Ciro (USD, tahmini)',Math.round(sum*100)/100),card('İade',o.refunds.filter((r)=>r.type!=='REFUND_REVERSED').length),card('Uygulamanın bildirdiği',o.reported,'1.0.41 ve sonrası'),card('Eşleşmeyen',o.sus.length,'şüpheli')]));
   if(D.length>1){const c=el('div',{class:'charts'});m.appendChild(c);c.appendChild(chart('Günlük satın alma',D.map((r)=>r.day),[{name:'Android',color:'#5ee0a0',vals:D.map((r)=>r.a)},{name:'iOS',color:'#6ea8ff',vals:D.map((r)=>r.i)}]));c.appendChild(chart('Günlük ciro (USD)',D.map((r)=>r.day),[{name:'USD',color:'#ffcf3f',vals:D.map((r)=>r.usd)}]));}
   m.appendChild(el('h2',{text:'Ürünler'}));m.appendChild(table([['Ürün',(r)=>r.sku],['Mağaza',(r)=>r.store],['Adet',(r)=>r.n],['USD',(r)=>r.usd]],o.bySku));
   m.appendChild(el('h2',{text:'Eşleşmeyen satın almalar (şüpheli)'}));m.appendChild(el('p',{class:'muted',text:'Uygulama “satın alındı” dedi ama 3 saat içinde RevenueCat’ten aynı işlem gelmedi. Değiştirilmiş (crack’li) uygulamalar ve sahte satın almalar burada görünür. Yalnız RevenueCat bağlantısı açıksa anlamlıdır. Kod: cihazın rastgele kodunun ilk 8 harfi.'}));

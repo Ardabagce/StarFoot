@@ -1,4 +1,4 @@
-// Ana ekran panoları (1.0.40+), hepsi panelden (Remote) yönetilir ve hiçbiri kendiliğinden pencere açmaz:
+// Ana ekran panoları (1.0.41+), hepsi panelden (Remote) yönetilir ve hiçbiri kendiliğinden pencere açmaz:
 //  • duyuru şeridi (kapatılabilir; dokununca Premium/Teke Tek/görevler/mağaza vb.)
 //  • güncelleme kartı (eski sürümdekilere; kapatılınca 1 gün görünmez)
 //  • hediye kartı: "herkese hediye" (cihaz başına bir kez) ve panelden kişiye gönderilen Teke Tek hediyeleri

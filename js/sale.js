@@ -6,7 +6,7 @@
 //    o gün başka bir tanıtım görüldüyse açılmaz, yalnız ana ekranda, başka pencere açık değilken, en az bir maç oynamış oyuncuya.
 // Diamond sahibine hiçbir şey gösterilmez. Satın alma yapılamayan yerde (web) hiçbir şey gösterilmez.
 // 1 Ocak 2027 00:00 (TR) itibarıyla hepsi kendiliğinden kaybolur; yeni sürüm gerekmez.
-// 1.0.40+: panelde (duel.bagce.dev/admin › Uygulama › Kampanya) kampanya tanımlıysa tarih, oran, ürünler, başlık ve hatırlatma
+// 1.0.41+: panelde (duel.bagce.dev/admin › Uygulama › Kampanya) kampanya tanımlıysa tarih, oran, ürünler, başlık ve hatırlatma
 // sayısı oradan gelir (panelde kapalıysa kampanya yoktur); tanımlı değilse yukarıdaki yılbaşı takvimi aynen geçerlidir.
 // Fiyatlar her zaman mağazadan okunur; burada yalnız duyuru ve yönlendirme vardır.
 const Sale = {

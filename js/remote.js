@@ -1,4 +1,4 @@
-// Uzaktan ayar (1.0.40+): duel.bagce.dev/admin › Uygulama sekmesinden yönetilir; uygulama güncellemesi gerekmez.
+// Uzaktan ayar (1.0.41+): duel.bagce.dev/admin › Uygulama sekmesinden yönetilir; uygulama güncellemesi gerekmez.
 //  • Açılışı hiç bekletmez: son bilinen ayar hemen kullanılır, yenisi açılıştan birkaç saniye sonra arka planda alınır
 //    (en sık 30 dakikada bir; uygulama öne gelince süresi dolduysa yeniden). İnternet yoksa son bilinen ayar, o da yoksa
 //    her özellik kendi varsayılanıyla çalışır (bugünkü davranış).
