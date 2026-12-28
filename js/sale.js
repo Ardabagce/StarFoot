@@ -126,7 +126,7 @@ const Sale = {
   // üç seçenekli pencere: her ürün kendi fiyatı, tek satırlık farkı ve kendi satın alma düğmesiyle.
   // Satın alma mevcut fonksiyonlarla (Premium.buy / Plus.buy / Diamond.buy): çift satın alma koruması, bekleyen ödeme ve geri yükleme aynen.
   // sub: isteğe bağlı alt başlık (ör. hatırlatma metni). Diamond satırı yoksa altta Diamond tanıtım kartı (eskisi gibi).
-  choose(src, opts, sub) {
+  choose(src, opts, sub, top) {
     const T = Sale.T, e = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
     const can = typeof Premium !== 'undefined' && Premium.available();
     if (!can || !opts || !opts.length) return null;
@@ -156,7 +156,7 @@ const Sale = {
     const m = Paywall.open({
       // üst kısım kısa tutulur (küçük ekranda Premium ilk bakışta görünsün): indirim rozeti ve başlık
       kind: 'sale3', wide: true, title: e(T('Hangisi sana uygun?')), sub: sub ? e(T(sub)) : '',
-      body: `<div class="sl3" data-sl3tok="${tok}">${rows()}</div>${!opts.includes('dia') && typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
+      body: `${top || ''}<div class="sl3" data-sl3tok="${tok}">${rows()}</div>${!opts.includes('dia') && typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
       foot: Paywall.trustOnce(),
       btns: [{ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() }, { t: 'Kapat', cls: 'btn-ghost pw-link' }],
     });

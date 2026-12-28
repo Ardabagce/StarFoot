@@ -1304,3 +1304,14 @@
 21040|Chargement des prix…
 21041|Passer à Premium+
 21042|Passer à Diamond
+21043|{n} activités
+21044|De quoi faire {n} activités
+21045|{n} Jetons Étoile
+21046|4 pièces stylées, dans chaque carrière
+21047|Te voilà pro ! Un style à la hauteur de ta nouvelle vie et des jetons pour 40 activités.
+21049|Obtenir le pack de départ
+21050|Buts contre {opp} : {n}
+21051|Ton premier but est sur ta page
+21052|Ta première sélection
+21053|Ton premier contrat pro
+21054|Voici ton profil avec Premium

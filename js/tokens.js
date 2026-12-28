@@ -286,10 +286,10 @@ const Tokens = {
       const rib = k === 'l' ? `<span class="pw-ribbon">${esc(T2('En popüler'))}</span>` : k === 'x' ? `<span class="pw-ribbon">${esc(T2('En iyi değer'))}</span>` : '';
       const get = bo.n > x.n ? `<span class="tk-get">${esc(T2('Sana'))}: ${bo.n}${bo.why.map((y) => `<i>${esc(y)}</i>`).join('')}</span>` : '';
       const btn = !can ? '' : `<button type="button" class="btn tk-buy" data-tkbuy="${k}"${pr ? '' : ' disabled'}>${pr ? esc(pr.s) : esc(T2('Yakında'))}</button>`;
-      return `<div class="tk-pack k-${k}${k === 'l' ? ' pop' : ''}${k === 'x' ? ' best' : ''}">${rib}${Paywall.coins(COINS[k] || 1)}<b class="tk-amt">${x.n}</b><span class="tk-unit">${esc(T2('Yıldız Token'))}</span>${get}<span class="tk-val">${BONUS[k] ? esc(T2('+%{p} bonus').replace('{p}', BONUS[k])) : ''}</span>${btn}</div>`;
+      return `<div class="tk-pack k-${k}${k === 'l' ? ' pop' : ''}${k === 'x' ? ' best' : ''}">${rib}${Paywall.coins(COINS[k] || 1)}<b class="tk-amt">${x.n}</b><span class="tk-unit">${esc(T2('Yıldız Token'))}</span><span class="tk-use">${esc(T2('{n} aktivite').replace('{n}', bo.n))}</span>${get}<span class="tk-val">${BONUS[k] ? esc(T2('+%{p} bonus').replace('{p}', BONUS[k])) : ''}</span>${btn}</div>`;
     }).join('');
     const st = Tokens.STARTER, spr = Tokens.price.starter;
-    const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-starter pw-feat"><span class="pw-ribbon">${esc(T2('Tek seferlik'))}</span><span class="tk-st-ic">${Icon('gift')}</span><span class="tk-st-t"><b>${esc(T2('Başlangıç paketi'))}</b><span>${Paywall.coin()}${st.n} ${esc(T2('Yıldız Token'))}</span></span><small>+ ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><button type="button" class="btn tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;
+    const starter = Tokens.starterOwned() || !can || !spr ? '' : `<div class="tk-starter pw-feat"><span class="pw-ribbon">${esc(T2('Tek seferlik'))}</span><span class="tk-st-ic">${Icon('gift')}</span><span class="tk-st-t"><b>${esc(T2('Başlangıç paketi'))}</b><span>${Paywall.coin()}${st.n} ${esc(T2('Yıldız Token'))} <em class="tk-use">${esc(T2('{n} aktivite').replace('{n}', st.n))}</em></span></span><small>+ ${esc(T2('smokin, deri ceket, güneş gözlüğü ve zincir (her kariyerde)'))}</small><button type="button" class="btn tk-buy" data-tkbuy="starter">${esc(spr.s)}</button></div>`;
     const need = o.need && left < o.need ? Paywall.need(o.need, left) : '';
     const okb = opts._got > 0 ? `<div class="pw-ok" role="status">${Paywall.check}<span>${esc(T2('+{n} Yıldız Token hesabına eklendi').replace('{n}', opts._got))}${opts._st ? ' · ' + esc(T2('Yeni kıyafetler gardırobunda')) : ''}</span></div>` : '';
     const first = !rv.first ? `<div class="pw-perk">${Icon('gift')}<span>${esc(T2('İlk token alımında iki katı token!'))}</span></div>` : '';
@@ -306,6 +306,8 @@ const Tokens = {
     const root = m && m.nodeType ? m : document.getElementById('modal');
     const card = root && root.querySelector && root.querySelector('.modal-card');
     if (card) card.dataset.tks = String(sess);
+    // başlangıç paketi teklifi görüldü (token mağazasında; kaynak: mağaza)
+    if (starter && !opts._re) { try { Premium.track('starter_view', { source: 'shop' }); } catch (e) { /* yok */ } }
     const bind = (r) => {
       if (!r || !r.querySelectorAll) return;
       r.querySelectorAll('[data-tkbuy]').forEach((b) => {

@@ -1304,4 +1304,15 @@
 21040|Loading prices…
 21041|Upgrade to Premium+
 21042|Upgrade to Diamond
+21043|{n} activities
+21044|Enough for {n} activities
+21045|{n} Star Tokens
+21046|4 stylish items, in every career
+21047|You're a pro now! A look to match your new life, plus tokens for 40 activities.
+21049|Get the Starter Pack
+21050|Goals vs {opp}: {n}
+21051|Your first goal is now on your page
+21052|Your first international cap
+21053|Your first pro contract
+21054|This is how your profile looks with Premium
 19306|Villa with garden

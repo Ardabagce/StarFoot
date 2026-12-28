@@ -1304,3 +1304,14 @@
 21040|Preise werden geladen …
 21041|Auf Premium+ upgraden
 21042|Auf Diamond upgraden
+21043|{n} Aktivitäten
+21044|Reicht für {n} Aktivitäten
+21045|{n} Star-Token
+21046|4 stylische Teile, in jeder Karriere
+21047|Du bist jetzt Profi! Ein Look für dein neues Leben und Token für 40 Aktivitäten.
+21049|Starterpaket holen
+21050|Tore gegen {opp}: {n}
+21051|Dein erstes Tor steht jetzt auf deiner Seite
+21052|Dein erstes Länderspiel
+21053|Dein erster Profivertrag
+21054|So sieht dein Profil mit Premium aus

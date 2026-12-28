@@ -1304,3 +1304,14 @@
 21040|Cargando precios…
 21041|Mejorar a Premium+
 21042|Mejorar a Diamond
+21043|{n} actividades
+21044|Alcanza para {n} actividades
+21045|{n} Tokens Estrella
+21046|4 prendas con estilo, en todas tus carreras
+21047|¡Ya eres profesional! Un look a la altura de tu nueva vida y tokens para 40 actividades.
+21049|Comprar el pack de inicio
+21050|Goles ante {opp}: {n}
+21051|Tu primer gol ya está en tu página
+21052|Tu primer partido internacional
+21053|Tu primer contrato profesional
+21054|Así se ve tu perfil con Premium

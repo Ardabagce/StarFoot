@@ -1304,3 +1304,14 @@
 21040|Memuat harga…
 21041|Upgrade ke Premium+
 21042|Upgrade ke Diamond
+21043|{n} aktivitas
+21044|Cukup untuk {n} aktivitas
+21045|{n} Token Bintang
+21046|4 item keren, di setiap karier
+21047|Kamu sudah pro! Gaya yang cocok untuk hidup barumu dan token untuk 40 aktivitas.
+21049|Beli Paket Pemula
+21050|Gol melawan {opp}: {n}
+21051|Gol pertamamu sudah ada di halamanmu
+21052|Laga internasional pertamamu
+21053|Kontrak profesional pertamamu
+21054|Begini profilmu dengan Premium

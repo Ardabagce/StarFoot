@@ -329,3 +329,32 @@ html.pw-ty-on #toasts { visibility: hidden; }
 .pw-k-sale3 .pw-medal .pw-st { width: 26px; height: 26px; }
 .pw-k-sale3 .pw-title { font-size: 26px; }
 .pw-k-sale3 .pw-sale { margin-bottom: 10px; }
+
+/* ---------- Premium: kişisel önizleme (js/star.js › Star.preview) ---------- */
+.pv { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; text-align: start; }
+.pv-ig { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 207, 63, .35); }
+.pv-fig { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px #ffcf3f, 0 0 0 4px rgba(255, 207, 63, .25); }
+.pv-nm { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font: 800 16px/1.2 var(--body); color: #fff; }
+.pv-nm b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-nm .igv { width: 18px; height: 18px; flex: none; }
+.pv-ig small { font-size: 12px; color: #ffe38a; }
+.pv-sp { border-radius: 14px; padding: 8px 12px 10px; background: #f8f9fa; color: #202122; font-family: Georgia, 'Times New Roman', serif; }
+.pv-sp-t { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #c8ccd1; padding-bottom: 4px; margin-bottom: 6px; }
+.pv-sp-t b { font: 700 12px/1 Georgia, serif; letter-spacing: .14em; }
+.pv-sp-t small { font: 11px/1 system-ui, sans-serif; color: #54595d; }
+.pv-sp h4 { margin: 0 0 4px; font: 400 19px/1.2 Georgia, serif; }
+.pv-sp p { margin: 0; font: 13px/1.4 system-ui, sans-serif; color: #202122; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pv-sp p.pv-ev { display: block; -webkit-line-clamp: unset; }
+.pv-sp p.pv-ev { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: #fff4cf; color: #3a2a00; font-weight: 600; }
+
+/* ---------- Başlangıç paketi teklifi (js/starter.js) ---------- */
+.stp-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.stp-pics figure { margin: 0; border-radius: 16px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, rgba(255, 207, 63, .22), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 207, 63, .3); text-align: center; min-width: 0; }
+.stp-pics img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.stp-pics figcaption { padding: 6px 8px 8px; font-size: 12px; line-height: 1.3; color: #e8ecf6; overflow-wrap: anywhere; }
+.stp-pics.wait figure i { display: block; aspect-ratio: 3 / 4; background: linear-gradient(90deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .1), rgba(255, 255, 255, .04)); background-size: 200% 100%; animation: stpLoad 1.2s linear infinite; }
+@keyframes stpLoad { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.stp-l { margin: 0; }
+/* token paketlerinde ne işe yaradığı */
+.tk-use { display: block; font: 700 12px/1.2 var(--body); font-style: normal; color: #ffe38a; margin-top: 2px; }
+.tk-st-t .tk-use { display: inline; margin: 0 0 0 4px; }

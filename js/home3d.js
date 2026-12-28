@@ -1300,7 +1300,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
     return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, glEnter, glLeave, fpsCap, shadowSize, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
-  return { open, close, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, hasTree: () => !!(R && R.room && R.room.getObjectByName('nytree')), SHOP, ACTS, priceOf, homeInfo, sources, kit };
+  return { open, close, load, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, hasTree: () => !!(R && R.room && R.room.getObjectByName('nytree')), SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
 
 // alttaki sekmelere (Merkez, Lig, Kadro, Profil, Telefon) dokununca açık 3D görünüm kapanır

@@ -1304,4 +1304,15 @@
 21040|Carregando preços…
 21041|Fazer upgrade para Premium+
 21042|Fazer upgrade para Diamond
+21043|{n} atividades
+21044|Dá para {n} atividades
+21045|{n} Tokens Estrela
+21046|4 peças estilosas, em todas as carreiras
+21047|Agora você é profissional! Um visual à altura da nova vida e tokens para 40 atividades.
+21049|Comprar o pacote inicial
+21050|Gols contra {opp}: {n}
+21051|Seu primeiro gol já está na sua página
+21052|Sua primeira partida pela seleção
+21053|Seu primeiro contrato profissional
+21054|Assim fica seu perfil com Premium
 19306|Vila com jardim

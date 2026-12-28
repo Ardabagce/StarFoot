@@ -1304,3 +1304,14 @@
 21040|Caricamento prezzi…
 21041|Passa a Premium+
 21042|Passa a Diamond
+21043|{n} attività
+21044|Basta per {n} attività
+21045|{n} Token Stella
+21046|4 capi di stile, in ogni carriera
+21047|Ora sei un professionista! Un look all’altezza della nuova vita e token per 40 attività.
+21049|Prendi il pacchetto iniziale
+21050|Gol contro {opp}: {n}
+21051|Il tuo primo gol è sulla tua pagina
+21052|La tua prima presenza in nazionale
+21053|Il tuo primo contratto da professionista
+21054|Ecco il tuo profilo con Premium

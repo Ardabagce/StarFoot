@@ -19,6 +19,41 @@ const Star = {
   on() { return Star.has() || (typeof Premium !== 'undefined' && Premium.available()) || !!window.SF_PREVIEW; },
 
   // Premium olmayanlara ayrıcalıkların tanıtımı
+  // Kişisel önizleme (1.0.41+): satış penceresinde listenin üstünde oyuncunun kendisi: altın rozetli adı, kendi Starpedia
+  // sayfasından kısa kesit ve teklifi açan olay (ilk gol, kupa, milli maç, profesyonel sözleşme). Çizilemezse boş döner.
+  evLine(src, p, s) {
+    const T = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x), e = (x) => U.esc(String(x));
+    const k = String(src || '').replace(/^nudge_/, ''), r = s.lastReport, nat = (() => { try { return Game.nat(p.nation).name; } catch (x) { return ''; } })();
+    if (k === 'goal1' || (r && r.goals > 0 && /goal|gol/.test(k))) return r && r.goals > 0 ? `⚽ ${e(T('{opp} karşısında {n} gol attın').replace('{n}', r.goals)).replace('{opp}', `<span data-noi18n>${e(r.opp)}</span>`)}${r.rating ? ` · ${e(T('Reyting'))} ${Number(r.rating).toFixed(1)}` : ''}` : `⚽ ${e(T('İlk golün sayfana işlendi'))}`;
+    if (k === 'trophy' || k === 'ballon') { const t = (p.trophies || []).slice(-1)[0]; return t ? `🏆 ${e(String(t).replace(/^\W+\s*/, ''))} · ${s.season.year}` : ''; }
+    if (k === 'cap1') return `🎽 ${e(T('İlk milli maçın'))}${nat ? ` · ${e(nat)}` : ''}`;
+    if (k === 'pro') return `✍️ ${e(T('İlk profesyonel sözleşmen'))} · <span data-noi18n>${e(Game.teamName())}</span>`;
+    if (r && r.goals > 0) return `⚽ ${e(T('{opp} karşısında {n} gol attın').replace('{n}', r.goals)).replace('{opp}', `<span data-noi18n>${e(r.opp)}</span>`)}`;
+    return '';
+  },
+  preview(src) {
+    try {
+      const s = Game.state, p = s && s.player;
+      if (!p || !p.totals) return '';
+      const T = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
+      const d = Star.data(p, s), full = U.esc(Player.fullName(p));
+      const lead = String(Star.wikiAuto(d, 'lead') || '').split('</span> ').slice(0, 2).join('</span> ').replace(/(<\/span>)?$/, '</span>');
+      const ev = Star.evLine(src, p, s);
+      return `<div class="pv" aria-hidden="false"><div class="pv-ig"><canvas class="pv-fig" width="120" height="120"></canvas><span class="pv-nm"><b data-noi18n>${full}</b>${Star.gold()}</span><small>${U.esc(T('Premium ile profilin böyle görünür'))}</small></div>
+        <div class="pv-sp"><div class="pv-sp-t"><b>STARPEDIA</b><small>${U.esc(T('Özgür futbol ansiklopedisi'))}</small></div><p>${lead}</p>${ev ? `<p class="pv-ev">${ev}</p>` : ''}</div></div>`;
+    } catch (e) { return ''; }
+  },
+  // önizlemedeki küçük oyuncu resmi (Starpedia'daki çizimle aynı)
+  previewDraw(root) {
+    try {
+      const cv = root && root.querySelector && root.querySelector('.pv-fig');
+      if (!cv) return;
+      const p = Game.p, c = cv.getContext('2d'), club = Game.inStreet() ? { id: 'X', c1: '#2a6fdb', c2: '#ffffff' } : Game.club();
+      const g = c.createLinearGradient(0, 0, 0, 120); g.addColorStop(0, '#dfe7f2'); g.addColorStop(1, '#b8c6da');
+      c.fillStyle = g; c.fillRect(0, 0, 120, 120);
+      Sprites.figure(c, 60, 236, 220, { kit: Sprites.kit(club, false), look: Sprites.me(p), facing: 'down', number: p.shirt, t: 0 });
+    } catch (e) { /* çizim yok */ }
+  },
   pitch(feat, src, after) {
     const can = typeof Premium !== 'undefined' && Premium.available();
     src = src || 'perks';
@@ -35,7 +70,7 @@ const Star = {
     // Satın alma aynı fonksiyonlarla (Premium.buy / Plus.buy); özelliğe bağlı pencereler (feat) aşağıdaki gibi kalır.
     if (!feat && can && typeof Sale !== 'undefined' && Sale.choose && typeof Plus !== 'undefined') {
       const opts = Sale.on() ? Sale.opts().filter((k) => Sale.items().includes(k)) : ['prem', 'plus'];
-      if (opts.includes('prem') && opts.length > 1) { Sale.choose(src, opts, after); return; }
+      if (opts.includes('prem') && opts.length > 1) { const top = Star.preview(src); const m0 = Sale.choose(src, opts, top ? '' : after, top); Star.previewDraw(m0); return; }
     }
     const btns = [];
     // Premium+ (her şey dahil) öne çıkar: en çok değer veren seçenek üstte ve belirgin; Premium hemen altında
@@ -46,11 +81,12 @@ const Star = {
     const pm = Paywall.open({
       kind: 'prem', wide: true, tag: 'Premium ayrıcalığı', title: 'Yıldız gibi yaşa',
       sub: after ? after : feat ? `<b>${U.esc(feat)}</b> StarFoot Premium'a özel.` : 'StarFoot Premium',
-      body: `${Star.perksHtml()}${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
+      body: `${can ? Star.preview(src) : ''}${Star.perksHtml()}${typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
       foot: can ? Paywall.trustOnce() : '<p class="pw-fine">StarFoot Premium App Store uygulamasında satın alınabilir.</p>',
       btns,
     });
     if (typeof Diamond !== 'undefined' && Diamond.bindUp) Diamond.bindUp(pm);
+    Star.previewDraw(pm);
   },
 
   // Tadımlık: Premium olmayan oyuncu Starpedia'yı ve belgeseli bir kez tam açabilir
@@ -609,6 +645,8 @@ const Nudge = {
   ok() { const o = Nudge.get(), d = Nudge.day(); return Star.canSell() && o.v !== d && o.s !== d; },
   // ana ekran her çizildiğinde bekleyen hatırlatmayı uygun ana bırakır
   tick() {
+    // başlangıç paketi teklifi (js/starter.js) sıradaysa önce o; aynı günün tek teklif hakkını kullanır
+    try { if (typeof Starter !== 'undefined' && Starter.tick()) return; } catch (e) { /* yok */ }
     if (!Nudge.pend) return;
     if (!Nudge.ok()) { Nudge.pend = null; return; }
     clearTimeout(Nudge.t);
