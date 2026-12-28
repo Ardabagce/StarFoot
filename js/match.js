@@ -284,7 +284,9 @@ const Match = {
     };
     $('mt-pause').onclick = () => { M.paused = !M.paused; pauseUi(); };
     $('mt-hold').onclick = () => { M.paused = false; M.hold = false; const f = $('mt-feed'); if (f) f.scrollTop = 0; pauseUi(); };
-    $('mt-feed').addEventListener('scroll', () => { const f = $('mt-feed'); const h = f.scrollTop > 40; if (h !== !!M.hold) { M.hold = h; pauseUi(); } }, { passive: true });
+    // iOS ekran değiştikten sonra gecikmeli kaydırma olayı gönderebilir: öğe sayfadan kalktıysa bir şey yapılmaz
+    const feedEl = $('mt-feed');
+    if (feedEl) feedEl.addEventListener('scroll', () => { if (!feedEl.isConnected) return; const h = feedEl.scrollTop > 40; if (h !== !!M.hold) { M.hold = h; pauseUi(); } }, { passive: true });
 
     if (ctx.role === 'starter') feed(`📋 İlk 11'desin! Formanın sırtında ${p.shirt} numara.`, 'info');
     else if (ctx.role === 'bench') feed('📋 Bugün yedek kulübesinde başlıyorsun.', 'info');
