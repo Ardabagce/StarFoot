@@ -358,3 +358,7 @@ html.pw-ty-on #toasts { visibility: hidden; }
 /* token paketlerinde ne işe yaradığı */
 .tk-use { display: block; font: 700 12px/1.2 var(--body); font-style: normal; color: #ffe38a; margin-top: 2px; }
 .tk-st-t .tk-use { display: inline; margin: 0 0 0 4px; }
+
+/* kişisel önizleme varken madalya gizlenir: oyuncunun kendi resmi öne çıkar, küçük ekranda Premium düğmesi ilk bakışta görünür */
+.pw-haspv .pw-emb { display: none; }
+.pw-k-sale3 .pw-haspv .pw-title { margin-top: 4px; }

@@ -155,7 +155,7 @@ const Sale = {
     if (typeof Nudge !== 'undefined' && Nudge.seen) Nudge.seen();
     const m = Paywall.open({
       // üst kısım kısa tutulur (küçük ekranda Premium ilk bakışta görünsün): indirim rozeti ve başlık
-      kind: 'sale3', wide: true, title: e(T('Hangisi sana uygun?')), sub: sub ? e(T(sub)) : '',
+      kind: 'sale3', wide: true, heroCls: top ? 'pw-haspv' : '', title: e(T('Hangisi sana uygun?')), sub: sub ? e(T(sub)) : '',
       body: `${top || ''}<div class="sl3" data-sl3tok="${tok}">${rows()}</div>${!opts.includes('dia') && typeof Diamond !== 'undefined' && Diamond.upsell ? Diamond.upsell(src) : ''}`,
       foot: Paywall.trustOnce(),
       btns: [{ t: 'Satın alımları geri yükle', cls: 'btn-ghost pw-link', fn: () => Premium.restore() }, { t: 'Kapat', cls: 'btn-ghost pw-link' }],

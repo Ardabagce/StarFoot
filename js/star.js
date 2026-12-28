@@ -31,14 +31,15 @@ const Star = {
     if (r && r.goals > 0) return `⚽ ${e(T('{opp} karşısında {n} gol attın').replace('{n}', r.goals)).replace('{opp}', `<span data-noi18n>${e(r.opp)}</span>`)}`;
     return '';
   },
-  preview(src) {
+  preview(src, after) {
     try {
       const s = Game.state, p = s && s.player;
       if (!p || !p.totals) return '';
       const T = (x) => (typeof I18N !== 'undefined' && I18N.t ? I18N.t(x) : x);
       const d = Star.data(p, s), full = U.esc(Player.fullName(p));
       const lead = String(Star.wikiAuto(d, 'lead') || '').split('</span> ').slice(0, 2).join('</span> ').replace(/(<\/span>)?$/, '</span>');
-      const ev = Star.evLine(src, p, s);
+      // olay satırı yoksa pencereyi açan hatırlatma metni aynı yerde gösterilir (alt başlık önizleme varken kalkar)
+      const ev = Star.evLine(src, p, s) || (after ? U.esc(T(String(after))) : '');
       return `<div class="pv" aria-hidden="false"><div class="pv-ig"><canvas class="pv-fig" width="120" height="120"></canvas><span class="pv-nm"><b data-noi18n>${full}</b>${Star.gold()}</span><small>${U.esc(T('Premium ile profilin böyle görünür'))}</small></div>
         <div class="pv-sp"><div class="pv-sp-t"><b>STARPEDIA</b><small>${U.esc(T('Özgür futbol ansiklopedisi'))}</small></div><p>${lead}</p>${ev ? `<p class="pv-ev">${ev}</p>` : ''}</div></div>`;
     } catch (e) { return ''; }
@@ -70,7 +71,7 @@ const Star = {
     // Satın alma aynı fonksiyonlarla (Premium.buy / Plus.buy); özelliğe bağlı pencereler (feat) aşağıdaki gibi kalır.
     if (!feat && can && typeof Sale !== 'undefined' && Sale.choose && typeof Plus !== 'undefined') {
       const opts = Sale.on() ? Sale.opts().filter((k) => Sale.items().includes(k)) : ['prem', 'plus'];
-      if (opts.includes('prem') && opts.length > 1) { const top = Star.preview(src); const m0 = Sale.choose(src, opts, top ? '' : after, top); Star.previewDraw(m0); return; }
+      if (opts.includes('prem') && opts.length > 1) { const top = Star.preview(src, after); const m0 = Sale.choose(src, opts, top ? '' : after, top); Star.previewDraw(m0); return; }
     }
     const btns = [];
     // Premium+ (her şey dahil) öne çıkar: en çok değer veren seçenek üstte ve belirgin; Premium hemen altında
