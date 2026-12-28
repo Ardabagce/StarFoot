@@ -278,8 +278,7 @@
       love: [T('Ben de seni seviyorum anne', 'Canım oğlum benim.'), A(home, homeOk, fam)],
     };
     momR.def = momR.love;
-    out.push({ id: 'mom', n: 'Annem', role: 'Aile', c: 'linear-gradient(135deg,#46e08f,#1f9d5c)', i: 'A',
-      ...conv('mom', [
+    out.push(Object.assign({ id: 'mom', n: 'Annem', role: 'Aile', c: 'linear-gradient(135deg,#46e08f,#1f9d5c)', i: 'A' }, conv('mom', [
         E('qa', 'Maçtan önce ne yiyorsun? Makarna mı, pilav mı?', true, false, [T('Makarna anne, enerji veriyor', 'Tamam, gelince bol bol yaparım.'), T('Hafif bir şeyler, midem rahat olsun', 'Akıllı oğlum benim.')]),
         E('qa', 'Seni ne zaman arayayım, hangi saat daha rahat?', true, false, [T('Akşamları anne, antrenmandan sonra', 'Tamam, akşam ararım.'), T('Maçtan önce arama, odaklanıyorum', 'Peki, maçtan sonra ararım.')]),
         E('care', 'Uyku düzenine dikkat et oğlum.'),
@@ -296,7 +295,7 @@
         E('console', `Maç ${X.sc} bitti, moralini bozma oğlum. Bir dahakini kazanırsınız.`, X.loss && !X.inj, true),
         E('inj', 'Sakatlığın nasıl? İlaçlarını aksatma, merak ediyorum.', X.inj, true),
         E('bench', 'Bu hafta neden oynamadın? Hoca seni neden almadı?', X.bench, true),
-      ], momR) });
+      ], momR)));
     // ---- Babam ----
     const dadR = {
       advice: [T(W('da', ['Haklısın baba', 'Not aldım baba']), W('dao', ['Aferin. Ben senin ilk hocanım, unutma.', 'Bildiğin gibi devam et.'])), T('Biliyorum baba, çalışıyorum', 'Çalışan kazanır oğlum.')],
@@ -316,8 +315,7 @@
     const inv = (t, acc, ok, decl, dok, act) => E('invite', t, true, false, [A(acc, ok, act || fam), T(decl, dok)]);
     const posTip = { FW: 'Ceza sahasında daha soğukkanlı ol, gol gelir.', MF: 'Topu ayağında fazla tutma, oyunu hızlandır.', DF: 'Ofsayt çizgisini iyi tut, bir adım geride kalma.', GK: 'Çıkışlarında daha kararlı ol, kale senin evin.' }[pos];
     const winTxt = X.comp === 'intl' ? 'Milli formayla kazandın, gururlandım!' : X.comp === 'cup' ? 'Kupada bir tur daha! Aferin.' : '3 puan! Böyle devam.';
-    out.push({ id: 'dad', n: 'Babam', role: 'Aile', c: 'linear-gradient(135deg,#34c4b0,#147a6c)', i: 'B',
-      ...conv('dad', [
+    out.push(Object.assign({ id: 'dad', n: 'Babam', role: 'Aile', c: 'linear-gradient(135deg,#34c4b0,#147a6c)', i: 'B' }, conv('dad', [
         E('qa', 'Sence takımın en iyi oyuncusu kim? Sen hariç!', !X.street, false, [T('Kaptanımız, sahada çok konuşuyor', 'Liderlik önemli, ondan öğren.'), T('Bence hepimiz bir takımız baba', 'Güzel cevap, hocalık yapacaksın sen.')]),
         E('qa', 'Penaltıda hangi köşeye vurursun?', !X.gk, false, [T('Kaleciye bakarım, son anda karar veririm', 'Soğukkanlılık işte, aferin.'), T('Hep sağ alt, sırrım bu', 'Sakın kimseye söyleme!')]),
         E('qa', 'Penaltıda hangi köşeye uçacağına nasıl karar veriyorsun?', X.gk, false, [T('Forvetin bakışını okuyorum', 'Göz göze gelmek her şey.'), T('İçgüdü baba, düşünmeye vakit yok', 'Senin içgüdün sağlam.')]),
@@ -335,7 +333,7 @@
         E('console', 'Yenilgi de oyunun parçası. Kafanı kaldır.', X.loss, true),
         E('inj', 'Fizyoterapiste düzenli git, acele etme.', X.inj, true),
         E('advice', 'Kenarda kalmak da öğretir. Antrenmanda hocaya kendini göster.', X.bench, true),
-      ], dadR) });
+      ], dadR)));
     // ---- Sevgili / eş ----
     if (L.gf) {
       const gfName = L.gf.name, mar = !!L.gf.married;
@@ -349,8 +347,7 @@
         inj: [T('Sen olmasan ne yapardım', 'Abartma, iç çorbanı!'), A('Gel, beraber film izleyelim', 'Geliyorum, battaniye bende.', date)],
       };
       gfR.def = gfR.love;
-      out.push({ id: 'gf', n: gfName, role: mar ? 'Eşin' : 'Sevgilin', c: 'linear-gradient(135deg,#ff6f8a,#c2416b)', i: gfName[0], heart: true,
-        ...conv('gf', [
+      out.push(Object.assign({ id: 'gf', n: gfName, role: mar ? 'Eşin' : 'Sevgilin', c: 'linear-gradient(135deg,#ff6f8a,#c2416b)', i: gfName[0], heart: true }, conv('gf', [
           mar ? ginv('Bu akşam dışarıda yemek yiyelim mi?', 'Olur, 8\'de hazır ol', 'Harika, hazırlanıyorum!') : ginv('Bu akşam boş musun? Seni özledim.', 'Boşum, 8\'de alırım seni', 'Hazır olurum!'),
           ginv('Yeni bir restoran açılmış, gidelim mi?', 'Gidelim, rezervasyonu ben yapıyorum', 'Harika, sabırsızlanıyorum!'),
           ginv('Hafta sonu bir yerlere kaçalım mı?', 'Kaçalım, sahile gidelim', 'Bavulumu hazırlıyorum!'),
@@ -363,7 +360,7 @@
           E('wave', 'Tribünden sana el salladım, gördün mü?', X.played && !X.inj, true, [T('Gördüm tabii, seni hemen fark ettim', 'Yalancı, ama tatlısın.'), T('Maçta göremedim, kızma', 'Kızmadım ama bir dahaki sefere bak!')]),
           E('console', 'Üzülme, ben hep yanındayım.', X.loss, true),
           E('inj', 'Sana çorba yaptım, iyileşene kadar sana ben bakarım.', X.inj, true),
-        ], gfR) });
+        ], gfR)));
     }
     // ---- Hoca ----
     if (!X.street) {
@@ -377,8 +374,7 @@
         inj: [T('Teşekkürler hocam, sabırla çalışıyorum', 'Doğrusu bu.'), T('Bir an önce dönmek istiyorum hocam', 'Acele edersen daha uzun kalırsın.')],
       };
       coachR.def = coachR.instr;
-      out.push({ id: 'coach', n: 'Hoca', role: `Teknik direktör · ${Game.teamName()}`, c: 'linear-gradient(135deg,#9aa6c4,#4b5878)', i: 'H',
-        ...conv('coach', [
+      out.push(Object.assign({ id: 'coach', n: 'Hoca', role: `Teknik direktör · ${Game.teamName()}`, c: 'linear-gradient(135deg,#9aa6c4,#4b5878)', i: 'H' }, conv('coach', [
           E('qa', 'Antrenmanda en çok neye çalışmak istiyorsun?', true, false, [T('Fizik gücüme hocam', 'Kondisyon her şeyin temeli.'), T('Tekniğime hocam', 'Tekrar, tekrar, tekrar. Başarı orada.')]),
           E('qa', 'Önümüzdeki maçta nasıl bir rol istersin?', X.nxL, false, [T('Hangi rolü verirseniz hocam', 'Takım oyuncusu böyle olur.'), T('Daha ofansif bir rol isterim', 'Antrenmanda göster, düşünürüm.')]),
           ...(X.inj ? [E('inj', 'Rehabilitasyon programını aksatma, takım seni bekliyor.'), E('inj', 'Fizyoterapistten iyi haberler alıyorum, sabırlı ol.')] : [
@@ -392,14 +388,13 @@
           E('crit', 'Son maçta beklentimin altındaydın.', X.poor, true),
           E('bench', 'Bu hafta antrenmanda kendini göster, şansın gelecek.', X.bench, true),
           E('inj', 'Sağlık ekibiyle konuştum, acele etmiyoruz.', X.inj, true),
-        ], coachR) });
+        ], coachR)));
     }
     // ---- Takım grubu ----
     if (!X.street) {
       const tinv = (t, acc, ok, c = true, x = false) => E('invite', t, c, x, [A(acc, ok, team), T('Bu sefer pas, dinleneceğim', 'Tamam, kendine iyi bak.')]);
       const teamR = { def: [T('Aynen beyler', 'Haha, aynen!')] };
-      out.push({ id: 'team', n: 'Takım Grubu', role: Game.teamName(), c: 'linear-gradient(135deg,#7fb2ff,#1e5bd8)', i: 'T',
-        ...conv('team', [
+      out.push(Object.assign({ id: 'team', n: 'Takım Grubu', role: Game.teamName(), c: 'linear-gradient(135deg,#7fb2ff,#1e5bd8)', i: 'T' }, conv('team', [
           E('qa', 'Kanka maçtan sonra soyunma odasında hangi şarkı çalsın?', !X.street, false, [T('Hareketli bir şey, kutlama havası!', 'Tamamdır, listeyi ben yapıyorum!'), T('Sen seç, ben dans ederim', 'Anlaştık, kamerayı hazırlıyorum!')]),
           E('qa', 'Deplasmanda otelde oda arkadaşı olalım mı?', !X.street && !X.young, false, [T('Olur, horlamıyorsun değil mi?', 'Söz vermem ama denerim!'), T('Ben tek kalmayı severim kanka', 'Anladım, sessizlik lazım sana.')]),
           tinv('Akşam hep beraber yemeğe çıkıyoruz, geliyor musun?', 'Geliyorum!', 'Süper, masa ayırtıyoruz.'),
@@ -415,7 +410,7 @@
           E('star', X.nG >= 2 ? 'Golcümüz şov yaptı!' : 'Golün çok güzeldi kardeşim!', X.goals, true, [T('Takım olarak kazandık beyler', 'Alçakgönüllü yıldız!'), A('Bu akşam yemekler benden!', 'Duydunuz beyler!', team)]),
           E('star', 'Kalede duvar ördün kardeşim!', X.gk && X.cs, true, [T('Savunma sayesinde beyler', 'Hep beraber!'), A('Bu akşam yemekler benden!', 'Duydunuz beyler!', team)]),
           E('inj', 'Geçmiş olsun kardeşim, seni bekliyoruz.', X.inj, true, [T('Sağ olun beyler, yakında dönüyorum', 'Çabuk dön!'), T('Maçta sizi izleyeceğim', 'Senin için kazanacağız!')]),
-        ], teamR) });
+        ], teamR)));
     }
     // ---- Menajer ----
     if (L.manager) {
@@ -426,8 +421,7 @@
         hot: [T('Sen telefonu açık tut', 'Hiç kapatmıyorum zaten!'), T('Önce sahada, sonra pazarlık', 'Doğru düşünüyorsun.')],
       };
       agR.def = agR.info;
-      out.push({ id: 'agent', n: L.manager.name, role: 'Menajer', c: 'linear-gradient(135deg,#ffcf3f,#e08d0c)', i: L.manager.name[0],
-        ...(L.offers && L.offers.length ? { m: `${L.offers.length} sponsor teklifi seni bekliyor. Menajer uygulamasına koydum.`, mk: 'offers', force: true, r: [{ t: 'Teklifleri göster', open: 'agent', ok: 'Hepsini uygulamaya koydum.' }, T('Sonra bakarım', 'Tamam, beklemede tutuyorum.')] }
+      out.push(Object.assign({ id: 'agent', n: L.manager.name, role: 'Menajer', c: 'linear-gradient(135deg,#ffcf3f,#e08d0c)', i: L.manager.name[0] }, L.offers && L.offers.length ? { m: `${L.offers.length} sponsor teklifi seni bekliyor. Menajer uygulamasına koydum.`, mk: 'offers', force: true, r: [{ t: 'Teklifleri göster', open: 'agent', ok: 'Hepsini uygulamaya koydum.' }, T('Sonra bakarım', 'Tamam, beklemede tutuyorum.')] }
           : conv('agent', [
             E('qa', 'Gelecek sezon için hedefin ne? Ona göre plan yapalım.', !X.young, false, [T('Daha büyük bir kulübe geçmek', 'Kulaklarımı açık tutuyorum.'), T('Burada kalıp kendimi kanıtlamak', 'Doğru karar, istikrar değerlidir.')]),
             E('qa', 'Sosyal medyada daha aktif mi olalım, sessiz mi kalalım?', X.fame >= 10, false, [T('Aktif olalım, taraftarla bağ önemli', 'Haftaya bir paylaşım planı hazırlıyorum.'), T('Sessiz kalalım, sahada konuşalım', 'Sahada konuşmak en iyisi.')]),
@@ -435,7 +429,7 @@
             E('info', 'Bir marka seninle çalışmak istiyor olabilir, takipteyim.', X.fame >= 10),
             E('scout', 'Bir kulübün scout\'u seni izlemeye geldi.'), E('tv', 'Bir televizyon programı seni konuk etmek istiyor.', X.fame >= 25),
             E('hot', 'Gol attıkça telefonum susmuyor!', X.goals, true), E('hot', 'Son performansın değerini yükseltti.', X.star || X.motm, true),
-          ], agR)) });
+          ], agR)));
     }
     // ---- Arkadaşlar ----
     const FJ = (meet, busy) => ({
@@ -465,8 +459,7 @@
         hw: [T('Yaptım, teneffüste gösteririm', 'Sen bir tanesin!'), T('Ben de yapmadım daha', 'Eyvah, öğretmen kızacak!')],
       };
       frR.def = frR.invite;
-      out.push({ id: fid, n: f.n, role: f.job && typeof FR_JOB !== 'undefined' ? FR_JOB[f.job] : 'Arkadaşın', c: 'linear-gradient(135deg,#c792ff,#7b3fe4)', i: (f.n.trim()[0] || '?'),
-        ...conv(key, [
+      out.push(Object.assign({ id: fid, n: f.n, role: f.job && typeof FR_JOB !== 'undefined' ? FR_JOB[f.job] : 'Arkadaşın', c: 'linear-gradient(135deg,#c792ff,#7b3fe4)', i: (f.n.trim()[0] || '?') }, conv(key, [
           E('invite', 'Teneffüste top oynayalım mı?', X.kid), E('hw', 'Ödevi yaptın mı? Bana da gösterir misin?', X.kid), E('invite', 'Yarın okula yeni topumu getiriyorum!', X.kid),
           E('invite', 'Parkta bisiklet sürelim mi?', X.kid),
           E('invite', 'Ne zaman görüşüyoruz? Çok oldu!', !X.kid), E('invite', 'Yeni bir kafe açılmış, bir ara gidelim.', !X.kid && !X.young),
@@ -484,7 +477,7 @@
           E('console', 'Moralini bozma, haftaya kazanırsınız!', X.loss, true),
           E('inj', 'Geçmiş olsun kanka, bir şey lazımsa söyle.', X.inj, true), E('inj', 'Sakatlığı duydum, çabuk iyileş kanka!', X.inj, true),
           E('inj', 'Evde canın sıkılırsa uğrarım, oyun oynarız.', X.inj, true),
-        ], frR, frUsed) });
+        ], frR, frUsed)));
     });
     // ---- Çocuklar ----
     (L.kids || []).forEach((k, i) => {
@@ -503,8 +496,7 @@
         love: [T('Seni seviyorum', 'Ben de seni!'), ka(acts[0] ? acts[0][0] : 'ball', 'Yaşasın!')],
       };
       kidR.def = kidR.love;
-      out.push({ id: 'kid' + i, n: k.n, role: `${a} yaş`, c: 'linear-gradient(135deg,#ffb36b,#e0672b)', i: k.n[0],
-        ...conv('kid' + i, a >= 18 ? [
+      out.push(Object.assign({ id: 'kid' + i, n: k.n, role: `${a} yaş`, c: 'linear-gradient(135deg,#ffb36b,#e0672b)', i: k.n[0] }, conv('kid' + i, a >= 18 ? [
           E('adult', 'Baba bu hafta yemeğe gelebilir miyim?'), E('love', 'İşte her şey yolunda, merak etme.'), E('love', 'Senin eski maçlarını arkadaşlarıma izlettim!'), E('adult', 'Baba bir tavsiyene ihtiyacım var.', true, false, [ka('talk', 'Teşekkürler baba.'), T('Ne zaman istersen ara', 'Biliyorum baba.')]),
         ] : [
           E('play', 'Baba bugün top oynayalım mı?', a <= 12), E('play', 'Baba bana şut çekmeyi öğretir misin?', a <= 12),
@@ -512,7 +504,7 @@
           E('love', 'Baba bu akşam erken gelir misin?', a > 12, false, [ka('talk', 'Yaşasın!'), T('Bu akşam geç kalacağım, yarın söz', 'Tamam baba.')]),
           E('congrats', 'Baba golünü gördüm! Ben de senin gibi olacağım!', X.goals, true),
           E('console', 'Üzülme baba, sen yine de en iyisisin.', X.loss, true),
-        ], kidR) });
+        ], kidR)));
     });
     // herkes her hafta yazmaz: kişiye göre olasılık (bağlamlı bir sebep varsa daha olası)
     const PR = { mom: 0.32, dad: 0.27, gf: 0.42, coach: 0.3, team: 0.32, agent: 0.33 };

@@ -30,6 +30,13 @@ const Star = {
       Paywall.open({ kind: 'prem', wide: true, tag: 'Premium', title: 'Premium sende!', sub: 'Tüm Premium ayrıcalıkları açık.', body: Star.perksHtml(), btns: [{ t: 'Harika!', cls: 'btn-big pw-cta pw-c' }] });
       return;
     }
+    // Genel Premium penceresi (belirli bir özellik için açılmadıysa): Premium ve Premium+ yan yana, mağaza fiyatlarıyla.
+    // İndirim sürerken kampanyadaki ürünler (rozetle), indirim yokken yalnız Premium ve Premium+ (rozet ve geri sayım yok).
+    // Satın alma aynı fonksiyonlarla (Premium.buy / Plus.buy); özelliğe bağlı pencereler (feat) aşağıdaki gibi kalır.
+    if (!feat && can && typeof Sale !== 'undefined' && Sale.choose && typeof Plus !== 'undefined') {
+      const opts = Sale.on() ? Sale.opts().filter((k) => Sale.items().includes(k)) : ['prem', 'plus'];
+      if (opts.includes('prem') && opts.length > 1) { Sale.choose(src, opts, after); return; }
+    }
     const btns = [];
     // Premium+ (her şey dahil) öne çıkar: en çok değer veren seçenek üstte ve belirgin; Premium hemen altında
     if (can && typeof Plus !== 'undefined') btns.push({ t: `Premium+ · her şey dahil${Plus.priceOf('full') ? ` · ${U.esc(Plus.priceOf('full'))}` : ''}<small class="pw-best">${U.esc(typeof I18N !== 'undefined' && I18N.t ? I18N.t('En iyi değer') : 'En iyi değer')}</small>`, cls: 'btn-big pw-plusalt', fn: () => Plus.pitch(null, src + '_plus') });
