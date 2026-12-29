@@ -316,6 +316,15 @@ def upload_shots(asc, vloc_id, loc, replace):
             local = sorted(hashlib.md5(f.read_bytes()).hexdigest() for f in files)
             remote = sorted((c['attributes'].get('sourceFileChecksum') or '') for c in cur)
             rep = replace
+            # aynı görseller, farklı sıra (yerelde dosya adları değişti): yeniden yüklemeden yalnız sırayı düzelt
+            lord = [hashlib.md5(f.read_bytes()).hexdigest() for f in files]
+            rord = [(c['attributes'].get('sourceFileChecksum') or '') for c in cur]
+            if cur and not rep and not bad and local == remote and lord != rord and len(set(lord)) == len(lord):
+                ids = {(c['attributes'].get('sourceFileChecksum') or ''): c['id'] for c in cur}
+                print(f'      {dtype}: sıra değişiyor -> ' + ', '.join(f.name for f in files))
+                asc.req('PATCH', f"/v1/appScreenshotSets/{s['id']}/relationships/appScreenshots", write=True,
+                        body={'data': [{'type': 'appScreenshots', 'id': ids[h]} for h in lord]})
+                continue
             if cur and not rep and not bad and len(cur) == len(files) and local != remote:
                 print(f'      {dtype}: görseller değişmiş, yenileniyor')
                 rep = True
