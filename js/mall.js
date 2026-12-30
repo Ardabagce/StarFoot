@@ -176,6 +176,23 @@ const Mall = (() => {
   const snap = (id, v) => Object.assign({ id, rate: 4.5, rev: 0, minAge: 0 }, v);
   const byId = (id) => build().find((x) => x.id === id) || (Game.p && Game.p.mall && Game.p.mall.own[id] && typeof Game.p.mall.own[id] === 'object' ? snap(id, Game.p.mall.own[id]) : null);
 
+  // ---------- Vitrin'den alınan giyilebilir ürünler evdeki gardıropta da açılır (3D karakterde karşılığı olanlar) ----------
+  // ayakkabının 3D karakterde karşılığı yok; çanta, cüzdan vb. giyilmez
+  const JACKET = { Puffer: 'puffer', Bomber: 'bomber', Blazer: 'blazer', Alpine: 'coat', Flight: 'bomber', Tailored: 'coat' };
+  const WEAR = {
+    suit: (it) => (/tux/i.test(String(it.md || '')) ? 'tux' : 'suit'), jacket: (it) => JACKET[it.md] || 'coat', hoodie: () => 'hoodie',
+    cap: () => 'cap', glasses: () => 'sunglasses', necklace: () => 'chain', watch: () => 'watch',
+  };
+  const wearKey = (it) => (it && WEAR[it.t] ? WEAR[it.t](it) : null);
+  function syncWard(p) {
+    p = p || Game.p;
+    if (!p || !p.mall || !p.mall.own || typeof Places === 'undefined' || !Places.wardrobe) return 0;
+    const w = Places.wardrobe(p);
+    let n = 0;
+    Object.keys(p.mall.own).forEach((id) => { let it = null; try { it = byId(id); } catch (e) { it = null; } const k = wearKey(it); if (k && !w.own[k]) { w.own[k] = 1; n++; } });
+    return n;
+  }
+
   // ---------- oyuncu verisi ----------
   const D = () => { const p = Game.p; p.mall = p.mall || { own: {}, log: [], spent: 0 }; return p.mall; };
   const wnum = () => { const s = Game.state; return s.season.year * 100 + s.season.round; };
@@ -234,6 +251,7 @@ const Mall = (() => {
     // kalıcı katalog ürünleri yalnız yıl saklar; sezonluk ürünler, araçlar ve evler kısa özetle saklanır (kayıt küçük kalır)
     m.own[id] = it.tag || it.cat === 'auto' || it.cat === 'estate' ? { y: s.season.year, b: it.b, bn: it.bn, seg: it.seg, t: it.t, tn: it.tn, cat: it.cat, md: it.md, col: it.col, art: it.art, price: it.price, spec: it.spec } : s.season.year;
     m.spent += it.price;
+    try { syncWard(p); } catch (e) { /* gardırop yok */ }
     m.log.push({ id, w: wnum(), p: it.price, fame: ef.fame });
     if (m.log.length > 60) m.log.splice(0, m.log.length - 60);
     Player.addMorale(p, ef.mor);
@@ -430,5 +448,5 @@ const Mall = (() => {
     Phone.render = function () { const out = r0.apply(this, arguments); try { after(); } catch (e) { console.error(e); } return out; };
   }
   if (typeof Phone !== 'undefined') hook();
-  return { st, view, build, buy, byId, effect, fameFor, deals, carsHtml, homesHtml, homeOf, brands: BRANDS, types: TYPES, reset: () => { hist.length = 0; Object.assign(st, { pg: 'home', cat: null, seg: null, brand: null, q: '', id: null, confirm: null, bseg: null }); } };
+  return { st, view, build, buy, byId, effect, syncWard, wearKey, fameFor, deals, carsHtml, homesHtml, homeOf, brands: BRANDS, types: TYPES, reset: () => { hist.length = 0; Object.assign(st, { pg: 'home', cat: null, seg: null, brand: null, q: '', id: null, confirm: null, bseg: null }); } };
 })();

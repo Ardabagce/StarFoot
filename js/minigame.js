@@ -1546,8 +1546,8 @@ Object.assign(MiniGame, {
       const high = U.chance(0.4);
       // ipucu: forvet vuruştan önce gideceği tarafa bakar (yüksek tutuş/refleks daha belirgin ipucu)
       const hintAt = tKick - U.clamp(0.25 + handling / 600 - o.skill * 0.12, 0.12, 0.45);
-      const lie = !pen && U.chance(0.12 + o.skill * 0.15); // bazen aldatır
-      const hintSide = lie ? (side === 0 ? U.pick([-1, 1]) : -side) : side;
+      // ipucu her zaman doğru tarafı gösterir (eskiden bazen ters gösterip aldatıyordu; oyuncular hata sanıyordu). Zorluk zamanlamada.
+      const hintSide = side;
       let t = 0, done = false, raf = 0, last = performance.now(), dive = null, msg = '', msgCol = '#fff', msgT = 0;
       const lookMe = Sprites.me(), lookOpp = Sprites.look(63);
       const say = (m, c) => { msg = m; msgCol = c; msgT = 0.9; };
@@ -2570,7 +2570,7 @@ Object.assign(MiniGame, {
       layout();
       window.addEventListener('resize', layout);
       const rounds = 3;
-      const win = U.clamp(1.5 - 0.7 * o.skill + (o.passing || 30) / 200, 0.75, 1.8);
+      const win = U.clamp(1.5 - 0.7 * o.skill + (o.passing || 30) / 200, 1.0, 1.8);
       let hits = 0, t = 0, rt = 0, done = false, raf = 0, last = performance.now(), msg = '', msgCol = '#fff';
       const meP = { x: 0.5, y: 0.82 };
       let tgt = null, ballFrom = meP, ballTo = meP, ballT = 1;
@@ -2591,8 +2591,10 @@ Object.assign(MiniGame, {
         if (done || !tgt) return;
         const r = cv.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        const d = Math.hypot((px - tgt.x) * W, (py - tgt.y) * H);
-        if (d < Math.max(70 * dpr, H * 0.11)) {
+        // dokunma alanı ekrandaki yeşil halkayla aynı: merkez halkanın merkezi, yarıçap en az halka kadar (adı ve başı da kapsar)
+        const fh = Math.min(H * 0.17, W * 0.2);
+        const d = Math.hypot(px * W - tgt.x * W, py * H - (tgt.y * H - fh * 0.2));
+        if (d < Math.max(70 * dpr, H * 0.11, fh * 0.95)) {
           hits++;
           ballFrom = ballTo;
           ballTo = { x: tgt.x, y: tgt.y };

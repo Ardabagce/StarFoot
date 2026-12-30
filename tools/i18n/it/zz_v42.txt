@@ -1315,3 +1315,5 @@
 21052|La tua prima presenza in nazionale
 21053|Il tuo primo contratto da professionista
 21054|Ecco il tuo profilo con Premium
+21055|Fai 3 parate nelle partite
+21056|Chiudi una partita senza subire gol

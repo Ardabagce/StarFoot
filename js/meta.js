@@ -154,21 +154,38 @@ const MISSIONS = [
   { id: 'assist', l: 'Asist yap', n: 1 },
   { id: 'rating', l: '7.5 ve üzeri reyting al', n: 1 },
   { id: 'tackle', l: 'Maçlarda 3 top kap', n: 3, def: true },
+  { id: 'saves', l: 'Maçlarda 3 kurtarış yap', n: 3, gk: true },
+  { id: 'cs', l: 'Gol yemeden bir maç bitir', n: 1, gk: true },
   { id: 'train', l: '2 antrenman yap', n: 2 },
   { id: 'activity', l: 'Bir aktivite yap (dinlen, takım, hoca, sosyal medya)', n: 1 },
 ];
 const Missions = {
+  // mevkiye uygun görev mi: kaleciye kurtarış / gol yememe; gol, şut, top kapma ve asist kaleciye çıkmaz
+  fits(m, pos) {
+    if (!m) return false;
+    if (pos === 'GK') return !m.att && !m.def && m.id !== 'assist';
+    if (m.gk) return false;
+    return pos === 'DF' ? !m.att : !m.def;
+  },
   get() {
     const s = Game.state, t = Meta.today();
     if (!s) return null;
     if (!s.daily || s.daily.d !== t) {
       const p = s.player;
-      const pool = MISSIONS.filter((m) => (p.position === 'DF' || p.position === 'GK' ? !m.att : !m.def));
+      const pool = MISSIONS.filter((m) => Missions.fits(m, p.position));
       let h = 0; for (const ch of t + p.name) h = (h * 31 + ch.charCodeAt(0)) % 100003;
       const pick = [];
       const arr = pool.slice();
       while (pick.length < 3 && arr.length) { h = (h * 7 + 13) % 100003; pick.push(arr.splice(h % arr.length, 1)[0]); }
       s.daily = { d: t, list: pick.map((m) => ({ id: m.id, prog: 0 })), claimed: false };
+    } else if (!s.daily.claimed && Array.isArray(s.daily.list)) {
+      // eski kayıt ya da mevki değişti: uymayan görev, uygun ve listede olmayan bir görevle değişir (diğerlerinin ilerlemesi kalır)
+      const p = s.player, list = s.daily.list;
+      list.forEach((x, i) => {
+        if (Missions.fits(MISSIONS.find((m) => m.id === x.id), p.position)) return;
+        const alt = MISSIONS.find((m) => Missions.fits(m, p.position) && !list.some((y) => y.id === m.id));
+        if (alt) list[i] = { id: alt.id, prog: 0 };
+      });
     }
     return s.daily;
   },
@@ -193,6 +210,9 @@ const Missions = {
     if (sum.assists) Missions.add('assist', sum.assists);
     if (sum.rating >= 7.5) Missions.add('rating');
     if (sum.tackles) Missions.add('tackle', sum.tackles);
+    const gk = Game.state && Game.state.player && Game.state.player.position === 'GK';
+    if (gk && sum.saves) Missions.add('saves', sum.saves);
+    if (gk && sum.ga === 0 && (sum.minutes || 0) >= 60) Missions.add('cs');
   },
   claim() {
     const d = Missions.get(), s = Game.state, p = s.player;

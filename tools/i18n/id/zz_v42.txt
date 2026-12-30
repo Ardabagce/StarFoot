@@ -1315,3 +1315,5 @@
 21052|Laga internasional pertamamu
 21053|Kontrak profesional pertamamu
 21054|Begini profilmu dengan Premium
+21055|Lakukan 3 penyelamatan di pertandingan
+21056|Selesaikan satu laga tanpa kebobolan

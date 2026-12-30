@@ -270,12 +270,25 @@ const Match = {
       efUi();
       $('mt-status').textContent = M.red ? 'Kırmızı kart' : leaveMin !== null && M.min >= leaveMin ? 'Oyundan çıktı' : onPitch() ? 'Sahada' : enterMin ? 'Yedek kulübesinde' : ctx.role === 'out' ? 'Kadro dışı' : 'Yedek kulübesinde';
     };
+    // iOS: sabit konumlu pozisyon ekranı, aşağı kaydırılmış maç katmanının içindeyken dokunuşlar kaydırma kadar kayabiliyor
+    // ("tıkladığım yerin altına basıyor"). Pozisyon açıkken katman en üste alınır ve kaydırılamaz; kapanınca eski yerine döner.
+    { const mmEl = $('mt-moment');
+      const mmLock = () => {
+        const on = !mmEl.classList.contains('hidden');
+        if (on && !ov.classList.contains('mm-on')) { M.ovTop = ov.scrollTop; ov.scrollTop = 0; ov.classList.add('mm-on'); }
+        else if (!on && ov.classList.contains('mm-on')) { ov.classList.remove('mm-on'); ov.scrollTop = M.ovTop || 0; }
+      };
+      if (mmEl && typeof MutationObserver !== 'undefined') new MutationObserver(mmLock).observe(mmEl, { attributes: true, attributeFilter: ['class'] }); }
     U.$$('#mt-speed button').forEach((b) => (b.onclick = () => {
       M.speed = +b.dataset.s;
       U.$$('#mt-speed button').forEach((x) => x.classList.toggle('on', x === b));
+      // hız seçmek maçı oynatır: duraklatma ya da anlatımı okurken gelen bekleme kalkar, anlatım en üste döner
+      M.paused = false; M.hold = false;
+      const f = $('mt-feed'); if (f) f.scrollTop = 0;
+      pauseUi();
     }));
     U.$$('#mt-eff [data-e]').forEach((b) => (b.onclick = () => setEffort(b.dataset.e)));
-    $('mt-sim').onclick = () => { M.instant = true; M.paused = false; M.hold = false; if (MiniGame._abort) MiniGame._abort(); if (M.htSkip) M.htSkip(); };
+    $('mt-sim').onclick = () => { M.instant = true; M.paused = false; M.hold = false; const f = $('mt-feed'); if (f) f.scrollTop = 0; if (MiniGame._abort) MiniGame._abort(); if (M.htSkip) M.htSkip(); pauseUi(); };
     // duraklat / okuma modu: anlatım akışı rahatça okunsun
     const pauseUi = () => {
       const b = $('mt-pause'), h = $('mt-hold');

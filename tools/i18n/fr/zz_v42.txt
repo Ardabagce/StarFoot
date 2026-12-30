@@ -1315,3 +1315,5 @@
 21052|Ta première sélection
 21053|Ton premier contrat pro
 21054|Voici ton profil avec Premium
+21055|Fais 3 arrêts en match
+21056|Termine un match sans encaisser de but

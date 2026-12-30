@@ -368,6 +368,8 @@ const Places = (() => {
   // ----- gardırop arayüzü (terzi: satın al / dene / giy; ev: yalnız sahip olunanlar, ücretsiz) -----
   // hooks: { preview(over), done(saved), tok(cb) (yalnız terzi: ziyaret başına 1 token), say(msg, type) }
   function wardOpen(mode, hooks) {
+    // Vitrin'den alınan kıyafet ve aksesuarlar da gardıropta (eski alımlar dahil)
+    try { if (typeof Mall !== 'undefined' && Mall.syncWard) Mall.syncWard(Game.p); } catch (e) { /* yok */ }
     const w = WD(Game.p);
     const st = { mode, cat: mode === 'home' ? 'own' : 'formal', sel: w.wear ? w.wear.o : null, paid: false, hooks: hooks || {} };
     st.o = { wear: cleanWear(w.wear), acc: cleanAcc(w.acc) };

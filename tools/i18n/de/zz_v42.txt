@@ -1315,3 +1315,5 @@
 21052|Dein erstes Länderspiel
 21053|Dein erster Profivertrag
 21054|So sieht dein Profil mit Premium aus
+21055|Halte in Spielen 3 Bälle
+21056|Spiele ein Spiel zu null

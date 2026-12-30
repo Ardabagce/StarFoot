@@ -834,6 +834,7 @@ const Game = {
   advanceWeek(intl = false) {
     const s = Game.state, p = s.player;
     s.ap = 3;
+    s.wkN = (s.wkN || 0) + 1; // her oynanan hafta (kupa ve milli maç haftaları dahil); lig haftası bu haftalarda ilerlemez
     s.week = { coachTalk: false };
     Player.addEnergy(p, Player.energyRegen(p));
     // gelir
@@ -1529,18 +1530,19 @@ const UI = {
     return `<button class="ad-energy" data-adreward="injury">${Icon('play')}<span><b>${typeof Premium !== 'undefined' ? Premium.lbl() : 'Reklam izle'} · Sakatlık −1 hafta</b><small>Her sakatlıkta bir kez</small></span></button>`;
   },
 
+  // "haftada bir" ödüllerin anahtarı: kupa ve milli maç haftaları da ayrı hafta sayılır (lig haftası o haftalarda ilerlemez)
+  wkAd() { const s = Game.state; return `${s.season.year}-${s.season.round}-${s.wkN || 0}`; },
   // Ödüllü reklam: aksiyon hakkı bitince +1 hak (haftada bir)
   adAp() {
     const s = Game.state;
-    if (s.ap > 0 || Game.inStreet() || s.adAp === `${s.season.year}-${s.season.round}`) return '';
+    if (s.ap > 0 || Game.inStreet() || s.adAp === UI.wkAd()) return '';
     return `<button class="ad-energy" data-adreward="ap">${Icon('play')}<span><b>${typeof Premium !== 'undefined' ? Premium.lbl() : 'Reklam izle'} · +1 aksiyon hakkı</b><small>Haftada bir kez</small></span></button>`;
   },
 
   // Haftada bir: reklam izle, enerji kazan
   adEnergy() {
     const s = Game.state, p = s.player;
-    const wk = `${s.season.year}-${s.season.round}`;
-    if (Game.inStreet() || p.energy >= 85 || s.adEnergy === wk) return '';
+    if (Game.inStreet() || p.energy >= 85 || s.adEnergy === UI.wkAd()) return '';
     const v = (typeof AD_CONFIG !== 'undefined' && AD_CONFIG.energyReward) || 25;
     return `<button class="ad-energy" data-adenergy>${Icon('play')}<span><b>${typeof Premium !== 'undefined' ? Premium.lbl() : 'Reklam izle'} · +${v} enerji</b><small>Haftada bir kez</small></span></button>`;
   },
@@ -2439,7 +2441,7 @@ ${UI.paper()}`;
         const s = Game.state;
         if (ok) {
           const v = (typeof AD_CONFIG !== 'undefined' && AD_CONFIG.energyReward) || 25;
-          s.adEnergy = `${s.season.year}-${s.season.round}`;
+          s.adEnergy = UI.wkAd();
           Player.addEnergy(Game.p, v); Game.save();
           Game.toast(`+${v} enerji`, 'good');
         }
@@ -2474,7 +2476,7 @@ ${UI.paper()}`;
       Ads.show().then((ok) => {
         const s = Game.state, p = Game.p;
         if (ok && kind === 'ap') {
-          s.adAp = `${s.season.year}-${s.season.round}`;
+          s.adAp = UI.wkAd();
           s.ap = Math.min(3, s.ap + 1);
           Game.toast('+1 aksiyon hakkı', 'good');
         } else if (ok && kind === 'injury' && p.injuryWeeks > 0) {

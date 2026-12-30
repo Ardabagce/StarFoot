@@ -1315,4 +1315,6 @@
 21052|Your first international cap
 21053|Your first pro contract
 21054|This is how your profile looks with Premium
+21055|Make 3 saves in matches
+21056|Keep a clean sheet in a match
 19306|Villa with garden

@@ -1315,3 +1315,5 @@
 21052|Tu primer partido internacional
 21053|Tu primer contrato profesional
 21054|Así se ve tu perfil con Premium
+21055|Haz 3 paradas en partidos
+21056|Deja la portería a cero en un partido

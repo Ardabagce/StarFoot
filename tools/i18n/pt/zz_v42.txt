@@ -1315,4 +1315,6 @@
 21052|Sua primeira partida pela seleção
 21053|Seu primeiro contrato profissional
 21054|Assim fica seu perfil com Premium
+21055|Faça 3 defesas em partidas
+21056|Termine uma partida sem sofrer gols
 19306|Vila com jardim

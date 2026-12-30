@@ -4966,3 +4966,6 @@ body > .fx-flash { position: fixed; }
 .rc-sale{display:inline-block;unicode-bidi:isolate;font-style:normal;font:800 11px var(--body);background:#d9483a;color:#fff;padding:1px 6px;border-radius:999px;margin-left:4px;vertical-align:2px;letter-spacing:0}
 .rc-ev{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,170,60,.55);background:linear-gradient(90deg,rgba(255,170,60,.16),rgba(255,120,60,.08));color:inherit;font-size:12.5px;text-align:left}
 .rc-ev.tap{cursor:pointer}.rc-ev b{font-weight:800;min-width:0;overflow-wrap:anywhere}.rc-ev small{opacity:.8;white-space:nowrap}
+
+/* pozisyon ekranı açıkken maç katmanı kaymaz (iOS'ta dokunuşların kaymasını önler) */
+.overlay.mm-on { overflow: hidden; }
