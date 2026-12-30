@@ -362,3 +362,21 @@ html.pw-ty-on #toasts { visibility: hidden; }
 /* kişisel önizleme varken madalya gizlenir: oyuncunun kendi resmi öne çıkar, küçük ekranda Premium düğmesi ilk bakışta görünür */
 .pw-haspv .pw-emb { display: none; }
 .pw-k-sale3 .pw-haspv .pw-title { margin-top: 4px; }
+
+/* Diamond satırı: Kurucu Destekçi rozeti (gerçek bitiş tarihi) */
+.sl3-fnd { display: flex; align-items: flex-start; gap: 6px; margin: -2px 0 8px; font-size: 12.5px; line-height: 1.35; color: #bfefff; }
+.sl3-fnd .dia-gem { flex: none; width: 13px; height: 13px; margin-top: 2px; }
+.sl3-fnd b { color: #fff; white-space: nowrap; }
+
+/* Token ile alınan kalıcı ürünler: onay penceresi */
+.ti-card { text-align: center; }
+.ti-card .ti-ic { font-size: 44px; line-height: 1; margin: 4px 0 6px; }
+.ti-card > b { display: block; font: 800 20px/1.2 var(--body); color: #fff; }
+.ti-card > p { margin: 6px 0 10px; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.4; }
+.ti-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: start; }
+.ti-facts li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 14px; }
+.ti-facts li span { color: rgba(255, 255, 255, .7); }
+.ti-facts li b { color: #ffe38a; text-align: end; }
+.ti-need { margin: 10px 0 0; color: #ffb3b4; font-weight: 600; font-size: 14px; }
+.ti-coin { width: 18px; height: 18px; vertical-align: -3px; }
+.ti-lbl .ti-coin { width: 16px; height: 16px; margin-inline-end: 2px; }

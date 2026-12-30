@@ -1317,4 +1317,19 @@
 21054|Assim fica seu perfil com Premium
 21055|Faça 3 defesas em partidas
 21056|Termine uma partida sem sofrer gols
+21057|Selo de Apoiador Fundador: permanente, para quem adquirir o Diamond até {d}
+21058|Presente de boas-vindas: {n} Tokens Estrela
+21059|Estrela Cadente
+21060|Desliza de joelhos enquanto uma estrela dourada cruza o céu.
+21061|Tambor da Torcida
+21062|Toca o tambor em frente à torcida; o estádio treme a cada batida.
+21063|Vale só nesta carreira
+21064|Preço
+21065|Validade
+21066|{x} agora é seu!
+21067|Tokens insuficientes; nada foi gasto.
+21068|Item permanente
+21069|Comemorações com tokens
+21070|ESTRELA!
+21071|TAMBORES!
 19306|Vila com jardim

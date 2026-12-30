@@ -1317,3 +1317,18 @@
 21054|Ecco il tuo profilo con Premium
 21055|Fai 3 parate nelle partite
 21056|Chiudi una partita senza subire gol
+21057|Badge Sostenitore fondatore: permanente, per chi prende Diamond entro il {d}
+21058|Regalo di benvenuto: {n} Token Stella
+21059|Stella Cadente
+21060|Scivola in ginocchio mentre una stella dorata attraversa il cielo.
+21061|Tamburo della Curva
+21062|Suona il tamburo davanti alla curva; lo stadio trema a ogni colpo.
+21063|Valido solo in questa carriera
+21064|Prezzo
+21065|Validità
+21066|{x} ora è tuo!
+21067|Token insufficienti; non è stato speso nulla.
+21068|Oggetto permanente
+21069|Esultanze con token
+21070|STELLA!
+21071|TAMBURI!

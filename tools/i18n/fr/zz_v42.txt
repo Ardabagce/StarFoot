@@ -1317,3 +1317,18 @@
 21054|Voici ton profil avec Premium
 21055|Fais 3 arrêts en match
 21056|Termine un match sans encaisser de but
+21057|Badge Soutien fondateur : permanent, pour tous ceux qui prennent Diamond d'ici le {d}
+21058|Cadeau de bienvenue : {n} Jetons Étoile
+21059|Étoile filante
+21060|Glisse à genoux pendant qu'une étoile dorée traverse le ciel.
+21061|Tambour des tribunes
+21062|Joue du tambour devant les tribunes ; le stade tremble à chaque coup.
+21063|Valable uniquement dans cette carrière
+21064|Prix
+21065|Validité
+21066|{x} est à toi !
+21067|Pas assez de jetons ; rien n'a été dépensé.
+21068|Objet permanent
+21069|Célébrations à jetons
+21070|ÉTOILE !
+21071|TAMBOURS !

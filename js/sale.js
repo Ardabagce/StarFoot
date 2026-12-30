@@ -126,6 +126,17 @@ const Sale = {
   // üç seçenekli pencere: her ürün kendi fiyatı, tek satırlık farkı ve kendi satın alma düğmesiyle.
   // Satın alma mevcut fonksiyonlarla (Premium.buy / Plus.buy / Diamond.buy): çift satın alma koruması, bekleyen ödeme ve geri yükleme aynen.
   // sub: isteğe bağlı alt başlık (ör. hatırlatma metni). Diamond satırı yoksa altta Diamond tanıtım kartı (eskisi gibi).
+  // Kurucu Destekçi rozeti: dönem bitene kadar Diamond satırında gerçek bitiş tarihiyle (geri sayım yok)
+  founderLine() {
+    try {
+      if (typeof FOUNDER_END === 'undefined' || !(Date.now() < FOUNDER_END)) return '';
+      const T = Sale.T, e = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
+      const lang = (typeof I18N !== 'undefined' && I18N.lang) || 'tr';
+      let d = '';
+      try { d = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(FOUNDER_END - 864e5)); } catch (x) { d = new Date(FOUNDER_END - 864e5).toISOString().slice(0, 10); }
+      return `<p class="sl3-fnd">${typeof Diamond !== 'undefined' && Diamond.gem ? Diamond.gem(13) : '◆'}<span>${e(T('Kurucu Destekçi rozeti: {d} tarihine kadar Diamond alanlara özel, kalıcı')).replace('{d}', `<b data-noi18n>${e(d)}</b>`)}</span></p>`;
+    } catch (x) { return ''; }
+  },
   choose(src, opts, sub, top) {
     const T = Sale.T, e = (x) => (typeof U !== 'undefined' && U.esc ? U.esc(String(x)) : String(x));
     const can = typeof Premium !== 'undefined' && Premium.available();
@@ -138,7 +149,7 @@ const Sale = {
       if (k === 'prem') return `<div class="sl3-r prem"><div class="sl3-h"><b lang="en">Premium</b></div><p>${e(T('Reklamsız oyun, altın rozet, Starpedia ve lüks yaşam'))}</p><button type="button" class="btn btn-big pw-cta sl3-b" data-sl3="prem">${Paywall.cta(Icon('star'), 'Premium al', pr)}</button></div>`;
       if (k === 'plus') return `<div class="sl3-r plus"><div class="sl3-h"><b lang="en">Premium+</b><small class="pw-best">${e(T('En iyi değer'))}</small></div><p>${e(prem ? T("Premium'una ekle: kaleci kariyeri, 10 kariyer slotu, geri al ve 2 oyun modu") : T("Premium'un tamamı + kaleci kariyeri, 10 kariyer slotu, geri al ve 2 oyun modu"))}</p><button type="button" class="btn btn-big pw-plusalt sl3-b" data-sl3="plus">${Paywall.cta(Icon('star'), prem ? "Premium+'a yükselt" : 'Premium+ al', pr)}</button></div>`;
       const up = typeof Diamond !== 'undefined' && Diamond.key() !== 'full';
-      return `<div class="sl3-r dia"><div class="sl3-h"><b lang="en">Diamond</b></div><p>${e(plus ? T("Premium+'ına ekle: Teknik Direktör modu ve altın koleksiyon") : T("Her şey: Premium+'ın tamamı, 3 oyun modu ve altın koleksiyon"))}</p><button type="button" class="btn btn-big dia-btn sl3-b" data-sl3="dia">${Paywall.cta(Diamond.gem(18), up ? "Diamond'a yükselt" : 'Diamond al', pr)}</button></div>`;
+      return `<div class="sl3-r dia"><div class="sl3-h"><b lang="en">Diamond</b></div><p>${e(plus ? T("Premium+'ına ekle: Teknik Direktör modu ve altın koleksiyon") : T("Her şey: Premium+'ın tamamı, 3 oyun modu ve altın koleksiyon"))}</p>${Sale.founderLine()}<button type="button" class="btn btn-big dia-btn sl3-b" data-sl3="dia">${Paywall.cta(Diamond.gem(18), up ? "Diamond'a yükselt" : 'Diamond al', pr)}</button></div>`;
     };
     const rows = () => {
       const h = opts.map(row).join('');

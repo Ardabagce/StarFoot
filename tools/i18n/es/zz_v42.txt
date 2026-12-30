@@ -1317,3 +1317,18 @@
 21054|Así se ve tu perfil con Premium
 21055|Haz 3 paradas en partidos
 21056|Deja la portería a cero en un partido
+21057|Insignia de Socio Fundador: permanente, para quien consiga Diamond antes del {d}
+21058|Regalo de bienvenida: {n} Tokens Estrella
+21059|Estrella Fugaz
+21060|Se desliza de rodillas mientras una estrella dorada cruza el cielo.
+21061|Tambor de la Grada
+21062|Toca el tambor frente a la grada; el estadio tiembla con cada golpe.
+21063|Válido solo en esta carrera
+21064|Precio
+21065|Validez
+21066|¡{x} ya es tuya!
+21067|No tienes tokens suficientes; no se gastó nada.
+21068|Objeto permanente
+21069|Celebraciones con tokens
+21070|¡ESTRELLA!
+21071|¡TAMBORES!

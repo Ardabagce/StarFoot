@@ -1578,7 +1578,7 @@ const UI = {
     const p = Game.p, cur = p.celeb || 'arms';
     return `<section class="card celeb">
       <div class="card-h"><span>${Icon('fire')} Gol Sevincin</span><small class="muted">${p.totals.goals} kariyer golü</small></div>
-      <div class="cb-grid">${CELEBRATIONS.filter((c) => !c.dia).concat([{ id: 'random', name: 'Rastgele', desc: 'Açık sevinçlerden biri', goals: 0 }]).map((c) => {
+      <div class="cb-grid">${CELEBRATIONS.filter((c) => !c.dia && !c.tok).concat([{ id: 'random', name: 'Rastgele', desc: 'Açık sevinçlerden biri', goals: 0 }]).map((c) => {
         const lock = p.totals.goals < c.goals;
         return `<button class="cb ${cur === c.id ? 'on' : ''} ${lock ? 'lock' : ''}" data-celeb="${c.id}" ${lock ? 'disabled' : ''}><b>${c.name}</b><small>${lock ? `${c.goals} golde açılır` : c.desc}</small></button>`;
       }).join('')}</div>

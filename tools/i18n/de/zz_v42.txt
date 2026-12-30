@@ -1317,3 +1317,18 @@
 21054|So sieht dein Profil mit Premium aus
 21055|Halte in Spielen 3 Bälle
 21056|Spiele ein Spiel zu null
+21057|Gründer-Unterstützer-Abzeichen: dauerhaft für alle, die Diamond bis zum {d} holen
+21058|Willkommensgeschenk: {n} Star-Token
+21059|Sternschnuppe
+21060|Rutscht auf den Knien, während ein goldener Stern über den Himmel zieht.
+21061|Fankurven-Trommel
+21062|Trommelt vor der Kurve; bei jedem Schlag bebt das Stadion.
+21063|Gilt nur in dieser Karriere
+21064|Preis
+21065|Gültigkeit
+21066|{x} gehört jetzt dir!
+21067|Nicht genug Token; es wurde nichts ausgegeben.
+21068|Dauerhafter Gegenstand
+21069|Token-Jubel
+21070|STERN!
+21071|TROMMELN!

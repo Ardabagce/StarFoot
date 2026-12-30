@@ -1317,3 +1317,18 @@
 21054|Begini profilmu dengan Premium
 21055|Lakukan 3 penyelamatan di pertandingan
 21056|Selesaikan satu laga tanpa kebobolan
+21057|Lencana Pendukung Pendiri: permanen, untuk yang membeli Diamond hingga {d}
+21058|Hadiah selamat datang: {n} Token Bintang
+21059|Bintang Jatuh
+21060|Meluncur dengan lutut saat bintang emas melintas di langit.
+21061|Drum Tribun
+21062|Menabuh drum di depan tribun; stadion bergetar setiap pukulan.
+21063|Hanya berlaku di karier ini
+21064|Harga
+21065|Berlaku untuk
+21066|{x} kini milikmu!
+21067|Token tidak cukup; tidak ada yang terpakai.
+21068|Item permanen
+21069|Selebrasi token
+21070|BINTANG!
+21071|DRUM!

@@ -131,7 +131,11 @@ CREATE TABLE IF NOT EXISTS errdev (sig TEXT, day TEXT, did TEXT, PRIMARY KEY (si
 CREATE TABLE IF NOT EXISTS iapc (tx TEXT PRIMARY KEY, tx2 TEXT, sku TEXT, plat TEXT, v TEXT, did TEXT, u TEXT, t INT, rec INT DEFAULT 0);
 CREATE INDEX IF NOT EXISTS ic_t ON iapc (t);
 CREATE TABLE IF NOT EXISTS iaps (id TEXT PRIMARY KEY, type TEXT, sku TEXT, store TEXT, env TEXT, tx TEXT, otx TEXT, price REAL, cur TEXT, usd REAL, country TEXT, u TEXT, t INT, rt INT);
-CREATE INDEX IF NOT EXISTS is_t ON iaps (t); CREATE INDEX IF NOT EXISTS is_tx ON iaps (tx); CREATE INDEX IF NOT EXISTS is_u ON iaps (u, sku);`);
+CREATE INDEX IF NOT EXISTS is_t ON iaps (t); CREATE INDEX IF NOT EXISTS is_tx ON iaps (tx); CREATE INDEX IF NOT EXISTS is_u ON iaps (u, sku);
+CREATE TABLE IF NOT EXISTS wel (tx TEXT PRIMARY KEY, k TEXT, n INT, did TEXT, t INT);`);
+  // hoş geldin tokeni: Premium+ 25, Diamond 100; satın alma işlem numarası başına bir kez (silme / yeniden kurulumda tekrar verilmez).
+  // Premium+'tan Diamond'a yükseltmede yalnız fark verilir (prev = Premium+ işlem numarası). Bu kayıt silinmez.
+  const WEL = { plus: 25, dia: 100 };
   const RC_AUTH = String(process.env.DUEL_RC_AUTH || '');
   let APP = {}, APPJ = '{"v":1}';
   function load() {
@@ -177,6 +181,18 @@ CREATE INDEX IF NOT EXISTS is_t ON iaps (t); CREATE INDEX IF NOT EXISTS is_tx ON
       if (run('INSERT OR IGNORE INTO errdev (sig,day,did) VALUES (?,?,?)', sig, day, did).changes) run('UPDATE errs SET devs=devs+1 WHERE sig=? AND day=?', sig, day);
       return [200, { ok: true }];
     },
+    wel(b) {
+      const did = cleanDid(b.did), tx = clean(b.tx, 80), k = String(b.k || ''), prev = clean(b.prev, 80);
+      if (!did || !tx || !WEL[k] || prev === tx) return [400, { err: 'bad' }];
+      let n = 0;
+      txSafe(() => {
+        if (get('SELECT 1 x FROM wel WHERE tx=?', tx)) return;
+        const p0 = prev ? get('SELECT n FROM wel WHERE tx=?', prev) : null;
+        n = Math.max(0, WEL[k] - (p0 ? Number(p0.n) || 0 : 0));
+        run('INSERT INTO wel (tx,k,n,did,t) VALUES (?,?,?,?,?)', tx, k, n, did, Date.now());
+      });
+      return [200, { ok: true, n }];
+    },
     iap(b) {
       const did = cleanDid(b.did), tx = clean(b.tx, 80), sku = clean(b.sku, 80);
       if (!did || !tx || !sku) return [400, { err: 'bad' }];
@@ -208,7 +224,7 @@ CREATE INDEX IF NOT EXISTS is_t ON iaps (t); CREATE INDEX IF NOT EXISTS is_tx ON
       res.end(APPJ.slice(0, -1) + ',"now":' + Date.now() + '}');
       return true;
     }
-    const m = /^\/v1\/(ping|err|iap|rc)$/.exec(p);
+    const m = /^\/v1\/(ping|err|iap|wel|rc)$/.exec(p);
     if (!m || req.method !== 'POST') return false;
     if (m[1] !== 'rc' && limited('i:' + ip)) return send(res, 429, { err: 'rate' }), true;
     let body = '';

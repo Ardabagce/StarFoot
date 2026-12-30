@@ -1364,7 +1364,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && url.pathname === '/health') return send(res, 200, { ok: true, week: weekOf() });
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return adminRoute(req, res, url, String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim());
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-  if (url.pathname === '/v1/app' || /^\/v1\/(ping|err|iap|rc)$/.test(url.pathname)) { if (APPM.route(req, res, url, ip, (k) => limited(k, IP_MAX))) return; }
+  if (url.pathname === '/v1/app' || /^\/v1\/(ping|err|iap|wel|rc)$/.test(url.pathname)) { if (APPM.route(req, res, url, ip, (k) => limited(k, IP_MAX))) return; }
   const m = /^\/v1\/(hello|start|finish|progress|live|league|inbox|events|report|block|claim|me|bind|gifts|claimg)$/.exec(url.pathname);
   if (req.method !== 'POST' || !m) return send(res, 404, { err: 'not_found' });
   if (limited('i:' + ip, IP_MAX)) return send(res, 429, { err: 'rate' });

@@ -1317,4 +1317,19 @@
 21054|This is how your profile looks with Premium
 21055|Make 3 saves in matches
 21056|Keep a clean sheet in a match
+21057|Founding Supporter badge: permanent, for everyone who gets Diamond by {d}
+21058|Welcome gift: {n} Star Tokens
+21059|Shooting Star
+21060|Slides on his knees as a golden star shoots across the sky.
+21061|Terrace Drum
+21062|Beats a drum in front of the stands; the stadium shakes with every hit.
+21063|Valid in this career only
+21064|Price
+21065|Valid for
+21066|{x} is yours now!
+21067|Not enough tokens; nothing was spent.
+21068|Permanent item
+21069|Token celebrations
+21070|STAR!
+21071|DRUMS!
 19306|Villa with garden
