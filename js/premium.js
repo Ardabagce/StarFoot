@@ -284,7 +284,22 @@ const Premium = {
       if ((name === 'purchase' || /_purchase$/.test(name)) && !params.source) params = Object.assign({}, params, { source: Premium.lastSrc || 'unknown' });
       const F = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAnalytics;
       if (F && F.logEvent) F.logEvent({ name, params }).catch(() => {});
+      if (name === 'purchase') Premium.meta(params);
     } catch (e) { /* analytics yok */ }
+  },
+  // Meta'ya satın alma (yalnız Android, yalnız yaş ekranında yaşı büyük çıkan oyuncu). Yerel eklenti de yetişkin
+  // işareti olmadan göndermez ve aynı işlem numarasını bir kez gönderir. iOS'ta hiçbir şey yapılmaz.
+  meta(params) {
+    try {
+      const C = window.Capacitor;
+      if (!(C && C.getPlatform && C.getPlatform() === 'android')) return;
+      if (typeof AgeGate === 'undefined' || !AgeGate.known() || AgeGate.kid()) return;
+      const v = Number(params && params.value), cur = String((params && params.currency) || '');
+      if (!(v > 0) || !/^[A-Za-z]{3}$/.test(cur)) return;
+      const P = C.registerPlugin ? C.registerPlugin('StarfootPrivacy') : C.Plugins && C.Plugins.StarfootPrivacy;
+      if (!P || !P.purchase) return;
+      setTimeout(() => { try { P.purchase({ amount: v, currency: cur, tx: String(params.transaction_id || ''), item: String(params.item_id || '') }).catch(() => {}); } catch (e) { /* yok */ } }, 0);
+    } catch (e) { /* yok */ }
   },
   // Ürünün sayısal fiyatı ve para birimi (gelir olarak raporlanır)
   money() {

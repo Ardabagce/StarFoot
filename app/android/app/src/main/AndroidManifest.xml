@@ -59,6 +59,13 @@
         <meta-data
             android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled"
             android:value="false" />
+        <!-- Meta: otomatik meta veri (ekran / buton) ve ürün geliştirme verisi toplanmaz -->
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogMetaDataEnabled"
+            android:value="false" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogProductImprovementEnabled"
+            android:value="false" />
         <!-- Firebase Analytics reklam kimliği (AAID) toplamaz: çocuk oyunculardan reklam kimliği gitmesin -->
         <meta-data
             android:name="google_analytics_adid_collection_enabled"

@@ -78,7 +78,8 @@ dependencies {
     implementation 'com.google.ads.mediation:unity:4.20.1.0'
     implementation 'com.google.ads.mediation:vungle:7.7.8.0'
     // Meta SDK yalnız yükleme/açılış/satın alma olayları için (giriş ve paylaşım yok)
-    if (metaAppId) implementation 'com.facebook.android:facebook-core:18.3.0'
+    // 19.1.0: Play Billing 8 desteği (18.3.0 yalnız Billing 2–7'yi tanıyordu; RevenueCat Billing 8.3.0 kullanıyor)
+    if (metaAppId) implementation 'com.facebook.android:facebook-core:19.1.0'
 }
 
 apply from: 'capacitor.build.gradle'
