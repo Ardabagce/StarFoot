@@ -13,7 +13,7 @@ const KINDS = ['info', 'gold', 'red'];
 const LINKS = ['', 'premium', 'plus', 'dia', 'duel', 'update', 'tokens', 'quests'];
 const ITEMS = ['prem', 'plus', 'dia'];
 const EV_KINDS = ['quest', 'daily'];
-export const KILLS = ['duel', 'sale', 'card', 'ann', 'winter', 'quests', 'album', 'gift', 'upd'];
+export const KILLS = ['duel', 'sale', 'card', 'ann', 'winter', 'quests', 'album', 'gift', 'upd', 'lite3d'];
 const VER = /^\d{1,3}\.\d{1,3}\.\d{1,3}$/;
 const MAXT = 4102444800000; // 2100
 
@@ -379,7 +379,7 @@ Object.assign(V,{
    sec('⬆️ Güncelleme uyarısı','bu sürümden eski olanlara ana ekranda kapatılabilir “Güncelle” kartı (günde bir)',el('span',{class:'st'+((a.a||a.i)?' live':''),text:(a.a||a.i)?'açık':'kapalı'}),[el('div',{class:'grid2'},[fld('Android en düşük sürüm (boş = kapalı)',va),fld('iOS en düşük sürüm (boş = kapalı)',vi)]),el('p',{class:'muted',text:'Metin (boşsa “Yeni sürüm hazır! Güncelleyip yeniliklere göz at.”):'}),L.box,el('div',{class:'warnbox',text:'Sürümü yalnız mağazada herkese açıldıktan sonra yaz; aşamalı yayında henüz alamayan oyuncu “güncelle” der ama bulamaz.'})]);
    get.upd=()=>(va.value.trim()||vi.value.trim())?{a:va.value.trim(),i:vi.value.trim(),txt:L.val()}:null;}
   /* kapatma */
-  {const KN={duel:'Teke Tek',sale:'İndirim bandı ve rozetleri',card:'Premium kartı',ann:'Duyuru şeridi',winter:'Kış şenliği',quests:'Günlük görevler',album:'Anı albümü',gift:'Herkese hediye',upd:'Güncelleme kartı'};const ks={};const items=o.kills.map((k)=>{const x=chk2(c.kill&&c.kill[k],KN[k]||k);ks[k]=x[0];return x[1];});
+  {const KN={duel:'Teke Tek',sale:'İndirim bandı ve rozetleri',card:'Premium kartı',ann:'Duyuru şeridi',winter:'Kış şenliği',quests:'Günlük görevler',album:'Anı albümü',gift:'Herkese hediye',upd:'Güncelleme kartı',lite3d:'Android 3D hafif mod (gölge yok, düşük çözünürlük, NPC yürümez)'};const ks={};const items=o.kills.map((k)=>{const x=chk2(c.kill&&c.kill[k],KN[k]||k);ks[k]=x[0];return x[1];});
    sec('🛑 Acil kapatma anahtarları','işaretli özellik oyuncuların ekranından kalkar (veriler silinmez); işareti kaldırınca geri gelir',Object.keys(c.kill||{}).length?el('span',{class:'st off',text:Object.keys(c.kill).length+' kapalı'}):null,[el('div',{class:'row'},items)]);
    get.kill=()=>{const r={};Object.keys(ks).forEach((k)=>{if(ks[k].checked)r[k]=true;});return r;};}
   const save=async()=>{const cfg={};const a=get.ann();if(a)cfg.ann=a;if(get.saleKeep())cfg.sale=get.sale();if(get.cardKeep())cfg.card=get.card();if(get.adsKeep()||c.ads)cfg.ads=get.ads();if(get.tokKeep()||c.tok)cfg.tok=get.tok();if(get.evKeep())cfg.ev=get.ev();const g=get.gift();if(g)cfg.gift=g;const u=get.upd();if(u)cfg.upd=u;const k=get.kill();if(Object.keys(k).length)cfg.kill=k;

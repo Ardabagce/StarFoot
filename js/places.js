@@ -1075,7 +1075,9 @@ const Places = (() => {
     return t;
   }
   function lifeInit() {
-    const d = P.def, tg = lifeTargets(); let walker = !P.lite;
+    // ANR (1.0.42): Android'de NPC'ler yürümez (gezinen müşteri ve dolaşan garson yok), yalnız poz değiştirir
+    const still = P.lite || !!K.android;
+    const d = P.def, tg = lifeTargets(); let walker = !still;
     P.npcs.forEach((n) => {
       if (!n.ch || n.kind || n.lie || n.sitLounger || tg.has(n.id)) return;
       const base = n.pose || 'idle', outfit = (n.opts && n.opts.outfit) || '';
@@ -1086,7 +1088,7 @@ const Places = (() => {
         return;
       }
       if ((outfit === 'waiter' || outfit === 'apron') && /^(bt|bart|bartender|bar|barista)$/.test(n.id)) { n.life = { k: 'bar', set: ['barista', 'barista', 'idle', 'tray'], t: lrand(2, 6) }; return; }
-      if (outfit === 'waiter') { n.life = { k: 'waiter', t: lrand(2, 6), walk: !P.lite }; return; }
+      if (outfit === 'waiter') { n.life = { k: 'waiter', t: lrand(2, 6), walk: !still }; return; }
       if (base === 'idle' || base === 'talk') {
         const staff = outfit === 'shirt' || outfit === 'apron', sporty = outfit === 'kit' || outfit === 'swim';
         const set = base === 'talk' ? ['talk', 'talk', 'idle', 'look'] : staff ? ['idle', 'look', 'idle', 'think'] : sporty ? ['idle', 'look', 'idle'] : ['idle', 'look', 'phone', 'idle'];
@@ -1232,7 +1234,8 @@ const Places = (() => {
     if (P.glTry) { try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry_ok', { k: 'places', n: P.glTry }); } catch (x) { /* yok */ } }
     ren.setPixelRatio(K.pixelRatio ? K.pixelRatio(lt) : lt ? 1 : Math.min(2, window.devicePixelRatio || 1));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = d.outdoor ? 1.0 : 1.05;
-    ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
+    const shOn = K.shadowsOn ? K.shadowsOn(lt) : !lt;
+    ren.shadowMap.enabled = shOn; ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene();
     const cam = new T.PerspectiveCamera(30, 1, 0.8, 160); // yakın sınır 0.8: derinlik hassasiyeti artar, yüzey titremesi azalır
     const N = Math.max(d.W, d.D);
@@ -1255,7 +1258,7 @@ const Places = (() => {
       sun = new T.DirectionalLight('#fff1dc', 1.25); sun.position.set(d.W / 2 + 6.5, 12, d.D / 2 + 3);
     }
     sun.target.position.set(d.W / 2, 0, d.D / 2); scene.add(sun, sun.target);
-    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(K.shadowSize ? K.shadowSize() : 1024, K.shadowSize ? K.shadowSize() : 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
+    if (shOn) { sun.castShadow = true; sun.shadow.mapSize.set(K.shadowSize ? K.shadowSize() : 1024, K.shadowSize ? K.shadowSize() : 1024); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 60 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
     Object.assign(P, { ren, scene, cam, ray: new T.Raycaster(), camAt: new T.Vector3(d.W / 2 - 0.3, 0.55, d.D / 2 - 0.3) });
     const room = new T.Group(); P.room = room; scene.add(room);
     // sahne parça parça kurulur: her karede ~12 ms iş, arada ekran ve dokunmalar yanıt verir (ANR/donma olmasın)

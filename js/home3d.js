@@ -513,6 +513,8 @@ const Home3D = (() => {
   const shadowSize = () => (ANDROID ? 512 : 1024);
   function lite() {
     if (glSafe()) return true;
+    // yönetim panelinden "Android 3D hafif mod" açıldıysa (sürüm göndermeden): gölge yok, çözünürlük 1, kimse yürümez
+    try { if (ANDROID && typeof Remote !== 'undefined' && Remote.off && Remote.off('lite3d')) return true; } catch (e) { /* yok */ }
     try { if (typeof FX !== 'undefined' && FX.lite && FX.lite()) return true; } catch (e) { /* yok */ }
     if (LITE == null) {
       try {
@@ -535,7 +537,10 @@ const Home3D = (() => {
     } catch (e) { /* yok */ }
   }
   function lockPage(on) { try { document.documentElement.classList.toggle('h3-lock', !!on); } catch (e) { /* yok */ } }
-  function pixelRatio(lt) { const dpr = window.devicePixelRatio || 1; if (lt) return 1; return Math.min(/Android/i.test(navigator.userAgent || '') ? 1.5 : 2, dpr); }
+  // ANR (1.0.42): Android'de ekran kartı yükü azalsın diye en fazla 1.25 (önce 1.5); diğerlerinde 2
+  function pixelRatio(lt) { const dpr = window.devicePixelRatio || 1; if (lt) return 1; return Math.min(ANDROID ? 1.25 : 2, dpr); }
+  // ANR (1.0.42): Android'de gölge haritası çizilmez (her karede sahneyi ikinci kez çizmek ekran kartını en çok yoran iş)
+  const shadowsOn = (lt) => !lt && !ANDROID;
   function buildModel(o) {
     const s = R.src[o.id], g = new T.Group();
     const sw = o.r % 2 === 1, w = sw ? s.d : s.w, d = sw ? s.w : s.d;
@@ -1241,13 +1246,13 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
     if (R.glTry) { try { if (typeof Premium !== 'undefined' && Premium.track) Premium.track('gl_retry_ok', { k: 'home3d', n: R.glTry }); } catch (x) { /* yok */ } }
     ren.setPixelRatio(pixelRatio(lt));
     ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
-    ren.shadowMap.enabled = !lt; ren.shadowMap.type = T.PCFSoftShadowMap;
+    ren.shadowMap.enabled = shadowsOn(lt); ren.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene(); scene.background = new T.Color('#0d1020');
     const cam = new T.PerspectiveCamera(30, 1, 0.8, 120); // yakın sınır 0.8: derinlik hassasiyeti artar, yüzey titremesi azalır
     scene.add(new T.HemisphereLight('#e4ecff', '#6b5846', 0.62));
     const N = info.n, sun = new T.DirectionalLight('#fff1dc', 1.35);
     sun.position.set(N / 2 + 6.5, 12, N / 2 + 3); sun.target.position.set(N / 2, 0, N / 2); scene.add(sun, sun.target);
-    if (!lt) { sun.castShadow = true; sun.shadow.mapSize.set(shadowSize(), shadowSize()); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 50 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
+    if (shadowsOn(lt)) { sun.castShadow = true; sun.shadow.mapSize.set(shadowSize(), shadowSize()); Object.assign(sun.shadow.camera, { left: -N, right: N, top: N, bottom: -N, near: 1, far: 50 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; }
     Object.assign(R, { ren, scene, cam, ray: new T.Raycaster(), camAt: new T.Vector3(N / 2 - 0.4, 0.55, N / 2 - 0.4) });
     buildRoom();
     const sp = spawn(); R.pl.x = sp[0]; R.pl.y = sp[1]; R.pl.face = Math.PI;
@@ -1298,7 +1303,7 @@ html.h3-lock,html.h3-lock body{overflow:hidden!important;overscroll-behavior:non
   function kit() {
     T = window.THREE;
     if (!document.getElementById('h3css')) { const st = document.createElement('style'); st.id = 'h3css'; st.textContent = CSS; document.head.appendChild(st); }
-    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, glEnter, glLeave, fpsCap, shadowSize, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
+    return { T, load, H, mat, mesh, B, Cy, Sp, shade, ctex, textTex, floorMat, blob, makeChar, disposeTree, releaseShared, lite, glEnter, glLeave, fpsCap, shadowSize, shadowsOn, android: ANDROID, lerpAng, weekKey, priceOf, gesture, camAim, ZMIN, ZMAX, backToPhone, pixelRatio, fitTabs, lockPage };
   }
   return { open, close, load, isOpen: () => !!R, glGuard: () => Object.assign({ android: ANDROID, safe: glSafe() }, gget()), spState: () => (R && R.sp ? { pose: R.sp.spot && R.sp.spot.pose, m: R.sp.spot && R.sp.spot.m, x: R.sp.x, y: R.sp.y, vis: R.sp.ch.g.visible, walking: R.sp.path.length > 0, occ: occAt(Math.round(R.sp.x), Math.round(R.sp.y)) } : null), spNext: () => { if (R && R.sp) { R.sp.t = 0; } }, hasTree: () => !!(R && R.room && R.room.getObjectByName('nytree')), SHOP, ACTS, priceOf, homeInfo, sources, kit };
 })();
