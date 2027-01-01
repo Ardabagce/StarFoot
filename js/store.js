@@ -52,7 +52,8 @@ const Store = {
         if (z == null) { Store.flushKey(key); return; }
         if (Store.put(key, Store.PFX + z)) delete Store.pending[key];
       };
-      Store.worker.onerror = () => { Store.worker = false; Store.flush(true); };
+      // işçi açılamazsa (ör. importScripts ağ hatası) kayıt ana iş parçacığında sürer; hata sayfaya ve hata paneline taşınmaz
+      Store.worker.onerror = (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) { /* yok */ } Store.worker = false; Store.flush(true); };
     } catch (e) { Store.worker = false; }
   },
   flushKey(key) {

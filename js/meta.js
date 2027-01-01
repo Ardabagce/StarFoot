@@ -283,6 +283,10 @@ const Notify = {
         { id: 102, title: 'StarFoot', body: t(`🎁 Günlük ödülün hazır! ${day}. gün serini kaybetme.`), schedule: { at: at(1, 19) } },
         { id: 103, title: 'StarFoot', body: t('⚽ Takımın seni bekliyor. Kariyerine kaldığın yerden devam et!'), schedule: { at: at(3, 19) } },
       ];
+      // Android: tam zamanlı alarm istenmez. İzin yoksa eklenti ayarlar ekranını açmaya çalışıyor; bu çağrı uygulama
+      // arka plana geçerken yapıldığı için yerel çökmeye yol açıyordu (startActivityForResult). Hatırlatmalara birkaç
+      // dakika sapma yeter. iOS bu alanı yok sayar.
+      n.forEach((x) => { x.isExactNotification = false; });
       await P.cancel({ notifications: n.map((x) => ({ id: x.id })) }).catch(() => {});
       await P.schedule({ notifications: n });
     } catch (e) { /* yok */ }
